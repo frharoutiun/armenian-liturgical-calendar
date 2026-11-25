@@ -121,14 +121,14 @@ export function assembleCanon(refined, hr, ctx = {}) {
   const clean0 = (t) => String(t).replace(/\s+/g, ' ').trim();
   const canons = refined.canons || {};
   const named = new Map();
-  for (const h of hr.hymns) if (h.resolved) named.set(h.resolved.hymnId, h);
+  for (const h of hr.hymns) if (h.resolved && !h.ruleLayer) named.set(h.resolved.hymnId, h);
   const ranked = (hr.secStats || []).filter((x) => canons[x.section]).sort((a, b) => (b.title * 2 + b.cover) - (a.title * 2 + a.cover));
   const kindOk = (id) => ['full_canon', 'partial'].includes(canons[id].kind);
   const genericOk = (id) => ['generic_by_weekday', 'generic_by_mode'].includes(canons[id].kind);
   const primary = ranked.find((x) => kindOk(x.section)) || ranked.find((x) => genericOk(x.section)) || null;
   const primaryGeneric = !!(primary && !kindOk(primary.section));
   const dayMode = normMode(ctx.modeArmenian);
-  const wantModes = new Set([dayMode, ...hr.hymns.filter((h) => h.resolved && primary && h.resolved.sectionId === primary.section).map((h) => normMode(h.resolved.mode))].filter(Boolean));
+  const wantModes = new Set([dayMode, ...hr.hymns.filter((h) => !h.ruleLayer && h.resolved && primary && h.resolved.sectionId === primary.section).map((h) => normMode(h.resolved.mode))].filter(Boolean));
   const hasLiturgy = ctx.weekday === 'Sun' || ctx.fastStatus === 'feast';
   const dayCanons = ranked.map((x) => ({ canonId: x.section, title: canons[x.section].title, startPage: (canons[x.section].pages || [])[0] || null, kind: canons[x.section].kind, role: primary && x.section === primary.section ? 'primary' : 'also',
     basis: `holds ${x.cover} of the openings the Tonatsoyts names for this day${x.title >= 0.3 ? ', and the feast name is in its title' : ''}` }));
@@ -236,13 +236,15 @@ export function assembleCanon(refined, hr, ctx = {}) {
     }
     // F9: a hymn the Tonatsoyts NAMES for a part is that part; it is not replaced by the first hymn of whatever canon the day's other parts come from
     const namedForPart = !globalThis.__F9_OFF && hr.hymns.find((h) => h.resolved && partsOfType(h.type).includes(part) && ['linked_exact', 'linked_section'].includes(h.status));
-    const noCanonSrc = !!(namedForPart && ((part === 'orhnutyun' ? orhKind === 'named' : ['mankunk', 'jashoo', 'hampartsi'].includes(part)) && (!primary || namedForPart.resolved.sectionId !== primary.section) || (namedForPart.ruleLayer && !globalThis.__F10_OFF)));   // F10: a hymn given by the rule table (printed-directory rule) is that part, whatever canon the day's other parts come from
+    const noCanonSrc = !!(namedForPart && ((part === 'orhnutyun' ? orhKind === 'named' : ['mankunk', 'jashoo', 'hampartsi'].includes(part)) && (!primary || namedForPart.resolved.sectionId !== primary.section) ));
     let src = null;
     if (primary && !noCanonSrc) { const hs = take(primary.section, primaryGeneric ? wantModes : null); if (hs.length) src = { cid: primary.section, hs, basis: 'the day\'s canon', conf: primaryGeneric ? 0.55 : 0.85, review: primaryGeneric }; }
     if (!src && !noCanonSrc) for (const x of ranked) { if (primary && x.section === primary.section) continue; if (!(x.cover >= 2 || x.title >= 0.3)) continue; const hs = take(x.section, wantModes); if (hs.length) { src = { cid: x.section, hs, basis: 'another canon the day uses', conf: 0.6, review: true }; break; } }
     if (!src && !noCanonSrc && lastCanon && lastCanon.generic) { const hs = take(lastCanon.cid, wantModes.size ? new Set([...wantModes, dayMode].filter(Boolean)) : null); if (hs.length) src = { cid: lastCanon.cid, hs, basis: 'the same generic section that supplies the preceding part', conf: 0.45, review: true }; }
     // hymns shared with another part (e.g. one sharagan sung as Mankunk and Hampartsi)
     if (!src && !noCanonSrc) { for (const [cid] of ranked.map((x) => [x.section])) { const hs = (canons[cid].hymns || []).filter((h) => (h.also || []).includes(part)); if (hs.length) { src = { cid, hs, basis: 'the same sharagan serves this part too (the Tonatsoyts lists it under both)', conf: 0.7, review: true }; break; } } }
+    // F10: a hymn given by a rule (printed-directory table or pointer) is that part, whatever canon the day's other parts come from; the canon still counts as the one that supplies the NEXT parts
+    if (src && namedForPart && namedForPart.ruleLayer && !globalThis.__F10_OFF) { if (!lastCanon || !lastCanon.generic) lastCanon = { cid: src.cid, generic: genericOk(src.cid) }; src = null; }
     if (src) {
       entry.status = 'present'; entry.source = 'canon'; entry.complete = true; entry.needsReview = src.review || !primary || src.cid !== primary.section;
       entry.hymns = src.hs.map((h) => hymnView(h, src.cid, { basis: src.basis, confidence: src.conf }));

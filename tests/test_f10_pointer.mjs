@@ -1,0 +1,32 @@
+// node tests/test_f10_pointer.mjs  F10 round 2: the Great Lent Harts table and the running pointer of the penitence Harts (engine/pointer.mjs, data/calendar/harts_pointers.json).
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createCalendar } from '../engine/calendar.mjs';
+const root = new URL('../', import.meta.url);
+const data = JSON.parse(fs.readFileSync(new URL('data/calendar/harts_pointers.json', root)));
+const cal = await createCalendar({ baseUrl: new URL('engine/', root).href, dataUrl: new URL('data/calendar/', root).href });
+let n = 0; const ok = (name, fn) => { fn(); n++; console.log('ok  -', name); };
+const harts = (iso) => cal.resolveDay(iso).canon.parts.find((p) => p.part === 'harts');
+ok('data: the list of places, the two excluded hymns of Hador 1 ord.171 (both of mode ԴԿ), one start place', () => {
+  assert.equal(data.schema, 'harts-pointers/1'); assert.ok(data.penitential.N >= 30); assert.equal(data.penitential.excluded.length, 2);
+  assert.ok(data.penitential.excluded.every((e) => e.mode === 'ԴԿ')); assert.ok(data.penitential.fit.same_phase >= 0.9);
+});
+ok('Great Lent day 1 (Mon): «Որ հայիս քաղցրութեամբ» p96; day 2 «Որ համագոյից» p96 (Hador 1 ordinal 51 p.14 names the first)', () => {
+  const a = harts('2026-02-16'), b = harts('2026-02-17');
+  assert.equal(a.hymns[0].page, 96); assert.match(a.hymns[0].incipit.replace(/[՛՜]/g, ''), /Որ հայիս/); assert.equal(b.hymns[0].page, 96); assert.match(b.hymns[0].incipit.replace(/[՛՜]/g, ''), /համագոյ/);
+  assert.match(a.hymns[0].basis, /R-LENT-HARTS-LIST/);
+});
+ok('Great Lent pages rise monotonically from p96 to the end of the list (one place per weekday)', () => {
+  let last = 0, seen = 0;
+  for (let i = 0; i < 40; i++) { const iso = new Date(Date.UTC(2026, 1, 16 + i)).toISOString().slice(0, 10); const d = cal.resolveDay(iso); if (d.easterOffset > -9 || ['Sat', 'Sun'].includes(d.weekday)) continue; const h = harts(iso); if (!/R-LENT/.test(h.hymns[0].basis || '')) continue; assert.ok(h.hymns[0].page >= last, iso + ' ' + h.hymns[0].page + ' < ' + last); last = h.hymns[0].page; seen++; }
+  assert.ok(seen >= 15 && last >= 150, `${seen} days, last page ${last}`);
+});
+ok('running pointer: the running pointer names a hymn of the list on 25+ days and moves on from day to day (a few places have no hymn id yet and fall back)', () => {
+  const eligible = []; for (let i = 0; i < 366; i++) { const iso = new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10); const h = harts(iso); if (h && h.hymns[0] && /R-PENIT-POINTER/.test(h.hymns[0].basis || '')) eligible.push([iso, h.hymns[0].hymnId]); }
+  assert.ok(eligible.length >= 25, String(eligible.length));
+  const ids = data.penitential.places.map((p) => p.hymnId);
+  assert.ok(eligible.every(([, id]) => ids.includes(id)));   // every pointer hymn is a place of the list
+  const first = eligible.filter(([iso]) => iso >= '2026-06-01'); assert.ok(first.length >= 20 && new Set(first.map((x) => x[1])).size >= 15, 'the pointer moves on from day to day (not one hymn repeated)');
+});
+await (async () => { globalThis.__F10_PTR_OFF = true; const cal2 = await createCalendar({ baseUrl: new URL('engine/', root).href, dataUrl: new URL('data/calendar/', root).href }); const h = cal2.resolveDay('2026-02-16').canon.parts.find((p) => p.part === 'harts'); globalThis.__F10_PTR_OFF = false; assert.ok(!/R-LENT/.test((h.hymns[0] && h.hymns[0].basis) || '')); n++; console.log('ok  - kill switch: __F10_PTR_OFF leaves the old Harts'); })();
+console.log(`${n} F10 pointer tests passed`);
