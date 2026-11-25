@@ -236,7 +236,7 @@ export function assembleCanon(refined, hr, ctx = {}) {
     }
     // F9: a hymn the Tonatsoyts NAMES for a part is that part; it is not replaced by the first hymn of whatever canon the day's other parts come from
     const namedForPart = !globalThis.__F9_OFF && hr.hymns.find((h) => h.resolved && partsOfType(h.type).includes(part) && ['linked_exact', 'linked_section'].includes(h.status));
-    const noCanonSrc = !!(namedForPart && (part === 'orhnutyun' ? orhKind === 'named' : ['mankunk', 'jashoo', 'hampartsi'].includes(part)) && (!primary || namedForPart.resolved.sectionId !== primary.section));
+    const noCanonSrc = !!(namedForPart && ((part === 'orhnutyun' ? orhKind === 'named' : ['mankunk', 'jashoo', 'hampartsi'].includes(part)) && (!primary || namedForPart.resolved.sectionId !== primary.section) || (namedForPart.ruleLayer && !globalThis.__F10_OFF)));   // F10: a hymn given by the rule table (printed-directory rule) is that part, whatever canon the day's other parts come from
     let src = null;
     if (primary && !noCanonSrc) { const hs = take(primary.section, primaryGeneric ? wantModes : null); if (hs.length) src = { cid: primary.section, hs, basis: 'the day\'s canon', conf: primaryGeneric ? 0.55 : 0.85, review: primaryGeneric }; }
     if (!src && !noCanonSrc) for (const x of ranked) { if (primary && x.section === primary.section) continue; if (!(x.cover >= 2 || x.title >= 0.3)) continue; const hs = take(x.section, wantModes); if (hs.length) { src = { cid: x.section, hs, basis: 'another canon the day uses', conf: 0.6, review: true }; break; } }
@@ -252,7 +252,7 @@ export function assembleCanon(refined, hr, ctx = {}) {
       for (const h of hr.hymns) if (h.resolved && partsOfType(h.type).includes(part) && !seen.has(h.resolved.hymnId)) { seen.add(h.resolved.hymnId); items.push(h); }
       if (items.length) {
         const single = ['mankunk', 'jashoo', 'hampartsi'].includes(part);   // a one-sharagan part: the opening the rubric names IS the part
-        entry.status = 'from_rubric'; entry.source = 'rubric'; entry.complete = single; entry.needsReview = !single || items.some((h) => h.status !== 'linked_exact');
+        entry.status = 'from_rubric'; entry.source = items.some((h) => h.ruleLayer) ? 'rule' : 'rubric'; entry.complete = single; entry.needsReview = !single || items.some((h) => h.status !== 'linked_exact');
         entry.note = single ? 'The Tonatsoyts names the sharagan for this part; the canon prints no separate section for it.' : 'Only the opening(s) the Tonatsoyts names are located; the rest of this part is not yet assembled from the book.';
         entry.hymns = items.map(rubricView); entry.from = [...new Set(items.map((h) => h.resolved.sectionId))].map(fromOf);
       } else {

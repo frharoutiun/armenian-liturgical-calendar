@@ -1,0 +1,39 @@
+// F10: hymns the Tonatsoyts does not name for a day are not "the first hymn of whatever canon is nearest": the printed directories give them by RULE.
+// A rule is a context (class of day, weekday, mode, season) and the hymn printed in that context. The table (data/calendar/ordinary_sets.json) is built by
+// tools/f10_learn_rules.py from the printed directories (never per day) and checked on years it was not built from (output/site_build/F10_REPORT.md).
+// Order of authority: a hymn the Tonatsoyts names for the part  >  this table  >  the day's canon.  globalThis.__F10_OFF = true bypasses it.
+import { partsOfType } from './canon.mjs';
+import { categoriesOfNames } from './generic.mjs';
+
+export const TYPE_FOR_PART = { harts: 'Հարց', metsatsutse: 'Մեծացուսցէ', mankunk: 'Մանկունք', jashoo: 'Ճաշու շարական', hampartsi: 'Համբարձի', orhnutyun: 'Օրհնութիւն' };
+
+export function seasonOf(day) {
+  const eo = day.easterOffset, md = String(day.date).slice(5);
+  if (eo != null && eo >= -48 && eo <= -1) return 'lent';
+  if (eo != null && eo >= 0 && eo <= 49) return 'easter';
+  if (md >= '11-16' && md <= '12-24') return 'advent';
+  return 'ord';
+}
+export function classOf(day) {
+  const c = (day.commemorations || [])[0];
+  const kind = c ? c.kind : 'none';
+  return kind + (day.weekday === 'Sun' ? '|sun' : '') + '|' + ((day.fast && day.fast.status) || '');
+}
+export function featuresOf(day) {
+  return { cls: classOf(day), wd: day.weekday, mode: day.mode && day.mode.armenian, season: seasonOf(day), eo: day.easterOffset != null && day.easterOffset >= -70 && day.easterOffset <= 56 ? day.easterOffset : null, cat: categoriesOfNames((day.commemorations || []).map((c) => c.armenian)).sort().join('+') };
+}
+// -> raw named-hymn entries (same shape as the Tonatsoyts ones) for the parts the Tonatsoyts leaves open
+export function ordinaryHymns(day, hymnsRaw, table) {
+  if (globalThis.__F10_OFF || !table || !table.rules) return { add: [], first: [] };
+  const ft = featuresOf(day), have = new Set();
+  for (const h of hymnsRaw) for (const p of partsOfType(h.type)) have.add(p);
+  const add = [], first = [];
+  for (const r of table.rules) {
+    if (r.cls !== ft.cls) continue;
+    const leaf = r.leaves.find((l) => l.keys.every((k) => l.when[k] === ft[k]));
+    if (!leaf || (have.has(r.part) && !leaf.override)) continue;
+    (have.has(r.part) ? first : add).push({ hymnId: leaf.hymnId, alts: leaf.alts || [], source: `rule ${r.id}`, type: TYPE_FOR_PART[r.part], incipit: leaf.hymn.incipit, mode: leaf.hymn.mode || '', rule: { id: r.id, keys: leaf.keys, support: leaf.n, of: leaf.s, basis: 'printed directories' } });
+    have.add(r.part);
+  }
+  return { add, first };
+}

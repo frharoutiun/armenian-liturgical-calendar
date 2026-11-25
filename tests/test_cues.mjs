@@ -9,6 +9,7 @@ const ok = async (name, fn) => { await fn(); n++; console.log('ok  -', name); };
 const root = new URL('../', import.meta.url);
 const cues = JSON.parse(fs.readFileSync(new URL('data/calendar/cue_lines.json', root)));
 const canons = JSON.parse(fs.readFileSync(new URL('data/calendar/canon_parts.json', root))).canons;
+globalThis.__F10_OFF = true;   // this test is about the cue-line mechanism of the canons, not about the F10 rule table (which names its own hymn for Sundays)
 const cal = await createCalendar();
 
 await ok('eight cues on six pages; each names a hymn of its own canon whose opening agrees with the printed cue', () => {

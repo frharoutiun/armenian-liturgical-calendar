@@ -82,7 +82,7 @@ ok('day.canon second pass: service slot on every part, source and complete flags
     assert.ok(typeof c.summary.allPartsLocated === 'boolean' && typeof c.summary.hasLiturgy === 'boolean');
     for (const p of c.parts) {
       assert.ok(p.service && p.service.service && p.service.evidence.length, 'service slot');
-      assert.ok(['canon', 'rubric', 'generic_rule', 'generic_kind', 'generic_same_canon', 'canon_via_rubric', 'generic_friday_repose', 'generic_eight_modes', 'orhnutyun_series_penitential', 'orhnutyun_series_martyrs', 'generic_weekday_orhnutyun', 'generic_mode_beginnings', 'generic_tone_set', 'none'].includes(p.source)); assert.equal(typeof p.complete, 'boolean');
+      assert.ok(['canon', 'rubric', 'rule', 'generic_rule', 'generic_kind', 'generic_same_canon', 'canon_via_rubric', 'generic_friday_repose', 'generic_eight_modes', 'orhnutyun_series_penitential', 'orhnutyun_series_martyrs', 'generic_weekday_orhnutyun', 'generic_mode_beginnings', 'generic_tone_set', 'none'].includes(p.source)); assert.equal(typeof p.complete, 'boolean');
       if (p.source.startsWith('generic')) assert.ok(p.needsReview && p.note && p.hymns.every((h) => h.confidence <= 0.6), 'rule-based fills are flagged and capped');
     }
     assert.deepEqual(c.parts.map((p) => p.service.service), ['night', 'morning', 'morning', 'morning', 'morning', 'morning', 'divine_liturgy', 'evening']);
@@ -95,7 +95,7 @@ ok('day.canon second pass: service slot on every part, source and complete flags
 });
 ok('H2: a margin naming two parts (ճշ․ մնկ) serves both; weekday canons and series of partial Harts are used by rule; gaps are named, never silent', () => {
   const k = cal.resolveDay('2027-02-20').canon;   // St Kirill: the one-hymn «Շարական» at p113 is both his Mankunk and his Jashoo
-  assert.equal(k.parts[5].hymns[0].page, 113); assert.equal(k.parts[6].hymns[0].page, 113);
+  assert.equal(k.parts[5].hymns[0].page, 113); assert.equal(k.parts[6].hymns[0].page, 440);   // F10: the 2016 directory (same feast, Saturday, tone ԳՁ) prints Mankunk «Մանկունք նոր Սիովնի» p113 and Jashoo «Զառաջնորդս» p440
   const fri = cal.resolveDay('2027-01-15').canon;   // ordinary fast Friday: repose Harts series by the day's mode, Friday Orhnutyun
   assert.equal(fri.parts[1].status, 'present'); assert.ok(fri.parts[1].hymns[0].confidence <= 0.6 && fri.parts[1].needsReview);
   const tue = cal.resolveDay('2027-01-19').canon;   // Tuesday canon (p349) supplies all parts of an ordinary fast Tuesday
@@ -152,7 +152,7 @@ ok('F2: an opening printed more than once resolves to the occurrence the Echmiad
   assert.ok(h && h.resolved && h.resolved.page === 43); assert.match(h.basis, /Echmiadzin TOC/);
 });
 ok('F2: an opening not printed in the rubric\'s spelling is found through the TOC\'s wording (alias), and says so', () => {
-  const h = cal.resolveDay('2027-02-09').hymns.find((y) => y.type === 'Հարց' && /համագոյից/.test(armKey(y.incipit).replace(/ը/g, '')) || armKey(y.incipit).startsWith(armKey('Որ համագոյից')));
+  const h = cal.resolveDay('2027-02-09').hymns.find((y) => !/^rule /.test(y.source || '') && ((y.type === 'Հարց' && /համագոյից/.test(armKey(y.incipit).replace(/ը/g, ''))) || armKey(y.incipit).startsWith(armKey('Որ համագոյից'))));
   assert.ok(h && h.resolved); assert.match(h.basis, /not printed in this spelling/);
 });
 ok('F2: a rubric direction («զերեք Ողորմեայսն ասասցես», «զՈղորմեայն ասա») is not an opening: kind direction, nothing to resolve', () => {

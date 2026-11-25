@@ -8,6 +8,8 @@ const args = process.argv.slice(2); const arg = (k, d) => { const i = args.index
 const ORACLE = process.env.F9_ORACLE || '/Users/frharoutiun/Documents/Church/Coding/06 - Donatsooyts Digitization/output/audit/f9_oracle_tags.json';
 const oracle = JSON.parse(fs.readFileSync(ORACLE, 'utf8')).days;
 const years = (arg('--years', '') || '').split(',').filter(Boolean);
+if (arg('--table', null)) globalThis.__F10_TABLE = JSON.parse(fs.readFileSync(arg('--table'), 'utf8'));
+if (args.includes('--off')) globalThis.__F10_OFF = true;
 const cal = await createCalendar({ baseUrl: new URL('engine/', root).href, dataUrl: new URL('data/calendar/', root).href });
 const PARTS = { orhnutyun: ['orhnutyun'], harts: ['harts'], metsatsutse: ['metsatsutse'], mankunk: ['mankunk'], jashoo: ['jashoo'], hampartsi: ['hampartsi'], mankunk_hampartsi: ['mankunk', 'hampartsi'] };
 const key = (s) => armKey(s).slice(0, 12);

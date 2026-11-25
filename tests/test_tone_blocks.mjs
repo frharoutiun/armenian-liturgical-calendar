@@ -1,6 +1,7 @@
 // Y3: canons printed BY TONE give a day only the block of its own tone (never the whole series, never silently another tone);
 // feast canons whose hymns merely carry different tones keep all their hymns.
 import { createCalendar } from '../engine/calendar.mjs';
+globalThis.__F10_OFF = true;   // Y3 tone-block selection is tested on its own; the F10 rule table (tests/test_f10_rules.mjs) names the hymn of a day by the printed-directory rules
 import assert from 'node:assert/strict';
 const root = new URL('../', import.meta.url);
 const cal = await createCalendar({ baseUrl: new URL('engine/', root).href, dataUrl: new URL('data/calendar/', root).href });

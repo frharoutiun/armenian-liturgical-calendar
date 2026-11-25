@@ -10,6 +10,7 @@ import * as core from './calgen/engine/core.mjs';
 import { loadRulebook } from './calgen/engine/ctx.mjs';
 import { createHymnResolver } from './hymns.mjs';
 import { refineCanonParts, assembleCanon, partsOfType } from './canon.mjs';
+import { ordinaryHymns } from './ordinary.mjs';
 import { applyCueLines } from './cues.mjs';
 import { linkGeneric, categoriesOfNames } from './generic.mjs';
 import { applyOverrides, samePage, primaryCanon } from './hymn_refine.mjs';
@@ -111,6 +112,7 @@ export async function createCalendar(opts = {}) {
   const loadData = await makeLoader(dataBase);
   await initEngine();
   const rb = await loadRulebook(loadRb);
+  const ordinaryTable = globalThis.__F10_TABLE || await loadData('ordinary_sets.json').catch(() => ({ rules: [] }));   // F10: hymns by rule where the Tonatsoyts names none
   const orhSeries = await loadData('orhnutyun_series.json').catch(() => ({ series: {} }));   // F9: the book's penitential and martyrs Orhnutyun by mode
   const [readingsIdx, hymnIdx, recCanons, recService, hymnOpenings, canonParts, canonMarks, chantsLayer, versif, cueLines, hymnAliases, hymnOverrides, chapterVerses, recordSupp] = await Promise.all([
     loadData('readings_index.json').catch(() => ({ keys: {} })), loadData('hymn_index.json').catch(() => ({ hymns: [], sections: [] })), loadData('record_canons.json').catch(() => ({ records: {} })),
@@ -279,6 +281,7 @@ export async function createCalendar(opts = {}) {
     const hymnsRaw = [];
     for (const o of [...day.records, ...day.overlays]) { const rec = rb.H1.get(o); for (const h of (rec && rec.hymns) || []) hymnsRaw.push({ source: `hador1 #${o}`, type: h.canon_type, incipit: h.incipit, mode: h.mode_verbatim }); }
     for (const row of day.hador2Rows) for (const h of row.hymns || []) hymnsRaw.push(typeof h === 'string' ? { source: `hador2 ${row.id}`, type: '', incipit: h, mode: '' } : { source: `hador2 ${row.id}`, type: h.type, incipit: h.incipit, mode: h.mode });
+    const ruleRaw = ordinaryHymns(day, hymnsRaw, ordinaryTable);   // F10: resolved apart so they never change which canon is chosen for the day
     const canons = [];
     for (const o of [...day.records, ...day.overlays]) {
       const rec = rb.H1.get(o);
@@ -286,7 +289,14 @@ export async function createCalendar(opts = {}) {
     }
         const nameList = [...day.records, ...day.overlays].map((o) => (rb.H1.get(o) || {}).name_armenian).concat(day.hador2Rows.map((r) => r.text), (day.commemorations || []).map((c) => c.armenian)).filter(Boolean);
     const hr = hymnResolver.resolve(hymnsRaw, { names: nameList, categoryStems: categoriesOfNames(nameList) });
-    applyOverrides(hr.hymns, hymnOverrides.overrides, hymnResolver); samePage(hr.hymns);   // F6: reviewed spelling-variant overrides; same-page ambiguity
+    applyOverrides(hr.hymns, hymnOverrides.overrides, hymnResolver); samePage(hr.hymns);
+    if (ruleRaw.add.length || ruleRaw.first.length) {   // F10: a rule hymn is a known hymn of the book (hymn id from the table), shown as resolved by rule
+      const mk = (e) => { const h0 = e.hymnId && hymnResolver.hymnById.get(e.hymnId); if (!h0) return null; const v = hymnResolver.view(h0); const basis = `rule ${e.rule.id}: printed in ${e.rule.support} of ${e.rule.of} comparable days of the printed directories (${e.rule.keys.join(', ') || 'any day of this class'})`; return { source: e.source, sources: [e.source], type: e.type, incipit: e.incipit, mode: e.mode, status: e.alts.length ? 'linked_section' : 'linked_exact', resolved: { ...v, basis, confidence: e.alts.length ? 0.7 : 0.85 }, candidates: e.alts.map((id) => hymnResolver.hymnById.get(id)).filter(Boolean).map((x) => hymnResolver.view(x)), basis, confidence: e.alts.length ? 0.7 : 0.85, ruleLayer: true }; };
+      const viaOpening = [];   // a hymn the book prints under another opening than the directories: resolved by the opening, as the Tonatsoyts' own ones
+      const mkOr = (e, front) => { const h = mk(e); if (h) return front ? hr.hymns.unshift(h) : hr.hymns.push(h); viaOpening.push([e, front]); };
+      ruleRaw.first.slice().reverse().forEach((e) => mkOr(e, true)); ruleRaw.add.forEach((e) => mkOr(e, false));
+      if (viaOpening.length) { const hr3 = hymnResolver.resolve(viaOpening.map(([e]) => ({ source: e.source, type: e.type, incipit: e.incipit, mode: e.mode })), { names: nameList, categoryStems: categoriesOfNames(nameList) }); hr3.hymns.forEach((h, i) => { h.ruleLayer = true; if (viaOpening[i][1]) hr.hymns.unshift(h); else hr.hymns.push(h); }); }
+    }
     // the day's whole canon first (it picks the generic canon by category, mode, weekday and season), then the named hymns the first pass could not place are tied to its parts
     const canonObj = assembleCanon(refinedCanons, hr, { weekday: day.weekday, modeArmenian: day.mode && day.mode.armenian, easterOffset: day.easterOffset, fastStatus: day.fast && day.fast.status, orhSeries: orhSeries.series, commKinds: (day.commemorations || []).map((c) => c.kind) });
     const genericLinks = linkGeneric(hr, canonObj, { modeArmenian: day.mode && day.mode.armenian, names: nameList, weekday: day.weekday }, hymnResolver);
