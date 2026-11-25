@@ -6,6 +6,8 @@
 // sections are chosen by rule (mode, weekday, Lenten week, Eastertide, fast day) and labelled as rule-based; anything else is an explicit gap.
 import { armKey, normMode } from './hymns.mjs';
 
+// F9: the Harts of repose («Հարց հանգստեան», «Հրց. Հնգ.» in the printed directories) are sung in the MIRROR mode of the day: ԱՁ->ԴՁ, ԲՁ->ԳՁ, ԳՁ->ԲՁ, ԴՁ->ԱՁ, ԱԿ->ԳԿ, ԲԿ->ԴԿ, ԳԿ->ԱԿ, ԴԿ->ԲԿ (about 80% of 207 days 2013-2026; 2013-2026 directories)
+export const REPOSE_MIRROR = { ԱՁ: 'ԴՁ', ԲՁ: 'ԳՁ', ԳՁ: 'ԲՁ', ԴՁ: 'ԱՁ', ԱԿ: 'ԳԿ', ԲԿ: 'ԴԿ', ԳԿ: 'ԱԿ', ԴԿ: 'ԲԿ' };
 export const PART_ORDER = ['orhnutyun', 'harts', 'metsatsutse', 'voghormya', 'der_hergnits', 'mankunk', 'jashoo', 'hampartsi'];
 export const PART_LABEL = { orhnutyun: 'Orhnutyun', harts: 'Harts (with its Gordzk)', metsatsutse: 'Metsatsutse', voghormya: 'Voghormya', der_hergnits: 'Der Hergnits', mankunk: 'Mankunk', jashoo: 'Jashoo', hampartsi: 'Hampartsi' };
 export const PART_HY = { orhnutyun: 'Օրհնութիւն', harts: 'Հարց', metsatsutse: 'Մեծացուսցէ', voghormya: 'Ողորմեա', der_hergnits: 'Տէր յերկնից', mankunk: 'Մանկունք', jashoo: 'Ճաշու', hampartsi: 'Համբարձի' };
@@ -116,6 +118,7 @@ export function genericFor(canons, part, modes, ctx, kindStem) {
 // hr: resolver result. ctx: { weekday, modeArmenian, easterOffset, fastStatus, commemorationKinds }
 export function assembleCanon(refined, hr, ctx = {}) {
   const labelOf0 = (part) => PART_LABEL[part].replace(/ \(.*\)/, '');
+  const clean0 = (t) => String(t).replace(/\s+/g, ' ').trim();
   const canons = refined.canons || {};
   const named = new Map();
   for (const h of hr.hymns) if (h.resolved) named.set(h.resolved.hymnId, h);
@@ -182,6 +185,27 @@ export function assembleCanon(refined, hr, ctx = {}) {
   // type-only cues (no opening printed): «Հարց հանգստեան», «Մարտիրոսաց» ... name a KIND of canon
   const kindCues = hr.hymns.filter((h) => !h.resolved && partsOfType(h.type).length);
 
+  // F9 (principles from the printed directories 2013-2026, output/site_build/F9_REPORT.md): the Orhnutyun of an ordinary day is chosen by KIND and the day's mode:
+  //   (1) the Tonatsoyts names an Orhnutyun hymn of its own  -> that hymn (never replaced by the first hymn of whatever canon the other parts come from)
+  //   (2) a martyrs' commemoration (the rubric names martyrs for any part) -> the martyrs' Orhnutyun of the day's mode (pp.430-447)
+  //   (3) a fast day -> the penitential Orhnutyun of the day's mode (pp.87-95, «ՕՐՀՆՈՒԹԻՒՆ ՊԱՀՈՑ»)
+  //   otherwise the day's own canon supplies it (feasts, Sundays, saints with a canon).
+  const MART = armKey('մարտիրոս');
+  const orhNamed = hr.hymns.find((h) => h.resolved && partsOfType(h.type).includes('orhnutyun') && ['linked_exact', 'linked_section'].includes(h.status));
+  const ck = new Set(ctx.commKinds || []), lentDay = ctx.easterOffset != null && ctx.easterOffset >= -48 && ctx.easterOffset <= -1, eastertideDay = ctx.easterOffset != null && ctx.easterOffset >= 0 && ctx.easterOffset <= 49;
+  const ownOrh = !!(primary && kindOk(primary.section) && (canons[primary.section].hymns || []).some((h) => h.part === 'orhnutyun' && !/^inferred/.test(h.part_basis || '')));
+  const saintDay = ck.has('saints_group') || ck.has('saint');
+  const martyrsSignal = hr.hymns.some((h) => kindStemOf((h.incipit || '') + ' ' + (h.type || '')) === MART);
+  // order of evidence: named hymn > saint(s) without an Orhnutyun of their own (Lent: penitential, else martyrs) > fast day (penitential) > Sunday / Eastertide ferial (the tone's set) > the day's canon
+  const REPOSE = armKey('հանգստեան'), PENIT = armKey('ապաշխար');
+  const cueKinds = hr.hymns.map((h) => armKey((h.incipit || '') + ' ' + (h.type || '')));
+  const reposeCue = cueKinds.some((k) => k.includes(REPOSE) || k.includes(PENIT));
+  // the printed directories tie the Orhnutyun to the kind of Harts the Tonatsoyts names (2013-2026): Harts of martyrs -> martyrs' Orhnutyun (204 of 263 days), Harts of repose or penitence -> penitential (434 of 440)
+  const orhKind = globalThis.__F9_OFF || !ctx.orhSeries || !dayMode ? null : orhNamed ? 'named'
+    : (martyrsSignal && ctx.weekday !== 'Sun' && ctx.fastStatus !== 'feast') ? (lentDay ? 'penitential' : 'martyrs')
+    : (reposeCue && ctx.weekday !== 'Sun' && ctx.fastStatus !== 'feast') || ctx.fastStatus === 'fast' ? 'penitential'
+    : null;
+  const hymnById = (() => { let m = null; return (id) => { if (!m) { m = new Map(); for (const [cid, k] of Object.entries(canons)) for (const h of k.hymns || []) m.set(h.id, [cid, h]); } return m.get(id); }; })();
   const parts = [];
   let lastCanon = null;   // section that supplied the previous part (a generic section also carries the parts that follow)
   for (const part of PART_ORDER) {
@@ -200,12 +224,25 @@ export function assembleCanon(refined, hr, ctx = {}) {
       }
       return toneBlock(cid, part, hs);
     };
+    if (part === 'orhnutyun' && (orhKind === 'martyrs' || orhKind === 'penitential')) {
+      const ser = (ctx.orhSeries[orhKind === 'martyrs' ? 'martyrs' : 'penitential'] || {})[dayMode];
+      const hs = ser ? ser.hymns.map(hymnById).filter(Boolean) : [];
+      if (hs.length) {
+        entry.status = 'present'; entry.source = orhKind === 'martyrs' ? 'orhnutyun_series_martyrs' : 'orhnutyun_series_penitential'; entry.complete = true; entry.needsReview = false;
+        entry.note = orhKind === 'martyrs' ? `A martyrs' commemoration: the Orhnutyun of the martyrs for the day's mode ${dayMode} (the book's «${clean0(ser.title)}», opening «${ser.headIncipit}»).` : `A fast day: the penitential Orhnutyun of the day's mode ${dayMode} (the book's «ՕՐՀՆՈՒԹԻՒՆ ՊԱՀՈՑ», opening «${ser.headIncipit}»).`;
+        entry.hymns = hs.map(([cid, h]) => hymnView(h, cid, { basis: `F9 rule: ${orhKind} Orhnutyun of the day's mode (printed directories 2013-2026 name this opening for this mode)`, confidence: 0.85 }));
+        entry.from = [fromOf(ser.canonId)]; parts.push(entry); continue;
+      }
+    }
+    // F9: a hymn the Tonatsoyts NAMES for a part is that part; it is not replaced by the first hymn of whatever canon the day's other parts come from
+    const namedForPart = !globalThis.__F9_OFF && hr.hymns.find((h) => h.resolved && partsOfType(h.type).includes(part) && ['linked_exact', 'linked_section'].includes(h.status));
+    const noCanonSrc = !!(namedForPart && (part === 'orhnutyun' ? orhKind === 'named' : ['mankunk', 'jashoo', 'hampartsi'].includes(part)) && (!primary || namedForPart.resolved.sectionId !== primary.section));
     let src = null;
-    if (primary) { const hs = take(primary.section, primaryGeneric ? wantModes : null); if (hs.length) src = { cid: primary.section, hs, basis: 'the day\'s canon', conf: primaryGeneric ? 0.55 : 0.85, review: primaryGeneric }; }
-    if (!src) for (const x of ranked) { if (primary && x.section === primary.section) continue; if (!(x.cover >= 2 || x.title >= 0.3)) continue; const hs = take(x.section, wantModes); if (hs.length) { src = { cid: x.section, hs, basis: 'another canon the day uses', conf: 0.6, review: true }; break; } }
-    if (!src && lastCanon && lastCanon.generic) { const hs = take(lastCanon.cid, wantModes.size ? new Set([...wantModes, dayMode].filter(Boolean)) : null); if (hs.length) src = { cid: lastCanon.cid, hs, basis: 'the same generic section that supplies the preceding part', conf: 0.45, review: true }; }
+    if (primary && !noCanonSrc) { const hs = take(primary.section, primaryGeneric ? wantModes : null); if (hs.length) src = { cid: primary.section, hs, basis: 'the day\'s canon', conf: primaryGeneric ? 0.55 : 0.85, review: primaryGeneric }; }
+    if (!src && !noCanonSrc) for (const x of ranked) { if (primary && x.section === primary.section) continue; if (!(x.cover >= 2 || x.title >= 0.3)) continue; const hs = take(x.section, wantModes); if (hs.length) { src = { cid: x.section, hs, basis: 'another canon the day uses', conf: 0.6, review: true }; break; } }
+    if (!src && !noCanonSrc && lastCanon && lastCanon.generic) { const hs = take(lastCanon.cid, wantModes.size ? new Set([...wantModes, dayMode].filter(Boolean)) : null); if (hs.length) src = { cid: lastCanon.cid, hs, basis: 'the same generic section that supplies the preceding part', conf: 0.45, review: true }; }
     // hymns shared with another part (e.g. one sharagan sung as Mankunk and Hampartsi)
-    if (!src) { for (const [cid] of ranked.map((x) => [x.section])) { const hs = (canons[cid].hymns || []).filter((h) => (h.also || []).includes(part)); if (hs.length) { src = { cid, hs, basis: 'the same sharagan serves this part too (the Tonatsoyts lists it under both)', conf: 0.7, review: true }; break; } } }
+    if (!src && !noCanonSrc) { for (const [cid] of ranked.map((x) => [x.section])) { const hs = (canons[cid].hymns || []).filter((h) => (h.also || []).includes(part)); if (hs.length) { src = { cid, hs, basis: 'the same sharagan serves this part too (the Tonatsoyts lists it under both)', conf: 0.7, review: true }; break; } } }
     if (src) {
       entry.status = 'present'; entry.source = 'canon'; entry.complete = true; entry.needsReview = src.review || !primary || src.cid !== primary.section;
       entry.hymns = src.hs.map((h) => hymnView(h, src.cid, { basis: src.basis, confidence: src.conf }));
@@ -222,10 +259,11 @@ export function assembleCanon(refined, hr, ctx = {}) {
         // generic section by rule: by the kind the rubric names, else by mode / weekday / season
         const cue = kindCues.find((h) => partsOfType(h.type).includes(part));
         const modes = new Set([normMode(cue && cue.mode), dayMode, ...wantModes].filter(Boolean));
-        const ks = cue ? kindStemOf((cue.incipit || '') + ' ' + (cue.type || '')) : null;
+        const friReposeDefault = !cue && !globalThis.__F9_OFF && ctx.weekday === 'Fri' && ctx.fastStatus === 'fast' && !(ctx.easterOffset != null && ctx.easterOffset >= -48 && ctx.easterOffset <= -1) && ['harts', 'metsatsutse', 'voghormya', 'der_hergnits'].includes(part);   // F9: an ordinary fast Friday takes the Harts of repose (mirror mode) when the Tonatsoyts names nothing
+        const ks = cue ? kindStemOf((cue.incipit || '') + ' ' + (cue.type || '')) : friReposeDefault ? armKey('հանգստեան') : null;
         // a category named by the rubric («Հարց մարտիրոսաց») is looked up in the day's OWN mode first: the modes of hymns the day's primary canon happens to hold
         // (wantModes) would otherwise pull in generic canons of other modes and make the choice a tie
-        const ownMode = normMode(cue && cue.mode) || dayMode;
+        const ownMode = normMode(cue && cue.mode) || (ks === armKey('հանգստեան') && !globalThis.__F9_OFF ? REPOSE_MIRROR[dayMode] : null) || dayMode;
         let cands = ks && ownMode ? genericFor(canons, part, new Set([ownMode]), ctx, ks) : [];
         if (!cands.length) cands = genericFor(canons, part, modes, ctx, ks);
         // a category the rubric names (martyrs, repose, penitence ...) is never replaced by the weekday's or the season's own canon: that is a different canon.
@@ -342,7 +380,7 @@ export function assembleCanon(refined, hr, ctx = {}) {
   if (ctx.weekday === 'Fri' && season.fast) {
     for (const e of parts) {
       if (e.status !== 'missing' || !['harts', 'metsatsutse', 'voghormya', 'der_hergnits'].includes(e.part)) continue;
-      const cands = genericFor(canons, e.part, new Set([dayMode].filter(Boolean)), ctx, armKey('հանգստեան'));
+      const cands = genericFor(canons, e.part, new Set([(!globalThis.__F9_OFF && REPOSE_MIRROR[dayMode]) || dayMode].filter(Boolean)), ctx, armKey('հանգստեան'));
       const top = cands[0], second = cands.slice(1).find((c) => !(top && c.k.family && c.k.family === top.k.family));
       if (top && top.score >= 4 && (!second || top.score - second.score >= 1)) {
         const exact = top.hs.filter((h) => normMode(h.mode) === dayMode);

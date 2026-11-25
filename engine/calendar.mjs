@@ -111,6 +111,7 @@ export async function createCalendar(opts = {}) {
   const loadData = await makeLoader(dataBase);
   await initEngine();
   const rb = await loadRulebook(loadRb);
+  const orhSeries = await loadData('orhnutyun_series.json').catch(() => ({ series: {} }));   // F9: the book's penitential and martyrs Orhnutyun by mode
   const [readingsIdx, hymnIdx, recCanons, recService, hymnOpenings, canonParts, canonMarks, chantsLayer, versif, cueLines, hymnAliases, hymnOverrides, chapterVerses, recordSupp] = await Promise.all([
     loadData('readings_index.json').catch(() => ({ keys: {} })), loadData('hymn_index.json').catch(() => ({ hymns: [], sections: [] })), loadData('record_canons.json').catch(() => ({ records: {} })),
     loadData('record_service.json').catch(() => ({ keys: {} })), loadData('hymn_openings.json').catch(() => ({ rows: [] })), loadData('canon_parts.json').catch(() => ({ canons: {} })), loadData('canon_marks.json').catch(() => ({ marks: {} })),
@@ -287,7 +288,7 @@ export async function createCalendar(opts = {}) {
     const hr = hymnResolver.resolve(hymnsRaw, { names: nameList, categoryStems: categoriesOfNames(nameList) });
     applyOverrides(hr.hymns, hymnOverrides.overrides, hymnResolver); samePage(hr.hymns);   // F6: reviewed spelling-variant overrides; same-page ambiguity
     // the day's whole canon first (it picks the generic canon by category, mode, weekday and season), then the named hymns the first pass could not place are tied to its parts
-    const canonObj = assembleCanon(refinedCanons, hr, { weekday: day.weekday, modeArmenian: day.mode && day.mode.armenian, easterOffset: day.easterOffset, fastStatus: day.fast && day.fast.status });
+    const canonObj = assembleCanon(refinedCanons, hr, { weekday: day.weekday, modeArmenian: day.mode && day.mode.armenian, easterOffset: day.easterOffset, fastStatus: day.fast && day.fast.status, orhSeries: orhSeries.series, commKinds: (day.commemorations || []).map((c) => c.kind) });
     const genericLinks = linkGeneric(hr, canonObj, { modeArmenian: day.mode && day.mode.armenian, names: nameList, weekday: day.weekday }, hymnResolver);
     primaryCanon(hr.hymns, canonObj);   // F6: the day's feast canon holds exactly one candidate
     const hymns = hymnsFromResolution(hr.hymns);

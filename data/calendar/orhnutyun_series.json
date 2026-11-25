@@ -1,0 +1,288 @@
+{
+ "schema": "orhnutyun-series/1",
+ "source": "book pages (catalog canon_parts) + printed directories 2013-2026 (heads)",
+ "series": {
+  "penitential": {
+   "ԱՁ": {
+    "canonId": "SCade37b5505",
+    "title": "Ահա եղաք Օրհնութիւն պահոց զութն ձայնի ապաշխարութեան Ողորմեայն կարգաւ ։",
+    "headIncipit": "Հայր բազումողորմ",
+    "head": "SHab97b6d183",
+    "hymns": [
+     "SHab97b6d183",
+     "SHc488e11110",
+     "SHd0f0b78291"
+    ],
+    "pages": [
+     87,
+     88
+    ]
+   },
+   "ԱԿ": {
+    "canonId": "SCd89e5f51cf",
+    "title": "ՕՐՀՆՈՒԹԻՒՆ ՊԱՀՈՑ",
+    "headIncipit": "Ծով կենցաղոյս",
+    "head": "SH209aa5edd0",
+    "hymns": [
+     "SH209aa5edd0",
+     "SHd6fda9aa8a"
+    ],
+    "pages": [
+     88,
+     89
+    ]
+   },
+   "ԲՁ": {
+    "canonId": "SC8f50ca7f30",
+    "title": "ՕՐՀՆՈՒԹԻՒՆ ՊԱՀՈՑ",
+    "headIncipit": "Դարձո զցասումն",
+    "head": "SH58ac99f676",
+    "hymns": [
+     "SH58ac99f676",
+     "SH0830816359",
+     "SH8a1c622f4e"
+    ],
+    "pages": [
+     89,
+     90
+    ]
+   },
+   "ԲԿ": {
+    "canonId": "SCca17dc3329",
+    "title": "ՕՐՀՆՈՒԹԻՒՆ ՊԱՀՈՑ",
+    "headIncipit": "Յամենայն ժամ",
+    "head": "SH8519e3944d",
+    "hymns": [
+     "SH8519e3944d",
+     "SH099d599043",
+     "SH1d45eea905",
+     "SHcd118919be",
+     "SH042a954dac",
+     "SHcf6e4f814f"
+    ],
+    "pages": [
+     90,
+     91
+    ]
+   },
+   "ԳՁ": {
+    "canonId": "SC9415230911",
+    "title": "ՕՐՀՆՈՒԹԻՒՆ ՊԱՀՈՑ",
+    "headIncipit": "Զերծո զիս",
+    "head": "SH50905d6317",
+    "hymns": [
+     "SH50905d6317",
+     "SH55cf68648f",
+     "SH84fa48de6b"
+    ],
+    "pages": [
+     91,
+     92
+    ]
+   },
+   "ԳԿ": {
+    "canonId": "SC33e80f55f1",
+    "title": "ՕՐՀՆՈՒԹԻՒՆ ՊԱՀՈՑ",
+    "headIncipit": "Քրիստոս Աստուած",
+    "head": "SH9a054b1530",
+    "hymns": [
+     "SH9a054b1530",
+     "SH8545b0abd3",
+     "SH287b072d7a",
+     "SH35bd538651"
+    ],
+    "pages": [
+     92,
+     93
+    ]
+   },
+   "ԴՁ": {
+    "canonId": "SC989a63f36f",
+    "title": "ՕՐՀՆՈՒԹԻՒՆ ՊԱՀՈՑ",
+    "headIncipit": "Համբառնամ",
+    "head": "SH3147a90e78",
+    "hymns": [
+     "SH3147a90e78",
+     "SH1609313d95",
+     "SHa31a1af44a"
+    ],
+    "pages": [
+     93,
+     94
+    ]
+   },
+   "ԴԿ": {
+    "canonId": "SCff7e54c376",
+    "title": "ՕՐՀՆՈՒԹԻՒՆ ՊԱՀՈՑ",
+    "headIncipit": "Քրիստոս Աստուած",
+    "head": "SHc1bfb8bc64",
+    "hymns": [
+     "SHc1bfb8bc64",
+     "SH2519d7a481",
+     "SH936af49b53"
+    ],
+    "pages": [
+     95
+    ]
+   }
+  },
+  "martyrs": {
+   "ԱՁ": {
+    "canonId": "SC3a146b7d39",
+    "title": "Կ Ա Ն Ո Ն ՄԱՐՏԻՐՈՍԱՑ՝ ԴԱՍԱՒՈՐԵԱԼ ԸՍՏ ՈՒԹՆ ՁԱՅՆԻՑ",
+    "headIncipit": "Ժողովեալքս",
+    "head": "SH2e57c0c61f",
+    "hymns": [
+     "SH2e57c0c61f",
+     "SHc06a298739",
+     "SH3a509f9c16",
+     "SH48830201b2",
+     "SH4625630127",
+     "SHe0876f07a1",
+     "SH7ce70b5ce3",
+     "SH279c7fa938",
+     "SHd2b9e02e8d",
+     "SHf0667cab3e"
+    ],
+    "pages": [
+     430,
+     431,
+     432
+    ]
+   },
+   "ԱԿ": {
+    "canonId": "SC3a146b7d39",
+    "title": "Կ Ա Ն Ո Ն ՄԱՐՏԻՐՈՍԱՑ՝ ԴԱՍԱՒՈՐԵԱԼ ԸՍՏ ՈՒԹՆ ՁԱՅՆԻՑ",
+    "headIncipit": "Յամենայն ժամ",
+    "head": "SH6074805c80",
+    "hymns": [
+     "SH6074805c80",
+     "SH31c91abb0b",
+     "SHabde5ac143",
+     "SHc48ebf5618",
+     "SH0f41da0cc2",
+     "SH8266f44263",
+     "SH68d401a7df",
+     "SHdc53ab1124",
+     "SH2f11ddd05a",
+     "SH41c5d93d24",
+     "SHf0299addcc",
+     "SH9ad333cef0"
+    ],
+    "pages": [
+     432,
+     433,
+     434
+    ]
+   },
+   "ԲՁ": {
+    "canonId": "SC59f79e2e1e",
+    "title": "Օրհնութիւն՝ Երկրորդ ձայն ։",
+    "headIncipit": "Օրհնեն զքեզ",
+    "head": "SH0d73fdc059",
+    "hymns": [
+     "SH0d73fdc059",
+     "SHf5d61212ee",
+     "SHaa5cfab85b",
+     "SH52337bad18",
+     "SHed22fb814e",
+     "SH1af804e3f7",
+     "SH3f90690533",
+     "SH095565cf2a"
+    ],
+    "pages": [
+     435,
+     436,
+     437
+    ]
+   },
+   "ԲԿ": {
+    "canonId": "SC59f79e2e1e",
+    "title": "Օրհնութիւն՝ Երկրորդ ձայն ։",
+    "headIncipit": "Շնորհեա մեզ",
+    "head": "SH13dc1577d9",
+    "hymns": [
+     "SH13dc1577d9",
+     "SHaba371c5ac",
+     "SHbdf0dc1da0"
+    ],
+    "pages": [
+     437,
+     438
+    ]
+   },
+   "ԳՁ": {
+    "canonId": "SC59f79e2e1e",
+    "title": "Օրհնութիւն՝ Երկրորդ ձայն ։",
+    "headIncipit": "Զարիական",
+    "head": "SH6634c13bc3",
+    "hymns": [
+     "SH6634c13bc3",
+     "SHff470c53f2",
+     "SH857f282061",
+     "SH2e3777b2cf",
+     "SH3001dec2d8",
+     "SH4d02a8d5ee",
+     "SH0870f4e34e",
+     "SHba532dc242",
+     "SH16553ef415",
+     "SH93dab034fc"
+    ],
+    "pages": [
+     439,
+     440,
+     441
+    ]
+   },
+   "ԳԿ": {
+    "canonId": "SC59f79e2e1e",
+    "title": "Օրհնութիւն՝ Երկրորդ ձայն ։",
+    "headIncipit": "Այսօր հրեշտակաց",
+    "head": "SH585e81cabb",
+    "hymns": [
+     "SH585e81cabb",
+     "SHabd222d065",
+     "SH493712f74f",
+     "SH454e085c2a",
+     "SH362c347046",
+     "SH75bd8a44cd",
+     "SH6597cf0861",
+     "SH450d601257",
+     "SHe773cea369",
+     "SH13131ac301",
+     "SHc005d28987",
+     "SHb8c7d3c93c"
+    ],
+    "pages": [
+     441,
+     442,
+     443
+    ]
+   },
+   "ԴՁ": {
+    "canonId": "SCe6b1e19ace",
+    "title": "Օրհնութիւն՝ Չորրորդ ձայն ։",
+    "headIncipit": "Այսօր յիշատակ",
+    "head": "SH313e3e6c59",
+    "hymns": [
+     "SH313e3e6c59"
+    ],
+    "pages": [
+     444
+    ]
+   },
+   "ԴԿ": {
+    "canonId": "SC68830d76f8",
+    "title": "Օրհնութիւն՝ Վերջ ձայն ։",
+    "headIncipit": "Ի յիշատակս",
+    "head": "SH03d9daeb84",
+    "hymns": [
+     "SH03d9daeb84"
+    ],
+    "pages": [
+     446
+    ]
+   }
+  }
+ }
+}

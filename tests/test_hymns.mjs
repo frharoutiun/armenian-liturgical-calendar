@@ -82,7 +82,7 @@ ok('day.canon second pass: service slot on every part, source and complete flags
     assert.ok(typeof c.summary.allPartsLocated === 'boolean' && typeof c.summary.hasLiturgy === 'boolean');
     for (const p of c.parts) {
       assert.ok(p.service && p.service.service && p.service.evidence.length, 'service slot');
-      assert.ok(['canon', 'rubric', 'generic_rule', 'generic_kind', 'generic_same_canon', 'canon_via_rubric', 'generic_friday_repose', 'generic_eight_modes', 'generic_weekday_orhnutyun', 'generic_mode_beginnings', 'generic_tone_set', 'none'].includes(p.source)); assert.equal(typeof p.complete, 'boolean');
+      assert.ok(['canon', 'rubric', 'generic_rule', 'generic_kind', 'generic_same_canon', 'canon_via_rubric', 'generic_friday_repose', 'generic_eight_modes', 'orhnutyun_series_penitential', 'orhnutyun_series_martyrs', 'generic_weekday_orhnutyun', 'generic_mode_beginnings', 'generic_tone_set', 'none'].includes(p.source)); assert.equal(typeof p.complete, 'boolean');
       if (p.source.startsWith('generic')) assert.ok(p.needsReview && p.note && p.hymns.every((h) => h.confidence <= 0.6), 'rule-based fills are flagged and capped');
     }
     assert.deepEqual(c.parts.map((p) => p.service.service), ['night', 'morning', 'morning', 'morning', 'morning', 'morning', 'divine_liturgy', 'evening']);
@@ -120,9 +120,9 @@ ok('H3: martyrs\' generic Harts by mode: ԱՁ p448 (printed «Առաջին ձա�
   assert.equal(genericOf('2027-01-28', 'Հարց').resolved.page, 453);   // Thu, ԲՁ
   assert.equal(genericOf('2027-10-21', 'Հարց').resolved.generic.mode, 'ԴԿ');
 });
-ok('H3: other categories: repose (ԱՁ p484, ԴԿ p498), penitence (week sections chosen by mode, ԱՁ p96), the Cross', () => {
-  assert.equal(genericOf('2027-12-17', 'Հարց').resolved.page, 484);
-  assert.equal(genericOf('2027-01-01', 'Հարց').resolved.page, 498);
+ok('H3 (F9): other categories: repose in the MIRROR mode of the day (day ԱՁ -> ԴՁ p495 «Որ փառօք Հօր», day ԴԿ -> ԲԿ p488 «Արարիչ»: the printed directories 2013-2026), penitence (week sections chosen by mode, ԱՁ p96), the Cross', () => {
+  assert.equal(genericOf('2027-12-17', 'Հարց').resolved.page, 495);
+  assert.equal(genericOf('2027-01-01', 'Հարց').resolved.page, 488);
   assert.equal(genericOf('2027-10-06', 'Հարց').resolved.page, 96);
   assert.equal(genericOf('2027-10-06', 'Հարց').resolved.generic.category, 'penitence');
 });
