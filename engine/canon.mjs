@@ -201,7 +201,7 @@ export function assembleCanon(refined, hr, ctx = {}) {
   const cueKinds = hr.hymns.map((h) => armKey((h.incipit || '') + ' ' + (h.type || '')));
   const reposeCue = cueKinds.some((k) => k.includes(REPOSE) || k.includes(PENIT));
   // the printed directories tie the Orhnutyun to the kind of Harts the Tonatsoyts names (2013-2026): Harts of martyrs -> martyrs' Orhnutyun (204 of 263 days), Harts of repose or penitence -> penitential (434 of 440)
-  const orhKind = globalThis.__F9_OFF || !ctx.orhSeries || !dayMode ? null : orhNamed ? 'named'
+  const orhKind = globalThis.__F9_OFF || !ctx.orhSeries || !dayMode ? null : (ctx.orhRegime === 'martyrs_day' && !orhNamed) ? 'martyrs' : orhNamed ? 'named'
     : (martyrsSignal && ctx.weekday !== 'Sun' && ctx.fastStatus !== 'feast') ? (lentDay ? 'penitential' : 'martyrs')
     : (reposeCue && ctx.weekday !== 'Sun' && ctx.fastStatus !== 'feast') || ctx.fastStatus === 'fast' ? 'penitential'
     : null;
@@ -224,6 +224,7 @@ export function assembleCanon(refined, hr, ctx = {}) {
       }
       return toneBlock(cid, part, hs);
     };
+    if (part === 'orhnutyun' && ctx.orhRegime === 'tone_set_day' && !orhNamed) { entry.forceToneSet = true; parts.push(entry); continue; }   // F10 round 4: a day with no canon of its own takes the tone set of the day's mode (pp.210-226)
     if (part === 'orhnutyun' && (orhKind === 'martyrs' || orhKind === 'penitential')) {
       const ser = (ctx.orhSeries[orhKind === 'martyrs' ? 'martyrs' : 'penitential'] || {})[dayMode];
       const hs = ser ? ser.hymns.map(hymnById).filter(Boolean) : [];
@@ -358,7 +359,7 @@ export function assembleCanon(refined, hr, ctx = {}) {
   // (b2) Orhnutyun still missing: a weekday's own «Օրհնութիւն <weekday> աւուրն», else the book's table of Orhnutyun openings for the eight modes (p6)
   for (const e of parts) {
     if (e.status !== 'missing' || e.part !== 'orhnutyun') continue;
-    if (ctx.weekday && ctx.weekday !== 'Sun') {
+    if (ctx.weekday && ctx.weekday !== 'Sun' && !e.forceToneSet) {
       const hit = Object.entries(canons).filter(([cid, k]) => k.kind === 'generic_by_weekday' && titleFacts(k.title).weekday === ctx.weekday && armKey(k.title).includes(armKey('օրհնութիւն')) && hymnsOf(cid, 'orhnutyun').length);
       if (hit.length === 1) { fillFrom(e, hit[0][0], hymnsOf(hit[0][0], 'orhnutyun'), 'generic_weekday_orhnutyun', 'the weekday\'s own Orhnutyun', 0.5, `The day's canon prints no Orhnutyun; the book's «${clean(hit[0][1].title)}» is the Orhnutyun of this weekday.`); continue; }
     }

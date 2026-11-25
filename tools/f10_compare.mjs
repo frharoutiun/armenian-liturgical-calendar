@@ -17,7 +17,9 @@ if (args.includes('--nonamed')) globalThis.__F10_NAMED_OFF = true;
 if (args.includes('--noptr')) globalThis.__F10_PTR_OFF = true;
 if (args.includes('--off')) globalThis.__F10_OFF = true;
 const cal = await createCalendar({ baseUrl: new URL('engine/', root).href, dataUrl: new URL('data/calendar/', root).href });
-const PARTS = ['orhnutyun', 'harts', 'metsatsutse', 'mankunk', 'jashoo', 'hampartsi'];
+const PARTS = ['orhnutyun', 'harts', 'metsatsutse', 'voghormya', 'der_hergnits', 'mankunk', 'jashoo', 'hampartsi'];
+import { armKey } from '../engine/hymns.mjs';
+const okey = (x) => armKey(x).slice(0, 7);   // R-SAME-HYMN-DUPLICATES (Hador rule 7): one opening printed at several places of the book is ONE hymn
 const stat = {}; const rows = [];
 for (const [iso, o] of Object.entries(oracle)) {
   if (years.length && !years.includes(String(o.year))) continue;
@@ -33,18 +35,19 @@ for (const [iso, o] of Object.entries(oracle)) {
     if (!okIds) continue;
     const ep = r.canon.parts.filter((p) => p.part === part && !p.suppressed);
     const hs = ep.flatMap((p) => p.hymns.map((h) => ({ ...h, source: p.source })));
-    const s = (stat[part] = stat[part] || { n: 0, id_first: 0, page_first: 0, id_any: 0, none: 0 });
+    const s = (stat[part] = stat[part] || { n: 0, id_first: 0, page_first: 0, id_any: 0, none: 0, open_first: 0 });
     s.n++;
     let res = 'wrong';
     if (!hs.length) { res = 'none'; s.none++; }
     else if (okIds.includes(hs[0].hymnId)) { res = 'id_first'; s.id_first++; s.page_first++; s.id_any++; }
     else if (okPages.includes(hs[0].page)) { res = 'page_first'; s.page_first++; if (hs.some((h) => okIds.includes(h.hymnId))) s.id_any++; }
+    else if (t.incipit_text && okey(t.incipit_text).length >= 5 && okey(hs[0].incipit) === okey(t.incipit_text)) { res = 'open_first'; s.open_first++; s.id_any++; }
     else if (hs.some((h) => okIds.includes(h.hymnId) || okPages.includes(h.page))) { res = 'any'; s.id_any++; }
     rows.push({ date: iso, year: o.year, wd: r.weekday, dayMode: r.mode && r.mode.armenian, fast: r.fasting && r.fasting.status, ck: prim ? prim.kind : 'none', part, kind: t.kind, oMode: t.mode, series: t.series_no, oIncipit: t.incipit_text, oIds: okIds.slice(0, 3), oPages: okPages.slice(0, 3), result: res, source: ep[0] && ep[0].source, pick: hs[0] ? { inc: hs[0].incipit, page: hs[0].page, mode: hs[0].mode, id: hs[0].hymnId } : null });
   }
 }
 const pct = (a, b) => (b ? (100 * a / b).toFixed(1) + '%' : '-');
-const table = Object.entries(stat).map(([p, s]) => ({ part: p, tags: s.n, 'same hymn (first)': pct(s.id_first, s.n), 'same page (first)': pct(s.page_first, s.n), 'right one among picks': pct(s.id_any, s.n), 'no pick': pct(s.none, s.n) }));
+const table = Object.entries(stat).map(([p, s]) => ({ part: p, tags: s.n, 'same hymn (first)': pct(s.id_first, s.n), 'same page (first)': pct(s.page_first, s.n), 'same opening (first)': pct(s.id_first + (s.page_first - s.id_first) + s.open_first, s.n), 'right one among picks': pct(s.id_any, s.n), 'no pick': pct(s.none, s.n) }));
 console.table(table);
 const outp = arg('--out', null); if (outp) fs.writeFileSync(outp, JSON.stringify({ generated: new Date().toISOString(), table, rows }));
 const lp = arg('--list', null); if (lp) for (const x of rows.filter((x) => x.part === lp && x.result === 'wrong').slice(0, 25)) console.log(x.date, x.oIncipit, x.oPages, '->', x.source, JSON.stringify(x.pick));

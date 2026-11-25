@@ -677,6 +677,195 @@
 ],
 "covers": 527,
 "of": 602
+},
+{
+"id": "R-HADOR-REGIME-ORHNUTYUN-martyrs_day",
+"part": "orhnutyun",
+"cls": "martyrs_day",
+"leaves": [
+{
+"keys": [
+"mode"
+],
+"when": {
+"mode": "ԱՁ"
+},
+"hymnId": "SH2e57c0c61f",
+"page": 430,
+"alts": [],
+"hymn": {
+"incipit": "Ժողովեալքս",
+"mode": "ԱՁ"
+},
+"n": 26,
+"s": 26,
+"engine_ok": 11,
+"override": true
+},
+{
+"keys": [
+"mode"
+],
+"when": {
+"mode": "ԴՁ"
+},
+"hymnId": "SH313e3e6c59",
+"page": 444,
+"alts": [],
+"hymn": {
+"incipit": "Այսօր յիշատակ",
+"mode": "ԴՁ"
+},
+"n": 22,
+"s": 26,
+"engine_ok": 17,
+"override": true
+},
+{
+"keys": [
+"mode"
+],
+"when": {
+"mode": "ԲԿ"
+},
+"hymnId": "SH13dc1577d9",
+"page": 437,
+"alts": [],
+"hymn": {
+"incipit": "Շնորհեա մեզ",
+"mode": "ԲԿ"
+},
+"n": 28,
+"s": 30,
+"engine_ok": 22,
+"override": true
+},
+{
+"keys": [
+"mode"
+],
+"when": {
+"mode": "ԴԿ"
+},
+"hymnId": "SHfa27e33375",
+"page": 465,
+"alts": [],
+"hymn": {
+"incipit": "Ի յիշատակս",
+"mode": "ԴԿ"
+},
+"n": 13,
+"s": 15,
+"engine_ok": 1,
+"override": true
+}
+],
+"covers": 89,
+"of": 187
+},
+{
+"id": "R-HADOR-REGIME-ORHNUTYUN-tone_set_day",
+"part": "orhnutyun",
+"cls": "tone_set_day",
+"leaves": [
+{
+"keys": [
+"mode"
+],
+"when": {
+"mode": "ԴՁ"
+},
+"hymnId": "SHc35e71a2e0",
+"page": 222,
+"alts": [],
+"hymn": {
+"incipit": "Օրհնեսցուք",
+"mode": "ԴՁ"
+},
+"n": 73,
+"s": 83,
+"engine_ok": 42,
+"override": true
+},
+{
+"keys": [
+"mode"
+],
+"when": {
+"mode": "ԳԿ"
+},
+"hymnId": "SHfd52dd2b7b",
+"page": 9,
+"alts": [],
+"hymn": {
+"incipit": "Երգեցէք",
+"mode": "ԳԿ"
+},
+"n": 63,
+"s": 73,
+"engine_ok": 36,
+"override": true
+},
+{
+"keys": [
+"mode"
+],
+"when": {
+"mode": "ԲԿ"
+},
+"hymnId": "SH357e55fece",
+"page": 216,
+"alts": [],
+"hymn": {
+"incipit": "Փարաւօն",
+"mode": "ԲԿ"
+},
+"n": 57,
+"s": 70,
+"engine_ok": 21,
+"override": true
+},
+{
+"keys": [
+"mode"
+],
+"when": {
+"mode": "ԱՁ"
+},
+"hymnId": "SHfc5ab07e0a",
+"page": 210,
+"alts": [],
+"hymn": {
+"incipit": "Երգեսցուք",
+"mode": "ԱՁ"
+},
+"n": 64,
+"s": 66,
+"engine_ok": 56,
+"override": true
+},
+{
+"keys": [
+"mode"
+],
+"when": {
+"mode": "ԱԿ"
+},
+"hymnId": "SH4505899521",
+"page": 212,
+"alts": [],
+"hymn": {
+"incipit": "Երգեցէք",
+"mode": "ԱԿ"
+},
+"n": 58,
+"s": 68,
+"engine_ok": 62,
+"override": false
+}
+],
+"covers": 315,
+"of": 565
 }
 ]
 }

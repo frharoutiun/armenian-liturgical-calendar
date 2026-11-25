@@ -19,6 +19,19 @@ export function classOf(day) {
   const kind = c ? c.kind : 'none';
   return kind + (day.weekday === 'Sun' ? '|sun' : '') + '|' + ((day.fast && day.fast.status) || '');
 }
+// the days a Hador rule governs (same classes as tools/f10_learn_rules.py regime_class)
+export function regimeClass(ft, part) {
+  if (['mankunk', 'jashoo', 'hampartsi'].includes(part)) {
+    const wds = part === 'jashoo' ? ['Wed', 'Fri'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+    if (['fast_weekday|fast', 'ferial|fast'].includes(ft.cls) && wds.includes(ft.wd) && !(ft.eo != null && ft.eo >= -48 && ft.eo <= 49)) return 'ordinary_fast';
+  }
+  if (part === 'metsatsutse' && ft.cls === 'sunday|sun|not_fast') return 'sunday_metsatsutse';
+  if (part === 'orhnutyun') {
+    if (ft.cls === 'ferial|not_fast' || ft.cls === 'sunday|sun|not_fast') return 'tone_set_day';
+    if (ft.cls === 'saints_group|not_fast' && String(ft.cat || '').includes('մարտիրոս') && ft.wd !== 'Sun') return 'martyrs_day';
+  }
+  return null;
+}
 export function featuresOf(day) {
   return { cls: classOf(day), wd: day.weekday, mode: day.mode && day.mode.armenian, season: seasonOf(day), fri: day.weekday === 'Fri' ? 'Fri' : 'notFri', eo: day.easterOffset != null && day.easterOffset >= -70 && day.easterOffset <= 56 ? day.easterOffset : null, cat: categoriesOfNames((day.commemorations || []).map((c) => c.armenian)).sort().join('+') };
 }
@@ -30,7 +43,7 @@ export function ordinaryHymns(day, hymnsRaw, table, regime) {
   const add = [], first = [], done = new Set();
   // the Hador weekday regime first (Hador 1: ordinary fast Wednesday / Friday: R-WED-ORDINARY, R-FRI-ORDINARY), the learned table is the fallback for everything else
   for (const r of (!globalThis.__F10_REGIME_OFF && regime && regime.rules) || []) {
-    if (!(r.cls === 'ordinary_fast' && ['fast_weekday|fast', 'ferial|fast'].includes(ft.cls)) || done.has(r.part) || (ft.eo != null && ft.eo >= -48 && ft.eo <= 49)) continue;
+    if (r.part === 'orhnutyun' || r.cls !== regimeClass(ft, r.part) || done.has(r.part)) continue;
     const leaf = r.leaves.find((l) => l.keys.every((k) => l.when[k] === ft[k]));
     if (!leaf) continue;
     (have.has(r.part) ? first : add).push({ hymnId: leaf.hymnId, alts: leaf.alts || [], source: `rule ${r.id}`, type: TYPE_FOR_PART[r.part], incipit: leaf.hymn.incipit, mode: leaf.hymn.mode || '', rule: { id: r.id, keys: leaf.keys, support: leaf.n, of: leaf.s, basis: 'Hador 1 weekday regime, confirmed by the printed directories' } });
@@ -40,7 +53,7 @@ export function ordinaryHymns(day, hymnsRaw, table, regime) {
     if (done.has(r.part)) continue;
     if (r.cls !== ft.cls) continue;
     const leaf = r.leaves.find((l) => l.keys.every((k) => l.when[k] === ft[k]));
-    if (!leaf || (have.has(r.part) && !leaf.override)) continue;
+    if (!leaf || (have.has(r.part) && (!leaf.override || r.part === 'orhnutyun'))) continue;   // an Orhnutyun the Tonatsoyts names is never replaced by the table
     (have.has(r.part) ? first : add).push({ hymnId: leaf.hymnId, alts: leaf.alts || [], source: `rule ${r.id}`, type: TYPE_FOR_PART[r.part], incipit: leaf.hymn.incipit, mode: leaf.hymn.mode || '', rule: { id: r.id, keys: leaf.keys, support: leaf.n, of: leaf.s, basis: 'printed directories' } });
     have.add(r.part);
   }

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """F10: fixed/broken counts between two f9_compare --out files (a row is matched by date + part + printed incipit)."""
 import json, sys, collections
-a = {(r['date'], r['part']): r['result'] in ('id_first','page_first') for r in json.load(open(sys.argv[1]))['rows']}
-b = {(r['date'], r['part']): r['result'] in ('id_first','page_first') for r in json.load(open(sys.argv[2]))['rows']}
+a = {(r['date'], r['part']): r['result'] in ('id_first','page_first','open_first') for r in json.load(open(sys.argv[1]))['rows']}
+b = {(r['date'], r['part']): r['result'] in ('id_first','page_first','open_first') for r in json.load(open(sys.argv[2]))['rows']}
 fix = collections.Counter(); brk = collections.Counter(); tot = collections.Counter(); okb = collections.Counter()
 for k, v in b.items():
     tot[k[1]] += 1; okb[k[1]] += v

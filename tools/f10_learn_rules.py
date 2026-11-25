@@ -44,7 +44,7 @@ def season(iso, f):
 def cls(f):
     k = (f['ck'][0].split(':')[0] if f['ck'] else 'none')
     return k + ('|sun' if f['wd'] == 'Sun' else '') + '|' + (f['fast'] or '')
-KS_REGIME = {'jashoo': [('wd',)], 'mankunk': [('fri', 'mode')], 'hampartsi': [('fri', 'mode')]}   # Mankunk and Hampartsi: the hymn of the day's mode, on Fridays the Cross Mankunk
+KS_REGIME = {'jashoo': [('wd',)], 'mankunk': [('fri', 'mode')], 'hampartsi': [('fri', 'mode')], 'orhnutyun': [('mode',)], 'metsatsutse': [('mode',)]}   # Mankunk and Hampartsi: the hymn of the day's mode, on Fridays the Cross Mankunk
 KS = [(), ('wd',), ('mode',), ('wd', 'mode'), ('eo',), ('eo', 'cat'), ('cat',), ('cat', 'mode'), ('cat', 'wd'), ('season',), ('season', 'wd'), ('season', 'mode'), ('season', 'wd', 'mode'), ('cat', 'wd', 'mode'), ('cat', 'season', 'mode')]
 SERIES_HYMN = collections.defaultdict(collections.Counter)
 for iso, f in F.items():
@@ -60,10 +60,17 @@ ENG = {}
 if a.engine:
     for r in json.load(open(a.engine))['rows']: ENG[(r['date'], r['part'])] = r['result'] in ('id_first', 'page_first')
 REGIME_CLS = {'fast_weekday|fast', 'ferial|fast'}
-def in_regime(ft, f, part):
-    if part == 'jashoo': wds = ('Wed', 'Fri')                    # Hador 1: Wednesday «Փառաբանութիւն», Friday «Որ անսկիզբն»
-    else: wds = ('Mon', 'Tue', 'Wed', 'Thu', 'Fri')              # Mankunk and Hampartsi follow the day's mode on every ordinary fast weekday
-    return part in ('mankunk', 'jashoo', 'hampartsi') and ft['cls'] in REGIME_CLS and ft['wd'] in wds and not (f['eo'] is not None and (-48 <= f['eo'] <= 49))
+def regime_class(ft, f, part):
+    """The days a Hador rule governs: ordinary fast days (Mankunk, Jashoo, Hampartsi), days with no canon of their own and plain Sundays (Orhnutyun: the tone set of the day's mode, pp.210-226), martyrs' days (Orhnutyun of the martyrs by mode)."""
+    if part in ('mankunk', 'jashoo', 'hampartsi'):
+        wds = ('Wed', 'Fri') if part == 'jashoo' else ('Mon', 'Tue', 'Wed', 'Thu', 'Fri')   # Hador 1: Wednesday «Փառաբանութիւն», Friday «Որ անսկիզբն»; Mankunk / Hampartsi follow the day's mode
+        if ft['cls'] in REGIME_CLS and ft['wd'] in wds and not (f['eo'] is not None and (-48 <= f['eo'] <= 49)): return 'ordinary_fast'
+    if part == 'metsatsutse' and ft['cls'] == 'sunday|sun|not_fast': return 'sunday_metsatsutse'   # the Mother-of-God hymn of a plain Sunday by the day's mode
+    if part == 'orhnutyun':
+        if ft['cls'] in ('ferial|not_fast', 'sunday|sun|not_fast'): return 'tone_set_day'
+        if ft['cls'] == 'saints_group|not_fast' and 'մարտիրոս' in ft.get('cat', '') and ft['wd'] != 'Sun': return 'martyrs_day'
+    return None
+def in_regime(ft, f, part): return regime_class(ft, f, part) is not None
 S = collections.defaultdict(list)
 for iso, f in F.items():
     if f['year'] not in train: continue
@@ -71,10 +78,11 @@ for iso, f in F.items():
     for t in f['tags']:
         if t['part'] in parts and ((t.get('hymnId') and t.get('status') in ('resolved', 'page_only')) or key(t)) and not (a.regime and t['part'] != 'harts' and not t.get('incipit')):
             if a.regime and not in_regime(ft, f, t['part']): continue
+            if t['part'] == 'orhnutyun' and not a.regime and ft['cls'].endswith('|fast'): continue   # fast days: the F9 penitential / martyrs series (the oracle resolves «Հայր բազումողորմ» to the Harts p96, not to the Orhnutyun p87)
             if a.no_regime and in_regime(ft, f, t['part']): continue
             if a.skip_cls and ft['cls'] in a.skip_cls.split(';'): continue
             if a.only_cls and ft['cls'] not in a.only_cls.split(';'): continue
-            t = dict(t, _date=iso); ft2 = dict(ft, cls='ordinary_fast') if a.regime else ft; S[(t['part'], ft2['cls'])].append((ft2, t))   # regime: both classes of ordinary fast days are one pool
+            t = dict(t, _date=iso); ft2 = dict(ft, cls=regime_class(ft, f, t['part'])) if a.regime else ft; S[(t['part'], ft2['cls'])].append((ft2, t))   # regime: both classes of ordinary fast days are one pool
 rules = []
 for (part, c), L in sorted(S.items()):
     remaining = list(L); leaves_out = []

@@ -10,7 +10,7 @@ import * as core from './calgen/engine/core.mjs';
 import { loadRulebook } from './calgen/engine/ctx.mjs';
 import { createHymnResolver } from './hymns.mjs';
 import { refineCanonParts, assembleCanon, partsOfType } from './canon.mjs';
-import { ordinaryHymns } from './ordinary.mjs';
+import { ordinaryHymns, regimeClass, featuresOf } from './ordinary.mjs';
 import { pointerHarts, fridayHarts, eligible as pointerEligible } from './pointer.mjs';
 import { applyCueLines } from './cues.mjs';
 import { linkGeneric, categoriesOfNames } from './generic.mjs';
@@ -328,7 +328,7 @@ export async function createCalendar(opts = {}) {
       if (viaOpening.length) { const hr3 = hymnResolver.resolve(viaOpening.map(([e]) => ({ source: e.source, type: e.type, incipit: e.incipit, mode: e.mode })), { names: nameList, categoryStems: categoriesOfNames(nameList) }); hr3.hymns.forEach((h, i) => { h.ruleLayer = true; if (viaOpening[i][1]) hr.hymns.unshift(h); else hr.hymns.push(h); }); }
     }
     // the day's whole canon first (it picks the generic canon by category, mode, weekday and season), then the named hymns the first pass could not place are tied to its parts
-    const canonObj = assembleCanon(refinedCanons, hr, { weekday: day.weekday, modeArmenian: day.mode && day.mode.armenian, easterOffset: day.easterOffset, fastStatus: day.fast && day.fast.status, orhSeries: orhSeries.series, commKinds: (day.commemorations || []).map((c) => c.kind) });
+    const canonObj = assembleCanon(refinedCanons, hr, { weekday: day.weekday, modeArmenian: day.mode && day.mode.armenian, easterOffset: day.easterOffset, fastStatus: day.fast && day.fast.status, orhSeries: orhSeries.series, commKinds: (day.commemorations || []).map((c) => c.kind), orhRegime: globalThis.__F10_OFF || globalThis.__F10_ORH_OFF ? null : regimeClass(featuresOf(day), 'orhnutyun') });
     const genericLinks = linkGeneric(hr, canonObj, { modeArmenian: day.mode && day.mode.armenian, names: nameList, weekday: day.weekday }, hymnResolver);
     primaryCanon(hr.hymns, canonObj);   // F6: the day's feast canon holds exactly one candidate
     // F10 round 3: the Harts is the item the Tonatsoyts (Hador 1 or Hador 2 row) NAMES when it names one that is found; otherwise the running pointer / Great Lent table names it
@@ -337,7 +337,7 @@ export async function createCalendar(opts = {}) {
     if (hp && hymnResolver.hymnById.get(hp.hymnId)) {   // F10 round 2/3
       const v = hymnResolver.view(hymnResolver.hymnById.get(hp.hymnId)); const basis = hp.named ? `rule ${hp.id}: ${hp.why} (${hp.support})` : `rule ${hp.id}: ${hp.why} (${hp.support})`;
       const ph = { source: `rule ${hp.id}`, sources: [`rule ${hp.id}`], type: 'Հարց', incipit: v.incipit, mode: v.mode || '', status: 'linked_exact', resolved: { ...v, basis, confidence: 0.8 }, candidates: [], basis, confidence: 0.8, ruleLayer: true };
-      const c2 = assembleCanon(refinedCanons, { ...hr, hymns: [ph, ...hr.hymns] }, { weekday: day.weekday, modeArmenian: day.mode && day.mode.armenian, easterOffset: day.easterOffset, fastStatus: day.fast && day.fast.status, orhSeries: orhSeries.series, commKinds: (day.commemorations || []).map((c) => c.kind) });
+      const c2 = assembleCanon(refinedCanons, { ...hr, hymns: [ph, ...hr.hymns] }, { weekday: day.weekday, modeArmenian: day.mode && day.mode.armenian, easterOffset: day.easterOffset, fastStatus: day.fast && day.fast.status, orhSeries: orhSeries.series, commKinds: (day.commemorations || []).map((c) => c.kind), orhRegime: globalThis.__F10_OFF || globalThis.__F10_ORH_OFF ? null : regimeClass(featuresOf(day), 'orhnutyun') });
       const e2 = c2.parts.find((x) => x.part === 'harts'), ix = canonObj.parts.findIndex((x) => x.part === 'harts');
       if (e2 && ix >= 0) {
         // the named Harts item = its head hymn and the Gordzk that follow it, up to the next Harts head of the section (printed category «հրց»)
