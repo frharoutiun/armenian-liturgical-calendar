@@ -44,6 +44,7 @@ def season(iso, f):
 def cls(f):
     k = (f['ck'][0].split(':')[0] if f['ck'] else 'none')
     return k + ('|sun' if f['wd'] == 'Sun' else '') + '|' + (f['fast'] or '')
+KS_REGIME_BY_CLASS = {'saint_day': [('cat', 'mode')]}
 KS_REGIME = {'jashoo': [('wd',)], 'mankunk': [('fri', 'mode')], 'hampartsi': [('fri', 'mode')], 'orhnutyun': [('mode',)], 'metsatsutse': [('mode',)]}   # Mankunk and Hampartsi: the hymn of the day's mode, on Fridays the Cross Mankunk
 KS = [(), ('wd',), ('mode',), ('wd', 'mode'), ('eo',), ('eo', 'cat'), ('cat',), ('cat', 'mode'), ('cat', 'wd'), ('season',), ('season', 'wd'), ('season', 'mode'), ('season', 'wd', 'mode'), ('cat', 'wd', 'mode'), ('cat', 'season', 'mode')]
 SERIES_HYMN = collections.defaultdict(collections.Counter)
@@ -65,10 +66,11 @@ def regime_class(ft, f, part):
     if part in ('mankunk', 'jashoo', 'hampartsi'):
         wds = ('Wed', 'Fri') if part == 'jashoo' else ('Mon', 'Tue', 'Wed', 'Thu', 'Fri')   # Hador 1: Wednesday «Փառաբանութիւն», Friday «Որ անսկիզբն»; Mankunk / Hampartsi follow the day's mode
         if ft['cls'] in REGIME_CLS and ft['wd'] in wds and not (f['eo'] is not None and (-48 <= f['eo'] <= 49)): return 'ordinary_fast'
+    # (tried in round 5: a pure (category, mode) rule for saints' days: -404 net tags against the learned table; not shipped)
     if part == 'metsatsutse' and ft['cls'] == 'sunday|sun|not_fast': return 'sunday_metsatsutse'   # the Mother-of-God hymn of a plain Sunday by the day's mode
     if part == 'orhnutyun':
         if ft['cls'] in ('ferial|not_fast', 'sunday|sun|not_fast'): return 'tone_set_day'
-        if ft['cls'] == 'saints_group|not_fast' and 'մարտիրոս' in ft.get('cat', '') and ft['wd'] != 'Sun': return 'martyrs_day'
+        if ft['cls'] == 'saints_group|not_fast' and ft.get('cat', '') == 'martyr' and ft['wd'] != 'Sun': return 'martyrs_day'
     return None
 def in_regime(ft, f, part): return regime_class(ft, f, part) is not None
 S = collections.defaultdict(list)
@@ -86,7 +88,7 @@ for iso, f in F.items():
 rules = []
 for (part, c), L in sorted(S.items()):
     remaining = list(L); leaves_out = []
-    for ks in (KS_REGIME[part] if a.regime else KS):          # simplest context first; a tag is explained by the simplest context in which its hymn is the usual one
+    for ks in ((KS_REGIME_BY_CLASS.get(c) or KS_REGIME[part]) if a.regime else KS):          # simplest context first; a tag is explained by the simplest context in which its hymn is the usual one
         groups = collections.defaultdict(list)
         for ft, t in remaining: groups[tuple(ft[x] for x in ks)].append((ft, t))
         done = set()

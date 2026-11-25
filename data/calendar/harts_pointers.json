@@ -68,25 +68,25 @@
 {
 "mode": "ԲՁ",
 "series": "Ա",
-"hymnId": null,
+"hymnId": "SH5f61680696",
 "p": 12
 },
 {
 "mode": "ԲՁ",
 "series": "Բ",
-"hymnId": null,
+"hymnId": "SH060f19733d",
 "p": 13
 },
 {
 "mode": "ԲՁ",
 "series": "Գ",
-"hymnId": null,
+"hymnId": "SHff4308d431",
 "p": 14
 },
 {
 "mode": "ԲՁ",
 "series": "Դ",
-"hymnId": null,
+"hymnId": "SHc7d3ba79e4",
 "p": 15
 },
 {
@@ -317,14 +317,14 @@
 "-34": {
 "mode": "ԲՁ",
 "series": "Ա",
-"hymnId": null,
+"hymnId": "SH5f61680696",
 "n": 8,
 "of": 8
 },
 "-33": {
 "mode": "ԲՁ",
 "series": "Դ",
-"hymnId": null,
+"hymnId": "SHc7d3ba79e4",
 "n": 7,
 "of": 7
 },
@@ -504,7 +504,25 @@
 ],
 "eoMinAfterPentecost": 54,
 "eoMaxBefore": -70,
-"swap_BK_DK": false
+"swap_BK_DK": false,
+"decision": {
+"swap_BK_DK": false,
+"date": "2026-11-25",
+"evidence": "Scans p488 and p498 (viewed): p488 is headed «Հարց՝ Աւագ կողմն» (ԲԿ, margin հրց բկ) and p498 «Հարց․ Վերջ ձայն» (the LAST mode, margin հրց դկ); the Friday Harts stand in the book in mode order p484 ԱՁ, p485 ԱԿ, p486 ԲՁ, p488 ԲԿ, p491 ԳՁ, p493 ԳԿ, p495 ԴՁ, p498 ԴԿ; Hador 1 ord.178 «յառաջին ձայնէն մինչեւ ՚ի վերջ ձայնն, ... ի վերջանալն վերստին սկսիր» makes «Վերջ ձայն» the eighth place, so «Արարիչ» (Աւագ կողմն) is the fourth and «Յաւիտենից» the eighth.",
+"agrees_with": [
+"2026 (30 of 30 Fridays)",
+"2013 in part"
+],
+"disagrees_with": [
+"2015",
+"2016",
+"2017",
+"2019",
+"2020",
+"2022 (they print «Յաւիտենից» at the fourth place and «Արարիչ» at the eighth)"
+],
+"confidence": "high for the book order and the Hador wording; medium that the six directories are a local variant (they agree with each other, not with Hador 1)"
+}
 },
 "martyrs": {
 "cycle": [
@@ -607,8 +625,8 @@
 {
 "mode": "ԳԿ",
 "series": null,
-"hymnId": null,
-"note": "«Զինուորութիւնք»: soldier saints; recognised by the Tonatsoyts naming a Harts that is not in the cycle"
+"hymnId": "SH02867ef58a",
+"note": "«Զինուորութիւնք հրեշտակաց»: seen on the scan p460, first hymn under «Հարց՝ Վառ ձայն», margin tag հրց + գկ/դկ (the glyph Գ/Դ is not separable: review queue); the book heading «Վառ ձայն» is the ԳԿ series in the catalog; confidence high for the hymn, mode glyph in review"
 }
 ],
 "rule": "R-MRT-POINTER (Hador 1 ord.178): martyrs and common saints without proper Harts take the next place of a 12-hymn cycle that wraps; three Harts (own days) never take a step; the pointer is resynchronised at every day Hador 2 names a hymn of the cycle",

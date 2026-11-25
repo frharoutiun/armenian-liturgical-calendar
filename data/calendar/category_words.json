@@ -1,0 +1,32 @@
+{
+ "schema": "category-words/1",
+ "note": "DERIVED field, not source text: the category of a commemoration is read from (1) the kind of hymn the Tonatsoyts itself names for the day («Մարտիրոսաց ՚ի ձայնէն», «Հայրապետաց ...»: confidence high) and (2) words in the commemoration's own name in Hador 1 / Hador 2 (confidence medium). The source Armenian is never edited. Words are compared in the engine's normalised spelling (armKey).",
+ "priority": ["soldier", "martyr", "hierarch", "priest", "doctor", "ascetic", "apostle", "prophet", "virgin", "king", "theotokos", "cross"],
+ "name_words": {
+  "soldier": ["զօրավար", "զօրագլուխ"],
+  "martyr": ["վկայ", "մարտիրոս", "նահատակ", "զոհ"],
+  "hierarch": ["եպիսկոպոս", "հայրապետ", "կաթողիկոս", "քորեպիսկոպոս"],
+  "priest": ["քահանայ", "սարկաւագ"],
+  "doctor": ["վարդապետ", "թարգման"],
+  "ascetic": ["ճգնաւոր", "անապատական", "աբեղայ", "սուրբ հարց", "հարցն"],
+  "apostle": ["առաքել", "աշակերտ", "աւետարանիչ"],
+  "prophet": ["մարգարէ", "նահապետ", "արդարոց", "դատաւոր"],
+  "virgin": ["կոյս", "կուսան"],
+  "king": ["թագաւոր"],
+  "theotokos": ["աստուածածն"],
+  "cross": ["խաչ"]
+ },
+ "hymn_cue_words": {
+  "martyr": ["մարտիրոսաց", "վկայից", "վկայիցն"],
+  "hierarch": ["հայրապետաց", "եպիսկոպոսաց"],
+  "priest": ["քահանայից"],
+  "doctor": ["վարդապետաց"],
+  "ascetic": ["ճգնաւորաց", "անապատականաց"],
+  "apostle": ["առաքելոց", "աշակերտաց"],
+  "prophet": ["մարգարէից", "նահապետաց", "արդարոց"],
+  "virgin": ["կուսանաց"],
+  "soldier": ["զօրավարաց"],
+  "theotokos": ["աստուածածնի"],
+  "cross": ["խաչի"]
+ }
+}

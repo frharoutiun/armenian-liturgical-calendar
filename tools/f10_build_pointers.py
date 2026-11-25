@@ -21,7 +21,7 @@ def place(p): return {'mode': MODES[p // 6], 'series': SER[p % 6]}
 vote = collections.defaultdict(collections.Counter)
 HI = json.load(open('data/calendar/hymn_index.json'))
 def ak(x): return re.sub(r'[^ա-և]', '', (x or '').lower().replace('ու', 'ւ').replace('ը', ''))
-PSEC = {s_['id'] for s_ in HI['sections'] if 'հարց' in ak(s_['title']) and 'ապաշխար' in ak(s_['title'])}
+PSEC = {s_['id'] for s_ in HI['sections'] if ('հարց' in ak(s_['title']) and 'ապաշխար' in ak(s_['title'])) or ('աղւհաց' in ak(s_['title']) and 96 <= ((s_.get('pages') or [0])[0]) <= 160)}   # the Harts of penitence are also printed inside the canons of the Sundays of Aghtsmi (e.g. p115, third Sunday)
 INPEN = {h['id'] for h in HI['hymns'] if (h.get('canon') or h['section']) in PSEC or h['section'] in PSEC}
 for iso, f in F.items():   # which place holds which hymn is a fact of the book: all directories vote (only hymns of the Penitence-Harts sections count), the PHASE below is fitted on the training years
     for t in f['tags']:

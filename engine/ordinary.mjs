@@ -3,7 +3,8 @@
 // tools/f10_learn_rules.py from the printed directories (never per day) and checked on years it was not built from (output/site_build/F10_REPORT.md).
 // Order of authority: a hymn the Tonatsoyts names for the part  >  this table  >  the day's canon.  globalThis.__F10_OFF = true bypasses it.
 import { partsOfType } from './canon.mjs';
-import { categoriesOfNames } from './generic.mjs';
+import { categoryOf } from './category.mjs';
+import { armKey } from './hymns.mjs';
 
 export const TYPE_FOR_PART = { harts: 'Հարց', metsatsutse: 'Մեծացուսցէ', mankunk: 'Մանկունք', jashoo: 'Ճաշու շարական', hampartsi: 'Համբարձի', orhnutyun: 'Օրհնութիւն' };
 
@@ -28,18 +29,19 @@ export function regimeClass(ft, part) {
   if (part === 'metsatsutse' && ft.cls === 'sunday|sun|not_fast') return 'sunday_metsatsutse';
   if (part === 'orhnutyun') {
     if (ft.cls === 'ferial|not_fast' || ft.cls === 'sunday|sun|not_fast') return 'tone_set_day';
-    if (ft.cls === 'saints_group|not_fast' && String(ft.cat || '').includes('մարտիրոս') && ft.wd !== 'Sun') return 'martyrs_day';
+    if (ft.cls === 'saints_group|not_fast' && ft.cat === 'martyr' && ft.wd !== 'Sun') return 'martyrs_day';
   }
   return null;
 }
-export function featuresOf(day) {
-  return { cls: classOf(day), wd: day.weekday, mode: day.mode && day.mode.armenian, season: seasonOf(day), fri: day.weekday === 'Fri' ? 'Fri' : 'notFri', eo: day.easterOffset != null && day.easterOffset >= -70 && day.easterOffset <= 56 ? day.easterOffset : null, cat: categoriesOfNames((day.commemorations || []).map((c) => c.armenian)).sort().join('+') };
+export function featuresOf(day, hymnsRaw) {
+  return { cls: classOf(day), wd: day.weekday, mode: day.mode && day.mode.armenian, season: seasonOf(day), fri: day.weekday === 'Fri' ? 'Fri' : 'notFri', eo: day.easterOffset != null && day.easterOffset >= -70 && day.easterOffset <= 56 ? day.easterOffset : null, cat: categoryOf((day.commemorations || []).map((c) => c.armenian), hymnsRaw).primary };
 }
 // -> raw named-hymn entries (same shape as the Tonatsoyts ones) for the parts the Tonatsoyts leaves open
 export function ordinaryHymns(day, hymnsRaw, table, regime) {
   if (globalThis.__F10_OFF || !table || !table.rules) return { add: [], first: [] };
-  const ft = featuresOf(day), have = new Set();
-  for (const h of hymnsRaw) for (const p of partsOfType(h.type)) have.add(p);
+  const ft = featuresOf(day, hymnsRaw), have = new Set();
+  const xref = new Set();   // a part the Tonatsoyts hands over to another canon («զՀռիփսիմեանցն ասա»): never replaced by a rule
+  for (const h of hymnsRaw) for (const p of partsOfType(h.type)) { have.add(p); if (/(^|\s)ասա\s*[.:]?\s*$/.test(String(h.incipit || '').trim()) || /ասա/.test(armKey(h.incipit || '').slice(-4))) xref.add(p); }
   const add = [], first = [], done = new Set();
   // the Hador weekday regime first (Hador 1: ordinary fast Wednesday / Friday: R-WED-ORDINARY, R-FRI-ORDINARY), the learned table is the fallback for everything else
   for (const r of (!globalThis.__F10_REGIME_OFF && regime && regime.rules) || []) {
@@ -53,7 +55,7 @@ export function ordinaryHymns(day, hymnsRaw, table, regime) {
     if (done.has(r.part)) continue;
     if (r.cls !== ft.cls) continue;
     const leaf = r.leaves.find((l) => l.keys.every((k) => l.when[k] === ft[k]));
-    if (!leaf || (have.has(r.part) && (!leaf.override || r.part === 'orhnutyun'))) continue;   // an Orhnutyun the Tonatsoyts names is never replaced by the table
+    if (!leaf || (have.has(r.part) && (!leaf.override || r.part === 'orhnutyun' || xref.has(r.part)))) continue;   // an Orhnutyun the Tonatsoyts names is never replaced by the table
     (have.has(r.part) ? first : add).push({ hymnId: leaf.hymnId, alts: leaf.alts || [], source: `rule ${r.id}`, type: TYPE_FOR_PART[r.part], incipit: leaf.hymn.incipit, mode: leaf.hymn.mode || '', rule: { id: r.id, keys: leaf.keys, support: leaf.n, of: leaf.s, basis: 'printed directories' } });
     have.add(r.part);
   }

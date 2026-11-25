@@ -697,9 +697,28 @@
 "incipit": "Ժողովեալքս",
 "mode": "ԱՁ"
 },
-"n": 26,
-"s": 26,
-"engine_ok": 11,
+"n": 33,
+"s": 34,
+"engine_ok": 20,
+"override": true
+},
+{
+"keys": [
+"mode"
+],
+"when": {
+"mode": "ԲՁ"
+},
+"hymnId": "SH0d73fdc059",
+"page": 435,
+"alts": [],
+"hymn": {
+"incipit": "Օրհնեն զքեզ",
+"mode": "ԲՁ"
+},
+"n": 37,
+"s": 41,
+"engine_ok": 31,
 "override": true
 },
 {
@@ -716,9 +735,9 @@
 "incipit": "Այսօր յիշատակ",
 "mode": "ԴՁ"
 },
-"n": 22,
-"s": 26,
-"engine_ok": 17,
+"n": 38,
+"s": 39,
+"engine_ok": 30,
 "override": true
 },
 {
@@ -735,9 +754,9 @@
 "incipit": "Շնորհեա մեզ",
 "mode": "ԲԿ"
 },
-"n": 28,
-"s": 30,
-"engine_ok": 22,
+"n": 42,
+"s": 43,
+"engine_ok": 36,
 "override": true
 },
 {
@@ -754,14 +773,33 @@
 "incipit": "Ի յիշատակս",
 "mode": "ԴԿ"
 },
-"n": 13,
-"s": 15,
+"n": 26,
+"s": 28,
 "engine_ok": 1,
 "override": true
+},
+{
+"keys": [
+"mode"
+],
+"when": {
+"mode": "ԱԿ"
+},
+"hymnId": "SH6074805c80",
+"page": 432,
+"alts": [],
+"hymn": {
+"incipit": "Յամենայն ժամ",
+"mode": "ԱԿ"
+},
+"n": 27,
+"s": 32,
+"engine_ok": 28,
+"override": false
 }
 ],
-"covers": 89,
-"of": 187
+"covers": 203,
+"of": 288
 },
 {
 "id": "R-HADOR-REGIME-ORHNUTYUN-tone_set_day",

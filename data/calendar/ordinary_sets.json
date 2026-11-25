@@ -75,7 +75,7 @@
 ],
 "when": {
 "eo": null,
-"cat": "խաչ"
+"cat": "cross"
 },
 "hymnId": "SH51278bcfca",
 "page": 201,
@@ -221,7 +221,7 @@
 ],
 "when": {
 "eo": null,
-"cat": "աստւածածն"
+"cat": "theotokos"
 },
 "hymnId": "SHe50f9a4ead",
 "page": 78,
@@ -262,7 +262,7 @@
 "wd"
 ],
 "when": {
-"cat": "",
+"cat": "cross",
 "wd": "Wed"
 },
 "hymnId": "SH1e8bf4c018",
@@ -273,12 +273,33 @@
 "mode": "ԲԿ"
 },
 "n": 8,
-"s": 9,
-"engine_ok": 1,
+"s": 8,
+"engine_ok": 0,
 "override": true
+},
+{
+"keys": [
+"season",
+"mode"
+],
+"when": {
+"season": "ord",
+"mode": "ԳՁ"
+},
+"hymnId": "SHd0b690c7ba",
+"page": 23,
+"alts": [],
+"hymn": {
+"incipit": "Ան կանիմք առաջի քո",
+"mode": "ԲՁ"
+},
+"n": 3,
+"s": 3,
+"engine_ok": 3,
+"override": false
 }
 ],
-"covers": 54,
+"covers": 57,
 "of": 76
 },
 {
@@ -321,7 +342,7 @@
 ],
 "when": {
 "eo": null,
-"cat": "աստւածածն"
+"cat": "theotokos"
 },
 "hymnId": "SHe50f9a4ead",
 "page": 78,
@@ -342,7 +363,7 @@
 ],
 "when": {
 "eo": null,
-"cat": "խաչ"
+"cat": "cross"
 },
 "hymnId": "SHfd181ae1ef",
 "page": 481,
@@ -1404,7 +1425,7 @@
 ],
 "when": {
 "eo": null,
-"cat": "աստւածածն"
+"cat": "theotokos"
 },
 "hymnId": "SH026761effe",
 "page": 337,
@@ -1475,7 +1496,7 @@
 "mode"
 ],
 "when": {
-"cat": "աստւածածն",
+"cat": "theotokos",
 "mode": "ԱԿ"
 },
 "hymnId": "SHc4bd2d52f8",
@@ -1496,7 +1517,7 @@
 "wd"
 ],
 "when": {
-"cat": "աստւածածն",
+"cat": "theotokos",
 "wd": "Tue"
 },
 "hymnId": "SHc4bd2d52f8",
@@ -1517,7 +1538,7 @@
 "wd"
 ],
 "when": {
-"cat": "աստւածածն",
+"cat": "theotokos",
 "wd": "Thu"
 },
 "hymnId": "SH026761effe",
@@ -1538,7 +1559,7 @@
 "wd"
 ],
 "when": {
-"cat": "աստւածածն",
+"cat": "theotokos",
 "wd": "Mon"
 },
 "hymnId": "SH62a052e6d8",
@@ -1559,7 +1580,7 @@
 "wd"
 ],
 "when": {
-"cat": "աստւածածն",
+"cat": "theotokos",
 "wd": "Fri"
 },
 "hymnId": "SHc4bd2d52f8",
@@ -1609,7 +1630,7 @@
 ],
 "when": {
 "eo": null,
-"cat": "աստւածածն"
+"cat": "theotokos"
 },
 "hymnId": "SH026761effe",
 "page": 337,
@@ -2042,7 +2063,49 @@
 ],
 "when": {
 "eo": null,
-"cat": "խաչ"
+"cat": "virgin"
+},
+"hymnId": "SHe09834d1eb",
+"page": 267,
+"alts": [],
+"hymn": {
+"incipit": "Անսկիզբն Բանդ",
+"mode": "ԴԿ"
+},
+"n": 19,
+"s": 22,
+"engine_ok": 2,
+"override": true
+},
+{
+"keys": [
+"eo",
+"cat"
+],
+"when": {
+"eo": null,
+"cat": "ascetic"
+},
+"hymnId": "SHe7c4ce7029",
+"page": 416,
+"alts": [],
+"hymn": {
+"incipit": "Յաւուրս վերջին ժամանակի",
+"mode": "ԲՁ"
+},
+"n": 8,
+"s": 8,
+"engine_ok": 8,
+"override": false
+},
+{
+"keys": [
+"eo",
+"cat"
+],
+"when": {
+"eo": null,
+"cat": "cross"
 },
 "hymnId": "SH7e5b7982bd",
 "page": 269,
@@ -2058,32 +2121,11 @@
 },
 {
 "keys": [
-"eo",
-"cat"
-],
-"when": {
-"eo": null,
-"cat": "հայրապետ+ճգնաւոր"
-},
-"hymnId": "SHd277a1ec27",
-"page": 384,
-"alts": [],
-"hymn": {
-"incipit": "Սուրբ ես Տէր եւ Երկնաքաղաքացին",
-"mode": "ԱՁ"
-},
-"n": 4,
-"s": 4,
-"engine_ok": 0,
-"override": true
-},
-{
-"keys": [
 "cat",
 "mode"
 ],
 "when": {
-"cat": "մարտիրոս",
+"cat": "martyr",
 "mode": "ԴՁ"
 },
 "hymnId": "SHc3da4aa663",
@@ -2093,8 +2135,8 @@
 "incipit": "Յիշատակ է այսօր",
 "mode": "ԴՁ"
 },
-"n": 13,
-"s": 15,
+"n": 17,
+"s": 19,
 "engine_ok": 0,
 "override": true
 },
@@ -2104,19 +2146,19 @@
 "mode"
 ],
 "when": {
-"cat": "մարտիրոս",
-"mode": "ԳԿ"
+"cat": "priest",
+"mode": "ԱԿ"
 },
-"hymnId": "SH730cbc0a47",
-"page": 461,
+"hymnId": "SHa50c50ce72",
+"page": 452,
 "alts": [],
 "hymn": {
-"incipit": "Այ սօր մար տի րո սաց դասքն",
-"mode": "ԳԿ"
+"incipit": "Պարծանք հաւատոյ",
+"mode": "ԱԿ"
 },
-"n": 9,
-"s": 11,
-"engine_ok": 1,
+"n": 5,
+"s": 5,
+"engine_ok": 0,
 "override": true
 },
 {
@@ -2125,7 +2167,7 @@
 "mode"
 ],
 "when": {
-"cat": "մարտիրոս",
+"cat": "martyr",
 "mode": "ԴԿ"
 },
 "hymnId": "SHe0fd13e6ed",
@@ -2135,9 +2177,9 @@
 "incipit": "Երրորդութեանն սիրօղ",
 "mode": "ԴԿ"
 },
-"n": 3,
-"s": 3,
-"engine_ok": 1,
+"n": 5,
+"s": 6,
+"engine_ok": 3,
 "override": false
 },
 {
@@ -2146,7 +2188,7 @@
 "mode"
 ],
 "when": {
-"cat": "առաքել",
+"cat": "apostle",
 "mode": "ԱԿ"
 },
 "hymnId": "SHd277a1ec27",
@@ -2167,15 +2209,15 @@
 "mode"
 ],
 "when": {
-"cat": "",
-"mode": "ԲԿ"
+"cat": "apostle",
+"mode": "ԳՁ"
 },
-"hymnId": "SH6c1e365bf5",
-"page": 457,
+"hymnId": "SHd277a1ec27",
+"page": 384,
 "alts": [],
 "hymn": {
-"incipit": "Որ պսակիչդ ես",
-"mode": "ԲԿ"
+"incipit": "Սուրբ ես Տէր եւ Ի քէն հայ ցեմք",
+"mode": "ԱՁ"
 },
 "n": 4,
 "s": 4,
@@ -2188,7 +2230,7 @@
 "mode"
 ],
 "when": {
-"cat": "մարտիրոս",
+"cat": "martyr",
 "mode": "ԱՁ"
 },
 "hymnId": "SHd6559a1827",
@@ -2198,8 +2240,29 @@
 "incipit": "Առաքինասէր վարուք",
 "mode": "ԱՁ"
 },
-"n": 4,
-"s": 4,
+"n": 6,
+"s": 6,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"cat",
+"mode"
+],
+"when": {
+"cat": "hierarch",
+"mode": "ԳՁ"
+},
+"hymnId": "SHd277a1ec27",
+"page": 384,
+"alts": [],
+"hymn": {
+"incipit": "Սուրբ ես Տէր եւ Երկնաքաղաքացին",
+"mode": "ԱՁ"
+},
+"n": 7,
+"s": 7,
 "engine_ok": 0,
 "override": true
 },
@@ -2209,7 +2272,7 @@
 "wd"
 ],
 "when": {
-"cat": "հայրապետ",
+"cat": "hierarch",
 "wd": "Thu"
 },
 "hymnId": "SH8c79751ee2",
@@ -2230,7 +2293,7 @@
 "wd"
 ],
 "when": {
-"cat": "մարտիրոս",
+"cat": "martyr",
 "wd": "Sat"
 },
 "hymnId": "SHd277a1ec27",
@@ -2240,29 +2303,98 @@
 "incipit": "Սուրբ ես Տէր եւ Երկնաքաղաքացին",
 "mode": "ԱՁ"
 },
-"n": 5,
-"s": 5,
+"n": 3,
+"s": 3,
 "engine_ok": 0,
 "override": true
 },
 {
 "keys": [
 "season",
-"wd"
+"mode"
 ],
 "when": {
-"season": "advent",
-"wd": "Sat"
-},
-"hymnId": "SHd277a1ec27",
-"page": 384,
-"alts": [],
-"hymn": {
-"incipit": "Սուրբ ես Տէր եւ Երկնաքաղաքացին",
+"season": "ord",
 "mode": "ԱՁ"
 },
-"n": 4,
-"s": 4,
+"hymnId": "SHd6559a1827",
+"page": 52,
+"alts": [],
+"hymn": {
+"incipit": "Առաքինասէր վարուք",
+"mode": "ԱՁ"
+},
+"n": 3,
+"s": 3,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"season",
+"wd",
+"mode"
+],
+"when": {
+"season": "ord",
+"wd": "Tue",
+"mode": "ԲՁ"
+},
+"hymnId": "SH97d10eb8b2",
+"page": 454,
+"alts": [],
+"hymn": {
+"incipit": "Զքեզ Տէր օրհնեն",
+"mode": "ԲՁ"
+},
+"n": 5,
+"s": 6,
+"engine_ok": 1,
+"override": true
+},
+{
+"keys": [
+"season",
+"wd",
+"mode"
+],
+"when": {
+"season": "ord",
+"wd": "Mon",
+"mode": "ԳԿ"
+},
+"hymnId": "SH730cbc0a47",
+"page": 461,
+"alts": [],
+"hymn": {
+"incipit": "Այսօր մարտիրոսաց",
+"mode": "ԳԿ"
+},
+"n": 13,
+"s": 16,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"season",
+"wd",
+"mode"
+],
+"when": {
+"season": "ord",
+"wd": "Tue",
+"mode": "ԱԿ"
+},
+"hymnId": "SHa50c50ce72",
+"page": 452,
+"alts": [],
+"hymn": {
+"incipit": "Պարծանք հաւատոյ",
+"mode": "ԱԿ"
+},
+"n": 5,
+"s": 5,
 "engine_ok": 0,
 "override": true
 },
@@ -2284,9 +2416,9 @@
 "incipit": "Սուրբ ես Տէր եւ Երկնաքաղաքացին",
 "mode": "ԱՁ"
 },
-"n": 8,
-"s": 9,
-"engine_ok": 3,
+"n": 4,
+"s": 5,
+"engine_ok": 1,
 "override": true
 },
 {
@@ -2311,101 +2443,9 @@
 "s": 5,
 "engine_ok": 0,
 "override": true
-},
-{
-"keys": [
-"cat",
-"wd",
-"mode"
-],
-"when": {
-"cat": "մարտիրոս",
-"wd": "Tue",
-"mode": "ԲՁ"
-},
-"hymnId": "SH97d10eb8b2",
-"page": 454,
-"alts": [],
-"hymn": {
-"incipit": "Զքեզ Տէր օրհնեն",
-"mode": "ԲՁ"
-},
-"n": 3,
-"s": 3,
-"engine_ok": 0,
-"override": true
-},
-{
-"keys": [
-"cat",
-"wd",
-"mode"
-],
-"when": {
-"cat": "մարտիրոս",
-"wd": "Tue",
-"mode": "ԱԿ"
-},
-"hymnId": "SHa50c50ce72",
-"page": 452,
-"alts": [],
-"hymn": {
-"incipit": "Պարծանք հաւատոյ",
-"mode": "ԱԿ"
-},
-"n": 4,
-"s": 4,
-"engine_ok": 0,
-"override": true
-},
-{
-"keys": [
-"cat",
-"wd",
-"mode"
-],
-"when": {
-"cat": "",
-"wd": "Mon",
-"mode": "ԳՁ"
-},
-"hymnId": "SH1966761862",
-"page": 459,
-"alts": [],
-"hymn": {
-"incipit": "Զպսակիչն սրբոց",
-"mode": "ԳՁ"
-},
-"n": 4,
-"s": 4,
-"engine_ok": 2,
-"override": false
-},
-{
-"keys": [
-"cat",
-"wd",
-"mode"
-],
-"when": {
-"cat": "",
-"wd": "Thu",
-"mode": "ԱՁ"
-},
-"hymnId": "SHd6559a1827",
-"page": 52,
-"alts": [],
-"hymn": {
-"incipit": "Առաքինասէր վարուք",
-"mode": "ԱՁ"
-},
-"n": 3,
-"s": 3,
-"engine_ok": 0,
-"override": true
 }
 ],
-"covers": 282,
+"covers": 318,
 "of": 423
 },
 {
@@ -2623,7 +2663,7 @@
 "mode"
 ],
 "when": {
-"cat": "հայրապետ",
+"cat": "hierarch",
 "mode": "ԳԿ"
 },
 "hymnId": "SHd277a1ec27",
@@ -2640,11 +2680,11 @@
 },
 {
 "keys": [
-"cat",
+"season",
 "wd"
 ],
 "when": {
-"cat": "",
+"season": "ord",
 "wd": "Sat"
 },
 "hymnId": "SHd277a1ec27",
@@ -2654,13 +2694,13 @@
 "incipit": "Սուրբ ես Տէր եւ Երկ նա քա ղա քա ցին",
 "mode": "ԱՁ"
 },
-"n": 4,
-"s": 5,
-"engine_ok": 0,
+"n": 5,
+"s": 6,
+"engine_ok": 1,
 "override": true
 }
 ],
-"covers": 55,
+"covers": 56,
 "of": 69
 },
 {
@@ -2845,7 +2885,7 @@
 "mode"
 ],
 "when": {
-"cat": "աստւածածն",
+"cat": "theotokos",
 "mode": "ԳՁ"
 },
 "hymnId": "SH27041820d7",
@@ -2887,7 +2927,7 @@
 "mode"
 ],
 "when": {
-"cat": "խաչ",
+"cat": "cross",
 "mode": "ԲՁ"
 },
 "hymnId": "SHc23efb3c08",
@@ -2929,7 +2969,7 @@
 "mode"
 ],
 "when": {
-"cat": "աստւածածն",
+"cat": "theotokos",
 "mode": "ԱՁ"
 },
 "hymnId": "SHb47eeb9369",
@@ -3345,7 +3385,7 @@
 "mode"
 ],
 "when": {
-"cat": "աստւածածն",
+"cat": "theotokos",
 "mode": "ԱԿ"
 },
 "hymnId": "SHb282993f89",
@@ -4871,28 +4911,7 @@
 ],
 "when": {
 "eo": null,
-"cat": "հայրապետ+մարտիրոս"
-},
-"hymnId": "SHa2a7dc73d9",
-"page": 149,
-"alts": [],
-"hymn": {
-"incipit": "Որ ի Հօրէ",
-"mode": "ԴԿ"
-},
-"n": 7,
-"s": 7,
-"engine_ok": 0,
-"override": true
-},
-{
-"keys": [
-"season",
-"mode"
-],
-"when": {
-"season": "ord",
-"mode": "ԱՁ"
+"cat": "king"
 },
 "hymnId": "SHb838254e7b",
 "page": 57,
@@ -4902,20 +4921,18 @@
 "mode": "ԱՁ"
 },
 "n": 8,
-"s": 10,
+"s": 8,
 "engine_ok": 8,
 "override": false
 },
 {
 "keys": [
-"season",
-"wd",
-"mode"
+"cat",
+"wd"
 ],
 "when": {
-"season": "ord",
-"wd": "Thu",
-"mode": "ԲՁ"
+"cat": "virgin",
+"wd": "Thu"
 },
 "hymnId": "SH3f6322413a",
 "page": 451,
@@ -4926,6 +4943,27 @@
 },
 "n": 7,
 "s": 8,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"cat",
+"wd"
+],
+"when": {
+"cat": "martyr",
+"wd": "Tue"
+},
+"hymnId": "SHa2a7dc73d9",
+"page": 149,
+"alts": [],
+"hymn": {
+"incipit": "Որ ի Հօրէ",
+"mode": "ԴԿ"
+},
+"n": 7,
+"s": 7,
 "engine_ok": 0,
 "override": true
 }
@@ -5041,11 +5079,74 @@
 },
 {
 "keys": [
+"eo",
+"cat"
+],
+"when": {
+"eo": null,
+"cat": "ascetic"
+},
+"hymnId": "SH43c448ac6d",
+"page": 301,
+"alts": [],
+"hymn": {
+"incipit": "Որ զլոյս աստուածային",
+"mode": "ԱԿ"
+},
+"n": 8,
+"s": 8,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
 "cat",
 "mode"
 ],
 "when": {
-"cat": "մարգարէ",
+"cat": "virgin",
+"mode": "ԱԿ"
+},
+"hymnId": "SH69e95bf911",
+"page": 310,
+"alts": [],
+"hymn": {
+"incipit": "Այսօր զանյաղթելի, իւր սա րօքն",
+"mode": "ԴԿ"
+},
+"n": 8,
+"s": 10,
+"engine_ok": 8,
+"override": false
+},
+{
+"keys": [
+"cat",
+"mode"
+],
+"when": {
+"cat": "priest",
+"mode": "ԱԿ"
+},
+"hymnId": "SH371a6ccc15",
+"page": 457,
+"alts": [],
+"hymn": {
+"incipit": "Որք զտան ջանս",
+"mode": "ԳՁ"
+},
+"n": 4,
+"s": 5,
+"engine_ok": 5,
+"override": false
+},
+{
+"keys": [
+"cat",
+"mode"
+],
+"when": {
+"cat": "prophet",
 "mode": "ԲՁ"
 },
 "hymnId": "SHbc2520a406",
@@ -5066,20 +5167,20 @@
 "mode"
 ],
 "when": {
-"cat": "հայրապետ",
-"mode": "ԲՁ"
+"cat": "",
+"mode": "ԳՁ"
 },
-"hymnId": "SHaeaa104a5e",
-"page": 451,
+"hymnId": "SH64c54ab4bc",
+"page": 461,
 "alts": [],
 "hymn": {
-"incipit": "Որ բարձրեալդ ես",
-"mode": "ԱԿ"
+"incipit": "Յուսացեալքն",
+"mode": "ԴՁ"
 },
 "n": 4,
 "s": 5,
-"engine_ok": 0,
-"override": true
+"engine_ok": 5,
+"override": false
 },
 {
 "keys": [
@@ -5132,70 +5233,24 @@
 "mode"
 ],
 "when": {
-"cat": "մարտիրոս",
-"wd": "Mon",
-"mode": "ԳԿ"
-},
-"hymnId": "SH7500bcc3fa",
-"page": 453,
-"alts": [],
-"hymn": {
-"incipit": "Ընդ սուրբս",
-"mode": "ԲՁ"
-},
-"n": 8,
-"s": 9,
-"engine_ok": 0,
-"override": true
-},
-{
-"keys": [
-"cat",
-"wd",
-"mode"
-],
-"when": {
-"cat": "մարտիրոս",
+"cat": "hierarch",
 "wd": "Thu",
-"mode": "ԱՁ"
+"mode": "ԳՁ"
 },
-"hymnId": "SH11fd322877",
-"page": 462,
+"hymnId": "SHbb7858af68",
+"page": 297,
 "alts": [],
 "hymn": {
-"incipit": "Սուրբ ես Տէր",
-"mode": "ԴՁ"
+"incipit": "Զուարճանայ այսօր, իւր սարօքն",
+"mode": "ԳՁ"
 },
-"n": 3,
-"s": 3,
+"n": 7,
+"s": 7,
 "engine_ok": 0,
-"override": true
-},
-{
-"keys": [
-"cat",
-"wd",
-"mode"
-],
-"when": {
-"cat": "հայրապետ",
-"wd": "Mon",
-"mode": "ԲԿ"
-},
-"hymnId": "SHa06453786e",
-"page": 448,
-"alts": [],
-"hymn": {
-"incipit": "Զքեզ արդար",
-"mode": "ԱՁ"
-},
-"n": 4,
-"s": 5,
-"engine_ok": 1,
 "override": true
 }
 ],
-"covers": 63,
+"covers": 75,
 "of": 365
 },
 {
@@ -5332,7 +5387,7 @@
 ],
 "when": {
 "eo": null,
-"cat": "մարգարէ"
+"cat": "prophet"
 },
 "hymnId": "SH50f396fb43",
 "page": 375,
@@ -5667,7 +5722,7 @@
 ],
 "when": {
 "eo": null,
-"cat": "աստւածածն"
+"cat": "theotokos"
 },
 "hymnId": "SH7c819c6504",
 "page": 16,
@@ -5708,7 +5763,7 @@
 "wd"
 ],
 "when": {
-"cat": "",
+"cat": "cross",
 "wd": "Tue"
 },
 "hymnId": "SHfaa352fbf4",
@@ -5809,7 +5864,7 @@
 ],
 "when": {
 "eo": null,
-"cat": "խաչ"
+"cat": "cross"
 },
 "hymnId": "SH4f05519ccc",
 "page": 346,
@@ -6273,7 +6328,7 @@
 ],
 "when": {
 "eo": null,
-"cat": "աստւածածն"
+"cat": "theotokos"
 },
 "hymnId": "SHc93333cc3b",
 "page": 337,
@@ -6343,7 +6398,7 @@
 ],
 "when": {
 "eo": null,
-"cat": "աստւածածն"
+"cat": "theotokos"
 },
 "hymnId": "SHc93333cc3b",
 "page": 337,
@@ -6475,40 +6530,19 @@
 ],
 "when": {
 "eo": null,
-"cat": "հայրապետ+մարտիրոս"
+"cat": "hierarch"
 },
-"hymnId": "SH808bbaf980",
-"page": 75,
+"hymnId": "SH857f282061",
+"page": 440,
 "alts": [],
 "hymn": {
-"incipit": "Որ սիրողդ էք",
-"mode": "ԱԿ"
-},
-"n": 4,
-"s": 4,
-"engine_ok": 0,
-"override": true
-},
-{
-"keys": [
-"cat",
-"mode"
-],
-"when": {
-"cat": "հայրապետ",
-"mode": "ԴԿ"
-},
-"hymnId": "SH3a98b3eaec",
-"page": 393,
-"alts": [],
-"hymn": {
-"incipit": "Այսօր երկնայնոցն",
-"mode": "ԴՁ"
+"incipit": "Զառաջնորդս",
+"mode": "ԳՁ"
 },
 "n": 8,
 "s": 8,
-"engine_ok": 0,
-"override": true
+"engine_ok": 8,
+"override": false
 },
 {
 "keys": [
@@ -6516,7 +6550,7 @@
 "mode"
 ],
 "when": {
-"cat": "",
+"cat": "martyr",
 "mode": "ԱՁ"
 },
 "hymnId": "SH28ca43522e",
@@ -6534,31 +6568,52 @@
 {
 "keys": [
 "cat",
-"mode"
+"wd"
 ],
 "when": {
-"cat": "",
-"mode": "ԳՁ"
+"cat": "martyr",
+"wd": "Tue"
 },
-"hymnId": "SH962168767e",
-"page": 459,
+"hymnId": "SH808bbaf980",
+"page": 75,
 "alts": [],
 "hymn": {
-"incipit": "Պայծառացիր",
-"mode": "ԳՁ"
+"incipit": "Որ սիրողդ էք",
+"mode": "ԱԿ"
 },
-"n": 3,
-"s": 3,
-"engine_ok": 1,
-"override": false
+"n": 4,
+"s": 4,
+"engine_ok": 0,
+"override": true
 },
 {
 "keys": [
-"cat",
+"season",
+"wd"
+],
+"when": {
+"season": "ord",
+"wd": "Mon"
+},
+"hymnId": "SH3a98b3eaec",
+"page": 393,
+"alts": [],
+"hymn": {
+"incipit": "Այսօր երկնայնոցն",
+"mode": "ԴՁ"
+},
+"n": 8,
+"s": 8,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"season",
 "mode"
 ],
 "when": {
-"cat": "",
+"season": "advent",
 "mode": "ԴԿ"
 },
 "hymnId": "SH8595571133",
@@ -6572,30 +6627,9 @@
 "s": 4,
 "engine_ok": 3,
 "override": false
-},
-{
-"keys": [
-"cat",
-"wd"
-],
-"when": {
-"cat": "հայրապետ",
-"wd": "Thu"
-},
-"hymnId": "SH857f282061",
-"page": 440,
-"alts": [],
-"hymn": {
-"incipit": "Զառաջնորդս",
-"mode": "ԳՁ"
-},
-"n": 8,
-"s": 8,
-"engine_ok": 8,
-"override": false
 }
 ],
-"covers": 62,
+"covers": 59,
 "of": 66
 },
 {
@@ -6823,28 +6857,7 @@
 ],
 "when": {
 "eo": null,
-"cat": "ճգնաւոր"
-},
-"hymnId": "SH3bfa271c64",
-"page": 54,
-"alts": [],
-"hymn": {
-"incipit": "Որ անմարմնական",
-"mode": "ԱՁ"
-},
-"n": 3,
-"s": 3,
-"engine_ok": 0,
-"override": true
-},
-{
-"keys": [
-"eo",
-"cat"
-],
-"when": {
-"eo": null,
-"cat": "խաչ"
+"cat": "cross"
 },
 "hymnId": "SHdc93610048",
 "page": 191,
@@ -6865,19 +6878,40 @@
 ],
 "when": {
 "eo": null,
-"cat": "հայրապետ+ճգնաւոր"
+"cat": "doctor"
 },
-"hymnId": "SH3d1cdc78fe",
-"page": 385,
+"hymnId": "SH3a98b3eaec",
+"page": 393,
 "alts": [],
 "hymn": {
-"incipit": "Որ յանապատէ",
-"mode": "ԳԿ"
+"incipit": "Այսօր երկնայնոցն",
+"mode": "ԴՁ"
+},
+"n": 7,
+"s": 7,
+"engine_ok": 7,
+"override": false
+},
+{
+"keys": [
+"eo",
+"cat"
+],
+"when": {
+"eo": null,
+"cat": "priest"
+},
+"hymnId": "SH808bbaf980",
+"page": 75,
+"alts": [],
+"hymn": {
+"incipit": "Որ սիրողդ էք",
+"mode": "ԱԿ"
 },
 "n": 8,
-"s": 8,
-"engine_ok": 8,
-"override": false
+"s": 9,
+"engine_ok": 0,
+"override": true
 },
 {
 "keys": [
@@ -6885,7 +6919,7 @@
 "mode"
 ],
 "when": {
-"cat": "մարտիրոս",
+"cat": "martyr",
 "mode": "ԱՁ"
 },
 "hymnId": "SH28ca43522e",
@@ -6895,9 +6929,9 @@
 "incipit": "Պարծեսցին",
 "mode": "ԱՁ"
 },
-"n": 10,
-"s": 10,
-"engine_ok": 5,
+"n": 16,
+"s": 16,
+"engine_ok": 12,
 "override": true
 },
 {
@@ -6906,7 +6940,28 @@
 "mode"
 ],
 "when": {
-"cat": "մարտիրոս",
+"cat": "martyr",
+"mode": "ԲՁ"
+},
+"hymnId": "SH0b8c3e46dc",
+"page": 455,
+"alts": [],
+"hymn": {
+"incipit": "Ուրախանան",
+"mode": "ԲՁ"
+},
+"n": 31,
+"s": 37,
+"engine_ok": 27,
+"override": true
+},
+{
+"keys": [
+"cat",
+"mode"
+],
+"when": {
+"cat": "martyr",
 "mode": "ԴՁ"
 },
 "hymnId": "SHe6d0e7c550",
@@ -6916,9 +6971,9 @@
 "incipit": "Ճգնութիւնք",
 "mode": "ԴՁ"
 },
-"n": 22,
-"s": 22,
-"engine_ok": 7,
+"n": 34,
+"s": 37,
+"engine_ok": 22,
 "override": true
 },
 {
@@ -6927,7 +6982,7 @@
 "mode"
 ],
 "when": {
-"cat": "առաքել",
+"cat": "apostle",
 "mode": "ԱՁ"
 },
 "hymnId": "SH808bbaf980",
@@ -6948,19 +7003,19 @@
 "mode"
 ],
 "when": {
-"cat": "մարտիրոս",
-"mode": "ԲՁ"
+"cat": "ascetic",
+"mode": "ԲԿ"
 },
-"hymnId": "SH0b8c3e46dc",
-"page": 455,
+"hymnId": "SH3bfa271c64",
+"page": 54,
 "alts": [],
 "hymn": {
-"incipit": "Ուրախանան",
-"mode": "ԲՁ"
+"incipit": "Որ անմարմնական վարուք",
+"mode": "ԱՁ"
 },
-"n": 20,
-"s": 22,
-"engine_ok": 17,
+"n": 4,
+"s": 4,
+"engine_ok": 0,
 "override": true
 },
 {
@@ -6969,7 +7024,7 @@
 "mode"
 ],
 "when": {
-"cat": "մարտիրոս",
+"cat": "martyr",
 "mode": "ԴԿ"
 },
 "hymnId": "SH8595571133",
@@ -6979,9 +7034,9 @@
 "incipit": "Այսօր եկեղեցի",
 "mode": "ԴԿ"
 },
-"n": 14,
-"s": 15,
-"engine_ok": 9,
+"n": 26,
+"s": 27,
+"engine_ok": 19,
 "override": true
 },
 {
@@ -6990,7 +7045,7 @@
 "mode"
 ],
 "when": {
-"cat": "առաքել",
+"cat": "apostle",
 "mode": "ԱԿ"
 },
 "hymnId": "SH808bbaf980",
@@ -7011,28 +7066,7 @@
 "mode"
 ],
 "when": {
-"cat": "մարտիրոս",
-"mode": "ԳՁ"
-},
-"hymnId": "SH962168767e",
-"page": 459,
-"alts": [],
-"hymn": {
-"incipit": "Պայծառացիր",
-"mode": "ԳՁ"
-},
-"n": 10,
-"s": 11,
-"engine_ok": 9,
-"override": false
-},
-{
-"keys": [
-"cat",
-"mode"
-],
-"when": {
-"cat": "մարտիրոս",
+"cat": "martyr",
 "mode": "ԱԿ"
 },
 "hymnId": "SH7a2e2f9f46",
@@ -7042,8 +7076,8 @@
 "incipit": "Ի տաճարի",
 "mode": "ԱԿ"
 },
-"n": 10,
-"s": 12,
+"n": 17,
+"s": 19,
 "engine_ok": 2,
 "override": true
 },
@@ -7053,7 +7087,28 @@
 "mode"
 ],
 "when": {
-"cat": "առաքել",
+"cat": "apostle",
+"mode": "ԳԿ"
+},
+"hymnId": "SH808bbaf980",
+"page": 75,
+"alts": [],
+"hymn": {
+"incipit": "Որ սիրողդ էք",
+"mode": "ԱԿ"
+},
+"n": 4,
+"s": 5,
+"engine_ok": 1,
+"override": true
+},
+{
+"keys": [
+"cat",
+"mode"
+],
+"when": {
+"cat": "apostle",
 "mode": "ԴԿ"
 },
 "hymnId": "SH808bbaf980",
@@ -7063,156 +7118,68 @@
 "incipit": "Որ սիրողդ էք",
 "mode": "ԱԿ"
 },
-"n": 4,
-"s": 4,
+"n": 6,
+"s": 6,
 "engine_ok": 4,
 "override": false
 },
 {
 "keys": [
 "cat",
-"wd"
+"mode"
 ],
 "when": {
-"cat": "մարտիրոս",
-"wd": "Thu"
+"cat": "ascetic",
+"mode": "ԲՁ"
 },
-"hymnId": "SH3aafac72a7",
-"page": 457,
+"hymnId": "SH3bfa271c64",
+"page": 54,
 "alts": [],
 "hymn": {
-"incipit": "Հրաշափառ",
-"mode": "ԲԿ"
-},
-"n": 7,
-"s": 7,
-"engine_ok": 0,
-"override": true
-},
-{
-"keys": [
-"cat",
-"wd"
-],
-"when": {
-"cat": "հայրապետ",
-"wd": "Mon"
-},
-"hymnId": "SH857f282061",
-"page": 440,
-"alts": [],
-"hymn": {
-"incipit": "Զառաջնորդս",
-"mode": "ԳՁ"
-},
-"n": 21,
-"s": 22,
-"engine_ok": 13,
-"override": true
-},
-{
-"keys": [
-"cat",
-"wd"
-],
-"when": {
-"cat": "հայրապետ",
-"wd": "Thu"
-},
-"hymnId": "SH857f282061",
-"page": 440,
-"alts": [],
-"hymn": {
-"incipit": "Զառաջնորդս",
-"mode": "ԳՁ"
-},
-"n": 15,
-"s": 16,
-"engine_ok": 15,
-"override": false
-},
-{
-"keys": [
-"cat",
-"wd"
-],
-"when": {
-"cat": "առաքել",
-"wd": "Mon"
-},
-"hymnId": "SHccbadd9e1a",
-"page": 58,
-"alts": [],
-"hymn": {
-"incipit": "Ամոլք հաւատոյ",
-"mode": "ԴՁ"
+"incipit": "Որ անմարմնական",
+"mode": "ԱՁ"
 },
 "n": 3,
 "s": 3,
-"engine_ok": 3,
-"override": false
-},
-{
-"keys": [
-"season",
-"wd"
-],
-"when": {
-"season": "advent",
-"wd": "Tue"
-},
-"hymnId": "SH808bbaf980",
-"page": 75,
-"alts": [],
-"hymn": {
-"incipit": "Որ սիրողդ էք",
-"mode": "ԱԿ"
-},
-"n": 8,
-"s": 9,
 "engine_ok": 0,
 "override": true
 },
 {
 "keys": [
-"season",
-"wd",
-"mode"
+"cat",
+"wd"
 ],
 "when": {
-"season": "ord",
-"wd": "Tue",
-"mode": "ԲՁ"
+"cat": "soldier",
+"wd": "Sat"
 },
-"hymnId": "SH0b8c3e46dc",
-"page": 455,
+"hymnId": "SH1b8bd85fac",
+"page": 464,
 "alts": [],
 "hymn": {
-"incipit": "Ուրախանան",
-"mode": "ԲՁ"
+"incipit": "Ով Սուրբ Գէորգ",
+"mode": "ԴՁ"
 },
-"n": 4,
-"s": 5,
-"engine_ok": 4,
+"n": 7,
+"s": 7,
+"engine_ok": 7,
 "override": false
 },
 {
 "keys": [
-"season",
-"wd",
-"mode"
+"cat",
+"wd"
 ],
 "when": {
-"season": "ord",
-"wd": "Tue",
-"mode": "ԱՁ"
+"cat": "ascetic",
+"wd": "Mon"
 },
-"hymnId": "SH28ca43522e",
-"page": 450,
+"hymnId": "SH77ca2047a5",
+"page": 301,
 "alts": [],
 "hymn": {
-"incipit": "Պարծեսցին",
-"mode": "ԱՁ"
+"incipit": "Հովիւ քաջ",
+"mode": "ԳԿ"
 },
 "n": 6,
 "s": 6,
@@ -7221,25 +7188,65 @@
 },
 {
 "keys": [
-"season",
-"wd",
-"mode"
+"cat",
+"wd"
 ],
 "when": {
-"season": "ord",
-"wd": "Tue",
-"mode": "ԴԿ"
+"cat": "prophet",
+"wd": "Sat"
 },
-"hymnId": "SH8595571133",
-"page": 466,
+"hymnId": "SHf164a31d59",
+"page": 404,
 "alts": [],
 "hymn": {
-"incipit": "Այսօր եկեղեցի",
-"mode": "ԴԿ"
+"incipit": "Պարծանք եկեղեցւոյ եւ ` բձ. Աստուած փրկիչ մեր",
+"mode": "ԲՁ"
 },
-"n": 6,
-"s": 6,
-"engine_ok": 4,
+"n": 8,
+"s": 8,
+"engine_ok": 8,
+"override": false
+},
+{
+"keys": [
+"cat",
+"wd"
+],
+"when": {
+"cat": "ascetic",
+"wd": "Thu"
+},
+"hymnId": "SH3bfa271c64",
+"page": 54,
+"alts": [],
+"hymn": {
+"incipit": "Որ ան մար մ նա կան վա րուք",
+"mode": "ԱՁ"
+},
+"n": 3,
+"s": 3,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"season",
+"wd"
+],
+"when": {
+"season": "advent",
+"wd": "Thu"
+},
+"hymnId": "SH857f282061",
+"page": 440,
+"alts": [],
+"hymn": {
+"incipit": "Զառաջնորդս",
+"mode": "ԳՁ"
+},
+"n": 8,
+"s": 8,
+"engine_ok": 8,
 "override": false
 },
 {
@@ -7251,19 +7258,65 @@
 "when": {
 "season": "ord",
 "wd": "Thu",
-"mode": "ԱԿ"
+"mode": "ԲԿ"
 },
-"hymnId": "SH7a2e2f9f46",
-"page": 55,
+"hymnId": "SH3aafac72a7",
+"page": 457,
 "alts": [],
 "hymn": {
-"incipit": "Ի տաճարի",
-"mode": "ԱԿ"
+"incipit": "Հրաշափառ",
+"mode": "ԲԿ"
 },
-"n": 4,
-"s": 4,
+"n": 7,
+"s": 8,
 "engine_ok": 0,
 "override": true
+},
+{
+"keys": [
+"season",
+"wd",
+"mode"
+],
+"when": {
+"season": "ord",
+"wd": "Sat",
+"mode": "ԳՁ"
+},
+"hymnId": "SH808bbaf980",
+"page": 75,
+"alts": [],
+"hymn": {
+"incipit": "Որ սիրողդ էք",
+"mode": "ԱԿ"
+},
+"n": 5,
+"s": 6,
+"engine_ok": 3,
+"override": false
+},
+{
+"keys": [
+"season",
+"wd",
+"mode"
+],
+"when": {
+"season": "ord",
+"wd": "Tue",
+"mode": "ԳՁ"
+},
+"hymnId": "SH962168767e",
+"page": 459,
+"alts": [],
+"hymn": {
+"incipit": "Պայծառացիր",
+"mode": "ԳՁ"
+},
+"n": 8,
+"s": 10,
+"engine_ok": 6,
+"override": false
 },
 {
 "keys": [
@@ -7290,49 +7343,26 @@
 },
 {
 "keys": [
-"season",
+"cat",
 "wd",
 "mode"
 ],
 "when": {
-"season": "ord",
-"wd": "Tue",
-"mode": "ԱԿ"
-},
-"hymnId": "SH7a2e2f9f46",
-"page": 55,
-"alts": [],
-"hymn": {
-"incipit": "Ի տաճարի",
-"mode": "ԱԿ"
-},
-"n": 4,
-"s": 5,
-"engine_ok": 0,
-"override": true
-},
-{
-"keys": [
-"season",
-"wd",
-"mode"
-],
-"when": {
-"season": "advent",
+"cat": "hierarch",
 "wd": "Thu",
-"mode": "ԲԿ"
+"mode": "ԳՁ"
 },
-"hymnId": "SH3bfa271c64",
-"page": 54,
+"hymnId": "SHbfb55bcedc",
+"page": 295,
 "alts": [],
 "hymn": {
-"incipit": "Որ անմարմնական վարուք",
-"mode": "ԱՁ"
+"incipit": "Այսօր ցնծայ",
+"mode": "ԴԿ"
 },
-"n": 3,
-"s": 3,
-"engine_ok": 0,
-"override": true
+"n": 7,
+"s": 7,
+"engine_ok": 7,
+"override": false
 },
 {
 "keys": [
@@ -7341,30 +7371,7 @@
 "mode"
 ],
 "when": {
-"cat": "",
-"wd": "Thu",
-"mode": "ԲՁ"
-},
-"hymnId": "SH0b8c3e46dc",
-"page": 455,
-"alts": [],
-"hymn": {
-"incipit": "Ուրախանան",
-"mode": "ԲՁ"
-},
-"n": 8,
-"s": 10,
-"engine_ok": 4,
-"override": true
-},
-{
-"keys": [
-"cat",
-"wd",
-"mode"
-],
-"when": {
-"cat": "մարտիրոս",
+"cat": "martyr",
 "wd": "Tue",
 "mode": "ԲԿ"
 },
@@ -7387,7 +7394,30 @@
 "mode"
 ],
 "when": {
-"cat": "հայրապետ",
+"cat": "",
+"wd": "Thu",
+"mode": "ԳՁ"
+},
+"hymnId": "SH962168767e",
+"page": 459,
+"alts": [],
+"hymn": {
+"incipit": "Պայծառացիր",
+"mode": "ԳՁ"
+},
+"n": 5,
+"s": 5,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"cat",
+"wd",
+"mode"
+],
+"when": {
+"cat": "hierarch",
 "wd": "Sat",
 "mode": "ԴՁ"
 },
@@ -7410,77 +7440,8 @@
 "mode"
 ],
 "when": {
-"cat": "",
+"cat": "martyr",
 "wd": "Thu",
-"mode": "ԴՁ"
-},
-"hymnId": "SHe6d0e7c550",
-"page": 464,
-"alts": [],
-"hymn": {
-"incipit": "Ճգնութիւնք",
-"mode": "ԴՁ"
-},
-"n": 7,
-"s": 8,
-"engine_ok": 6,
-"override": false
-},
-{
-"keys": [
-"cat",
-"wd",
-"mode"
-],
-"when": {
-"cat": "",
-"wd": "Sat",
-"mode": "ԳՁ"
-},
-"hymnId": "SH808bbaf980",
-"page": 75,
-"alts": [],
-"hymn": {
-"incipit": "Որ սի րողդ էք",
-"mode": "ԱԿ"
-},
-"n": 4,
-"s": 4,
-"engine_ok": 2,
-"override": false
-},
-{
-"keys": [
-"cat",
-"wd",
-"mode"
-],
-"when": {
-"cat": "",
-"wd": "Tue",
-"mode": "ԴՁ"
-},
-"hymnId": "SHe6d0e7c550",
-"page": 464,
-"alts": [],
-"hymn": {
-"incipit": "Ճգնութիւնք",
-"mode": "ԴՁ"
-},
-"n": 3,
-"s": 3,
-"engine_ok": 3,
-"override": false
-},
-{
-"keys": [
-"cat",
-"wd",
-"mode"
-],
-"when": {
-"cat": "",
-"wd": "Mon",
 "mode": "ԳՁ"
 },
 "hymnId": "SH962168767e",
@@ -7490,59 +7451,13 @@
 "incipit": "Պայծառացիր",
 "mode": "ԳՁ"
 },
-"n": 4,
-"s": 4,
-"engine_ok": 2,
-"override": false
-},
-{
-"keys": [
-"cat",
-"season",
-"mode"
-],
-"when": {
-"cat": "հայրապետ",
-"season": "ord",
-"mode": "ԳԿ"
-},
-"hymnId": "SHbfb55bcedc",
-"page": 295,
-"alts": [],
-"hymn": {
-"incipit": "Այսօր ցնծայ Եկեղեցի",
-"mode": "ԴԿ"
-},
-"n": 8,
-"s": 10,
-"engine_ok": 0,
+"n": 7,
+"s": 7,
+"engine_ok": 3,
 "override": true
-},
-{
-"keys": [
-"cat",
-"season",
-"mode"
-],
-"when": {
-"cat": "հայրապետ",
-"season": "ord",
-"mode": "ԴԿ"
-},
-"hymnId": "SH3a98b3eaec",
-"page": 393,
-"alts": [],
-"hymn": {
-"incipit": "Այսօր երկ նայնոցն",
-"mode": "ԴՁ"
-},
-"n": 3,
-"s": 3,
-"engine_ok": 2,
-"override": false
 }
 ],
-"covers": 358,
+"covers": 366,
 "of": 523
 },
 {
@@ -7659,7 +7574,28 @@
 ],
 "when": {
 "eo": null,
-"cat": "ճգնաւոր"
+"cat": "prophet"
+},
+"hymnId": "SHbfb55bcedc",
+"page": 295,
+"alts": [],
+"hymn": {
+"incipit": "Այսօր ցնծայ եկեղեցի",
+"mode": "ԴԿ"
+},
+"n": 7,
+"s": 8,
+"engine_ok": 7,
+"override": false
+},
+{
+"keys": [
+"eo",
+"cat"
+],
+"when": {
+"eo": null,
+"cat": "ascetic"
 },
 "hymnId": "SH3bfa271c64",
 "page": 54,
@@ -7676,10 +7612,52 @@
 {
 "keys": [
 "cat",
+"mode"
+],
+"when": {
+"cat": "",
+"mode": "ԴՁ"
+},
+"hymnId": "SH77ca2047a5",
+"page": 301,
+"alts": [],
+"hymn": {
+"incipit": "Հովիւ քաջ",
+"mode": "ԳԿ"
+},
+"n": 8,
+"s": 9,
+"engine_ok": 8,
+"override": false
+},
+{
+"keys": [
+"cat",
+"mode"
+],
+"when": {
+"cat": "",
+"mode": "ԳՁ"
+},
+"hymnId": "SH77ca2047a5",
+"page": 301,
+"alts": [],
+"hymn": {
+"incipit": "Հովիւ քաջ",
+"mode": "ԳԿ"
+},
+"n": 7,
+"s": 8,
+"engine_ok": 7,
+"override": false
+},
+{
+"keys": [
+"cat",
 "wd"
 ],
 "when": {
-"cat": "հայրապետ",
+"cat": "hierarch",
 "wd": "Thu"
 },
 "hymnId": "SH857f282061",
@@ -7696,73 +7674,27 @@
 },
 {
 "keys": [
-"cat",
-"wd"
+"season",
+"mode"
 ],
 "when": {
-"cat": "",
-"wd": "Thu"
+"season": "ord",
+"mode": "ԳԿ"
 },
-"hymnId": "SHbfb55bcedc",
-"page": 295,
+"hymnId": "SH3a98b3eaec",
+"page": 393,
 "alts": [],
 "hymn": {
-"incipit": "Այսօր ցնծայ եկեղեցի",
-"mode": "ԴԿ"
+"incipit": "Այսօր երկնայնոցն",
+"mode": "ԴՁ"
 },
 "n": 3,
 "s": 3,
-"engine_ok": 3,
-"override": false
-},
-{
-"keys": [
-"cat",
-"wd",
-"mode"
-],
-"when": {
-"cat": "",
-"wd": "Sat",
-"mode": "ԴՁ"
-},
-"hymnId": "SH77ca2047a5",
-"page": 301,
-"alts": [],
-"hymn": {
-"incipit": "Հովիւ քաջ",
-"mode": "ԳԿ"
-},
-"n": 8,
-"s": 10,
-"engine_ok": 9,
-"override": false
-},
-{
-"keys": [
-"cat",
-"wd",
-"mode"
-],
-"when": {
-"cat": "",
-"wd": "Sat",
-"mode": "ԳՁ"
-},
-"hymnId": "SH77ca2047a5",
-"page": 301,
-"alts": [],
-"hymn": {
-"incipit": "Հովիւ քաջ",
-"mode": "ԳԿ"
-},
-"n": 7,
-"s": 8,
-"engine_ok": 7,
+"engine_ok": 2,
 "override": false
 }
 ],
-"covers": 58,
+"covers": 65,
 "of": 92
 },
 {
@@ -7989,7 +7921,7 @@
 "mode"
 ],
 "when": {
-"cat": "աստւածածն",
+"cat": "theotokos",
 "mode": "ԳՁ"
 },
 "hymnId": "SHc7dd913aa6",
@@ -7999,9 +7931,9 @@
 "incipit": "Զթագաւորն Քրիստոս",
 "mode": "ԳՁ"
 },
-"n": 9,
-"s": 9,
-"engine_ok": 1,
+"n": 10,
+"s": 10,
+"engine_ok": 2,
 "override": true
 },
 {
@@ -8031,7 +7963,28 @@
 "mode"
 ],
 "when": {
-"cat": "խաչ",
+"cat": "theotokos",
+"mode": "ԲՁ"
+},
+"hymnId": "SH626a529eb7",
+"page": 240,
+"alts": [],
+"hymn": {
+"incipit": "Թագաւորին յաւիտենից",
+"mode": "ԲՁ"
+},
+"n": 4,
+"s": 4,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"cat",
+"mode"
+],
+"when": {
+"cat": "cross",
 "mode": "ԴԿ"
 },
 "hymnId": "SHe7ba21e2e0",
@@ -8052,7 +8005,7 @@
 "mode"
 ],
 "when": {
-"cat": "խաչ",
+"cat": "cross",
 "mode": "ԱԿ"
 },
 "hymnId": "SHbb31987ac1",
@@ -8115,7 +8068,7 @@
 "mode"
 ],
 "when": {
-"cat": "խաչ",
+"cat": "cross",
 "mode": "ԳՁ"
 },
 "hymnId": "SHc7dd913aa6",
@@ -8136,7 +8089,7 @@
 "mode"
 ],
 "when": {
-"cat": "խաչ",
+"cat": "cross",
 "mode": "ԲՁ"
 },
 "hymnId": "SH626a529eb7",
@@ -8149,27 +8102,6 @@
 "n": 8,
 "s": 8,
 "engine_ok": 2,
-"override": true
-},
-{
-"keys": [
-"season",
-"mode"
-],
-"when": {
-"season": "ord",
-"mode": "ԲՁ"
-},
-"hymnId": "SH626a529eb7",
-"page": 240,
-"alts": [],
-"hymn": {
-"incipit": "Թագաւորին յաւիտենից",
-"mode": "ԲՁ"
-},
-"n": 4,
-"s": 4,
-"engine_ok": 0,
 "override": true
 },
 {
@@ -8194,7 +8126,7 @@
 "override": true
 }
 ],
-"covers": 249,
+"covers": 250,
 "of": 271
 },
 {
@@ -8209,7 +8141,28 @@
 ],
 "when": {
 "eo": null,
-"cat": "աստւածածն"
+"cat": ""
+},
+"hymnId": "SHca4828885c",
+"page": 23,
+"alts": [],
+"hymn": {
+"incipit": "Ծագումն հրաշալի",
+"mode": "ԴՁ"
+},
+"n": 7,
+"s": 7,
+"engine_ok": 7,
+"override": false
+},
+{
+"keys": [
+"eo",
+"cat"
+],
+"when": {
+"eo": null,
+"cat": "theotokos"
 },
 "hymnId": "SH7f214c86c0",
 "page": 75,
@@ -8229,7 +8182,28 @@
 "wd"
 ],
 "when": {
-"cat": "խաչ",
+"cat": "cross",
+"wd": "Wed"
+},
+"hymnId": "SH6fd6e1be55",
+"page": 356,
+"alts": [],
+"hymn": {
+"incipit": "Այսօր ուրախա ցեալ",
+"mode": "ԳՁ"
+},
+"n": 7,
+"s": 8,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"cat",
+"wd"
+],
+"when": {
+"cat": "cross",
 "wd": "Sat"
 },
 "hymnId": "SH2d857a1e36",
@@ -8243,9 +8217,30 @@
 "s": 7,
 "engine_ok": 7,
 "override": false
+},
+{
+"keys": [
+"season",
+"mode"
+],
+"when": {
+"season": "ord",
+"mode": "ԳԿ"
+},
+"hymnId": "SH56c8ec8dca",
+"page": 362,
+"alts": [],
+"hymn": {
+"incipit": "Ով պահապան",
+"mode": "ԳԿ"
+},
+"n": 3,
+"s": 3,
+"engine_ok": 0,
+"override": true
 }
 ],
-"covers": 13,
+"covers": 30,
 "of": 38
 },
 {
@@ -8880,7 +8875,70 @@
 ],
 "when": {
 "eo": null,
-"cat": "խաչ"
+"cat": "king"
+},
+"hymnId": "SH4f8c3888d5",
+"page": 58,
+"alts": [],
+"hymn": {
+"incipit": "Որ գե րագոյն",
+"mode": "ԴՁ"
+},
+"n": 8,
+"s": 10,
+"engine_ok": 2,
+"override": true
+},
+{
+"keys": [
+"eo",
+"cat"
+],
+"when": {
+"eo": null,
+"cat": "soldier"
+},
+"hymnId": "SHc33bbab254",
+"page": 450,
+"alts": [],
+"hymn": {
+"incipit": "Զինաւորն Քրիստոսի",
+"mode": "ԱՁ"
+},
+"n": 7,
+"s": 7,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"eo",
+"cat"
+],
+"when": {
+"eo": null,
+"cat": "ascetic"
+},
+"hymnId": "SH60c9c5406d",
+"page": 302,
+"alts": [],
+"hymn": {
+"incipit": "Աս տուածային հաւատոյ",
+"mode": "ԴԿ"
+},
+"n": 8,
+"s": 8,
+"engine_ok": 8,
+"override": false
+},
+{
+"keys": [
+"eo",
+"cat"
+],
+"when": {
+"eo": null,
+"cat": "cross"
 },
 "hymnId": "SH89110e53f1",
 "page": 191,
@@ -8901,39 +8959,18 @@
 ],
 "when": {
 "eo": null,
-"cat": "հայրապետ+ճգնաւոր"
+"cat": "doctor"
 },
-"hymnId": "SH0d62073653",
-"page": 384,
+"hymnId": "SH8c79751ee2",
+"page": 393,
 "alts": [],
 "hymn": {
-"incipit": "Հայրապետ սուրբ եւ անբիծ",
+"incipit": "Հանդիսացեալք",
 "mode": "ԳՁ"
 },
-"n": 8,
-"s": 8,
-"engine_ok": 8,
-"override": false
-},
-{
-"keys": [
-"eo",
-"cat"
-],
-"when": {
-"eo": null,
-"cat": "առաքել+մարգարէ"
-},
-"hymnId": "SHea2c0cb563",
-"page": 61,
-"alts": [],
-"hymn": {
-"incipit": "Օրհնեցէք զՏէր",
-"mode": "ԴՁ"
-},
-"n": 3,
-"s": 3,
-"engine_ok": 3,
+"n": 7,
+"s": 7,
+"engine_ok": 7,
 "override": false
 },
 {
@@ -8942,7 +8979,7 @@
 "mode"
 ],
 "when": {
-"cat": "հայրապետ",
+"cat": "hierarch",
 "mode": "ԴՁ"
 },
 "hymnId": "SHa0e973df85",
@@ -8963,40 +9000,19 @@
 "mode"
 ],
 "when": {
-"cat": "առաքել",
-"mode": "ԴՁ"
+"cat": "martyr",
+"mode": "ԴԿ"
 },
-"hymnId": "SH7f214c86c0",
-"page": 75,
+"hymnId": "SH1dd9374761",
+"page": 466,
 "alts": [],
 "hymn": {
-"incipit": "Աշակերտք Քրիստոսի",
-"mode": "ԱԿ"
+"incipit": "Որք եկեալ եմք",
+"mode": "ԴԿ"
 },
-"n": 5,
-"s": 5,
-"engine_ok": 2,
-"override": true
-},
-{
-"keys": [
-"cat",
-"mode"
-],
-"when": {
-"cat": "առաքել",
-"mode": "ԳՁ"
-},
-"hymnId": "SH7f214c86c0",
-"page": 75,
-"alts": [],
-"hymn": {
-"incipit": "Աշակերտք Քրիստոսի",
-"mode": "ԱԿ"
-},
-"n": 3,
-"s": 3,
-"engine_ok": 2,
+"n": 14,
+"s": 17,
+"engine_ok": 12,
 "override": false
 },
 {
@@ -9015,8 +9031,8 @@
 "incipit": "Այսօր ընդ անմարմնոցն",
 "mode": "ԴԿ"
 },
-"n": 8,
-"s": 9,
+"n": 7,
+"s": 8,
 "engine_ok": 1,
 "override": true
 },
@@ -9027,18 +9043,41 @@
 ],
 "when": {
 "season": "advent",
-"mode": "ԴԿ"
+"mode": "ԴՁ"
 },
-"hymnId": "SH1dd9374761",
-"page": 466,
+"hymnId": "SH7f214c86c0",
+"page": 75,
 "alts": [],
 "hymn": {
-"incipit": "Որք եկեալ եմք",
-"mode": "ԴԿ"
+"incipit": "Աշակերտք Քրիստոսի",
+"mode": "ԱԿ"
 },
-"n": 3,
-"s": 3,
-"engine_ok": 3,
+"n": 4,
+"s": 4,
+"engine_ok": 1,
+"override": true
+},
+{
+"keys": [
+"season",
+"wd",
+"mode"
+],
+"when": {
+"season": "ord",
+"wd": "Mon",
+"mode": "ԳԿ"
+},
+"hymnId": "SH0dc306e240",
+"page": 461,
+"alts": [],
+"hymn": {
+"incipit": "Ընդ զուարթունս",
+"mode": "ԳԿ"
+},
+"n": 12,
+"s": 15,
+"engine_ok": 12,
 "override": false
 },
 {
@@ -9060,7 +9099,7 @@
 "mode": "ԱՁ"
 },
 "n": 4,
-"s": 5,
+"s": 4,
 "engine_ok": 4,
 "override": false
 },
@@ -9135,98 +9174,52 @@
 },
 {
 "keys": [
-"season",
+"cat",
 "wd",
 "mode"
 ],
 "when": {
-"season": "ord",
+"cat": "martyr",
 "wd": "Tue",
-"mode": "ԴԿ"
+"mode": "ԱԿ"
 },
-"hymnId": "SH1dd9374761",
-"page": 466,
+"hymnId": "SH701bb20844",
+"page": 452,
 "alts": [],
 "hymn": {
-"incipit": "Որք եկեալ եմք",
-"mode": "ԴԿ"
-},
-"n": 4,
-"s": 5,
-"engine_ok": 2,
-"override": false
-},
-{
-"keys": [
-"cat",
-"wd",
-"mode"
-],
-"when": {
-"cat": "մարտիրոս",
-"wd": "Mon",
-"mode": "ԳԿ"
-},
-"hymnId": "SH0dc306e240",
-"page": 461,
-"alts": [],
-"hymn": {
-"incipit": "Ընդ զուարթունս",
-"mode": "ԳԿ"
-},
-"n": 8,
-"s": 10,
-"engine_ok": 8,
-"override": false
-},
-{
-"keys": [
-"cat",
-"wd",
-"mode"
-],
-"when": {
-"cat": "մարտիրոս",
-"wd": "Thu",
-"mode": "ԲՁ"
-},
-"hymnId": "SH33f1c309ea",
-"page": 455,
-"alts": [],
-"hymn": {
-"incipit": "Փառաւորեալդ",
-"mode": "ԲՁ"
+"incipit": "Ճգնաւորք",
+"mode": "ԱԿ"
 },
 "n": 3,
 "s": 3,
-"engine_ok": 1,
+"engine_ok": 2,
 "override": false
 },
 {
 "keys": [
 "cat",
-"wd",
+"season",
 "mode"
 ],
 "when": {
-"cat": "",
-"wd": "Mon",
+"cat": "hierarch",
+"season": "advent",
 "mode": "ԳՁ"
 },
-"hymnId": "SHbcde27254c",
-"page": 459,
+"hymnId": "SH0d62073653",
+"page": 384,
 "alts": [],
 "hymn": {
-"incipit": "Այսօր յիշատակ",
+"incipit": "Հայրապետ սուրբ եւ անբիծ",
 "mode": "ԳՁ"
 },
-"n": 4,
-"s": 4,
-"engine_ok": 2,
+"n": 3,
+"s": 3,
+"engine_ok": 3,
 "override": false
 }
 ],
-"covers": 166,
+"covers": 190,
 "of": 342
 },
 {
@@ -9322,7 +9315,7 @@
 ],
 "when": {
 "eo": null,
-"cat": "հայրապետ"
+"cat": "hierarch"
 },
 "hymnId": "SHe092860a61",
 "page": 393,
@@ -9353,8 +9346,8 @@
 "mode": "ԴՁ"
 },
 "n": 8,
-"s": 10,
-"engine_ok": 9,
+"s": 9,
+"engine_ok": 8,
 "override": false
 },
 {
@@ -9434,7 +9427,7 @@
 ],
 "when": {
 "eo": null,
-"cat": "խաչ"
+"cat": "cross"
 },
 "hymnId": "SH347adb9226",
 "page": 347,
@@ -9455,7 +9448,7 @@
 ],
 "when": {
 "eo": null,
-"cat": "աստւածածն"
+"cat": "theotokos"
 },
 "hymnId": "SHfd52dd2b7b",
 "page": 9,
@@ -9619,11 +9612,32 @@
 },
 {
 "keys": [
+"eo",
+"cat"
+],
+"when": {
+"eo": null,
+"cat": ""
+},
+"hymnId": "SH338bfa7003",
+"page": 20,
+"alts": [],
+"hymn": {
+"incipit": "Ուրախացիր Սրբուհի , իւր սարօքն",
+"mode": "ԲՁ"
+},
+"n": 5,
+"s": 5,
+"engine_ok": 5,
+"override": false
+},
+{
+"keys": [
 "cat",
 "wd"
 ],
 "when": {
-"cat": "աստւածածն",
+"cat": "theotokos",
 "wd": "Sat"
 },
 "hymnId": "SH14b959f63a",
@@ -9644,7 +9658,7 @@
 "wd"
 ],
 "when": {
-"cat": "աստւածածն",
+"cat": "theotokos",
 "wd": "Tue"
 },
 "hymnId": "SH6d92b9a858",
@@ -9665,7 +9679,7 @@
 "wd"
 ],
 "when": {
-"cat": "",
+"cat": "cross",
 "wd": "Tue"
 },
 "hymnId": "SH86548fa17e",
@@ -9676,12 +9690,12 @@
 "mode": "ԲԿ"
 },
 "n": 8,
-"s": 9,
-"engine_ok": 9,
+"s": 8,
+"engine_ok": 8,
 "override": false
 }
 ],
-"covers": 48,
+"covers": 53,
 "of": 71
 },
 {
@@ -9781,7 +9795,7 @@
 ],
 "when": {
 "eo": null,
-"cat": "աստւածածն"
+"cat": "theotokos"
 },
 "hymnId": "SH14b959f63a",
 "page": 329,
@@ -9802,7 +9816,7 @@
 ],
 "when": {
 "eo": null,
-"cat": "խաչ"
+"cat": "cross"
 },
 "hymnId": "SH3b5aabd33b",
 "page": 344,
@@ -10107,7 +10121,7 @@
 ],
 "when": {
 "eo": null,
-"cat": "աստւածածն"
+"cat": "theotokos"
 },
 "hymnId": "SHa991ac76ff",
 "page": 333,
@@ -10178,7 +10192,7 @@
 "mode"
 ],
 "when": {
-"cat": "աստւածածն",
+"cat": "theotokos",
 "mode": "ԴՁ"
 },
 "hymnId": "SH026761effe",
@@ -10199,7 +10213,7 @@
 "wd"
 ],
 "when": {
-"cat": "աստւածածն",
+"cat": "theotokos",
 "wd": "Thu"
 },
 "hymnId": "SHa991ac76ff",
@@ -10220,7 +10234,7 @@
 "wd"
 ],
 "when": {
-"cat": "աստւածածն",
+"cat": "theotokos",
 "wd": "Fri"
 },
 "hymnId": "SH026761effe",
@@ -10241,7 +10255,7 @@
 "wd"
 ],
 "when": {
-"cat": "աստւածածն",
+"cat": "theotokos",
 "wd": "Mon"
 },
 "hymnId": "SH026761effe",
@@ -10262,7 +10276,7 @@
 "wd"
 ],
 "when": {
-"cat": "աստւածածն",
+"cat": "theotokos",
 "wd": "Tue"
 },
 "hymnId": "SH026761effe",
@@ -10312,7 +10326,7 @@
 ],
 "when": {
 "eo": null,
-"cat": "աստւածածն"
+"cat": "theotokos"
 },
 "hymnId": "SHa991ac76ff",
 "page": 333,
@@ -10337,44 +10351,21 @@
 "leaves": [
 {
 "keys": [
-"wd",
-"mode"
+"eo"
 ],
 "when": {
-"wd": "Thu",
-"mode": "ԳԿ"
+"eo": -64
 },
-"hymnId": "SH19759b4954",
-"page": 372,
+"hymnId": "SH7dc47a1605",
+"page": 81,
 "alts": [],
 "hymn": {
-"incipit": "Որ զԱստուածային",
+"incipit": "Ամենասուրբ Երրորդութեան",
 "mode": "ԱԿ"
 },
 "n": 8,
-"s": 9,
-"engine_ok": 1,
-"override": true
-},
-{
-"keys": [
-"wd",
-"mode"
-],
-"when": {
-"wd": "Mon",
-"mode": "ԲՁ"
-},
-"hymnId": "SH0d73fdc059",
-"page": 435,
-"alts": [],
-"hymn": {
-"incipit": "Օրհնեն զքեզ",
-"mode": "ԲՁ"
-},
-"n": 4,
-"s": 5,
-"engine_ok": 5,
+"s": 8,
+"engine_ok": 8,
 "override": false
 },
 {
@@ -10401,6 +10392,25 @@
 "eo"
 ],
 "when": {
+"eo": -52
+},
+"hymnId": "SH6ddc20307e",
+"page": 405,
+"alts": [],
+"hymn": {
+"incipit": "Նորահրաշ",
+"mode": "ԴԿ"
+},
+"n": 8,
+"s": 8,
+"engine_ok": 8,
+"override": false
+},
+{
+"keys": [
+"eo"
+],
+"when": {
 "eo": -50
 },
 "hymnId": "SH027aad704b",
@@ -10413,25 +10423,6 @@
 "n": 6,
 "s": 6,
 "engine_ok": 6,
-"override": false
-},
-{
-"keys": [
-"eo"
-],
-"when": {
-"eo": -36
-},
-"hymnId": "SH50905d6317",
-"page": 91,
-"alts": [],
-"hymn": {
-"incipit": "Զերծո զիս",
-"mode": "ԳՁ"
-},
-"n": 8,
-"s": 8,
-"engine_ok": 8,
 "override": false
 },
 {
@@ -10498,17 +10489,38 @@
 ],
 "when": {
 "eo": null,
-"cat": "մարգարէ"
+"cat": "king"
 },
-"hymnId": "SH19759b4954",
-"page": 372,
+"hymnId": "SH2309355cd3",
+"page": 54,
 "alts": [],
 "hymn": {
-"incipit": "Որ զԱստուածային",
+"incipit": "Որ զերկնաւոր, իւր սարօքն",
 "mode": "ԱԿ"
 },
-"n": 23,
-"s": 23,
+"n": 16,
+"s": 16,
+"engine_ok": 16,
+"override": false
+},
+{
+"keys": [
+"eo",
+"cat"
+],
+"when": {
+"eo": null,
+"cat": "virgin"
+},
+"hymnId": "SHe0d3d708e2",
+"page": 306,
+"alts": [],
+"hymn": {
+"incipit": "Անձինք նուիրեալք, իւր սարօքն",
+"mode": "ԴԿ"
+},
+"n": 24,
+"s": 29,
 "engine_ok": 16,
 "override": true
 },
@@ -10519,28 +10531,7 @@
 ],
 "when": {
 "eo": null,
-"cat": "ճգնաւոր"
-},
-"hymnId": "SH5f60928faf",
-"page": 52,
-"alts": [],
-"hymn": {
-"incipit": "Որ գերազանցեալ, իւր սարօքն",
-"mode": "ԱՁ"
-},
-"n": 3,
-"s": 3,
-"engine_ok": 3,
-"override": false
-},
-{
-"keys": [
-"eo",
-"cat"
-],
-"when": {
-"eo": null,
-"cat": "խաչ"
+"cat": "cross"
 },
 "hymnId": "SHa7ef2b42b7",
 "page": 76,
@@ -10556,45 +10547,24 @@
 },
 {
 "keys": [
-"eo",
-"cat"
+"cat",
+"mode"
 ],
 "when": {
-"eo": null,
-"cat": "հայրապետ+ճգնաւոր"
+"cat": "soldier",
+"mode": "ԴԿ"
 },
-"hymnId": "SH6b08ecc722",
-"page": 382,
+"hymnId": "SHfa27e33375",
+"page": 465,
 "alts": [],
 "hymn": {
-"incipit": "Յաղթող եւ սուրբ հայրապետ, իւր սարօքն",
-"mode": "ԳԿ"
+"incipit": "Ի յիշատակս",
+"mode": "ԴԿ"
 },
-"n": 8,
-"s": 8,
-"engine_ok": 8,
-"override": false
-},
-{
-"keys": [
-"eo",
-"cat"
-],
-"when": {
-"eo": null,
-"cat": "առաքել+մարգարէ"
-},
-"hymnId": "SH420246e789",
-"page": 58,
-"alts": [],
-"hymn": {
-"incipit": "Յաղթող գտաւ, իւր սարօքն",
-"mode": "ԴՁ"
-},
-"n": 7,
-"s": 7,
-"engine_ok": 7,
-"override": false
+"n": 3,
+"s": 3,
+"engine_ok": 0,
+"override": true
 },
 {
 "keys": [
@@ -10602,7 +10572,7 @@
 "mode"
 ],
 "when": {
-"cat": "հայրապետ",
+"cat": "hierarch",
 "mode": "ԳԿ"
 },
 "hymnId": "SH31c3f85985",
@@ -10613,8 +10583,8 @@
 "mode": "ԲԿ"
 },
 "n": 8,
-"s": 8,
-"engine_ok": 8,
+"s": 9,
+"engine_ok": 9,
 "override": false
 },
 {
@@ -10623,40 +10593,19 @@
 "mode"
 ],
 "when": {
-"cat": "հայրապետ",
-"mode": "ԱԿ"
+"cat": "prophet",
+"mode": "ԴԿ"
 },
-"hymnId": "SH6074805c80",
-"page": 432,
+"hymnId": "SH19759b4954",
+"page": 372,
 "alts": [],
 "hymn": {
-"incipit": "Յամենայն ժամ",
+"incipit": "Որ զաստուածային",
 "mode": "ԱԿ"
 },
-"n": 4,
-"s": 4,
-"engine_ok": 2,
-"override": false
-},
-{
-"keys": [
-"cat",
-"mode"
-],
-"when": {
-"cat": "հայրապետ",
-"mode": "ԳՁ"
-},
-"hymnId": "SH6634c13bc3",
-"page": 439,
-"alts": [],
-"hymn": {
-"incipit": "Զարիական մահ",
-"mode": "ԳՁ"
-},
-"n": 8,
-"s": 8,
-"engine_ok": 5,
+"n": 11,
+"s": 13,
+"engine_ok": 6,
 "override": true
 },
 {
@@ -10665,7 +10614,49 @@
 "mode"
 ],
 "when": {
-"cat": "հայրապետ",
+"cat": "ascetic",
+"mode": "ԳԿ"
+},
+"hymnId": "SH19759b4954",
+"page": 372,
+"alts": [],
+"hymn": {
+"incipit": "Որ զԱստուածային",
+"mode": "ԱԿ"
+},
+"n": 8,
+"s": 10,
+"engine_ok": 2,
+"override": true
+},
+{
+"keys": [
+"cat",
+"mode"
+],
+"when": {
+"cat": "ascetic",
+"mode": "ԲԿ"
+},
+"hymnId": "SH5f60928faf",
+"page": 52,
+"alts": [],
+"hymn": {
+"incipit": "Որ գերազանցեալ , իւր սարօքն",
+"mode": "ԱՁ"
+},
+"n": 4,
+"s": 4,
+"engine_ok": 4,
+"override": false
+},
+{
+"keys": [
+"cat",
+"mode"
+],
+"when": {
+"cat": "soldier",
 "mode": "ԱՁ"
 },
 "hymnId": "SH2e57c0c61f",
@@ -10675,30 +10666,9 @@
 "incipit": "Ժողովեալքս",
 "mode": "ԱՁ"
 },
-"n": 5,
-"s": 5,
-"engine_ok": 0,
-"override": true
-},
-{
-"keys": [
-"cat",
-"mode"
-],
-"when": {
-"cat": "հայրապետ",
-"mode": "ԲԿ"
-},
-"hymnId": "SH13dc1577d9",
-"page": 437,
-"alts": [],
-"hymn": {
-"incipit": "Շնորհեա մեզ",
-"mode": "ԲԿ"
-},
-"n": 7,
-"s": 7,
-"engine_ok": 5,
+"n": 3,
+"s": 3,
+"engine_ok": 1,
 "override": false
 },
 {
@@ -10707,155 +10677,29 @@
 "mode"
 ],
 "when": {
-"cat": "հայրապետ",
-"mode": "ԴՁ"
+"cat": "hierarch",
+"mode": "ԱՁ"
 },
-"hymnId": "SH313e3e6c59",
-"page": 444,
+"hymnId": "SH2e57c0c61f",
+"page": 430,
 "alts": [],
 "hymn": {
-"incipit": "Այսօր յիշատակ",
-"mode": "ԴՁ"
+"incipit": "Ժողովեալքս",
+"mode": "ԱՁ"
 },
 "n": 6,
 "s": 6,
-"engine_ok": 3,
-"override": true
-},
-{
-"keys": [
-"cat",
-"wd"
-],
-"when": {
-"cat": "առաքել",
-"wd": "Sat"
-},
-"hymnId": "SH741dda2bcd",
-"page": 72,
-"alts": [],
-"hymn": {
-"incipit": "Երանելի սուրբ առաքեալք, իւր սարօքն",
-"mode": "ԳՁ"
-},
-"n": 29,
-"s": 31,
-"engine_ok": 24,
-"override": true
-},
-{
-"keys": [
-"cat",
-"wd"
-],
-"when": {
-"cat": "առաքել",
-"wd": "Mon"
-},
-"hymnId": "SHd1f8abceed",
-"page": 65,
-"alts": [],
-"hymn": {
-"incipit": "Ցնծայ այսօր եկեղեցի, իւր սարօքն",
-"mode": "ԴՁ"
-},
-"n": 3,
-"s": 3,
-"engine_ok": 3,
-"override": false
-},
-{
-"keys": [
-"season",
-"wd"
-],
-"when": {
-"season": "advent",
-"wd": "Tue"
-},
-"hymnId": "SHa7ef2b42b7",
-"page": 76,
-"alts": [],
-"hymn": {
-"incipit": "Իմաստութիւն երկնային, իւր սարօքն",
-"mode": "ԴԿ"
-},
-"n": 8,
-"s": 10,
-"engine_ok": 9,
-"override": false
-},
-{
-"keys": [
-"season",
-"mode"
-],
-"when": {
-"season": "advent",
-"mode": "ԱԿ"
-},
-"hymnId": "SH6074805c80",
-"page": 432,
-"alts": [],
-"hymn": {
-"incipit": "Յամենայն ժամ",
-"mode": "ԱԿ"
-},
-"n": 6,
-"s": 7,
-"engine_ok": 5,
-"override": false
-},
-{
-"keys": [
-"season",
-"mode"
-],
-"when": {
-"season": "advent",
-"mode": "ԴԿ"
-},
-"hymnId": "SHfa27e33375",
-"page": 465,
-"alts": [],
-"hymn": {
-"incipit": "Ի յիշատակս",
-"mode": "ԴԿ"
-},
-"n": 4,
-"s": 4,
 "engine_ok": 0,
 "override": true
 },
 {
 "keys": [
-"season",
+"cat",
 "mode"
 ],
 "when": {
-"season": "advent",
-"mode": "ԴՁ"
-},
-"hymnId": "SH313e3e6c59",
-"page": 444,
-"alts": [],
-"hymn": {
-"incipit": "Այսօր յիշատակ",
-"mode": "ԴՁ"
-},
-"n": 3,
-"s": 3,
-"engine_ok": 2,
-"override": false
-},
-{
-"keys": [
-"season",
-"mode"
-],
-"when": {
-"season": "advent",
-"mode": "ԲԿ"
+"cat": "ascetic",
+"mode": "ԲՁ"
 },
 "hymnId": "SH5f60928faf",
 "page": 52,
@@ -10871,44 +10715,19 @@
 },
 {
 "keys": [
-"season",
-"wd",
+"cat",
 "mode"
 ],
 "when": {
-"season": "ord",
-"wd": "Mon",
-"mode": "ԲԿ"
+"cat": "hierarch",
+"mode": "ԴՁ"
 },
-"hymnId": "SH13dc1577d9",
-"page": 437,
+"hymnId": "SH313e3e6c59",
+"page": 444,
 "alts": [],
 "hymn": {
-"incipit": "Շնորհեա մեզ",
-"mode": "ԲԿ"
-},
-"n": 3,
-"s": 3,
-"engine_ok": 3,
-"override": false
-},
-{
-"keys": [
-"season",
-"wd",
-"mode"
-],
-"when": {
-"season": "advent",
-"wd": "Mon",
-"mode": "ԱՁ"
-},
-"hymnId": "SH2e57c0c61f",
-"page": 430,
-"alts": [],
-"hymn": {
-"incipit": "Ժողովեալքս",
-"mode": "ԱՁ"
+"incipit": "Այսօր յիշատակ",
+"mode": "ԴՁ"
 },
 "n": 3,
 "s": 3,
@@ -10918,20 +10737,81 @@
 {
 "keys": [
 "cat",
-"wd",
 "mode"
 ],
 "when": {
-"cat": "",
-"wd": "Tue",
-"mode": "ԱՁ"
+"cat": "priest",
+"mode": "ԲՁ"
 },
-"hymnId": "SH2e57c0c61f",
-"page": 430,
+"hymnId": "SHa7ef2b42b7",
+"page": 76,
 "alts": [],
 "hymn": {
-"incipit": "Ժողովեալքս",
-"mode": "ԱՁ"
+"incipit": "Իմաստութիւն երկնային, իւր սարօքն",
+"mode": "ԴԿ"
+},
+"n": 3,
+"s": 3,
+"engine_ok": 3,
+"override": false
+},
+{
+"keys": [
+"cat",
+"wd"
+],
+"when": {
+"cat": "priest",
+"wd": "Mon"
+},
+"hymnId": "SH6074805c80",
+"page": 432,
+"alts": [],
+"hymn": {
+"incipit": "Յամենայն ժամ",
+"mode": "ԱԿ"
+},
+"n": 4,
+"s": 5,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"cat",
+"wd"
+],
+"when": {
+"cat": "prophet",
+"wd": "Tue"
+},
+"hymnId": "SH19759b4954",
+"page": 372,
+"alts": [],
+"hymn": {
+"incipit": "Որ զԱստուածային",
+"mode": "ԱԿ"
+},
+"n": 12,
+"s": 12,
+"engine_ok": 12,
+"override": false
+},
+{
+"keys": [
+"cat",
+"wd"
+],
+"when": {
+"cat": "prophet",
+"wd": "Thu"
+},
+"hymnId": "SHb78a921402",
+"page": 295,
+"alts": [],
+"hymn": {
+"incipit": "Զմարգարէ բարձրելոյն, իւր սարօքն",
+"mode": "ԳՁ"
 },
 "n": 6,
 "s": 6,
@@ -10941,13 +10821,95 @@
 {
 "keys": [
 "cat",
-"wd",
-"mode"
+"wd"
 ],
 "when": {
-"cat": "",
-"wd": "Tue",
+"cat": "prophet",
+"wd": "Sat"
+},
+"hymnId": "SH741dda2bcd",
+"page": 72,
+"alts": [],
+"hymn": {
+"incipit": "Երանելի սուրբ Առաքեալք",
+"mode": "ԳՁ"
+},
+"n": 8,
+"s": 8,
+"engine_ok": 8,
+"override": false
+},
+{
+"keys": [
+"cat",
+"wd"
+],
+"when": {
+"cat": "priest",
+"wd": "Tue"
+},
+"hymnId": "SHa7ef2b42b7",
+"page": 76,
+"alts": [],
+"hymn": {
+"incipit": "Իմաստութիւն երկնային, իւր սարօքն",
 "mode": "ԴԿ"
+},
+"n": 5,
+"s": 5,
+"engine_ok": 5,
+"override": false
+},
+{
+"keys": [
+"cat",
+"wd"
+],
+"when": {
+"cat": "ascetic",
+"wd": "Thu"
+},
+"hymnId": "SH5f60928faf",
+"page": 52,
+"alts": [],
+"hymn": {
+"incipit": "Որ գե րա զան ցեալ ՛ իւր սա րօ քն",
+"mode": "ԱՁ"
+},
+"n": 3,
+"s": 3,
+"engine_ok": 3,
+"override": false
+},
+{
+"keys": [
+"cat",
+"wd"
+],
+"when": {
+"cat": "ascetic",
+"wd": "Mon"
+},
+"hymnId": "SH34cdbe60d0",
+"page": 298,
+"alts": [],
+"hymn": {
+"incipit": "Արմատ ճշմարիտ",
+"mode": "ԴԿ"
+},
+"n": 6,
+"s": 6,
+"engine_ok": 6,
+"override": false
+},
+{
+"keys": [
+"cat",
+"wd"
+],
+"when": {
+"cat": "hierarch",
+"wd": "Mon"
 },
 "hymnId": "SHfa27e33375",
 "page": 465,
@@ -10956,10 +10918,123 @@
 "incipit": "Ի յիշատակս",
 "mode": "ԴԿ"
 },
-"n": 6,
-"s": 6,
+"n": 3,
+"s": 3,
 "engine_ok": 0,
 "override": true
+},
+{
+"keys": [
+"season",
+"mode"
+],
+"when": {
+"season": "advent",
+"mode": "ԴՁ"
+},
+"hymnId": "SH741dda2bcd",
+"page": 72,
+"alts": [],
+"hymn": {
+"incipit": "Երա նե լի սուրբ առա քե ալք՛ իւր սա րօքն",
+"mode": "ԳՁ"
+},
+"n": 4,
+"s": 4,
+"engine_ok": 1,
+"override": true
+},
+{
+"keys": [
+"season",
+"wd",
+"mode"
+],
+"when": {
+"season": "advent",
+"wd": "Thu",
+"mode": "ԳՁ"
+},
+"hymnId": "SH6634c13bc3",
+"page": 439,
+"alts": [],
+"hymn": {
+"incipit": "Զարիական մահ",
+"mode": "ԳՁ"
+},
+"n": 3,
+"s": 3,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"cat",
+"wd",
+"mode"
+],
+"when": {
+"cat": "hierarch",
+"wd": "Thu",
+"mode": "ԳՁ"
+},
+"hymnId": "SHb78a921402",
+"page": 295,
+"alts": [],
+"hymn": {
+"incipit": "Զմար գա րէ բարձ րելոյն",
+"mode": "ԳՁ"
+},
+"n": 8,
+"s": 8,
+"engine_ok": 8,
+"override": false
+},
+{
+"keys": [
+"cat",
+"wd",
+"mode"
+],
+"when": {
+"cat": "",
+"wd": "Sat",
+"mode": "ԱԿ"
+},
+"hymnId": "SHd6f3fe0b7f",
+"page": 312,
+"alts": [],
+"hymn": {
+"incipit": "Զքեզ` քաղաք Աստու ծոյ, իւր սարօքն",
+"mode": "ԱԿ"
+},
+"n": 8,
+"s": 10,
+"engine_ok": 10,
+"override": false
+},
+{
+"keys": [
+"cat",
+"wd",
+"mode"
+],
+"when": {
+"cat": "apostle",
+"wd": "Sat",
+"mode": "ԱՁ"
+},
+"hymnId": "SH741dda2bcd",
+"page": 72,
+"alts": [],
+"hymn": {
+"incipit": "Երանելի սուրբ առաքեալք, իւր սարօքն",
+"mode": "ԳՁ"
+},
+"n": 10,
+"s": 12,
+"engine_ok": 12,
+"override": false
 },
 {
 "keys": [
@@ -10970,52 +11045,6 @@
 "when": {
 "cat": "",
 "wd": "Thu",
-"mode": "ԲԿ"
-},
-"hymnId": "SH13dc1577d9",
-"page": 437,
-"alts": [],
-"hymn": {
-"incipit": "Շնորհեա մեզ",
-"mode": "ԲԿ"
-},
-"n": 6,
-"s": 7,
-"engine_ok": 7,
-"override": false
-},
-{
-"keys": [
-"cat",
-"wd",
-"mode"
-],
-"when": {
-"cat": "",
-"wd": "Tue",
-"mode": "ԴՁ"
-},
-"hymnId": "SH313e3e6c59",
-"page": 444,
-"alts": [],
-"hymn": {
-"incipit": "Այսօր յիշատակ",
-"mode": "ԴՁ"
-},
-"n": 4,
-"s": 4,
-"engine_ok": 4,
-"override": false
-},
-{
-"keys": [
-"cat",
-"wd",
-"mode"
-],
-"when": {
-"cat": "",
-"wd": "Mon",
 "mode": "ԳՁ"
 },
 "hymnId": "SH6634c13bc3",
@@ -11025,37 +11054,60 @@
 "incipit": "Զարիական",
 "mode": "ԳՁ"
 },
-"n": 4,
-"s": 4,
-"engine_ok": 4,
+"n": 5,
+"s": 5,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"cat",
+"wd",
+"mode"
+],
+"when": {
+"cat": "apostle",
+"wd": "Sat",
+"mode": "ԲՁ"
+},
+"hymnId": "SH741dda2bcd",
+"page": 72,
+"alts": [],
+"hymn": {
+"incipit": "Երա նելի սուրբ առաքեալք, իւր սարօքն",
+"mode": "ԳՁ"
+},
+"n": 3,
+"s": 3,
+"engine_ok": 3,
 "override": false
 },
 {
 "keys": [
 "cat",
-"season",
+"wd",
 "mode"
 ],
 "when": {
-"cat": "առաքել",
-"season": "ord",
-"mode": "ԱԿ"
+"cat": "hierarch",
+"wd": "Sat",
+"mode": "ԳՁ"
 },
-"hymnId": "SHa7ef2b42b7",
-"page": 76,
+"hymnId": "SH6b08ecc722",
+"page": 382,
 "alts": [],
 "hymn": {
-"incipit": "Իմաստութիւն երկնային, իւր սարօքն",
-"mode": "ԴԿ"
+"incipit": "Յաղթող եւ սուրբ հայրապետ, իւր սարօքն",
+"mode": "ԳԿ"
 },
-"n": 4,
-"s": 5,
-"engine_ok": 5,
+"n": 3,
+"s": 3,
+"engine_ok": 3,
 "override": false
 }
 ],
-"covers": 237,
-"of": 447
+"covers": 245,
+"of": 360
 },
 {
 "id": "R-ORD-ORHNUTYUN-saint|feast",
@@ -11211,7 +11263,28 @@
 ],
 "when": {
 "eo": null,
-"cat": "հայրապետ"
+"cat": "prophet"
+},
+"hymnId": "SH3d42be87a7",
+"page": 290,
+"alts": [],
+"hymn": {
+"incipit": "Արեգականն արդարութեան, իւր սարօքն",
+"mode": "ԱԿ"
+},
+"n": 5,
+"s": 5,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"eo",
+"cat"
+],
+"when": {
+"eo": null,
+"cat": "hierarch"
 },
 "hymnId": "SH027aad704b",
 "page": 390,
@@ -11232,7 +11305,7 @@
 ],
 "when": {
 "eo": null,
-"cat": "ճգնաւոր"
+"cat": "ascetic"
 },
 "hymnId": "SH5f60928faf",
 "page": 52,
@@ -11263,7 +11336,7 @@
 "mode": "ԲՁ"
 },
 "n": 8,
-"s": 9,
+"s": 8,
 "engine_ok": 8,
 "override": false
 },
@@ -11284,12 +11357,12 @@
 "mode": "ԳԿ"
 },
 "n": 8,
-"s": 9,
+"s": 8,
 "engine_ok": 8,
 "override": false
 }
 ],
-"covers": 92,
+"covers": 97,
 "of": 110
 }
 ]
