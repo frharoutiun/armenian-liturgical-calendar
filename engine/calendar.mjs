@@ -12,6 +12,7 @@ import { createHymnResolver } from './hymns.mjs';
 import { refineCanonParts, assembleCanon, partsOfType } from './canon.mjs';
 import { applyCueLines } from './cues.mjs';
 import { linkGeneric, categoriesOfNames } from './generic.mjs';
+import { applyOverrides, samePage, primaryCanon } from './hymn_refine.mjs';
 import { interleave } from '../chant-order.mjs';
 import { citationEnglish } from './citations.mjs';
 import { repairReading, repairBook, bookByNormalizedName, passageOverlap, bookKeyEn } from './validate.mjs';
@@ -108,10 +109,10 @@ export async function createCalendar(opts = {}) {
   const loadData = await makeLoader(dataBase);
   await initEngine();
   const rb = await loadRulebook(loadRb);
-  const [readingsIdx, hymnIdx, recCanons, recService, hymnOpenings, canonParts, canonMarks, chantsLayer, versif, cueLines, hymnAliases, chapterVerses, recordSupp] = await Promise.all([
+  const [readingsIdx, hymnIdx, recCanons, recService, hymnOpenings, canonParts, canonMarks, chantsLayer, versif, cueLines, hymnAliases, hymnOverrides, chapterVerses, recordSupp] = await Promise.all([
     loadData('readings_index.json').catch(() => ({ keys: {} })), loadData('hymn_index.json').catch(() => ({ hymns: [], sections: [] })), loadData('record_canons.json').catch(() => ({ records: {} })),
     loadData('record_service.json').catch(() => ({ keys: {} })), loadData('hymn_openings.json').catch(() => ({ rows: [] })), loadData('canon_parts.json').catch(() => ({ canons: {} })), loadData('canon_marks.json').catch(() => ({ marks: {} })),
-    loadData('chants_layer.json').catch(() => ({ chants: {}, lookup: {} })), loadData('versification.json').catch(() => ({ map: {} })), loadData('cue_lines.json').catch(() => ({ cues: [] })), loadData('hymn_aliases.json').catch(() => ({ aliases: [] })), loadData('chapter_verses.json').catch(() => ({ books: {} })), loadData('record_supplements.json').catch(() => ({ table: {} })),
+    loadData('chants_layer.json').catch(() => ({ chants: {}, lookup: {} })), loadData('versification.json').catch(() => ({ map: {} })), loadData('cue_lines.json').catch(() => ({ cues: [] })), loadData('hymn_aliases.json').catch(() => ({ aliases: [] })), loadData('hymn_overrides.json').catch(() => ({ overrides: [] })), loadData('chapter_verses.json').catch(() => ({ books: {} })), loadData('record_supplements.json').catch(() => ({ table: {} })),
   ]);
   const refinedCanons = refineCanonParts(canonParts, canonMarks.marks);
   refinedCanons.canons = applyCueLines(refinedCanons.canons, cueLines);
@@ -281,9 +282,11 @@ export async function createCalendar(opts = {}) {
     }
         const nameList = [...day.records, ...day.overlays].map((o) => (rb.H1.get(o) || {}).name_armenian).concat(day.hador2Rows.map((r) => r.text), (day.commemorations || []).map((c) => c.armenian)).filter(Boolean);
     const hr = hymnResolver.resolve(hymnsRaw, { names: nameList, categoryStems: categoriesOfNames(nameList) });
+    applyOverrides(hr.hymns, hymnOverrides.overrides, hymnResolver); samePage(hr.hymns);   // F6: reviewed spelling-variant overrides; same-page ambiguity
     // the day's whole canon first (it picks the generic canon by category, mode, weekday and season), then the named hymns the first pass could not place are tied to its parts
     const canonObj = assembleCanon(refinedCanons, hr, { weekday: day.weekday, modeArmenian: day.mode && day.mode.armenian, easterOffset: day.easterOffset, fastStatus: day.fast && day.fast.status });
     const genericLinks = linkGeneric(hr, canonObj, { modeArmenian: day.mode && day.mode.armenian, names: nameList, weekday: day.weekday }, hymnResolver);
+    primaryCanon(hr.hymns, canonObj);   // F6: the day's feast canon holds exactly one candidate
     const hymns = hymnsFromResolution(hr.hymns);
     const comms = (day.commemorations || []).map((c) => {
       const tt = c.title || {};

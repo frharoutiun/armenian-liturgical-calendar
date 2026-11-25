@@ -121,7 +121,7 @@ export function createHymnResolver(hymnIdx, openings, helpers = {}) {
         // no opening printed ("with its own arrangement" / type and mode only): the day's canon hymns in that mode
         const near = hymns.filter((h) => daySections.includes(h.section) && h.m === it.mode);
         if (near.length === 1) { base.resolved = { ...view(near[0]), basis: '' }; base.status = 'linked_section'; base.confidence = 0.6; base.basis = "no opening is printed in the rubric; the only hymn of the day's canon in this mode"; base.resolved.basis = base.basis; base.resolved.confidence = 0.6; out.push(base); continue; }
-        if (near.length > 1) { base.status = 'ambiguous'; base.basis = `no opening is printed in the rubric; ${near.length} hymns of the day's canon are in this mode`; base.candidates = near.slice(0, 3).map((h) => view(h)); out.push(base); continue; }
+        if (near.length > 1) { base.status = 'ambiguous'; base.basis = `no opening is printed in the rubric; ${near.length} hymns of the day's canon are in this mode`; base.allCandidates = near.map((h) => view(h)); base.modeOnly = true; base.candidates = near.slice(0, 3).map((h) => view(h)); out.push(base); continue; }
       }
       if (!it.cands.length && it.frag && DIRECTION.test(it.frag.text)) { base.kind = 'direction'; base.basis = `a direction of the rubric, not an opening: «${it.frag.text}»`; out.push(base); continue; }
       if (!it.cands.length) { base.basis = it.frag ? 'no Sharagnots hymn begins with this opening' : 'the rubric gives no usable opening (type/mode only)'; out.push(base); continue; }
@@ -178,6 +178,7 @@ export function createHymnResolver(hymnIdx, openings, helpers = {}) {
       } else {
         base.status = 'ambiguous';
         base.basis = `${uniq.length} hymns share this opening and the day's canon does not separate them`;
+        base.allCandidates = uniq.map((h) => view(h));   // F6: the full list (candidates below keeps the first three)
         base.candidates = uniq.map((h) => view(h)).sort((a, b) => (Number(daySections.includes(b.sectionId)) - Number(daySections.includes(a.sectionId)))).slice(0, 3);
       }
       out.push(base);

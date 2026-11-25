@@ -1,0 +1,18 @@
+{
+  "schema": "hymn-overrides/1.0",
+  "note": "F6 (2026-11-25). Reviewed-by-rule, NOT by a person: each entry ties a rubric opening to ONE printed hymn that spells it differently. Remove an entry (or set REFINE.enabled=false in engine/hymn_refine.mjs) to revert. Verbatim rubric text is never changed.",
+  "overrides": [
+    {
+      "id": "F6-O1", "incipitKey": "յաււրսվերջինժամանակի", "mode": "ԲՁ",
+      "hymnId": "SHe7c4ce7029", "match_method": "override_spelling_variant_toc", "confidence": 0.9, "review_status": "needs_review",
+      "evidence": "rubric «Յաւուրս վերջին ժամանակի» (Համբարձի, ԲՁ) = printed «Յաւուրց վերջին ժամանակի» p416 (ԲՁ, printed margin mode); the Echmiadzin TOC lists this very opening as «Հմբ. Խոտաճրկ.» (Hampartsi of the Khotatcharaks) at this hymn only; the other hymn with this opening (SH75ac314fac p436, canon Մանկունք) is not TOC-listed as a Hampartsi",
+      "alternatives": ["SH75ac314fac"]
+    },
+    {
+      "id": "F6-O2", "incipitKey": "մանկւնցնզձայն", "mode": "ԲԿ",
+      "hymnId": "SH0619c68b99", "match_method": "override_spelling_variant_type_mode", "confidence": 0.8, "review_status": "needs_review",
+      "evidence": "rubric «Հարց ապաշխարութեան: Մանկունցն զձայն» (ԲԿ) = printed «Մանկանցն ըզձայնըն քեզ» p121, canon «Հարց Ապաշխարութեան Միաշաբաթի»: type agrees (Harts of penitence), mode agrees (ԲԿ, index only), the only printed opening beginning Մանկ(ա/ո)ւնցն/Մանկանցն զ-ձայն; spelling variant ու/ա",
+      "alternatives": []
+    }
+  ]
+}
