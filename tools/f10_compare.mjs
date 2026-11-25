@@ -14,6 +14,7 @@ if (arg('--ptr', null)) globalThis.__F10_PTR = JSON.parse(fs.readFileSync(arg('-
 if (arg('--regime', null)) globalThis.__F10_REGIME = JSON.parse(fs.readFileSync(arg('--regime'), 'utf8'));
 if (args.includes('--noregime')) globalThis.__F10_REGIME_OFF = true;
 if (args.includes('--nonamed')) globalThis.__F10_NAMED_OFF = true;
+if (args.includes('--ownon')) globalThis.__F10_OWN_ON = true;
 if (args.includes('--noptr')) globalThis.__F10_PTR_OFF = true;
 if (args.includes('--off')) globalThis.__F10_OFF = true;
 const cal = await createCalendar({ baseUrl: new URL('engine/', root).href, dataUrl: new URL('data/calendar/', root).href });

@@ -314,7 +314,6 @@ export async function createCalendar(opts = {}) {
     const hymnsRaw = [];
     for (const o of [...day.records, ...day.overlays]) { const rec = rb.H1.get(o); for (const h of (rec && rec.hymns) || []) hymnsRaw.push({ source: `hador1 #${o}`, type: h.canon_type, incipit: h.incipit, mode: h.mode_verbatim }); }
     for (const row of day.hador2Rows) for (const h of row.hymns || []) hymnsRaw.push(typeof h === 'string' ? { source: `hador2 ${row.id}`, type: '', incipit: h, mode: '' } : { source: `hador2 ${row.id}`, type: h.type, incipit: h.incipit, mode: h.mode });
-    const ruleRaw = ordinaryHymns(day, hymnsRaw, ordinaryTable, regimeTable);
     const ptr = ptrTable && !globalThis.__F10_OFF ? (mrtPointer(day.date, p.y) || pointerHarts(day, ptrTable, ptrDays(p.y)) || fridayHarts(day, ptrTable, core.iso(core.easter(p.y)), core.iso(core.easter(p.y - 1)))) : null;   // applied to the Harts part AFTER the canon is assembled, so it cannot change which canon the day's other parts come from
     const canons = [];
     for (const o of [...day.records, ...day.overlays]) {
@@ -323,6 +322,13 @@ export async function createCalendar(opts = {}) {
     }
         const nameList = [...day.records, ...day.overlays].map((o) => (rb.H1.get(o) || {}).name_armenian).concat(day.hador2Rows.map((r) => r.text), (day.commemorations || []).map((c) => c.armenian)).filter(Boolean);
     const hr = hymnResolver.resolve(hymnsRaw, { names: nameList, categoryStems: categoriesOfNames(nameList) });
+    // F10 round 7: a saint who has a canon of his own in the Sharagnots is matched to it BY NAME (the rare stems of the commemoration's name found in the canon's title: engine/hymns.mjs titleScores,
+    // the catalog's titles); when exactly one canon matches strongly, the learned table must not override what that canon prints; weak or tied matches are not applied (review queue)
+    const strongNames = globalThis.__F10_OFF ? [] : (hr0 => hr0.secStats.filter((x) => x.title >= 1.0 && ['full_canon', 'partial'].includes(((refinedCanons.canons || {})[x.section] || {}).kind)))(hr);
+    const nameMatch = strongNames.length === 1 ? { status: globalThis.__F10_OWN_ON ? 'applied' : 'found (diagnostic: not used to override the table, see F10_REPORT round 7)', section: strongNames[0].section, score: +strongNames[0].title.toFixed(2), method: "rare stems of the commemoration's name found in the canon's title", confidence: strongNames[0].title >= 1.5 ? 0.9 : 0.75 }
+      : strongNames.length > 1 ? { status: 'ambiguous', sections: strongNames.map((x) => x.section), method: 'several canons match the name equally: not applied', confidence: 0.4 }
+      : (hr.secStats.some((x) => x.title >= 0.3 && x.title < 1.0) ? { status: 'weak', sections: hr.secStats.filter((x) => x.title >= 0.3 && x.title < 1.0).map((x) => x.section), method: 'one rare stem only: not applied', confidence: 0.3 } : null);
+    const ruleRaw = globalThis.__F10_OWN_ON && nameMatch && nameMatch.status === 'applied' ? { add: [], first: [] } : ordinaryHymns(day, hymnsRaw, ordinaryTable, regimeTable);   // F10: resolved apart so they never change which canon is chosen for the day
     applyOverrides(hr.hymns, hymnOverrides.overrides, hymnResolver); samePage(hr.hymns);
     if (ruleRaw.add.length || ruleRaw.first.length) {   // F10: a rule hymn is a known hymn of the book (hymn id from the table), shown as resolved by rule
       const mk = (e) => { const h0 = e.hymnId && hymnResolver.hymnById.get(e.hymnId); if (!h0) return null; const v = hymnResolver.view(h0); const basis = e.rule.pointer ? `rule ${e.rule.id}: ${e.rule.basis}` : `rule ${e.rule.id}: printed in ${e.rule.support} of ${e.rule.of} comparable days of the printed directories (${e.rule.keys.join(', ') || 'any day of this class'})`; return { source: e.source, sources: [e.source], type: e.type, incipit: e.incipit, mode: e.mode, status: e.alts.length ? 'linked_section' : 'linked_exact', resolved: { ...v, basis, confidence: e.alts.length ? 0.7 : 0.85 }, candidates: e.alts.map((id) => hymnResolver.hymnById.get(id)).filter(Boolean).map((x) => hymnResolver.view(x)), basis, confidence: e.alts.length ? 0.7 : 0.85, ruleLayer: true }; };
@@ -334,6 +340,7 @@ export async function createCalendar(opts = {}) {
     // the day's whole canon first (it picks the generic canon by category, mode, weekday and season), then the named hymns the first pass could not place are tied to its parts
     const canonObj = assembleCanon(refinedCanons, hr, { weekday: day.weekday, modeArmenian: day.mode && day.mode.armenian, easterOffset: day.easterOffset, fastStatus: day.fast && day.fast.status, orhSeries: orhSeries.series, commKinds: (day.commemorations || []).map((c) => c.kind), orhRegime: globalThis.__F10_OFF || globalThis.__F10_ORH_OFF ? null : regimeClass(featuresOf(day, hymnsRaw), 'orhnutyun'), octaveCanon: octaveCanon((day.commemorations || [])[0], refinedCanons.canons || {}) });
     const genericLinks = linkGeneric(hr, canonObj, { modeArmenian: day.mode && day.mode.armenian, names: nameList, weekday: day.weekday }, hymnResolver);
+    canonObj.nameMatch = nameMatch || null;   // F10 round 7: method, confidence and evidence of the match of the day's saint to a canon of his own
     primaryCanon(hr.hymns, canonObj);   // F6: the day's feast canon holds exactly one candidate
     // F10 round 3: the Harts is the item the Tonatsoyts (Hador 1 or Hador 2 row) NAMES when it names one that is found; otherwise the running pointer / Great Lent table names it
     const namedHarts = globalThis.__F10_OFF || globalThis.__F10_NAMED_OFF ? null : hr.hymns.find((h) => !h.ruleLayer && h.resolved && partsOfType(h.type).includes('harts') && ['linked_exact', 'linked_section'].includes(h.status));
