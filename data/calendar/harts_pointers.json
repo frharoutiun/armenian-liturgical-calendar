@@ -433,5 +433,187 @@
 "n": 7,
 "of": 7
 }
+},
+"friday": {
+"rule": "R-FRIDAY-HNK-CYCLE (Hador 1 ord.178): every ordinary fast Friday outside Lent and the Easter season takes LIST[k mod 8], k = whole weeks from the Friday of Pentecost week (k=0, mode ԱՁ); every Friday consumes a step, also unprinted ones; the cycle carries over the new year until the Arajavorats fast",
+"list": [
+{
+"mode": "ԱՁ",
+"hymnId": "SH1418fe0c40",
+"page": 484,
+"votes": {
+"SH1418fe0c40": 36
+}
+},
+{
+"mode": "ԱԿ",
+"hymnId": "SHd33095b375",
+"page": 485,
+"votes": {
+"SHd33095b375": 32
+}
+},
+{
+"mode": "ԲՁ",
+"hymnId": "SHddd1b0550f",
+"page": 486,
+"votes": {
+"book": "Hador 1: «Որ թագաւորդ ես»"
+}
+},
+{
+"mode": "ԲԿ",
+"hymnId": "SH5c99d638a5",
+"page": 488,
+"votes": {
+"SH5c99d638a5": 27
+}
+},
+{
+"mode": "ԳՁ",
+"hymnId": "SH2c638a7794",
+"page": 491,
+"votes": {
+"book": "Hador 1: «Օրհնեմք զքեզ»"
+}
+},
+{
+"mode": "ԳԿ",
+"hymnId": "SH9847617e48",
+"page": 493,
+"votes": {
+"SH9847617e48": 35
+}
+},
+{
+"mode": "ԴՁ",
+"hymnId": "SH7aa19311f1",
+"page": 495,
+"votes": {
+"SH7aa19311f1": 33
+}
+},
+{
+"mode": "ԴԿ",
+"hymnId": "SH720e331c55",
+"page": 498,
+"votes": {
+"SH720e331c55": 40
+}
+}
+],
+"eoMinAfterPentecost": 54,
+"eoMaxBefore": -70,
+"swap_BK_DK": false
+},
+"martyrs": {
+"cycle": [
+{
+"mode": "ԱՁ",
+"series": null,
+"hymnId": "SHa06453786e",
+"page": 448,
+"incipit": "Զքեզ արդար եւ ուղիղ"
+},
+{
+"mode": "ԱԿ",
+"series": "Ա",
+"hymnId": "SH3f6322413a",
+"page": 451,
+"incipit": "Սո՛ւրբ աստուած արարիչ"
+},
+{
+"mode": "ԱԿ",
+"series": "Բ",
+"hymnId": "SHaeaa104a5e",
+"page": 451,
+"incipit": "Ո՛ր բարձրեա՛լդ ես եւ ՚ի "
+},
+{
+"mode": "ԲՁ",
+"series": "Ա",
+"hymnId": "SHc036009758",
+"page": 453,
+"incipit": "Անոխակալ եւ բարեգութ"
+},
+{
+"mode": "ԲՁ",
+"series": "Բ",
+"hymnId": "SH7500bcc3fa",
+"page": 453,
+"incipit": "Ընդ սուրբըս քո բարեբանեմ"
+},
+{
+"mode": "ԲԿ",
+"series": "Ա",
+"hymnId": "SHed19af946e",
+"page": 455,
+"incipit": "Օրհնեմք ըզքեզ տէր անըսկի"
+},
+{
+"mode": "ԲԿ",
+"series": "Բ",
+"hymnId": "SHac871683cc",
+"page": 455,
+"incipit": "Որք ՚ի մարտի անօրինացըն"
+},
+{
+"mode": "ԳՁ",
+"series": "Ա",
+"hymnId": "SH371a6ccc15",
+"page": 457,
+"incipit": "Որք ըզտանջանս յանօրինաց"
+},
+{
+"mode": "ԴՁ",
+"series": "Ա",
+"hymnId": "SH64c54ab4bc",
+"page": 461,
+"incipit": "Յուսացեալքն յանուն քո սո"
+},
+{
+"mode": "ԴՁ",
+"series": "Բ",
+"hymnId": "SH11fd322877",
+"page": 462,
+"incipit": "Սուրբ ես տէր զօրութեա՛նց"
+},
+{
+"mode": "ԴԿ",
+"series": "Ա",
+"hymnId": "SH9e53940b8d",
+"page": 464,
+"incipit": "Առ քեզ աստուած հարցըն մերոց"
+},
+{
+"mode": "ԴԿ",
+"series": "Բ",
+"hymnId": "SH2940df3702",
+"page": 465,
+"incipit": "Ո՞ր ըզհրա՛շափառ քո զօրու"
+}
+],
+"own": [
+{
+"mode": "ԳՁ",
+"series": "Բ",
+"hymnId": "SHbc9f8e356a"
+},
+{
+"mode": "ԴՁ",
+"series": "Գ",
+"hymnId": "SH552094aeee"
+},
+{
+"mode": "ԳԿ",
+"series": null,
+"hymnId": null,
+"note": "«Զինուորութիւնք»: soldier saints; recognised by the Tonatsoyts naming a Harts that is not in the cycle"
+}
+],
+"rule": "R-MRT-POINTER (Hador 1 ord.178): martyrs and common saints without proper Harts take the next place of a 12-hymn cycle that wraps; three Harts (own days) never take a step; the pointer is resynchronised at every day Hador 2 names a hymn of the cycle",
+"eoMin": 56,
+"enabled": false,
+"note": "tested 2026-11-25: 93 days, 19% same hymn/page: the anchors do not yet resynchronise the cycle; NOT enabled"
 }
 }

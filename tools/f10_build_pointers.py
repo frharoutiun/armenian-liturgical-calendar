@@ -63,6 +63,7 @@ for y in train:
 for eo, c in sorted(byeo.items()):
     p, n = c.most_common(1)[0]
     if n >= 2 and n / sum(c.values()) >= 0.6: lent[str(eo)] = dict(place(p), hymnId=hid(p), n=n, of=sum(c.values()))
-out = {'schema': 'harts-pointers/1', 'sources': 'Hador 1 ord.171 p.55, ord.178, p.11; printed directories ' + ','.join(sorted(train)), 'penitential': penitential, 'lent': lent}
+static = json.load(open('data/calendar/harts_pointers.json')) if os.path.exists('data/calendar/harts_pointers.json') else {}   # Hador data that is not fitted: Friday cycle list, martyrs' cycle (carried over)
+out = {'schema': 'harts-pointers/1', 'sources': 'Hador 1 ord.171 p.55, ord.178, p.11; printed directories ' + ','.join(sorted(train)), 'penitential': penitential, 'lent': lent, **{k: static[k] for k in ('friday', 'martyrs') if k in static}}
 open(a.out + '.tmp', 'w').write(json.dumps(out, ensure_ascii=False, indent=0)); os.replace(a.out + '.tmp', a.out)
 print('places', N, 'excluded', penitential['excluded'], 'start', start, 'same-phase', round(agree, 3), 'of', pts, '| lent days', len(lent), 'with hymn id', sum(1 for v in lent.values() if v['hymnId']), '| places with hymn id', sum(1 for p in penitential['places'] if p['hymnId']))

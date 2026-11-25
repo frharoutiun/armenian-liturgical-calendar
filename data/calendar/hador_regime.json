@@ -1,0 +1,682 @@
+{
+"schema": "ordinary-sets/1",
+"built_from": "printed directories 2013,2015,2016,2017,2019,2020,2022,2026",
+"min_support": 3,
+"min_purity": 0.8,
+"rules": [
+{
+"id": "R-HADOR-REGIME-HAMPARTSI-ordinary_fast",
+"part": "hampartsi",
+"cls": "ordinary_fast",
+"leaves": [
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "notFri",
+"mode": "ԲԿ"
+},
+"hymnId": "SH330695087a",
+"page": 122,
+"alts": [],
+"hymn": {
+"incipit": "Յօգնութիւն",
+"mode": "ԲԿ"
+},
+"n": 45,
+"s": 45,
+"engine_ok": 29,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "Fri",
+"mode": "ԳԿ"
+},
+"hymnId": "SHe4545db143",
+"page": 134,
+"alts": [],
+"hymn": {
+"incipit": "Տուր մեզ եւ Հովանի",
+"mode": "ԳԿ"
+},
+"n": 31,
+"s": 34,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "notFri",
+"mode": "ԱՁ"
+},
+"hymnId": "SHb4e906d3b9",
+"page": 99,
+"alts": [],
+"hymn": {
+"incipit": "Ինձ օգնութիւն եւ Համբարձի",
+"mode": "ԱՁ"
+},
+"n": 40,
+"s": 43,
+"engine_ok": 26,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "notFri",
+"mode": "ԱԿ"
+},
+"hymnId": "SH947d17957b",
+"page": 110,
+"alts": [],
+"hymn": {
+"incipit": "Օգնական",
+"mode": "ԱԿ"
+},
+"n": 51,
+"s": 52,
+"engine_ok": 21,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "notFri",
+"mode": "ԲՁ"
+},
+"hymnId": "SHcfccbfcbee",
+"page": 118,
+"alts": [],
+"hymn": {
+"incipit": "Համբառնալով",
+"mode": "ԲՁ"
+},
+"n": 50,
+"s": 50,
+"engine_ok": 2,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "Fri",
+"mode": "ԲԿ"
+},
+"hymnId": "SH330695087a",
+"page": 122,
+"alts": [],
+"hymn": {
+"incipit": "Յօգնութիւն",
+"mode": "ԲԿ"
+},
+"n": 33,
+"s": 37,
+"engine_ok": 33,
+"override": false
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "Fri",
+"mode": "ԲՁ"
+},
+"hymnId": "SHcfccbfcbee",
+"page": 118,
+"alts": [],
+"hymn": {
+"incipit": "Համբառնալով",
+"mode": "ԲՁ"
+},
+"n": 33,
+"s": 35,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "notFri",
+"mode": "ԳՁ"
+},
+"hymnId": "SH79c68b1221",
+"page": 132,
+"alts": [],
+"hymn": {
+"incipit": "Զօրհներգութիւնս եւ Պահապան",
+"mode": "ԳՁ"
+},
+"n": 40,
+"s": 48,
+"engine_ok": 14,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "notFri",
+"mode": "ԳԿ"
+},
+"hymnId": "SHe4545db143",
+"page": 134,
+"alts": [],
+"hymn": {
+"incipit": "Տուր մեզ եւ Հովանի",
+"mode": "ԳԿ"
+},
+"n": 48,
+"s": 56,
+"engine_ok": 8,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "Fri",
+"mode": "ԳՁ"
+},
+"hymnId": "SH79c68b1221",
+"page": 132,
+"alts": [],
+"hymn": {
+"incipit": "Զօրհներգութիւնս եւ Պահապան",
+"mode": "ԳՁ"
+},
+"n": 29,
+"s": 32,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "notFri",
+"mode": "ԴԿ"
+},
+"hymnId": "SH4aeb0c4582",
+"page": 158,
+"alts": [],
+"hymn": {
+"incipit": "Մտցեն",
+"mode": "ԴԿ"
+},
+"n": 47,
+"s": 47,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "Fri",
+"mode": "ԱԿ"
+},
+"hymnId": "SH947d17957b",
+"page": 110,
+"alts": [],
+"hymn": {
+"incipit": "Օգնական",
+"mode": "ԱԿ"
+},
+"n": 28,
+"s": 28,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "notFri",
+"mode": "ԴՁ"
+},
+"hymnId": "SHf8fe52282b",
+"page": 146,
+"alts": [],
+"hymn": {
+"incipit": "Զքեզ կարդամք",
+"mode": "ԴՁ"
+},
+"n": 34,
+"s": 34,
+"engine_ok": 18,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "Fri",
+"mode": "ԱՁ"
+},
+"hymnId": "SHb4e906d3b9",
+"page": 99,
+"alts": [],
+"hymn": {
+"incipit": "Ինձ օգնութիւն եւ Համբարձի",
+"mode": "ԱՁ"
+},
+"n": 27,
+"s": 27,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "Fri",
+"mode": "ԴԿ"
+},
+"hymnId": "SH4aeb0c4582",
+"page": 158,
+"alts": [],
+"hymn": {
+"incipit": "Մտցեն",
+"mode": "ԴԿ"
+},
+"n": 30,
+"s": 30,
+"engine_ok": 0,
+"override": true
+}
+],
+"covers": 566,
+"of": 631
+},
+{
+"id": "R-HADOR-REGIME-JASHOO-ordinary_fast",
+"part": "jashoo",
+"cls": "ordinary_fast",
+"leaves": [
+{
+"keys": [
+"wd"
+],
+"when": {
+"wd": "Wed"
+},
+"hymnId": "SH57c78e3ff8",
+"page": 500,
+"alts": [],
+"hymn": {
+"incipit": "Փառաբանութիւն",
+"mode": "ԴԿ"
+},
+"n": 248,
+"s": 258,
+"engine_ok": 32,
+"override": true
+},
+{
+"keys": [
+"wd"
+],
+"when": {
+"wd": "Fri"
+},
+"hymnId": "SHc862b137f2",
+"page": 178,
+"alts": [],
+"hymn": {
+"incipit": "Որ անսկիզբն",
+"mode": "ԴԿ"
+},
+"n": 216,
+"s": 258,
+"engine_ok": 23,
+"override": true
+}
+],
+"covers": 464,
+"of": 516
+},
+{
+"id": "R-HADOR-REGIME-MANKUNK-ordinary_fast",
+"part": "mankunk",
+"cls": "ordinary_fast",
+"leaves": [
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "notFri",
+"mode": "ԲԿ"
+},
+"hymnId": "SHc4130c2a8d",
+"page": 122,
+"alts": [],
+"hymn": {
+"incipit": "Արթունք",
+"mode": "ԲԿ"
+},
+"n": 43,
+"s": 45,
+"engine_ok": 14,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "Fri",
+"mode": "ԳԿ"
+},
+"hymnId": "SH56c8ec8dca",
+"page": 362,
+"alts": [],
+"hymn": {
+"incipit": "Ով պահապան",
+"mode": "ԳԿ"
+},
+"n": 33,
+"s": 34,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "notFri",
+"mode": "ԱՁ"
+},
+"hymnId": "SH3c0bd8e161",
+"page": 99,
+"alts": [],
+"hymn": {
+"incipit": "Զառաւօտու",
+"mode": "ԱՁ"
+},
+"n": 35,
+"s": 36,
+"engine_ok": 21,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "notFri",
+"mode": "ԱԿ"
+},
+"hymnId": "SHc95a8b1670",
+"page": 110,
+"alts": [],
+"hymn": {
+"incipit": "Լոյս փառաց",
+"mode": "ԱԿ"
+},
+"n": 52,
+"s": 52,
+"engine_ok": 21,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "notFri",
+"mode": "ԲՁ"
+},
+"hymnId": "SHe792197672",
+"page": 118,
+"alts": [],
+"hymn": {
+"incipit": "Մանկունք",
+"mode": "ԲՁ"
+},
+"n": 48,
+"s": 49,
+"engine_ok": 2,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "Fri",
+"mode": "ԲԿ"
+},
+"hymnId": "SH51278bcfca",
+"page": 201,
+"alts": [],
+"hymn": {
+"incipit": "Խաչն կենարար",
+"mode": "ԲԿ"
+},
+"n": 35,
+"s": 37,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "Fri",
+"mode": "ԳՁ"
+},
+"hymnId": "SHfbe8855a02",
+"page": 346,
+"alts": [],
+"hymn": {
+"incipit": "Փայտ կենաց",
+"mode": "ԳՁ"
+},
+"n": 31,
+"s": 32,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "notFri",
+"mode": "ԴԿ"
+},
+"hymnId": "SH31f768f1ce",
+"page": 158,
+"alts": [],
+"hymn": {
+"incipit": "Է անուն",
+"mode": "ԴԿ"
+},
+"n": 46,
+"s": 47,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "Fri",
+"mode": "ԱԿ"
+},
+"hymnId": "SHe04f19cf1f",
+"page": 343,
+"alts": [],
+"hymn": {
+"incipit": "Սեղան քո Տէր",
+"mode": "ԱԿ"
+},
+"n": 28,
+"s": 28,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "notFri",
+"mode": "ԳԿ"
+},
+"hymnId": "SHfbd065b12c",
+"page": 134,
+"alts": [],
+"hymn": {
+"incipit": "Օրհնեցէք զՏէր",
+"mode": "ԳԿ"
+},
+"n": 48,
+"s": 48,
+"engine_ok": 1,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "notFri",
+"mode": "ԴՁ"
+},
+"hymnId": "SH0111678fd7",
+"page": 145,
+"alts": [],
+"hymn": {
+"incipit": "Մանկունք",
+"mode": "ԴՁ"
+},
+"n": 33,
+"s": 35,
+"engine_ok": 17,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "Fri",
+"mode": "ԱՁ"
+},
+"hymnId": "SH1d9ca67ef9",
+"page": 369,
+"alts": [],
+"hymn": {
+"incipit": "Հրաշակերտ",
+"mode": "ԱՁ"
+},
+"n": 27,
+"s": 27,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "Fri",
+"mode": "ԴԿ"
+},
+"hymnId": "SHcbc3e98afa",
+"page": 483,
+"alts": [],
+"hymn": {
+"incipit": "Խաչի քո Քրիստոս",
+"mode": "ԴԿ"
+},
+"n": 30,
+"s": 30,
+"engine_ok": 0,
+"override": true
+},
+{
+"keys": [
+"fri",
+"mode"
+],
+"when": {
+"fri": "notFri",
+"mode": "ԳՁ"
+},
+"hymnId": "SH8a69b20294",
+"page": 132,
+"alts": [],
+"hymn": {
+"incipit": "Զքեզ բարեբանեն",
+"mode": "ԳՁ"
+},
+"n": 38,
+"s": 40,
+"engine_ok": 13,
+"override": true
+}
+],
+"covers": 527,
+"of": 602
+}
+]
+}

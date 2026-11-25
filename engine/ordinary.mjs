@@ -20,15 +20,24 @@ export function classOf(day) {
   return kind + (day.weekday === 'Sun' ? '|sun' : '') + '|' + ((day.fast && day.fast.status) || '');
 }
 export function featuresOf(day) {
-  return { cls: classOf(day), wd: day.weekday, mode: day.mode && day.mode.armenian, season: seasonOf(day), eo: day.easterOffset != null && day.easterOffset >= -70 && day.easterOffset <= 56 ? day.easterOffset : null, cat: categoriesOfNames((day.commemorations || []).map((c) => c.armenian)).sort().join('+') };
+  return { cls: classOf(day), wd: day.weekday, mode: day.mode && day.mode.armenian, season: seasonOf(day), fri: day.weekday === 'Fri' ? 'Fri' : 'notFri', eo: day.easterOffset != null && day.easterOffset >= -70 && day.easterOffset <= 56 ? day.easterOffset : null, cat: categoriesOfNames((day.commemorations || []).map((c) => c.armenian)).sort().join('+') };
 }
 // -> raw named-hymn entries (same shape as the Tonatsoyts ones) for the parts the Tonatsoyts leaves open
-export function ordinaryHymns(day, hymnsRaw, table) {
+export function ordinaryHymns(day, hymnsRaw, table, regime) {
   if (globalThis.__F10_OFF || !table || !table.rules) return { add: [], first: [] };
   const ft = featuresOf(day), have = new Set();
   for (const h of hymnsRaw) for (const p of partsOfType(h.type)) have.add(p);
-  const add = [], first = [];
+  const add = [], first = [], done = new Set();
+  // the Hador weekday regime first (Hador 1: ordinary fast Wednesday / Friday: R-WED-ORDINARY, R-FRI-ORDINARY), the learned table is the fallback for everything else
+  for (const r of (!globalThis.__F10_REGIME_OFF && regime && regime.rules) || []) {
+    if (!(r.cls === 'ordinary_fast' && ['fast_weekday|fast', 'ferial|fast'].includes(ft.cls)) || done.has(r.part) || (ft.eo != null && ft.eo >= -48 && ft.eo <= 49)) continue;
+    const leaf = r.leaves.find((l) => l.keys.every((k) => l.when[k] === ft[k]));
+    if (!leaf) continue;
+    (have.has(r.part) ? first : add).push({ hymnId: leaf.hymnId, alts: leaf.alts || [], source: `rule ${r.id}`, type: TYPE_FOR_PART[r.part], incipit: leaf.hymn.incipit, mode: leaf.hymn.mode || '', rule: { id: r.id, keys: leaf.keys, support: leaf.n, of: leaf.s, basis: 'Hador 1 weekday regime, confirmed by the printed directories' } });
+    have.add(r.part); done.add(r.part);
+  }
   for (const r of table.rules) {
+    if (done.has(r.part)) continue;
     if (r.cls !== ft.cls) continue;
     const leaf = r.leaves.find((l) => l.keys.every((k) => l.when[k] === ft[k]));
     if (!leaf || (have.has(r.part) && !leaf.override)) continue;

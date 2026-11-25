@@ -97,7 +97,7 @@ ok('H2: a margin naming two parts (ճշ․ մնկ) serves both; weekday canons a
   const k = cal.resolveDay('2027-02-20').canon;   // St Kirill: the one-hymn «Շարական» at p113 is both his Mankunk and his Jashoo
   assert.equal(k.parts[5].hymns[0].page, 113); assert.equal(k.parts[6].hymns[0].page, 440);   // F10: the 2016 directory (same feast, Saturday, tone ԳՁ) prints Mankunk «Մանկունք նոր Սիովնի» p113 and Jashoo «Զառաջնորդս» p440
   const fri = cal.resolveDay('2027-01-15').canon;   // ordinary fast Friday: repose Harts series by the day's mode, Friday Orhnutyun
-  assert.equal(fri.parts[1].status, 'present'); assert.ok(fri.parts[1].hymns[0].confidence <= 0.6 && fri.parts[1].needsReview);
+  assert.equal(fri.parts[1].status, 'present'); assert.ok(fri.parts[1].hymns[0].confidence <= 0.8 && fri.parts[1].needsReview)   // F10: the Friday cycle rule (confidence 0.8, still needs review);
   const tue = cal.resolveDay('2027-01-19').canon;   // Tuesday canon (p349) supplies all parts of an ordinary fast Tuesday
   assert.ok(tue.parts[0].hymns.length >= 1 && tue.parts[0].status === 'present');
   for (const iso of ['2027-01-19', '2027-02-10', '2027-04-10']) for (const p of cal.resolveDay(iso).canon.parts) {

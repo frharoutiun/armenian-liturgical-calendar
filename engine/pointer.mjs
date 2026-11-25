@@ -20,3 +20,18 @@ export function pointerHarts(day, table, yearDays) {
   }
   return null;
 }
+
+// R-FRIDAY-HNK-CYCLE (Hador 1 ord.178): fast Fridays outside Lent and the Easter season take LIST[k mod 8], k = whole weeks from the Friday of Pentecost week;
+// the cycle carries over the new year (the weeks are counted from the previous Pentecost) until the Arajavorats fast. Every Friday consumes a step.
+export function fridayHarts(day, table, easterIso, prevEasterIso) {
+  if (globalThis.__F10_OFF || globalThis.__F10_PTR_OFF || globalThis.__F10_FRI_OFF || !table || !table.friday) return null;
+  const f = table.friday, eo = day.easterOffset;
+  if (day.weekday !== 'Fri' || !day.fast || day.fast.status !== 'fast' || !['fast_weekday', 'ferial'].includes((day.commemorations || [])[0] && day.commemorations[0].kind)) return null;
+  const after = eo != null && eo >= f.eoMinAfterPentecost, before = eo != null && eo < f.eoMaxBefore;
+  if (!after && !before) return null;
+  const base = Date.parse((after ? easterIso : prevEasterIso) + 'T00:00:00Z') + (49 + 5) * 864e5;
+  const k = Math.floor((Date.parse(day.date + 'T00:00:00Z') - base) / (7 * 864e5)); if (k < 0) return null;
+  let i = ((k % 8) + 8) % 8; if (f.swap_BK_DK && (i === 3 || i === 7)) i = i === 3 ? 7 : 3;
+  const e = f.list[i]; if (!e || !e.hymnId) return null;
+  return { hymnId: e.hymnId, id: 'R-FRIDAY-HNK-CYCLE', why: `fast Friday, ${k} weeks after the Friday of Pentecost week: place ${i + 1} of the 8-mode cycle (${e.mode}); Hador 1 ord.178 «ի վերջանալն վերստին սկսիր»`, support: 'directories 2015, 2016, 2017, 2019, 2020, 2022, 2026: swap of ԲԿ and ԴԿ in six of them (owner question)' };
+}
