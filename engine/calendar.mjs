@@ -10,7 +10,7 @@ import * as core from './calgen/engine/core.mjs';
 import { loadRulebook } from './calgen/engine/ctx.mjs';
 import { createHymnResolver } from './hymns.mjs';
 import { refineCanonParts, assembleCanon, partsOfType } from './canon.mjs';
-import { ordinaryHymns, regimeClass, featuresOf } from './ordinary.mjs';
+import { ordinaryHymns, regimeClass, featuresOf, sundayHampartsi } from './ordinary.mjs';
 import { setCategoryWords } from './category.mjs';
 import { octaveCanon, setOctaveConfig } from './octave.mjs';
 import { pointerHarts, fridayHarts, eligible as pointerEligible } from './pointer.mjs';
@@ -120,6 +120,7 @@ export async function createCalendar(opts = {}) {
   const ptrDays = (year) => { if (!ptrYears.has(year)) { const out = []; for (let m = 1; m <= 12; m++) for (let dd = 1; dd <= 31; dd++) { if (new Date(Date.UTC(year, m - 1, dd)).getUTCMonth() !== m - 1) continue; const dy = engineResolveDay(rb, core.utc(year, m, dd)); if (pointerEligible(dy)) out.push(dy.date); } ptrYears.set(year, out); } return ptrYears.get(year); };
   setCategoryWords(await loadData('category_words.json').catch(() => null) || { priority: [], name_words: {}, hymn_cue_words: {} });   // F10 round 5: derived category per commemoration
   setOctaveConfig(await loadData('octave_families.json').catch(() => null));   // F10 round 6
+  const sundaySeries = globalThis.__F10_SUNDAY || await loadData('sunday_series.json').catch(() => null);   // F10 round 8
   const regimeTable = globalThis.__F10_REGIME || await loadData('hador_regime.json').catch(() => null);   // F10 round 3: Hador weekday regime
   const mrtYears = new Map();   // F10 round 3: R-MRT-POINTER, per year: the days that consume a step of the martyrs' Harts cycle and the days where Hador 2 / Hador 1 name a hymn of the cycle (anchors)
   const mrtScan = (year) => {
@@ -321,7 +322,14 @@ export async function createCalendar(opts = {}) {
       for (const c of (rec && recCanons.records[rec.id]) || []) canons.push({ recordOrdinal: o, canonTitle: c.canon_title, confidence: c.confidence, reviewStatus: c.review_status, method: c.method, sectionIds: c.sections, sections: c.sections.map((id) => sectionById.get(id)).filter(Boolean).map((s) => ({ id: s.id, title: s.title, pages: s.pages })), mapped: c.mapped });
     }
         const nameList = [...day.records, ...day.overlays].map((o) => (rb.H1.get(o) || {}).name_armenian).concat(day.hador2Rows.map((r) => r.text), (day.commemorations || []).map((c) => c.armenian)).filter(Boolean);
-    const hr = hymnResolver.resolve(hymnsRaw, { names: nameList, categoryStems: categoriesOfNames(nameList) });
+    // F10 round 8: the Sunday Harts / Hampartsi that Hador 2 names for a PLAIN Sunday are Resurrection hymns: their opening is looked for among the Resurrection sections, not in the canon of the feast the Sunday is counted from
+    const plainSunday = !globalThis.__F10_OFF && !globalThis.__F10_SUNRES_OFF && day.weekday === 'Sun' && (day.commemorations || [])[0] && day.commemorations[0].kind === 'sunday';
+    const isSunH2 = (h) => plainSunday && /^hador2/.test(h.source || '') && partsOfType(h.type).some((x) => x === 'harts' || x === 'hampartsi');
+    const hr = hymnResolver.resolve(hymnsRaw.filter((h) => !isSunH2(h)), { names: nameList, categoryStems: categoriesOfNames(nameList) });
+    { const sunRaw = hymnsRaw.filter(isSunH2); if (sunRaw.length) {
+      const hrS = hymnResolver.resolve(sunRaw, { names: ['Յարութեան'], categoryStems: [] }), hrD = hymnResolver.resolve(sunRaw, { names: nameList, categoryStems: categoriesOfNames(nameList) });
+      hrS.hymns.forEach((h, i) => hr.hymns.push(['linked_exact', 'linked_section'].includes(h.status) ? h : hrD.hymns[i]));   // the Resurrection reading only where it finds the opening; otherwise the ordinary one
+    } }
     // F10 round 7: a saint who has a canon of his own in the Sharagnots is matched to it BY NAME (the rare stems of the commemoration's name found in the canon's title: engine/hymns.mjs titleScores,
     // the catalog's titles); when exactly one canon matches strongly, the learned table must not override what that canon prints; weak or tied matches are not applied (review queue)
     const strongNames = globalThis.__F10_OFF ? [] : (hr0 => hr0.secStats.filter((x) => x.title >= 1.0 && ['full_canon', 'partial'].includes(((refinedCanons.canons || {})[x.section] || {}).kind)))(hr);
@@ -329,6 +337,14 @@ export async function createCalendar(opts = {}) {
       : strongNames.length > 1 ? { status: 'ambiguous', sections: strongNames.map((x) => x.section), method: 'several canons match the name equally: not applied', confidence: 0.4 }
       : (hr.secStats.some((x) => x.title >= 0.3 && x.title < 1.0) ? { status: 'weak', sections: hr.secStats.filter((x) => x.title >= 0.3 && x.title < 1.0).map((x) => x.section), method: 'one rare stem only: not applied', confidence: 0.3 } : null);
     const ruleRaw = globalThis.__F10_OWN_ON && nameMatch && nameMatch.status === 'applied' ? { add: [], first: [] } : ordinaryHymns(day, hymnsRaw, ordinaryTable, regimeTable);   // F10: resolved apart so they never change which canon is chosen for the day
+    let sundayRaw = null;
+    { const sh = sundayHampartsi(day, hymnsRaw, sundaySeries, (dd) => { const dy = engineResolveDay(rb, core.utc(p.y, p.m, p.d) - 56); const c0 = (dy.commemorations || [])[0]; return !!c0 && c0.kind === 'sunday'; }); if (sh) sundayRaw = sh; }   // F10 round 8
+    if (sundayRaw) {   // the Sunday series hymns are looked for among the Resurrection sections, the ordinary reading only if that finds nothing
+      const hS = hymnResolver.resolve(sundayRaw.map(({ rule, ...x }) => x), { names: ['Յարութեան'], categoryStems: [] }), hD = hymnResolver.resolve(sundayRaw.map(({ rule, ...x }) => x), { names: nameList, categoryStems: categoriesOfNames(nameList) });
+      const picked = hS.hymns.map((h, i) => (['linked_exact', 'linked_section'].includes(h.status) ? h : hD.hymns[i]));
+      picked.forEach((h, i) => { h.ruleLayer = true; h.basis = `rule ${sundayRaw[i].rule.id}: ${sundayRaw[i].rule.basis} (${sundayRaw[i].rule.support} of ${sundayRaw[i].rule.of} Hador 2 rows)`; if (h.resolved) h.resolved.basis = h.basis; });
+      hr.hymns.unshift(...picked.filter((h) => h.resolved));
+    }
     applyOverrides(hr.hymns, hymnOverrides.overrides, hymnResolver); samePage(hr.hymns);
     if (ruleRaw.add.length || ruleRaw.first.length) {   // F10: a rule hymn is a known hymn of the book (hymn id from the table), shown as resolved by rule
       const mk = (e) => { const h0 = e.hymnId && hymnResolver.hymnById.get(e.hymnId); if (!h0) return null; const v = hymnResolver.view(h0); const basis = e.rule.pointer ? `rule ${e.rule.id}: ${e.rule.basis}` : `rule ${e.rule.id}: printed in ${e.rule.support} of ${e.rule.of} comparable days of the printed directories (${e.rule.keys.join(', ') || 'any day of this class'})`; return { source: e.source, sources: [e.source], type: e.type, incipit: e.incipit, mode: e.mode, status: e.alts.length ? 'linked_section' : 'linked_exact', resolved: { ...v, basis, confidence: e.alts.length ? 0.7 : 0.85 }, candidates: e.alts.map((id) => hymnResolver.hymnById.get(id)).filter(Boolean).map((x) => hymnResolver.view(x)), basis, confidence: e.alts.length ? 0.7 : 0.85, ruleLayer: true }; };
@@ -339,6 +355,12 @@ export async function createCalendar(opts = {}) {
     }
     // the day's whole canon first (it picks the generic canon by category, mode, weekday and season), then the named hymns the first pass could not place are tied to its parts
     const canonObj = assembleCanon(refinedCanons, hr, { weekday: day.weekday, modeArmenian: day.mode && day.mode.armenian, easterOffset: day.easterOffset, fastStatus: day.fast && day.fast.status, orhSeries: orhSeries.series, commKinds: (day.commemorations || []).map((c) => c.kind), orhRegime: globalThis.__F10_OFF || globalThis.__F10_ORH_OFF ? null : regimeClass(featuresOf(day, hymnsRaw), 'orhnutyun'), octaveCanon: octaveCanon((day.commemorations || [])[0], refinedCanons.canons || {}) });
+    if (plainSunday) {   // F10 round 8: Hador 1's generic «Հարց Յարութեան» (no opening) is satisfied when Hador 2 names the Sunday's Harts: it is tied to that hymn instead of staying unlinked
+      for (const h of hr.hymns) if (!h.resolved && h.status === 'unlinked' && /յարութեան/.test(String(h.incipit || '').toLowerCase().replace(/\s+/g, '')) && partsOfType(h.type).includes('harts')) {
+        const o = hr.hymns.find((x) => x !== h && x.resolved && partsOfType(x.type).includes('harts') && ['linked_exact', 'linked_section'].includes(x.status)); if (!o) continue;
+        h.status = 'linked_section'; h.resolved = { ...o.resolved, basis: `the Resurrection Harts the rubric names without an opening is the one Hador 2 names for this Sunday («${o.incipit}»)` }; h.basis = h.resolved.basis; h.confidence = 0.6;
+      }
+    }
     const genericLinks = linkGeneric(hr, canonObj, { modeArmenian: day.mode && day.mode.armenian, names: nameList, weekday: day.weekday }, hymnResolver);
     canonObj.nameMatch = nameMatch || null;   // F10 round 7: method, confidence and evidence of the match of the day's saint to a canon of his own
     primaryCanon(hr.hymns, canonObj);   // F6: the day's feast canon holds exactly one candidate

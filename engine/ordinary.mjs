@@ -61,3 +61,20 @@ export function ordinaryHymns(day, hymnsRaw, table, regime) {
   }
   return { add, first };
 }
+
+// F10 round 8: the Sunday Resurrection series of the Hampartsi, from Hador 2 only (tools/f10_build_sunday.py; data/calendar/sunday_series.json).
+// A plain Sunday N weeks after Easter (N >= 8) is in mode N mod 8 and takes that mode's list[N // 8]; if the same mode's previous turn (8 weeks earlier) was displaced by a feast, that hymn is said with it.
+export function sundayHampartsi(day, hymnsRaw, series, prevTurnPlain) {
+  if (globalThis.__F10_OFF || globalThis.__F10_SUN_OFF || !series || !series.hampartsi) return null;
+  const eo = day.easterOffset;
+  if (day.weekday !== 'Sun' || eo == null || eo % 7 !== 0) return null;
+  const N = eo / 7; if (N < 1 || N > 44) return null;
+  if (classOf(day) !== 'sunday|sun|not_fast') return null;
+  for (const h of hymnsRaw) if (partsOfType(h.type).includes('hampartsi')) return null;   // a hymn the Tonatsoyts names is the hymn
+  const mode = day.mode && day.mode.armenian, list = series.hampartsi[mode]; if (!list) return null;
+  const own = list[String(Math.floor(N / 8))]; if (!own) return null;
+  const out = [];
+  if (prevTurnPlain && !prevTurnPlain(day)) { const prev = list[String(Math.floor(N / 8) - 1)]; if (prev) out.push({ source: 'rule R-SUNDAY-HAMPARTSI (displaced turn)', type: 'Համբարձի', incipit: prev.incipit, mode, rule: { id: 'R-SUNDAY-HAMPARTSI', basis: `the turn of mode ${mode} eight weeks earlier was displaced by a feast: said with this one (Hador R-RESURRECTION-HAMPARTSI)`, support: prev.votes, of: prev.of, keys: ['N mod 8', 'N // 8'] } }); }
+  out.push({ source: 'rule R-SUNDAY-HAMPARTSI', type: 'Համբարձի', incipit: own.incipit, mode, rule: { id: 'R-SUNDAY-HAMPARTSI', basis: `Hador 2: the Sunday ${N} weeks after Easter is the ${Math.floor(N / 8)}th turn of mode ${mode}`, support: own.votes, of: own.of, keys: ['N mod 8', 'N // 8'] } });
+  return out;
+}
