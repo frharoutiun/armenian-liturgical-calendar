@@ -10,7 +10,7 @@ class ModeEvidence(unittest.TestCase):
         self.assertEqual(len(H), 2465)
         for h in H:
             self.assertTrue(h['mode'])
-            self.assertIn(h['mode_status'], ('agreed', 'index_only', 'printed_margin', 'printed_heading', 'conflict_unresolved', 'printed_margin_scan', 'scan_family_corrected', 'reference_vote', 'reference_confirmed', 'reference_single', 'course_text', 'ode_set_order'))
+            self.assertIn(h['mode_status'], ('agreed', 'index_only', 'printed_margin', 'printed_heading', 'conflict_unresolved', 'printed_margin_scan', 'scan_family_corrected', 'reference_vote', 'reference_confirmed', 'reference_single', 'reference_conflict', 'course_text', 'ode_set_order'))
 
     def test_counts(self):
         c = IDX['mode_fixes']['mode_status']
@@ -156,6 +156,46 @@ class CourseText(unittest.TestCase):
         bad = [hid for hid, s in om['set_tones'].items() if hi[hid]['mode'] != tones[s['set'] - 1] and 'ode_set' not in (hi[hid].get('mode_checks') or {})]
         self.assertEqual(bad, [])
         self.assertGreaterEqual(sum(1 for h in hi.values() if h.get('mode_status') == 'ode_set_order'), 25)
+
+
+class F7Rule(unittest.TestCase):
+    """F7: the Unicode document first; where silent, a reference list decides on its own when the index disagrees (E alone, two lists, or J/L with Krapar);
+    J or L alone are recorded (reference_single, needs_review) and not applied; Krapar alone never decides."""
+    def test_applied_changes_have_confidence_and_evidence(self):
+        for h in H:
+            if h['mode_status'] == 'reference_vote':
+                self.assertIn(h['mode_confidence'], ('high', 'medium'))
+                self.assertIn(h['mode_review'], ('accepted', 'needs_review'))
+                self.assertNotEqual(h['mode'], h['mode_index']); self.assertIn(h['mode'], h['mode_refs'].values())
+                self.assertIn('mode_alternatives', h)
+
+    def test_weak_single_list_is_recorded_not_applied(self):
+        n = 0
+        for h in H:
+            if h['mode_status'] == 'reference_single':
+                n += 1
+                self.assertEqual(h['mode_review'], 'needs_review'); self.assertEqual(h['mode_confidence'], 'low')
+                self.assertNotIn('mode_index', h)                      # the index mode stands
+                self.assertNotIn('E', h['mode_refs'])                  # only J or L dissent
+                self.assertTrue(set(h['mode_refs']) <= {'J', 'L'} and h['mode_alternatives'][0] != h['mode'])
+        self.assertGreater(n, 50)
+
+    def test_krapar_alone_never_changes_a_mode(self):
+        for h in H:
+            if h['mode_status'] == 'reference_vote':
+                self.assertTrue(set(h['mode_refs']) & {'E', 'J', 'L'})
+
+    def test_e_list_alone_changes_the_index(self):
+        # p460 «Զաստուածածինն եւ զմիշտ կոյս»: the Echmiadzin TOC alone lists ԳԿ, the index says ԴԿ
+        c = [h for h in H if h['mode_status'] == 'reference_vote' and list(h['mode_refs']) == ['E']]
+        self.assertGreater(len(c), 25)
+        for h in c:
+            self.assertEqual(h['mode_confidence'], 'high')
+
+    def test_old_value_is_kept_for_every_change(self):
+        for h in H:
+            if h['mode_status'] in ('reference_vote',):
+                self.assertIn('mode_index', h); self.assertIn('mode_basis', h)
 
 
 if __name__ == '__main__':

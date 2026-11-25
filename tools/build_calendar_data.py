@@ -257,6 +257,7 @@ _E_PART = {arm_key(k)[:3]: v for k, v in {'օրհ': 'orhnutyun', 'հրց': 'hart
 REF_PART = {'օրհ': 'Օրհնութիւն', 'հրց': 'Հարց', 'հարց': 'Հարց', 'մեծ': 'Մեծացուսցէ', 'ողր': 'Ողորմեա', 'տրյ': 'Տէր յերկնից', 'տրլ': 'Տէր յերկնից',
             'մնկ': 'Մանկունք', 'ճշ': 'Ճաշու', 'ճշու': 'Ճաշու', 'հմբ': 'Համբարձի'}
 REF_WEIGHT = {'E': 1.0, 'J': 0.3, 'L': 0.5, 'K': 0.3, 'I': 0.2}   # calibrated on the 346 hymns that carry a Unicode margin tag (F2_REPORT.md): 81.5% right vs 67% for the index alone
+REF_APPLY_LOW = os.environ.get('F7_APPLY_LOW', '0') == '1'          # F7: a change backed only by the weaker lists (J, L) with no E and no Krapar is recorded (reference_single, needs_review), not applied: on the 346 tagged hymns 12 such changes were 50% right (the index 33%), and applied they scatter the tone series (fewer tone blocks); 1 = apply anyway
 REF_NEED, REF_GAP = 0.5, 0.3                                         # a reference vote changes the index only with weight >= 0.5 and a lead of >= 0.3 over the index's own vote
 
 
@@ -404,26 +405,35 @@ def reconcile_modes(hymns):
             else:
                 status = 'index_only'
             why = None
-            # F2: the owner's reference lists (E Echmiadzin TOC, J Jerusalem 1956 list, L Sharagan List) vote where no printed label or heading speaks
+            # F7 (owner instruction 2026-10-25): the Unicode document first (tag, heading, course text, ode-set order, above); where it is silent EACH reference list decides on its own
+            # when the index disagrees (E Echmiadzin TOC, L Sharagan List, J Jerusalem 1956 list). Krapar is the lowest rank and never decides (it shares the index's Գ/Դ confusion).
+            # Several lists: weighted vote among the LISTS only (E 1.0, L 0.5, J 0.3); an exact tie leaves the index and is flagged. Calibration on the 346 tagged hymns (tags left out): F7_REPORT.md.
             refd = refs.get(h['id']) or {}
-            vote = collections.Counter()
-            for src_, m_ in refd.items():
-                vote[m_] += REF_WEIGHT[src_]
-            if k:
-                vote[k] += REF_WEIGHT['K']
-            if idx:
-                vote[idx] += REF_WEIGHT['I']
             if refd:
-                best, bs = vote.most_common(1)[0]
+                vote = collections.Counter()
+                for src_, m_ in refd.items():
+                    vote[m_] += REF_WEIGHT[src_]
+                top = vote.most_common()
+                tie = len(top) > 1 and abs(top[0][1] - top[1][1]) < 1e-9
+                best = top[0][0]
                 sc0 = scan.get(h['id'])
-                if sc0 and sc0.get('half') and best != idx and best[1] != sc0['half']:
+                if sc0 and sc0.get('half') and not tie and best != idx and best[1] != sc0['half']:
                     best = best[0] + sc0['half']          # the Ձ/Կ half printed on the scan outranks the lists
-                n_lists = sum(1 for m_ in refd.values() if m_ == best)
-                if best != idx and bs >= REF_NEED and bs - vote.get(idx, 0) >= REF_GAP and n_lists == 1 and k != best:
-                    status = 'reference_single'           # one list alone dissents: recorded in mode_checks, the index stands (calibration: 71% right, vs 92% for two lists)
-                elif best != idx and bs >= REF_NEED and bs - vote.get(idx, 0) >= REF_GAP:
+                srcs = sorted(s_ for s_, m_ in refd.items() if m_ == best)
+                if tie:
+                    status = 'reference_conflict'          # lists disagree with equal weight: the index stands, flagged for review
+                    h['mode_review'] = 'needs_review'; h['mode_confidence'] = 'none'
+                    h['mode_alternatives'] = sorted(vote)
+                elif best != idx and 'E' not in srcs and len(srcs) < 2 and k != best and not REF_APPLY_LOW:
+                    status = 'reference_single'            # a lone weaker list (J or L, no E, no Krapar) is recorded in mode_checks, the index stands, review queue
+                    h['mode_review'] = 'needs_review'; h['mode_confidence'] = 'low'; h['mode_alternatives'] = [best]
+                elif best != idx:
                     final, status = best, 'reference_vote'
-                    why = 'reference lists ' + ', '.join(f'{s_} {m_}' for s_, m_ in sorted(refd.items())) + (f', krapar {k}' if k else '') + f" outvote the index ({vote.get(idx, 0):.1f} vs {bs:.1f})"
+                    why = 'reference list' + ('s ' if len(srcs) > 1 else ' ') + ', '.join(f'{s_} {refd[s_]}' for s_ in sorted(refd)) + (f', krapar {k}' if k else '') + f" decide (any one list is enough when the index disagrees; index {idx})"
+                    conf = 'high' if ('E' in srcs or len(srcs) > 1) and not any(m_ != best for m_ in refd.values()) else ('medium' if ('E' in srcs or k == best) else 'low')
+                    h['mode_confidence'] = conf
+                    h['mode_review'] = 'accepted' if conf == 'high' else 'needs_review'
+                    h['mode_alternatives'] = sorted({m_ for m_ in list(refd.values()) + [idx] if m_ and m_ != best})
                 elif any(m_ == idx for m_ in refd.values()):
                     status = 'reference_confirmed'
         # M1: the printed label read from the scan (letter Ա/Բ proven; Գ/Դ only as a family; the Ձ/Կ half in both cases)
@@ -470,6 +480,8 @@ def reconcile_modes(hymns):
             h['mode_refs'] = refs[h['id']]
         if scan_note and not scan_note.endswith('confirms'):
             checks['scan'] = scan_note
+        if status in ('ode_set_order', 'printed_margin_scan', 'scan_family_corrected'):
+            h.pop('mode_confidence', None); h.pop('mode_review', None); h.pop('mode_alternatives', None)   # decided by stronger evidence than the list vote
         h['mode'] = final
         if final != idx:
             h['mode_index'] = idx
