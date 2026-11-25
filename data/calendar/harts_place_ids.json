@@ -1,0 +1,7 @@
+{
+ "schema": "harts-place-ids/1",
+ "note": "Hymn ids of places of the penitence-Harts list that the directories' votes could not give, each with the evidence: what was seen on the scan (Sharagnots page images, read-only) and the confidence. Places whose heads share one opening are NOT guessed (review queue: output/site_build/F10_SCAN_REVIEW_QUEUE.json).",
+ "places": {
+  "ԱՁ|Ե": {"hymnId": "SH2a2498ec30", "page": 98, "evidence": "all eight directories print «Բարեբանեալ ես թագաւոր» for this place and the next place «Բարեբանեալ ես ՚ի յաւիտեան»; the scan p99 shows the second as a Harts head (margin հրց) at the top of the left column, so the first is the previous head, p98; catalog hymn SH2a2498ec30 «Բարեբանեալ ես թագաւոր անմահ»", "confidence": "high"}
+ }
+}

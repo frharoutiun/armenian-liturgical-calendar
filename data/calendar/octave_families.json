@@ -1,0 +1,32 @@
+{
+ "schema": "octave-families/1",
+ "note": "The n-th day of a feast takes the book's section of that ordinal: the Sharagnots prints, after the feast's own canon (the section titled «ԱՌԱՋԻՆ ԱՒՈՒՐՆ» with the feast's name), one section per following day titled «ԿԱՆՈՆ <ordinal> ԱՒՈՒՐՆ» (Երկրորդ, Երրորդ, Չորրորդ, Հինգերորդ, Վեցերորդ, Եօթներորդ, Ութերորդ). The family of a commemoration («Գ օր Ս. Ծննդեան») is mapped to the feast word of its first-day section with this alias table (derived from the section titles; the commemoration names are the Tonatsoyts' own). The Tonatsoyts writes the commemoration as «Երկրորդ օր Աստուածայայտնութեան», «Հինգերորդ աւուր [Ծննդեան ութօրէից]» (the Nativity octave is the Theophany octave of the book), «Երկրորդ աւուր Պայծառակերպութեան» (Vardavar), «Երրորդ օր Վերափոխման Սուրբ Աստուածածնի»; the family is found by the feast word.",
+ "ordinal_letters": {
+  "Ա": 1,
+  "Բ": 2,
+  "Գ": 3,
+  "Դ": 4,
+  "Ե": 5,
+  "Զ": 6,
+  "Է": 7,
+  "Ը": 8
+ },
+ "ordinal_words": {
+  "առաջին": 1,
+  "երկրորդ": 2,
+  "երրորդ": 3,
+  "չորրորդ": 4,
+  "հինգերորդ": 5,
+  "վեցերորդ": 6,
+  "եօթներորդ": 7,
+  "ութերորդ": 8,
+  "իններորդ": 9
+ },
+ "family_alias": {
+  "աստուածայայտնութեան": "աստուածայայտնութեան",
+  "ծննդեան": "աստուածայայտնութեան",
+  "պայծառակերպութեան": "վարդավառի",
+  "վերափոխման": "վերափոխման",
+  "վերացման": "վերացման"
+ }
+}

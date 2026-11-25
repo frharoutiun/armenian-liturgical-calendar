@@ -125,7 +125,8 @@ export function assembleCanon(refined, hr, ctx = {}) {
   const ranked = (hr.secStats || []).filter((x) => canons[x.section]).sort((a, b) => (b.title * 2 + b.cover) - (a.title * 2 + a.cover));
   const kindOk = (id) => ['full_canon', 'partial'].includes(canons[id].kind);
   const genericOk = (id) => ['generic_by_weekday', 'generic_by_mode'].includes(canons[id].kind);
-  const primary = ranked.find((x) => kindOk(x.section)) || ranked.find((x) => genericOk(x.section)) || null;
+  const forced = ctx.octaveCanon && canons[ctx.octaveCanon] && kindOk(ctx.octaveCanon) ? ctx.octaveCanon : null;   // F10 round 6: the n-th day of an octave takes the section of that ordinal
+  const primary = forced ? (ranked.find((x) => x.section === forced) || { section: forced, title: 1, cover: 1 }) : (ranked.find((x) => kindOk(x.section)) || ranked.find((x) => genericOk(x.section)) || null);
   const primaryGeneric = !!(primary && !kindOk(primary.section));
   const dayMode = normMode(ctx.modeArmenian);
   const wantModes = new Set([dayMode, ...hr.hymns.filter((h) => !h.ruleLayer && h.resolved && primary && h.resolved.sectionId === primary.section).map((h) => normMode(h.resolved.mode))].filter(Boolean));
@@ -191,7 +192,7 @@ export function assembleCanon(refined, hr, ctx = {}) {
   //   (3) a fast day -> the penitential Orhnutyun of the day's mode (pp.87-95, «ՕՐՀՆՈՒԹԻՒՆ ՊԱՀՈՑ»)
   //   otherwise the day's own canon supplies it (feasts, Sundays, saints with a canon).
   const MART = armKey('մարտիրոս');
-  const orhNamed = hr.hymns.find((h) => h.resolved && partsOfType(h.type).includes('orhnutyun') && ['linked_exact', 'linked_section'].includes(h.status));
+  const orhNamed = forced ? null : hr.hymns.find((h) => h.resolved && partsOfType(h.type).includes('orhnutyun') && ['linked_exact', 'linked_section'].includes(h.status));
   const ck = new Set(ctx.commKinds || []), lentDay = ctx.easterOffset != null && ctx.easterOffset >= -48 && ctx.easterOffset <= -1, eastertideDay = ctx.easterOffset != null && ctx.easterOffset >= 0 && ctx.easterOffset <= 49;
   const ownOrh = !!(primary && kindOk(primary.section) && (canons[primary.section].hymns || []).some((h) => h.part === 'orhnutyun' && !/^inferred/.test(h.part_basis || '')));
   const saintDay = ck.has('saints_group') || ck.has('saint');

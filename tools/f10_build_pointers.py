@@ -52,6 +52,10 @@ def fit(excl):
 import itertools
 best = max(((fit({a_, b_})[0], a_, b_) for a_, b_ in itertools.combinations(L0, 2)))
 agree, N, start, pts, L = fit({best[1], best[2]})
+MAN = json.load(open('data/calendar/harts_place_ids.json'))['places'] if os.path.exists('data/calendar/harts_place_ids.json') else {}   # ids read from the scans
+for _p in L:
+    _k = MODES[_p // 6] + '|' + SER[_p % 6]
+    if _k in MAN and not hid(_p): vote[_p][MAN[_k]['hymnId']] += 99
 penitential = {'eoMin': 56, 'rule': 'every ordinary fast weekday that is not a Friday (class fast_weekday or ferial, fasting status fast) from Easter offset 56 takes the next place of the penitence-Harts list',
                'places': [dict(place(p), hymnId=hid(p), p=p) for p in L], 'excluded': [place(best[1]), place(best[2])], 'start': start, 'N': N, 'fit': {'points': pts, 'same_phase': round(agree, 3), 'years': sorted(train)}}
 # Great Lent table: Mon-Fri, Easter offset -48..-9, place by majority over the training years
