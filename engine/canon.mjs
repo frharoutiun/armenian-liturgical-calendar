@@ -322,6 +322,14 @@ export function assembleCanon(refined, hr, ctx = {}) {
       const hit = Object.entries(canons).filter(([cid, k]) => k.kind === 'generic_by_weekday' && titleFacts(k.title).weekday === ctx.weekday && armKey(k.title).includes(armKey('օրհնութիւն')) && hymnsOf(cid, 'orhnutyun').length);
       if (hit.length === 1) { fillFrom(e, hit[0][0], hymnsOf(hit[0][0], 'orhnutyun'), 'generic_weekday_orhnutyun', 'the weekday\'s own Orhnutyun', 0.5, `The day's canon prints no Orhnutyun; the book's «${clean(hit[0][1].title)}» is the Orhnutyun of this weekday.`); continue; }
     }
+    // F8: the book's eight tone sets of Orhnutyun (pp.210-226, Y2) come before the p6 table of mere openings: p6 prints one incipit per mode, no hymn
+    const toneSets = dayMode ? Object.entries(canons).map(([cid, k]) => [cid, (k.hymns || []).filter((h) => h.part === 'orhnutyun' && h.ode_set && normMode(h.ode_set.tone) === dayMode)]).filter(([, hs]) => hs.length) : [];
+    if (toneSets.length === 1) {
+      const [cid, hs] = toneSets[0];
+      fillFrom(e, cid, hs, 'generic_tone_set', `the book's Orhnutyun set of the day's tone (set ${hs[0].ode_set.set} of the eight sets of pp.210-226)`, 0.5,
+        `The day's canon prints no Orhnutyun; the book prints the Orhnutyun for each of the eight tones in turn (pp.210-226, «${clean(canons[cid].title)}»); this day's tone is ${dayMode}. Generic fallback (not named by the Tonatsoyts): review.`);
+      continue;
+    }
     const beginnings = Object.entries(canons).filter(([cid, k]) => k.kind === 'generic_by_mode' && armKey(k.title).includes(armKey('սկսուածք')) && hymnsOf(cid, 'orhnutyun').some((h) => normMode(h.mode) === dayMode));
     if (beginnings.length === 1) {
       const [cid, k] = beginnings[0];

@@ -40,7 +40,7 @@ export function linkGeneric(hr, canon, ctx, resolver) {
       if (!entry || !['present', 'from_rubric'].includes(entry.status) || !entry.hymns.length) continue;
       if (entry.suppressed) continue;
       const sources = new Set(entry.hymns.map((h) => h.canonId));
-      const sectionIsGeneric = ['generic_kind', 'generic_rule', 'generic_same_canon', 'generic_weekday_orhnutyun', 'generic_eight_modes', 'generic_mode_beginnings', 'generic_friday_repose', 'canon'].includes(entry.source);
+      const sectionIsGeneric = ['generic_kind', 'generic_rule', 'generic_same_canon', 'generic_weekday_orhnutyun', 'generic_eight_modes', 'generic_mode_beginnings', 'generic_tone_set', 'generic_friday_repose', 'canon'].includes(entry.source);
       if (!sectionIsGeneric) continue;
       let pool = entry.hymns.filter((h) => !h.mode || normMode(h.mode) === mode); if (!pool.length) pool = entry.hymns;
       let pick = null, how = '', conf = 0.6;

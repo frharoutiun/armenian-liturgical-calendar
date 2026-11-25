@@ -82,7 +82,7 @@ ok('day.canon second pass: service slot on every part, source and complete flags
     assert.ok(typeof c.summary.allPartsLocated === 'boolean' && typeof c.summary.hasLiturgy === 'boolean');
     for (const p of c.parts) {
       assert.ok(p.service && p.service.service && p.service.evidence.length, 'service slot');
-      assert.ok(['canon', 'rubric', 'generic_rule', 'generic_kind', 'generic_same_canon', 'canon_via_rubric', 'generic_friday_repose', 'generic_eight_modes', 'generic_weekday_orhnutyun', 'generic_mode_beginnings', 'none'].includes(p.source)); assert.equal(typeof p.complete, 'boolean');
+      assert.ok(['canon', 'rubric', 'generic_rule', 'generic_kind', 'generic_same_canon', 'canon_via_rubric', 'generic_friday_repose', 'generic_eight_modes', 'generic_weekday_orhnutyun', 'generic_mode_beginnings', 'generic_tone_set', 'none'].includes(p.source)); assert.equal(typeof p.complete, 'boolean');
       if (p.source.startsWith('generic')) assert.ok(p.needsReview && p.note && p.hymns.every((h) => h.confidence <= 0.6), 'rule-based fills are flagged and capped');
     }
     assert.deepEqual(c.parts.map((p) => p.service.service), ['night', 'morning', 'morning', 'morning', 'morning', 'morning', 'divine_liturgy', 'evening']);

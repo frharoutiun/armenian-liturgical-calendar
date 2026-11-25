@@ -48,10 +48,58 @@ def cite_key(c):
     return f"{c['book']} {a}{b}"
 
 
+def _nb(b):
+    b = re.sub(r'\s*\(.*$', '', (b or '').strip().lower())
+    b = re.sub(r'^iii\s', '3 ', b); b = re.sub(r'^ii\s', '2 ', b); b = re.sub(r'^i\s', '1 ', b)
+    return {'wisdom of solomon': 'wisdom', 'song of songs': 'song of solomon'}.get(b, b)
+
+
+def _load_chain_tools():
+    """F8: the catalog's chains by start verse (with the reviewed citation fixes of tools/chain_overrides.json applied)."""
+    cat = json.load(open(os.path.join(PROJ, 'output/catalog/jashots_catalog.json'), encoding='utf-8'))
+    ov = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'chain_overrides.json'), encoding='utf-8'))
+    chains = {c['chain_id']: c for c in cat['chains']}
+    for fx in ov.get('chain_citation_fixes', []):
+        c = chains.get(fx['chain_id'])
+        if c and c.get('citations'):
+            c['citations'][0] = {**c['citations'][0], **fx['citation'], 'fixed_by': 'F8 chain_overrides'}
+    bystart = collections.defaultdict(list)
+    for c in chains.values():
+        if c['type'] in ('reading', 'gospel') and c.get('citations'):
+            ct = c['citations'][0]
+            bystart[(_nb(ct.get('book')), ct.get('ch1'), ct.get('v1'))].append(c)
+    return chains, bystart, ov
+
+
+def _rechain(r, rs, chains, bystart):
+    """The reading's start verse must be the start verse of its chain. The reading tables sometimes attach a longer, earlier pericope
+    (Luke 6:13-20 -> the Lent Gospel Luke 6:12-49, p112) when a chain that STARTS at the cited verse exists (p755). Among such chains the one
+    nearest (in pages) to the other readings of the same service that day wins. Returns (chain_id, pdf_pages, printed_page, changed)."""
+    ct = r.get('citation') or {}
+    a = (_nb(ct.get('book')), ct.get('ch1'), ct.get('v1'))
+    cur = chains.get(r.get('chain_id'))
+    if cur and cur.get('citations'):
+        cc = cur['citations'][0]
+        if (_nb(cc.get('book')), cc.get('ch1'), cc.get('v1')) == a:
+            return r.get('chain_id'), r.get('pdf_pages'), r.get('printed_page'), False
+
+    def endok(c):
+        cc = c['citations'][0]
+        return cc.get('v2') is None or ((cc.get('ch2') or cc.get('ch1')), cc.get('v2')) == ((ct.get('ch2') or ct.get('ch1')), ct.get('v2'))
+    cands = [c for c in bystart.get(a, []) if endok(c)]
+    if not cands:
+        return r.get('chain_id'), r.get('pdf_pages'), r.get('printed_page'), False
+    others = [p for r2 in rs if r2 is not r and r2.get('pdf_pages') for p in r2['pdf_pages']]
+    best = sorted(cands, key=lambda c: (min([abs(c['pdf_pages'][0] - p) for p in others] or [9999]), c['chain_id']))[0]
+    return best['chain_id'], best['pdf_pages'], best.get('printed_page'), True
+
+
 def build_readings_index():
     idx = {}
     d = os.path.join(PROJ, 'output/final/readings/FINAL_by_date')
     n = 0
+    chains_cat, bystart, ov = _load_chain_tools()
+    rechained = collections.Counter()
     for fn in sorted(os.listdir(d)):
         if not re.fullmatch(r'\d{4}\.json', fn):
             continue
@@ -68,6 +116,10 @@ def build_readings_index():
                     if not k:
                         continue
                     n += 1
+                    cid2, pp2, pr2, changed = _rechain(r, rs, chains_cat, bystart)
+                    if changed:
+                        rechained[(k, tuple(r.get('pdf_pages') or []), tuple(pp2))] += 1
+                        r = {**r, 'chain_id': cid2, 'pdf_pages': pp2, 'printed_page': pr2}
                     e = idx.setdefault(k, {'citation_en': r.get('citation_en'), 'classes': collections.Counter(), 'chains': collections.Counter(),
                                            'pages': {}, 'intro_en': r.get('intro_en'), 'intro_hy': r.get('intro_hy'), 'book_group': r.get('book_group'), 'n': 0})
                     e['classes'][f'{cls}|{label}'] += 1
@@ -75,6 +127,12 @@ def build_readings_index():
                     if r.get('chain_id'):
                         e['chains'][r['chain_id']] += 1
                         e['pages'].setdefault(r['chain_id'], {'pdf_pages': r.get('pdf_pages'), 'printed_page': r.get('printed_page')})
+    for ml in ov.get('manual_links', []):   # a citation the tables print differently from the book: link by hand (evidence in chain_overrides.json)
+        e = idx.get(ml['key']); c = chains_cat.get(ml['chain_id'])
+        if e is not None and c is not None and not e['chains']:
+            e['chains'][c['chain_id']] = e['n']; e['pages'][c['chain_id']] = {'pdf_pages': c['pdf_pages'], 'printed_page': c.get('printed_page')}
+    json.dump([{'key': k[0], 'was_pdf_pages': list(k[1]), 'now_pdf_pages': list(k[2]), 'observations': v} for k, v in sorted(rechained.items(), key=lambda x: -x[1])],
+              open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'chain_rechain_log.json'), 'w'), ensure_ascii=False, indent=1)
     out = {}
     for k, e in idx.items():
         out[k] = {'citation_en': e['citation_en'], 'n': e['n'], 'book_group': e['book_group'],

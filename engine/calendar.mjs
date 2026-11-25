@@ -72,8 +72,10 @@ export function citeKey(c) {
   return `${c.book} ${a}${b}`;
 }
 // Book names differ between sources (I/1 Corinthians, 2 Kings (Armenian: 4 Kingdoms...)): compare on a normalised name.
+const BOOK_ALIAS = { 'wisdom of solomon': 'wisdom', 'song of songs': 'song of solomon', 'the song of songs': 'song of solomon', 'canticles': 'song of solomon' };   // F8: the calendar engine and the readings index name these books differently (Wisdom 9:9-12 found no Jashots page)
 export function normBook(b) {
-  return String(b || '').replace(/\s*\(.*$/, '').trim().toLowerCase().replace(/^iii\s/, '3 ').replace(/^ii\s/, '2 ').replace(/^i\s/, '1 ');
+  const n = String(b || '').replace(/\s*\(.*$/, '').trim().toLowerCase().replace(/^iii\s/, '3 ').replace(/^ii\s/, '2 ').replace(/^i\s/, '1 ');
+  return BOOK_ALIAS[n] || n;
 }
 // A passage as one or more [start,end] positions on a line (chapter*1000+verse); sources split or merge ranges differently, so compare by overlap.
 export function intervals(c) {
@@ -185,10 +187,11 @@ export async function createCalendar(opts = {}) {
     if (!v) return { status: 'match', note: multi ? 'compound citation: verse numbers not compared segment by segment' : null, compound: multi };
     return { status: v.status, englishRefShouldBe: v.english_ref_should_be || null, armenianPrinted: v.armenian_printed || null, note: v.note || v.reason || null, compound: multi };
   }
+  // F8: a book the engine names differently from the index (Wisdom of Solomon, Song of Songs) keeps the engine's displayed name (citationEn); the index is still used for its page
   function readingView(r, role) {
     const k = citeKey(r), ie = indexEntry(r), e = ie && ie.entries[0];
     return {
-      verbatimArmenian: r.verbatim, passage: { book: r.book, ch1: r.ch1, v1: r.v1, ch2: r.ch2, v2: r.v2, segments: r.segments }, citationKey: k, citationEn: e ? (ie.exact ? e.citation_en : ie.entries.map((x) => x.citation_en).join(' + ')) : citationEnglish(r), citationEnSource: e ? 'jashots index' : 'composed from the parsed passage', citationIndexMatch: ie ? (ie.exact ? 'exact' : 'overlapping passages (the tables split or merge the range differently)') : 'none', book: r.book || null, bookHy: r.book_hy || null, kind: r.kind || null, recordOrdinal: r.ordinal, role: role || null,
+      verbatimArmenian: r.verbatim, passage: { book: r.book, ch1: r.ch1, v1: r.v1, ch2: r.ch2, v2: r.v2, segments: r.segments }, citationKey: k, citationEn: e && !BOOK_ALIAS[String(r.book || '').trim().toLowerCase()] ? (ie.exact ? e.citation_en : ie.entries.map((x) => x.citation_en).join(' + ')) : citationEnglish(r), citationEnSource: e && !BOOK_ALIAS[String(r.book || '').trim().toLowerCase()] ? 'jashots index' : 'composed from the parsed passage', citationIndexMatch: ie ? (ie.exact ? 'exact' : 'overlapping passages (the tables split or merge the range differently)') : 'none', book: r.book || null, bookHy: r.book_hy || null, kind: r.kind || null, recordOrdinal: r.ordinal, role: role || null,
       qualifiers: r.qualifiers || [], status: r.status, endPrinted: r.end_source === 'printed', flags: r.flags || [], needsPageCheck: !!(r.flags && r.flags.length) || !!r.reason, reason: r.reason || null,
       service: serviceFor(r),
       // Armenian Bible text (Arak29, 1895) is looked up in this shard by this key; versification is the Armenian-vs-English numbering check

@@ -1,0 +1,12 @@
+{
+  "schema": "chain-overrides/1.0",
+  "note": "F8 (2026-11-25). Reversible corrections to the Jashots catalog's chain citations and manual citation->chain links, each with its evidence. Delete an entry to revert it (rebuild with tools/build_calendar_data.py).",
+  "chain_citation_fixes": [
+    {"chain_id": "JR-1d4f797947ab", "was": "Isaiah 37:22", "citation": {"book": "Isaiah", "ch1": 36, "v1": 22, "ch2": null, "v2": null},
+     "evidence": "Chashots Girk PDF p760 (printed 334), viewed: the reference line reads ԳԼ. ԼԶ. 22 (chapter 36) and the text begins «Եւ եմուտ Եղիակիմ» (Isaiah 36:22); the catalog read the numeral as 37.", "confidence": "high", "review": "viewed_by_agent"}
+  ],
+  "manual_links": [
+    {"key": "Habakkuk 1:2-3", "chain_id": "JR-b5fcc5c07bcf",
+     "evidence": "Chashots Girk PDF p607 (printed 181), viewed: the printed reference is ԳԼ. Ա. 1 and the text begins «Մինչեւ յե՞րբ, Տէր, աղաղակիցեմ» (English Habakkuk 1:2): the Armenian numbering of this book is shifted by one verse.", "confidence": "medium", "review": "viewed_by_agent"}
+  ]
+}
