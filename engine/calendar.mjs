@@ -130,6 +130,28 @@ export async function createCalendar(opts = {}) {
   const sundaySeries = globalThis.__F10_SUNDAY || await loadData('sunday_series.json').catch(() => null);   // F10 round 8
   const regimeTable = globalThis.__F10_REGIME || await loadData('hador_regime.json').catch(() => null);   // F10 round 3: Hador weekday regime
   const janYears = new Map(); const janDaysOf = (year) => { if (!janYears.has(year)) { const out = []; for (let m = 1; m <= 3; m++) for (let dd = 1; dd <= 31; dd++) { if (new Date(Date.UTC(year, m - 1, dd)).getUTCMonth() !== m - 1) continue; const dy = engineResolveDay(rb, core.utc(year, m, dd)); if (eligibleJan(dy)) out.push(dy.date); } janYears.set(year, out); } return janYears.get(year); };
+  // F10 round 22, the year scrub (tools/year_scrub.py): data/calendar/year_overlays/<year>.json = the confident printed picks of that year's Օրացոյց. Kill switch __F10_SCRUB_OFF; tests inject globalThis.__F10_OVERLAYS = { year: overlay }.
+  const overlaysLoaded = {}; { const idx = await loadData('year_overlays/index.json').catch(() => null); for (const yy of (idx && idx.years) || []) overlaysLoaded[yy] = await loadData(`year_overlays/${yy}.json`).catch(() => null); }
+  const overlayOf = (y) => (globalThis.__F10_SCRUB_OFF || globalThis.__F10_OFF) ? null : ((globalThis.__F10_OVERLAYS && globalThis.__F10_OVERLAYS[y]) || overlaysLoaded[y] || null);
+  const ovPick = (iso, part) => { const o = overlayOf(+String(iso).slice(0, 4)); const e = o && o.days && o.days[iso] && o.days[iso][part]; return e && e.hymnId ? e : null; };
+  const phased = new Map();   // year -> pointer table re-phased from the printed picks (penitence start, January start, Friday phase)
+  const ptrTableFor = (y) => {
+    if (!ptrTable || !overlayOf(y)) return ptrTable;
+    if (phased.has(y)) return phased.get(y);
+    const major = (arr, min) => { const c = new Map(); for (const v of arr) c.set(v, (c.get(v) || 0) + 1); let best = null, n = 0; for (const [v, k] of c) if (k > n) { best = v; n = k; } return n >= min ? best : null; };
+    const pen = ptrTable.penitential, pl = (pen.st_places38 || pen.st_places || pen.places), N = pl.length, idxOf = new Map(); pl.forEach((e, i) => { if (e.hymnId && !idxOf.has(e.hymnId)) idxOf.set(e.hymnId, i); });
+    const keyIdx = new Map(); pl.forEach((e, i) => { const hh = e.hymnId && hymnResolver.hymnById.get(e.hymnId); if (hh) { const k = armKey(hh.incipit).slice(0, 8) + '|' + normMode(hh.mode); if (!keyIdx.has(k)) keyIdx.set(k, i); } });
+    const place = (pk) => { if (idxOf.has(pk.hymnId)) return idxOf.get(pk.hymnId); const hh = hymnResolver.hymnById.get(pk.hymnId); return hh ? (keyIdx.get(armKey(hh.incipit).slice(0, 8) + '|' + normMode(hh.mode)) ?? null) : null; };
+    const st = [], jan = [];
+    ptrDays(y).forEach((d, k) => { const pk = ovPick(d, 'harts'); const i = pk ? place(pk) : null; if (i != null) st.push(((i - k) % N + N) % N); });
+    const pc = ptrDays(y - 1).length; janDaysOf(y).forEach((d, j) => { const pk = ovPick(d, 'harts'); const i = pk ? place(pk) : null; if (i != null) jan.push(((i - (pc + j)) % N + N) % N); });
+    const f = ptrTable.friday, flist = (f && f.list) || [], fidx = new Map(); flist.forEach((e, i) => { if (e.hymnId && !fidx.has(e.hymnId)) fidx.set(e.hymnId, i); });
+    const fr = [], easter = core.easter(y), pe = core.easter(y - 1), o = overlayOf(y);
+    if (f && o && o.days) for (const [iso, parts] of Object.entries(o.days)) { const pk = parts.harts; if (!pk || !fidx.has(pk.hymnId)) continue; const t = Date.parse(iso + 'T00:00:00Z'); if (new Date(t).getUTCDay() !== 5) continue; const eo = Math.round((t - easter) / 864e5); const after = eo >= f.eoMinAfterPentecost, before = eo < f.eoMaxBefore; if (!after && !before) continue; const base = (after ? easter : pe) + 54 * 864e5; const k = Math.floor((t - base) / (7 * 864e5)); if (k < 0) continue; fr.push((((fidx.get(pk.hymnId) - k) % 8) + 8) % 8); }
+    const sp = major(st, 3), jp = major(jan, 2), fp = major(fr, 3);
+    const out = { ...ptrTable, penitential: { ...pen, ...(sp != null ? { st_start: sp } : {}), ...(jp != null ? { jan_start: jp } : {}) }, friday: f ? { ...f, ...(fp != null ? { phase: fp } : {}) } : f, _rephased: { penitence_start: sp, january_start: jp, friday_phase: fp, votes: { penitence: st.length, january: jan.length, friday: fr.length } } };
+    phased.set(y, out); return out;
+  };
   const mrtYears = new Map();   // F10 round 3: R-MRT-POINTER, per year: the days that consume a step of the martyrs' Harts cycle and the days where Hador 2 / Hador 1 name a hymn of the cycle (anchors)
   const mrtScan = (year, early) => {
     const ck = early ? 'e' + year : year;
@@ -145,7 +167,8 @@ export async function createCalendar(opts = {}) {
         if (r.easterOffset == null || (early ? (r.easterOffset >= ptrTable.martyrs.eoMin || r.easterOffset > -49) : r.easterOffset < ptrTable.martyrs.eoMin)) continue;
         const orh = r.canon.parts.find((x) => x.part === 'orhnutyun'), isM = !!orh && (orh.source === 'orhnutyun_series_martyrs' || (!globalThis.__F10_MRTPEN_OFF && orh.source === 'orhnutyun_series_penitential' && ((r.commemorations || [])[0] || {}).kind === 'saints_group'));   // round 21: a martyrs/common-saints day inside a fast takes the penitential Orhnutyun (rec 33) but its Harts still takes a step of the cycle (2026-09-22): kill switch __F10_MRTPEN_OFF
         const named = (r.hymns || []).find((h) => !/^rule /.test(h.source || '') && h.resolved && ['linked_exact', 'linked_section'].includes(h.status) && partsOfType(h.type).includes('harts') && (globalThis.__F10_MRTANCH_OFF || h.status === 'linked_exact' || String(h.source).startsWith('hador2')) && (cyc.includes(h.resolved.hymnId) || own.has(h.resolved.hymnId) || ownKeys.has(armKey(h.resolved.incipit || '').slice(0, 8))));   // round 18: an anchor is a Harts whose OPENING is named (linked_exact); the generic cue «Մարտիրոսաց» of Hador 1 resolved to the first item of the cycle and reset the pointer on every martyrs' day (kill switch __F10_MRTANCH_OFF)
-        days.push({ iso, isM, place: named && cyc.includes(named.resolved.hymnId) ? cyc.indexOf(named.resolved.hymnId) : null, own: !!(named && (own.has(named.resolved.hymnId) || ownKeys.has(armKey(named.resolved.incipit || '').slice(0, 8)))) || (ownKeys.size > 0 && (r.hymns || []).some((h) => !/^rule /.test(h.source || '') && h.resolved && ['linked_exact', 'linked_section'].includes(h.status) && partsOfType(h.type).includes('harts') && (ownKeys.has(armKey(h.incipit || '').slice(0, 8)) || ownKeys.has(armKey(h.resolved.incipit || '').slice(0, 8))))) });
+        const ovp = ovPick(iso, 'harts'), ovh = ovp && hymnResolver.hymnById.get(ovp.hymnId), ovPlace = ovp && cyc.includes(ovp.hymnId) ? cyc.indexOf(ovp.hymnId) : null, ovOwn = !!(ovp && (own.has(ovp.hymnId) || (ovh && ownKeys.has(armKey(ovh.incipit || '').slice(0, 8)))));   // round 22: a printed Harts that is a member of the cycle re-phases the pointer
+        days.push({ iso, isM, place: ovPlace != null ? ovPlace : named && cyc.includes(named.resolved.hymnId) ? cyc.indexOf(named.resolved.hymnId) : null, own: ovOwn || !!(named && (own.has(named.resolved.hymnId) || ownKeys.has(armKey(named.resolved.incipit || '').slice(0, 8)))) || (ownKeys.size > 0 && (r.hymns || []).some((h) => !/^rule /.test(h.source || '') && h.resolved && ['linked_exact', 'linked_section'].includes(h.status) && partsOfType(h.type).includes('harts') && (ownKeys.has(armKey(h.incipit || '').slice(0, 8)) || ownKeys.has(armKey(h.resolved.incipit || '').slice(0, 8))))) });
       }
     } finally { globalThis.__F10_MRT_SCAN = false; }
     mrtYears.set(ck, days); return days;
@@ -329,7 +352,7 @@ export async function createCalendar(opts = {}) {
     const hymnsRaw = [];
     for (const o of [...day.records, ...day.overlays]) { const rec = rb.H1.get(o); for (const h of (rec && rec.hymns) || []) hymnsRaw.push({ source: `hador1 #${o}`, type: h.canon_type, incipit: h.incipit, mode: h.mode_verbatim }); }
     for (const row of day.hador2Rows) for (const h of row.hymns || []) hymnsRaw.push(typeof h === 'string' ? { source: `hador2 ${row.id}`, type: '', incipit: h, mode: '' } : { source: `hador2 ${row.id}`, type: h.type, incipit: h.incipit, mode: h.mode });
-    const ptr = ptrTable && !globalThis.__F10_OFF ? (mrtPointer(day.date, p.y) || pointerHarts(day, ptrTable, ptrDays(p.y), { prevCount: ptrDays(p.y - 1).length, janDays: janDaysOf(p.y) }) || fridayHarts(day, ptrTable, core.iso(core.easter(p.y)), core.iso(core.easter(p.y - 1)))) : null;   // applied to the Harts part AFTER the canon is assembled, so it cannot change which canon the day's other parts come from
+    const ptrT = ptrTableFor(p.y), ptr = ptrTable && !globalThis.__F10_OFF ? (mrtPointer(day.date, p.y) || pointerHarts(day, ptrT, ptrDays(p.y), { prevCount: ptrDays(p.y - 1).length, janDays: janDaysOf(p.y) }) || fridayHarts(day, ptrT, core.iso(core.easter(p.y)), core.iso(core.easter(p.y - 1)))) : null;   // applied to the Harts part AFTER the canon is assembled, so it cannot change which canon the day's other parts come from
     const canons = [];
     for (const o of [...day.records, ...day.overlays]) {
       const rec = rb.H1.get(o);
@@ -476,6 +499,15 @@ export async function createCalendar(opts = {}) {
         }
       }
     }
+    // F10 round 22, R-PRINTED-OVERLAY (year scrub): a confident printed pick of the year's directory replaces the engine's hymn for that date and part; it comes BEFORE R-HADOR-NAMED, so a stated Hador opening still wins (and the conflict is flagged) and BEFORE the inheritance, so the unprinted parts follow the printed Harts.
+    { const dov = overlayOf(p.y) && overlayOf(p.y).days && overlayOf(p.y).days[day.date];
+      if (dov) for (const [part, pk] of Object.entries(dov)) {
+        const ix = canonObj.parts.findIndex((x) => x.part === part), e = canonObj.parts[ix]; if (!e || e.status === 'not_applicable') continue;
+        if (e.hymns && e.hymns[0] && e.hymns[0].hymnId === pk.hymnId) continue;
+        const cid = canonOf(pk.hymnId), cl = cid && refinedCanons.canons[cid].hymns, at = cl ? cl.findIndex((x) => x.id === pk.hymnId) : -1; if (at < 0) continue;
+        const h = cl[at], basis = `rule R-PRINTED-OVERLAY (year scrub ${p.y}): the printed directory prints «${String(pk.incipit || '').slice(0, 30)}» (${String(pk.tag || '').slice(0, 40)}) for this part; read confidence ${pk.confidence}`;
+        canonObj.parts[ix] = { ...e, status: 'present', source: 'printed_overlay', complete: true, needsReview: pk.confidence !== 'high', note: basis, scrub: { printed: pk.hymnId, engine: (e.hymns && e.hymns[0] && e.hymns[0].hymnId) || null }, hymns: [{ hymnId: h.id, canonId: cid, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: false, cues: h.cues || null, ode: h.ode || null, odeSet: h.ode_set || null, toneSet: null, basis, confidence: pk.confidence === 'high' ? 0.95 : 0.85 }], from: [{ canonId: cid, title: refinedCanons.canons[cid].title, startPage: (refinedCanons.canons[cid].pages || [])[0] || null }] };
+      } }
     // F10 round 20, R-HADOR-NAMED (hybrid of the pure-Hador engine, tools/hador_pure.mjs; Hador 2 preface item 1 + Hador 1 rubrics): an opening the Tonatsoyts NAMES for the Harts, Jashoo or Mankunk of the day (the Taregir row first, then the records) stands, whatever
     //   the pointer, the situation table or the canon order put there: if the engine's hymn is not one of the hymns that carry that opening (same part and mode), the first such hymn in book order replaces it.
     //   Held-out (2019 left out of training): Harts +5, Jashoo +6, Mankunk +1 directory tags, 2019 +1/+2/0, site days +0/0/+2. Kill switch __F10_HNAMED_OFF.
@@ -497,7 +529,7 @@ export async function createCalendar(opts = {}) {
         }
         if (!pick) continue;
         const cur = e.hymns && e.hymns[0]; if (cur && (pick.some((x) => x.h.id === cur.hymnId) || pick.some((x) => armKey(cur.incipit).slice(0, 8) === x.key.slice(0, 8)))) continue;
-        const { cid, h } = pick[0], basis = `rule R-HADOR-NAMED (${nm.src}): the Tonatsoyts names the opening «${String(nm.incipit).slice(0, 30)}» for this part; the pointer, the situation table and the canon order do not override a named opening${cur ? `; was «${String(cur.incipit).slice(0, 24)}»` : ''}`;
+        const { cid, h } = pick[0], basis = `rule R-HADOR-NAMED (${nm.src}): the Tonatsoyts names the opening «${String(nm.incipit).slice(0, 30)}» for this part; the pointer, the situation table and the canon order do not override a named opening${cur ? `; was «${String(cur.incipit).slice(0, 24)}»` : ''}${e.scrub ? '; CONFLICT: the printed directory prints another hymn here, the stated Hador rule wins and the conflict is flagged for review' : ''}`; if (e.scrub) (canonObj.scrubConflicts = canonObj.scrubConflicts || []).push({ part, printed: e.scrub.printed, hador: h.id, source: nm.src });
         canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: true, note: basis, hymns: [{ hymnId: h.id, canonId: cid, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: true, cues: h.cues || null, ode: h.ode || null, odeSet: h.ode_set || null, toneSet: null, basis, confidence: 0.8 }], from: [{ canonId: cid, title: refinedCanons.canons[cid].title, startPage: (refinedCanons.canons[cid].pages || [])[0] || null }] };
       }
     }
@@ -515,7 +547,7 @@ export async function createCalendar(opts = {}) {
         const ix = canonObj.parts.findIndex((x) => x.part === part), e = canonObj.parts[ix];
         if (!e || e.status === 'not_applicable' || (!(e.hymns || []).length && (globalThis.__F10_INHEMPTY_OFF || !!e.suppressed))) continue;   // round 21: a part the day has no hymn for (2026-07-19, 09-06 Voghormya / Der Hergnits) still follows the Harts' place when the place has one; kill switch __F10_INHEMPTY_OFF
         const series = !globalThis.__F10_INHSERIES_OFF;
-        if (series ? ['rubric', 'rule'].includes(e.source) : !['canon', 'generic_rule', 'generic_same_canon', 'generic_kind'].includes(e.source)) continue;
+        if (series ? ['rubric', 'rule', 'printed_overlay'].includes(e.source) : !['canon', 'generic_rule', 'generic_same_canon', 'generic_kind'].includes(e.source)) continue;
         let nx;
         if (series) { const md = cl[at].mode; let a = at; while (a > 0 && !isHead(cl[a]) && cl[a - 1].mode === md && cl[a].part === 'harts') a--; let b = at + 1; const isGordzk = (x) => !globalThis.__F10_GORDZK_OFF && (/^գ$/i.test(String(x.cat_printed || '').replace(/\s+/g, '')) || armKey(x.incipit || '').startsWith(armKey('Ըզտէր օրհնեցէք'))); while (b < cl.length && !isHead(cl[b]) && !(cl[b].part === 'harts' && cl[b].mode !== md && !isGordzk(cl[b]))) b++; nx = cl.slice(a + 1, b).find((x) => x.part === part); }
         else nx = cl.slice(at + 1).find((x) => x.part === part);

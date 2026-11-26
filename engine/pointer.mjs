@@ -18,7 +18,7 @@ export function pointerHarts(day, table, yearDays, carry) {
   // F10 round 16, R-PENIT-JAN (backlog: the January pointer carry-over): the running pointer of the ordinary fast weekdays goes on after the new year until the Arajavorats week: the k-th eligible day of the year before plus the eligible days of January. Kill switch __F10_JAN_OFF.
   if (!globalThis.__F10_JAN_OFF && carry && eligibleJan(day)) {
     const pen0 = table.penitential, pl0 = (!globalThis.__F10_PEN38_OFF && pen0.st_places38 ? pen0.st_places38 : pen0.st_places) || pen0.places, k0 = carry.prevCount + carry.janDays.indexOf(day.date);
-    const e0 = carry.janDays.indexOf(day.date) >= 0 && pl0[((globalThis.__F10_STPEN_START ?? pen0.st_start ?? 0) + k0) % pl0.length];
+    const e0 = carry.janDays.indexOf(day.date) >= 0 && pl0[((globalThis.__F10_STPEN_START ?? pen0.jan_start ?? pen0.st_start ?? 0) + k0) % pl0.length];
     if (e0 && e0.hymnId) return { hymnId: e0.hymnId, id: 'R-PENIT-JAN', why: `running pointer carried over the new year: eligible day ${k0 + 1} since the Pentecost of the year before (place ${((pen0.st_start ?? 0) + k0) % pl0.length + 1} of ${pl0.length})`, support: 'learned from the pointer of the year before; confidence 0.6' };
   }
   const pen = table.penitential;
@@ -42,7 +42,7 @@ export function fridayHarts(day, table, easterIso, prevEasterIso) {
   if (!after && !before) return null;
   const base = Date.parse((after ? easterIso : prevEasterIso) + 'T00:00:00Z') + (49 + 5) * 864e5;
   const k = Math.floor((Date.parse(day.date + 'T00:00:00Z') - base) / (7 * 864e5)); if (k < 0) return null;
-  let i = ((k % 8) + 8) % 8; if (f.swap_BK_DK && (i === 3 || i === 7)) i = i === 3 ? 7 : 3;
+  let i = (((k + (f.phase || 0)) % 8) + 8) % 8; if (f.swap_BK_DK && (i === 3 || i === 7)) i = i === 3 ? 7 : 3;
   const e = f.list[i]; if (!e || !e.hymnId) return null;
   return { hymnId: e.hymnId, id: 'R-FRIDAY-HNK-CYCLE', why: `fast Friday, ${k} weeks after the Friday of Pentecost week: place ${i + 1} of the 8-mode cycle (${e.mode}); Hador 1 ord.178 «ի վերջանալն վերստին սկսիր»`, support: 'directories 2015, 2016, 2017, 2019, 2020, 2022, 2026: swap of ԲԿ and ԴԿ in six of them (owner question)' };
 }
