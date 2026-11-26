@@ -500,6 +500,26 @@ export async function createCalendar(opts = {}) {
         }
       }
     }
+    // F10 round 23, ER-J1 (L1 sweep, jashoo): the Jashoo of a martyrs / soldiers / unclassified saints day (not Saturday, not Sunday, not Great Lent) that no Hador record names with an opening is the common-series hymn of the DAY's own mode (martyrs' common canon pp. 448-466; record 248 names only the cue «Մարտիրոսաց»). Exceptions the sweep found in the printed directories: the princes Sahak and Hovsep (Pentecost+67 Thursday) take «Հրաշափառ» p457; Ghunkianos and Cornelius take «Որ սիրողդ էք» p75. Kill switch __F10_ERJ1_OFF.
+    if (!globalThis.__F10_OFF && !globalThis.__F10_ERJ1_OFF) {
+      const c0 = (day.commemorations || [])[0], eo = day.easterOffset, ix = canonObj.parts.findIndex((x) => x.part === 'jashoo'), e = canonObj.parts[ix];
+      if (e && e.status !== 'not_applicable' && c0 && ['saints_group', 'saint'].includes(c0.kind) && day.weekday !== 'Sat' && day.weekday !== 'Sun' && !(eo != null && eo >= -48 && eo <= 6)) {
+        const cat = featuresOf(day, hymnsRaw).cat, namedJ = hr.hymns.some((h) => !h.ruleLayer && /^hador/.test(h.source || '') && h.resolved && partsOfType(h.type).includes('jashoo') && h.status === 'linked_exact');
+        const nk = armKey((day.commemorations || []).map((c) => c.armenian).join(' '));
+        if (!namedJ && ['martyr', 'soldier', ''].includes(cat || '')) {
+          const SER = { 'ԱՁ': 'SH28ca43522e', 'ԱԿ': 'SH7a2e2f9f46', 'ԲՁ': 'SH0b8c3e46dc', 'ԲԿ': 'SH647d6dac89', 'ԳՁ': 'SH962168767e', 'ԳԿ': 'SH3b1ac1eaf6', 'ԴՁ': 'SHe6d0e7c550', 'ԴԿ': 'SH8595571133' };
+          const dm = String(day.mode && day.mode.armenian || '').replace(/[^Ա-Ֆա-և]/g, '').toUpperCase();
+          let id = SER[dm], why = `the common series of the day's mode ${dm}`;
+          if (nk.includes(armKey('Սահակայ եւ Յովսեփայ'))) { id = 'SH3aafac72a7'; why = 'the princes Sahak and Hovsep (exception found in the printed directories)'; }
+          else if (nk.includes(armKey('Ղունկիանոս')) || nk.includes(armKey('Կոռնելիոս')) || nk.includes(armKey('Կորնելիոս'))) { id = 'SH808bbaf980'; why = 'Ghunkianos / Cornelius (exception found in the printed directories)'; }
+          const cid = id && canonOf(id), cl = cid && refinedCanons.canons[cid].hymns, at = cl ? cl.findIndex((x) => x.id === id) : -1;
+          if (at >= 0 && !(e.hymns && e.hymns[0] && e.hymns[0].hymnId === id)) {
+            const h = cl[at], basis = `rule ER-J1 (L1 sweep): the Jashoo of a saints day with no Hador-named opening is ${why}`;
+            canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: true, note: basis, hymns: [{ hymnId: h.id, canonId: cid, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: false, cues: h.cues || null, ode: h.ode || null, odeSet: h.ode_set || null, toneSet: null, basis, confidence: 0.85 }], from: [{ canonId: cid, title: refinedCanons.canons[cid].title, startPage: (refinedCanons.canons[cid].pages || [])[0] || null }] };
+          }
+        }
+      }
+    }
     // F10 round 22, R-PRINTED-OVERLAY (year scrub): a confident printed pick of the year's directory replaces the engine's hymn for that date and part; it comes BEFORE R-HADOR-NAMED, so a stated Hador opening still wins (and the conflict is flagged) and BEFORE the inheritance, so the unprinted parts follow the printed Harts.
     { const dov = overlayOf(p.y) && overlayOf(p.y).days && overlayOf(p.y).days[day.date];
       if (dov) for (const [part, pk] of Object.entries(dov)) {
