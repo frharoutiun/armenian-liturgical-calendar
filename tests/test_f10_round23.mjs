@@ -36,4 +36,6 @@ assert.equal(orhp(cal, '2028-04-07'), 16); globalThis.__F10_ANNUN_OFF = true; as
 // data fixes: 2026-01-13 Octave-8 Harts p45 and Palm Sunday Hampartsi p169 (kill switch __F10_DATAFIX_OFF)
 const pg = (c, iso, pt) => { const p = c.resolveDay(iso).canon.parts.find((x) => x.part === pt); return p && p.hymns[0] ? p.hymns[0].page : null; };
 assert.equal(pg(cal, '2026-01-13', 'harts'), 45); globalThis.__F10_DATAFIX_OFF = true; assert.notEqual(pg(cal, '2026-01-13', 'harts'), 45); globalThis.__F10_DATAFIX_OFF = false;
+// reversible catalog split: the Der Hergnits carved out of the Voghormya SH3af991f04c (p158) serves 2026-01-14
+assert.equal(pg(cal, '2026-01-14', 'der_hergnits'), 158); globalThis.__F10_SPLIT_OFF = true; const calS = await createCalendar(); assert.notEqual(pg(calS, '2026-01-14', 'der_hergnits'), 158); globalThis.__F10_SPLIT_OFF = false;
 console.log('ok round 23: R-ORH-SAINT-NOCUE, ER-J1 opt-in, ER-J2/J4/J5, pointer windows, martyrs E1/E2/E4, E5 Friday cycle');

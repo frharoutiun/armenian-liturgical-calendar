@@ -1,0 +1,22 @@
+{
+ "schema": "catalog-splits/1",
+ "note": "Reversible overlay on the catalog (the raw extraction is never edited): the last stanzas of a hymn are carved out into a new hymn of another part. Minted ids are sha1-deterministic. Kill switch __F10_SPLIT_OFF.",
+ "splits": [
+  {
+   "hymnId": "SH3af991f04c",
+   "take_last": 3,
+   "new": {
+    "id": "SHf84f4abf84",
+    "part": "der_hergnits",
+    "cat": "Տէր յերկնից",
+    "cat_printed": "տրյ",
+    "incipit": "Օրհնեմք ըզքեզ անեղ անսկիզբըն հայր",
+    "page": 158,
+    "pages": [
+     158
+    ]
+   },
+   "evidence": "sitedays SD-002: scan p157-158 viewed; stanzas 2713-2715 (AS-6df8f5ca0bfa, AS-0622860ed9f3, AS-2c6a8df5d1ce) carry the margin tag «Տրյ» at the top of p158; catalog lumped them into the Voghormya SH3af991f04c; 14 days in the 8 directory years + 2026 have this place (Harts ԴԿ Ե 6764)"
+  }
+ ]
+}

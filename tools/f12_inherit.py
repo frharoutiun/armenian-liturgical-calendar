@@ -14,6 +14,13 @@ CHAIN = ['orhnutyun', 'harts', 'metsatsutse', 'voghormya', 'der_hergnits', 'mank
 def armkey(s):
     s = re.sub(r'[^ա-և]', '', str(s or '').lower()); return s.replace('ը', '').replace('ու', 'ւ').replace('և', 'եւ')
 canons = json.load(open(f'{ROOT}/data/calendar/canon_parts.json'))['canons']
+try:   # round 23: the reversible catalog overlay (data/calendar/catalog_splits.json) is applied exactly as the engine applies it
+    for _x in json.load(open(f'{ROOT}/data/calendar/catalog_splits.json'))['splits']:
+        for _c in canons.values():
+            _i = next((k for k, h in enumerate(_c['hymns']) if h['id'] == _x['hymnId']), -1)
+            if _i < 0: continue
+            _h = _c['hymns'][_i]; _tail = _h['stanza_ids'][-_x['take_last']:]; _nh = {**_h, **_x['new'], 'stanza_ids': _tail, 'part_basis': 'printed category'}; _h['stanza_ids'] = _h['stanza_ids'][:-_x['take_last']]; _h['pages'] = [_h['page']]; _c['hymns'].insert(_i + 1, _nh); break
+except Exception: pass
 POS, HY, CANON_OF = {}, {}, {}
 for cid, c in canons.items():
     for i, h in enumerate(c['hymns']): POS[h['id']] = (cid, i); HY[h['id']] = h; CANON_OF[h['id']] = cid
