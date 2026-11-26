@@ -2,10 +2,10 @@
 //  * Great Lent Mon-Fri (Easter offset -48..-9): the hymn is the place of the Penitence-Harts list for that day (table 'lent', a function of the Easter offset).
 //  * after the week of Pentecost: each ordinary fast weekday that is not a Friday takes the NEXT place of the list (one pointer, parameters: start place, two excluded hymns).
 // Data: data/calendar/harts_pointers.json (tools/f10_build_pointers.py). globalThis.__F10_OFF or __F10_PTR_OFF bypasses it.
-export const eligible = (d) => !!d && d.fast && d.fast.status === 'fast' && d.weekday !== 'Fri' && ['fast_weekday', 'ferial'].includes((d.commemorations || [])[0] && d.commemorations[0].kind) && d.easterOffset != null && d.easterOffset >= 56;
+export const eligible = (d) => (d && d.penitCue !== undefined && globalThis.__F10_PENCUE_ON) ? !!(d.penitCue && d.weekday !== 'Fri' && d.easterOffset != null && d.easterOffset >= 56) : !!d && d.fast && d.fast.status === 'fast' && d.weekday !== 'Fri' && ['fast_weekday', 'ferial'].includes((d.commemorations || [])[0] && d.commemorations[0].kind) && d.easterOffset != null && d.easterOffset >= 56;
 
 // day: the engine's resolved day; yearDays: ISO dates of the eligible days of its year, in order; -> {hymnId, why} or null
-export const eligibleJan = (d) => !!d && d.fast && d.fast.status === 'fast' && d.weekday !== 'Fri' && ['fast_weekday', 'ferial'].includes((d.commemorations || [])[0] && d.commemorations[0].kind) && d.easterOffset != null && d.easterOffset < -70 && d.easterOffset > -140;
+export const eligibleJan = (d) => (d && d.penitCue !== undefined && globalThis.__F10_PENCUE_ON) ? !!(d.penitCue && d.weekday !== 'Fri' && d.easterOffset != null && d.easterOffset < -70 && d.easterOffset > -140) : !!d && d.fast && d.fast.status === 'fast' && d.weekday !== 'Fri' && ['fast_weekday', 'ferial'].includes((d.commemorations || [])[0] && d.commemorations[0].kind) && d.easterOffset != null && d.easterOffset < -70 && d.easterOffset > -140;
 export function pointerHarts(day, table, yearDays, carry) {
   if (globalThis.__F10_OFF || globalThis.__F10_PTR_OFF || !table || !table.penitential) return null;
   const eo = day.easterOffset;
@@ -18,7 +18,7 @@ export function pointerHarts(day, table, yearDays, carry) {
   // F10 round 16, R-PENIT-JAN (backlog: the January pointer carry-over): the running pointer of the ordinary fast weekdays goes on after the new year until the Arajavorats week: the k-th eligible day of the year before plus the eligible days of January. Kill switch __F10_JAN_OFF.
   if (!globalThis.__F10_JAN_OFF && carry && eligibleJan(day)) {
     const pen0 = table.penitential, pl0 = (!globalThis.__F10_PEN38_OFF && pen0.st_places38 ? pen0.st_places38 : pen0.st_places) || pen0.places, k0 = carry.prevCount + carry.janDays.indexOf(day.date);
-    const e0 = carry.janDays.indexOf(day.date) >= 0 && pl0[((globalThis.__F10_STPEN_START ?? pen0.jan_start ?? pen0.st_start ?? 0) + k0) % pl0.length];
+    const e0 = carry.janDays.indexOf(day.date) >= 0 && pl0[((globalThis.__F10_STPEN_START ?? (globalThis.__F10_PENCUE_ON ? pen0.jan_start : undefined) ?? pen0.st_start ?? 0) + k0) % pl0.length];
     if (e0 && e0.hymnId) return { hymnId: e0.hymnId, id: 'R-PENIT-JAN', why: `running pointer carried over the new year: eligible day ${k0 + 1} since the Pentecost of the year before (place ${((pen0.st_start ?? 0) + k0) % pl0.length + 1} of ${pl0.length})`, support: 'learned from the pointer of the year before; confidence 0.6' };
   }
   const pen = table.penitential;

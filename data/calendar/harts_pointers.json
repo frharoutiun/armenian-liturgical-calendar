@@ -731,7 +731,9 @@
     "p": null,
     "learned_from": "sacredtradition.am 2026-01-21 «Աստուա՛ծ հարցն մերոց»"
    }
-  ]
+  ],
+  "jan_start": 35,
+  "jan_start_note": "L1 sweep harts1: with the Hador cue day set (R-PENIT-CUE-DAYSET) printed place minus eligible-day index = 35 in 2013, 2015, 2017, 2019, 2020, 2022 and 2026 (used only with the cue day set)"
  },
  "lent": {
   "-48": {

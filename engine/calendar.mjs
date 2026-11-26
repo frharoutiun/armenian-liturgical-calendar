@@ -117,8 +117,10 @@ export async function createCalendar(opts = {}) {
   await initEngine();
   const rb = await loadRulebook(loadRb);
   const ptrTable = globalThis.__F10_PTR || await loadData('harts_pointers.json').catch(() => null);   // F10 round 2: running pointer of the penitence Harts
+  // round 23, R-PENIT-CUE-DAYSET (L1 sweep harts1): day set of the penitence-Harts pointer = every non-Friday day whose Hador 1 record carries the Harts cue «ապաշխարութեան» (recs 171, 287, 294 ..., 382-385). Measured held-out: the cue day set alone Harts 88.1 -> 85.2 (with the windows 83.6), so it is OPT-IN (__F10_PENCUE_ON, with jan_start 35).
+  const penCueOf = (dy) => (dy.records || []).some((o) => { const rec = rb.H1.get(o); return !!rec && (rec.hymns || []).some((h) => partsOfType(h.canon_type).includes('harts') && armKey(h.incipit || '').startsWith(armKey('ապաշխար'))); });
   const ptrYears = new Map();   // year -> ISO dates of the eligible days (counted from the week of Pentecost)
-  const ptrDays = (year) => { if (!ptrYears.has(year)) { const out = []; for (let m = 1; m <= 12; m++) for (let dd = 1; dd <= 31; dd++) { if (new Date(Date.UTC(year, m - 1, dd)).getUTCMonth() !== m - 1) continue; const dy = engineResolveDay(rb, core.utc(year, m, dd)); if (pointerEligible(dy)) out.push(dy.date); } ptrYears.set(year, out); } return ptrYears.get(year); };
+  const ptrDays = (year) => { if (!ptrYears.has(year)) { const out = []; for (let m = 1; m <= 12; m++) for (let dd = 1; dd <= 31; dd++) { if (new Date(Date.UTC(year, m - 1, dd)).getUTCMonth() !== m - 1) continue; const dy = engineResolveDay(rb, core.utc(year, m, dd)); dy.penitCue = penCueOf(dy); if (pointerEligible(dy)) out.push(dy.date); } ptrYears.set(year, out); } return ptrYears.get(year); };
   setCategoryWords(await loadData('category_words.json').catch(() => null) || { priority: [], name_words: {}, hymn_cue_words: {} });   // F10 round 5: derived category per commemoration
   setOctaveConfig(await loadData('octave_families.json').catch(() => null));   // F10 round 6
   let harts9 = null; let hnIdx = null;
@@ -130,7 +132,7 @@ export async function createCalendar(opts = {}) {
   const inheritPrint = globalThis.__F10_INHPRINT || await loadData('inherit_print.json').catch(() => null);   // F10 round 19: commemorations whose own Voghormya / Der Hergnits the directories print
   const sundaySeries = globalThis.__F10_SUNDAY || await loadData('sunday_series.json').catch(() => null);   // F10 round 8
   const regimeTable = globalThis.__F10_REGIME || await loadData('hador_regime.json').catch(() => null);   // F10 round 3: Hador weekday regime
-  const janYears = new Map(); const janDaysOf = (year) => { if (!janYears.has(year)) { const out = []; for (let m = 1; m <= 3; m++) for (let dd = 1; dd <= 31; dd++) { if (new Date(Date.UTC(year, m - 1, dd)).getUTCMonth() !== m - 1) continue; const dy = engineResolveDay(rb, core.utc(year, m, dd)); if (eligibleJan(dy)) out.push(dy.date); } janYears.set(year, out); } return janYears.get(year); };
+  const janYears = new Map(); const janDaysOf = (year) => { if (!janYears.has(year)) { const out = []; for (let m = 1; m <= 3; m++) for (let dd = 1; dd <= 31; dd++) { if (new Date(Date.UTC(year, m - 1, dd)).getUTCMonth() !== m - 1) continue; const dy = engineResolveDay(rb, core.utc(year, m, dd)); dy.penitCue = penCueOf(dy); if (eligibleJan(dy)) out.push(dy.date); } janYears.set(year, out); } return janYears.get(year); };
   // F10 round 22, the year scrub (tools/year_scrub.py): data/calendar/year_overlays/<year>.json = the confident printed picks of that year's Օրացոյց. Kill switch __F10_SCRUB_OFF; tests inject globalThis.__F10_OVERLAYS = { year: overlay }.
   const overlaysLoaded = {}; { const idx = await loadData('year_overlays/index.json').catch(() => null); for (const yy of (idx && idx.years) || []) overlaysLoaded[yy] = await loadData(`year_overlays/${yy}.json`).catch(() => null); }
   const overlayOf = (y) => (globalThis.__F10_SCRUB_OFF || globalThis.__F10_OFF) ? null : ((globalThis.__F10_OVERLAYS && globalThis.__F10_OVERLAYS[y]) || overlaysLoaded[y] || null);
@@ -353,7 +355,7 @@ export async function createCalendar(opts = {}) {
     const hymnsRaw = [];
     for (const o of [...day.records, ...day.overlays]) { const rec = rb.H1.get(o); for (const h of (rec && rec.hymns) || []) hymnsRaw.push({ source: `hador1 #${o}`, type: h.canon_type, incipit: h.incipit, mode: h.mode_verbatim }); }
     for (const row of day.hador2Rows) for (const h of row.hymns || []) hymnsRaw.push(typeof h === 'string' ? { source: `hador2 ${row.id}`, type: '', incipit: h, mode: '' } : { source: `hador2 ${row.id}`, type: h.type, incipit: h.incipit, mode: h.mode });
-    const ptrT = ptrTableFor(p.y), ptr = ptrTable && !globalThis.__F10_OFF ? (mrtPointer(day.date, p.y) || pointerHarts(day, ptrT, ptrDays(p.y), { prevCount: ptrDays(p.y - 1).length, janDays: janDaysOf(p.y) }) || fridayHarts(day, ptrT, core.iso(core.easter(p.y)), core.iso(core.easter(p.y - 1)))) : null;   // applied to the Harts part AFTER the canon is assembled, so it cannot change which canon the day's other parts come from
+    day.penitCue = penCueOf(day); const ptrT = ptrTableFor(p.y), ptr = ptrTable && !globalThis.__F10_OFF ? (mrtPointer(day.date, p.y) || pointerHarts(day, ptrT, ptrDays(p.y), { prevCount: ptrDays(p.y - 1).length, janDays: janDaysOf(p.y) }) || fridayHarts(day, ptrT, core.iso(core.easter(p.y)), core.iso(core.easter(p.y - 1)))) : null;   // applied to the Harts part AFTER the canon is assembled, so it cannot change which canon the day's other parts come from
     const canons = [];
     for (const o of [...day.records, ...day.overlays]) {
       const rec = rb.H1.get(o);
@@ -446,7 +448,9 @@ export async function createCalendar(opts = {}) {
       let wnKey = null;
       if (day.weekday === 'Sun' && !globalThis.__F10_WINTERSUN_OFF) { const y = p.y, sd = new Date(Date.UTC(y, 9, 30)); while (sd.getUTCDay() !== 0) sd.setUTCDate(sd.getUTCDate() + 1); const ed = new Date(Date.UTC(y, 11, 22)); while (ed.getUTCDay() !== 0) ed.setUTCDate(ed.getUTCDate() + 1); const dd = new Date(Date.UTC(y, p.m - 1, p.d)); if (dd >= sd && dd <= ed) wnKey = 'wn:' + Math.round((ed - dd) / 6048e5) + ':' + (Math.round((ed - sd) / 6048e5) + 1); }
       for (const part of ['orhnutyun', 'harts', 'jashoo', 'hampartsi', 'mankunk']) {
-        if (part === 'harts' && canonObj.h2Harts && !globalThis.__F10_H2PROT_OFF) continue;   // round 18: a Harts the Taregir (Hador 2) names is not replaced by a learned rule (Volume II governs); kill switch __F10_H2PROT_OFF
+        if (part === 'harts' && canonObj.h2Harts && !globalThis.__F10_H2PROT_OFF) continue;
+        // round 23 (L1 sweep harts1): the pointer outranks the learned label-keyed table in the windows where the label falls on different pointer positions every year (penitence pointer, Easter offset 100..240) and where the 1-8 October martyrs days carry the Sahak/Sargis Harts of rec 179 (martyrs pointer, offset 165..200). Windows fitted on the 8 directory years. Kill switch __F10_PTRWIN_OFF.
+        if (part === 'harts' && ptr && !globalThis.__F10_PTRWIN_OFF && day.easterOffset != null && ((/R-PENIT-POINTER|R-PENIT-JAN/.test(ptr.id || '') && day.easterOffset >= 100 && day.easterOffset <= 240) || (ptr.id === 'R-MRT-POINTER' && !globalThis.__F10_MRTWIN_OFF && day.easterOffset >= 165 && day.easterOffset <= 200))) continue;   // round 18: a Harts the Taregir (Hador 2) names is not replaced by a learned rule (Volume II governs); kill switch __F10_H2PROT_OFF
         if (globalThis['__F10_SITSET_' + part.toUpperCase() + '_OFF']) continue;
         // round 14b: secondary keys for the days the primary key does not cover: 'ex:<Easter offset>' outside the window (movable cycles keep their offset), then 'wk:<weekday>|<label>' (same weekday and feast name)
         const RS = sitSets.rules[part] || {}, tiersOn = !globalThis.__F10_SITTIER_OFF;
