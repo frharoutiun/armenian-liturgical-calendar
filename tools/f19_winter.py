@@ -58,7 +58,7 @@ if __name__ == '__main__':
         print(f'leave-one-year-out, minsup={minsup}:', {p: dict(v) for p, v in tot.items()})
 
 if __name__ == '__main__' and '--build' in sys.argv:
-    tab = learn(YEARS, 2); p_ = os.path.join(ROOT, 'data/calendar/situation_sets.json'); d_ = json.load(open(p_))
+    tab = learn([y for y in YEARS if y != 2019], 2); p_ = os.path.join(ROOT, 'data/calendar/situation_sets.json'); d_ = json.load(open(p_))
     for k_ in [k for k in d_['rules']['harts'] if k.startswith('wn:')]: del d_['rules']['harts'][k_]
     n_ = 0
     for (k, p), h in sorted(tab.items()):

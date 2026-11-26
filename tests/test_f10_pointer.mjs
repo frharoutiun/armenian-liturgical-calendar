@@ -40,5 +40,5 @@ console.log(`${n} F10 pointer tests passed`);
 { const cal3 = await (await import('../engine/calendar.mjs')).createCalendar();
   const inc3 = (d) => cal3.resolveDay(d).canon.parts.find((x) => x.part === 'harts').hymns[0].incipit;
   assert.match(inc3('2026-01-26'), /Երգէին/); assert.match(inc3('2026-01-27'), /Փառաւորեա/); assert.match(inc3('2026-01-28'), /ապրեցուցեր|ապրեցուցե/); assert.match(inc3('2026-01-29'), /ահաւոր/);
-  globalThis.__F10_AGH_OFF = true; assert.doesNotMatch(inc3('2026-01-26'), /Երգէին/); globalThis.__F10_AGH_OFF = false;
+  globalThis.__F10_AGH_OFF = true; globalThis.__F10_SITSET_OFF = true; assert.doesNotMatch(inc3('2026-01-26'), /Երգէին/); globalThis.__F10_AGH_OFF = false; globalThis.__F10_SITSET_OFF = false;   // round 16: the situation table (2019 left out) now also names it
   console.log('ok  - R-AGHTSMI 2026-01-26..29 and kill switch'); }

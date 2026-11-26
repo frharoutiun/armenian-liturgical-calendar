@@ -8,6 +8,7 @@ from f12_inherit import *
 E = json.load(open(sys.argv[1])); raw = json.load(open(D6 + 'directories_v4/oracle.json'))['days']; O = oracle_days()
 PARTS = ['orhnutyun', 'jashoo', 'hampartsi', 'harts', 'mankunk']
 YEARS = [2013, 2015, 2016, 2017, 2019, 2020, 2022, 2026]
+TRAIN = [y for y in YEARS if y != 2019]   # round 16: the 2019 directory is not an Etchmiadzin edition (Vank) and agrees with the site on 51 % of tags (2022: 89 %): not used to learn rules
 def key_of(d):
     e = E.get(d); eo = raw[d].get('easter_offset')
     if not e or eo is None: return None
@@ -74,8 +75,8 @@ if __name__ == '__main__':
 
 if __name__ == '__main__' and '--build' in sys.argv:
     tab = {}
-    tab.update(learn(YEARS, 3, ['orhnutyun'], ambiguous=False))             # Orhnutyun: unique prints only (ambiguous prints lowered it held-out)
-    tab.update(learn(YEARS, 4, ['harts', 'jashoo', 'hampartsi'], ambiguous=True)); tab.update(learn(YEARS, 3, ['mankunk'], ambiguous=True))   # round 14: ambiguous prints accepted when one hymn fits every year's print; >= 4 years
+    tab.update(learn(TRAIN, 3, ['orhnutyun'], ambiguous=False))             # Orhnutyun: unique prints only (ambiguous prints lowered it held-out)
+    tab.update(learn(TRAIN, 4, ['harts', 'jashoo', 'hampartsi'], ambiguous=True)); tab.update(learn(TRAIN, 3, ['mankunk'], ambiguous=True))   # round 14: ambiguous prints accepted when one hymn fits every year's print; >= 4 years
     rules = collections.defaultdict(dict)
     for (k, p), (h, n, of) in sorted(tab.items()): rules[p][k] = {'hymnId': h, 'support': n, 'of': of}
     out = {'schema': 'situation-sets/1', 'method': 'consensus of the printed directories 2013-2026: one hymn that every print accepts (id, page or opening) for the same situation, in at least 3 years (Orhnutyun) or 4 years (other parts); ambiguous prints count when one hymn fits all of them',

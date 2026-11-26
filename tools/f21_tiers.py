@@ -106,7 +106,7 @@ if __name__ == '__main__' and '--addtiers' in sys.argv:
         for k in [k for k in d_['rules'].get(pt, {}) if k.startswith(('ex:', 'wk:', 'fn:'))]: del d_['rules'][pt][k]
     n = collections.Counter()
     for kind in ('ex', 'wk', 'fn'):
-        for (k, p), h in learn2(S.YEARS, 3, kind, ['jashoo', 'hampartsi'] if kind == 'fn' else parts).items():
+        for (k, p), h in learn2(S.TRAIN, 3, kind, ['jashoo', 'hampartsi'] if kind == 'fn' else parts).items():
             sup = sum(1 for d, v in O.items() if key2(d, kind) == k and v['parts'].get(p) and S.same(v['parts'][p], h)); of = sum(1 for d, v in O.items() if key2(d, kind) == k and v['parts'].get(p))
             d_['rules'][p][k] = {'hymnId': h, 'support': sup, 'of': of}; n[kind] += 1
     # round 14d: Harts only: where no consensus exists, the hymn that more than half of >= 3 prints name ('mj:' + the key); leave-one-year-out +28 tags (+1.35 points of Harts)
@@ -114,6 +114,7 @@ if __name__ == '__main__' and '--addtiers' in sys.argv:
     for kind, kf in (('primary', S.key_of), ('ex', lambda d: key2(d, 'ex')), ('wk', lambda d: key2(d, 'wk'))):
         grp = collections.defaultdict(list)
         for d, v in O.items():
+            if v['year'] not in S.TRAIN: continue
             k = kf(d); t = v['parts'].get('harts')
             if k and t and t['ids']: grp[k].append(t)
         for k, lst in grp.items():
