@@ -552,6 +552,21 @@ export async function createCalendar(opts = {}) {
         canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: false, note: basis, hymns: [{ hymnId: h.id, canonId: cid, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: false, cues: h.cues || null, ode: h.ode || null, odeSet: h.ode_set || null, toneSet: null, basis, confidence: 0.9 }], from: [{ canonId: cid, title: refinedCanons.canons[cid].title, startPage: (refinedCanons.canons[cid].pages || [])[0] || null }] };
       }
     }
+    // F10 round 23, R-MARTYR-SET-BY-DAY-MODE (L1 sweep, hampartsi): the Hampartsi of a martyrs / soldiers / unclassified saints day (Mon, Tue, Thu; not Great Lent; no Hampartsi named by a Hador record) is the set hymn of the DAY's mode (pp. 452-466; printed mode == day mode on 158 of 159 directory days). Kill switch __F10_MARTSET_OFF.
+    if (!globalThis.__F10_OFF && !globalThis.__F10_MARTSET_OFF) {
+      const c0 = (day.commemorations || [])[0], eo = day.easterOffset, ix = canonObj.parts.findIndex((x) => x.part === 'hampartsi'), e = canonObj.parts[ix];
+      if (e && e.status !== 'not_applicable' && c0 && ['saints_group', 'saint'].includes(c0.kind) && ['Mon', 'Tue', 'Thu'].includes(day.weekday) && !(eo != null && eo >= -48 && eo <= 6)) {
+        const cat = featuresOf(day, hymnsRaw).cat, namedH = hr.hymns.some((h) => !h.ruleLayer && /^hador/.test(h.source || '') && h.resolved && partsOfType(h.type).includes('hampartsi') && h.status === 'linked_exact');
+        if (!namedH && ['martyr', 'soldier', ''].includes(cat || '')) {
+          const SET = { 'ԱՁ': 'SHd6559a1827', 'ԱԿ': 'SHa50c50ce72', 'ԲՁ': 'SH97d10eb8b2', 'ԲԿ': 'SH6c1e365bf5', 'ԳՁ': 'SH1966761862', 'ԳԿ': 'SH730cbc0a47', 'ԴՁ': 'SHc3da4aa663', 'ԴԿ': 'SHe0fd13e6ed' };
+          const dm = String(day.mode && day.mode.armenian || '').replace(/[^Ա-Ֆա-և]/g, '').toUpperCase(), id = SET[dm], cid = id && canonOf(id), cl = cid && refinedCanons.canons[cid].hymns, at = cl ? cl.findIndex((x) => x.id === id) : -1;
+          if (at >= 0 && !(e.hymns && e.hymns[0] && e.hymns[0].hymnId === id)) {
+            const h = cl[at], basis = `rule R-MARTYR-SET-BY-DAY-MODE (L1 sweep): the Hampartsi of a martyrs day with no Hador-named Hampartsi is the set hymn of the day's mode ${dm}`;
+            canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: true, note: basis, hymns: [{ hymnId: h.id, canonId: cid, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: false, cues: h.cues || null, ode: h.ode || null, odeSet: h.ode_set || null, toneSet: null, basis, confidence: 0.85 }], from: [{ canonId: cid, title: refinedCanons.canons[cid].title, startPage: (refinedCanons.canons[cid].pages || [])[0] || null }] };
+          }
+        }
+      }
+    }
     // F10 round 22, R-PRINTED-OVERLAY (year scrub): a confident printed pick of the year's directory replaces the engine's hymn for that date and part; it comes BEFORE R-HADOR-NAMED, so a stated Hador opening still wins (and the conflict is flagged) and BEFORE the inheritance, so the unprinted parts follow the printed Harts.
     { const dov = overlayOf(p.y) && overlayOf(p.y).days && overlayOf(p.y).days[day.date];
       if (dov) for (const [part, pk] of Object.entries(dov)) {
