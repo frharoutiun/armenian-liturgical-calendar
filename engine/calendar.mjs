@@ -483,12 +483,14 @@ export async function createCalendar(opts = {}) {
       const namedList = [];
       for (const row of day.hador2Rows) for (const h of row.hymns || []) if (typeof h !== 'string') namedList.push({ src: `Hador 2 row ${row.id}`, type: h.type, incipit: h.incipit, mode: h.mode });
       for (const o of [...day.records, ...day.overlays]) { const rec = rb.H1.get(o); for (const h of (rec && rec.hymns) || []) namedList.push({ src: `Hador 1 record ${o}`, type: h.canon_type, incipit: h.incipit, mode: h.mode_verbatim }); }
+      // Hador 1 records 49, 253, 364: the Jashoo of a hierarchs' feast is «Զհայրապետականն», the hierarchs' common hymn «Զառաջնորդս եւ զվարդապետս» (p. 440); kill switch __F10_HIERARCH_OFF
+      if (!globalThis.__F10_HIERARCH_OFF && [...day.records, ...day.overlays].some((o) => armKey((rb.H1.get(o) || {}).rubrics_verbatim || '').includes(armKey('Զհայրապետականն'))) && !namedList.some((n) => partsOfType(n.type).includes('jashoo') && armKey(n.incipit).length >= 4)) namedList.push({ src: 'Hador 1 rubric «Զհայրապետականն»', type: 'Ճաշու', incipit: 'Զառաջնորդս եւ զվարդապետս', mode: '', anyPart: true });
       for (const part of ['harts', 'jashoo', 'mankunk']) {
         const ix = canonObj.parts.findIndex((x) => x.part === part), e = canonObj.parts[ix]; if (!e || e.status === 'not_applicable' || e.suppressed) continue;
         let pick = null, nm = null;
         for (const n of namedList) {
           if (!partsOfType(n.type).includes(part)) continue; const k = armKey(n.incipit); if (k.length < 4) continue;
-          const N = Math.min(k.length, 12), pool = (hnIdx[part] || []).filter((x) => x.key.slice(0, N) === k.slice(0, N)), m = normM(n.mode), mm = m ? pool.filter((x) => normM(x.h.mode) === m) : pool, use = mm.length ? mm : pool;
+          const N = Math.min(k.length, 12), pool = (n.anyPart ? Object.values(hnIdx).flat() : (hnIdx[part] || [])).filter((x) => x.key.slice(0, N) === k.slice(0, N)), m = normM(n.mode), mm = m ? pool.filter((x) => normM(x.h.mode) === m) : pool, use = mm.length ? mm : pool;
           if (use.length) { pick = use; nm = n; break; }
         }
         if (!pick) continue;

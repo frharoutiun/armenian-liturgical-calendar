@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Round 20: pure-Hador engine vs directories (8 years, 2019 separate) and the 62 site days, against the existing engine; coverage, accuracy where it decides, and the hybrid (Hador first, learned engine where the books are silent).
-  python3 tools/f25_pure_compare.py pure.json engine_dump.json OUT.json   (directory LOYO rows: /tmp/b_r20c_<year>.json; falls back to the shipped-table dump)"""
+  python3 tools/f25_pure_compare.py pure.json engine_dump.json OUT.json   (directory LOYO rows: /tmp/b_r20dOFF_<year>.json; falls back to the shipped-table dump)"""
 import json, sys, os, collections
 sys.path.insert(0, os.path.dirname(__file__)); sa = sys.argv; sys.argv = ['x', '/dev/null']
 from f12_inherit import *
@@ -20,7 +20,7 @@ def loyo_pick(y, d, p):
     return LOYO[y].get((d, p))
 LOYO = {}
 for y in YEARS:
-    f = f'/tmp/b_r20c_{y}.json'; LOYO[y] = {}
+    f = f'/tmp/b_r20dOFF_{y}.json'; LOYO[y] = {}
     if os.path.exists(f):
         for r in json.load(open(f))['rows']:
             LOYO[y][(r['date'], r['part'])] = r['pick']
