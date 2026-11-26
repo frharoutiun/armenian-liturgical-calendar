@@ -22,4 +22,6 @@ const yearHarts = async (flag) => { globalThis[flag] = true; const c = await cre
 const baseH = await yearHarts('__F10_NEVER'); let mg = 0;
 for (const f of ['__F10_MRTCUE_OFF', '__F10_MRTE2_OFF', '__F10_MRTE4_OFF']) { const alt = await yearHarts(f); if (alt.some((x, i) => x !== baseH[i])) mg += 1; }
 assert.equal(mg, 3, 'E1, E2 and E4 each change days of 2026-2028');
-console.log('ok round 23: R-ORH-SAINT-NOCUE, ER-J1 opt-in, ER-J2/J4/J5, pointer windows, martyrs E1/E2/E4');
+// E5 / Friday swap: from 2026 the Friday cycle without the older editions' swap outranks the learned table (2026-06-19 prints ԲԿ = book order)
+assert.equal(cal.resolveDay('2026-06-19').canon.parts.find((x) => x.part === 'harts').hymns[0].mode, 'ԲԿ');
+console.log('ok round 23: R-ORH-SAINT-NOCUE, ER-J1 opt-in, ER-J2/J4/J5, pointer windows, martyrs E1/E2/E4, E5 Friday cycle');

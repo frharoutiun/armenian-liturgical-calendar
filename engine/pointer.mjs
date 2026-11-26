@@ -37,7 +37,7 @@ export function pointerHarts(day, table, yearDays, carry) {
 export function fridayHarts(day, table, easterIso, prevEasterIso) {
   if (globalThis.__F10_OFF || globalThis.__F10_PTR_OFF || globalThis.__F10_FRI_OFF || !table || !table.friday) return null;
   const f = table.friday, eo = day.easterOffset;
-  if (day.weekday !== 'Fri' || !day.fast || day.fast.status !== 'fast' || !['fast_weekday', 'ferial'].includes((day.commemorations || [])[0] && day.commemorations[0].kind)) return null;
+  if (day.weekday !== 'Fri' || !day.fast || day.fast.status !== 'fast' || !(globalThis.__F10_FRIE5_OFF ? ['fast_weekday', 'ferial'] : ['fast_weekday', 'ferial', 'numbered_day']).includes((day.commemorations || [])[0] && day.commemorations[0].kind)) return null;   // round 23, E5 (L1 sweep harts2): the numbered fast Fridays (Nativity-, Cross-, Assumption-, Vardavar-fast days) take the cycle too; kill switch __F10_FRIE5_OFF
   const after = eo != null && eo >= f.eoMinAfterPentecost, before = eo != null && eo < f.eoMaxBefore;
   if (!after && !before) return null;
   const base = Date.parse((after ? easterIso : prevEasterIso) + 'T00:00:00Z') + (49 + 5) * 864e5;
