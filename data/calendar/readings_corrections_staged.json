@@ -1,0 +1,347 @@
+{
+ "schema": "readings-corrections-staged/1",
+ "note": "L1 sweep readings agent: NEW normalised citation fields only; the printed/transcribed source stays untouched; NOT wired into the engine (staged). status decided = high likelihood with the scan viewed; needs_scan_check = inferred (medium).",
+ "items": [
+  {
+   "id": "R1-01",
+   "decision": "DATA_FIX",
+   "printed_or_engine": {
+    "reading": "Micah 3:1-7 (Մարգարէ Միքիա Գ. 1-7)",
+    "engine_now_2026-11-26_working_tree": "both listed"
+   },
+   "target": "Micah 4:1-7",
+   "likelihood": "high",
+   "tonatsoyts_scan_viewed": true,
+   "status": "decided",
+   "evidence": [
+    "pages/page_016.png (printed p.464), left column, Wednesday of Lent record: printed text after the Micah heading reads «Եւ եղիցի յաւուրս ... վ.7 մինչեւ յաւիտեան» = Micah 4:1 (\"in the last days\") ... 4:7 (\"for ever\"). Micah 3:1-7 begins «Լուարո՛ւք» (Hear, heads of Jacob) and cannot carry these words.",
+    "readings_index.json: Micah 4:1-7 is a Jashoo lection at Jashots pdf p.105 (printed 99), heading «Գլ. Դ. 1»; Micah 3:1-7 has no Jashots chain",
+    "H6_data/hador_slip_candidates.csv row 1 (27/27 Andy years, 9/9 Vemkar)"
+   ],
+   "dates": [
+    "all years where Hador 1 record 60 is placed (see H6_data/hador_slip_candidates.csv first_date..last_date)"
+   ]
+  },
+  {
+   "id": "R1-02",
+   "decision": "DATA_FIX",
+   "printed_or_engine": {
+    "reading": "Jeremiah 4:21-24 (Մարգարէ Երեմ. Դ. 21-24)",
+    "engine_now_2026-11-26_working_tree": "Jeremiah 4:21-24 still listed as [other]; Baruch 4:21-24 listed [Liturgy] (check page)"
+   },
+   "target": "Baruch 4:21-24",
+   "likelihood": "high",
+   "tonatsoyts_scan_viewed": true,
+   "status": "decided",
+   "evidence": [
+    "pages/page_017.png (printed p.465), left column: «Մարգարէ Երեմ. Դ. 21. Բաջալերեցարուք ... վ.24 յաւիտենականին»: the text is «Be of good cheer ... the Everlasting» = Baruch 4:21-24 (Jer 4:21-24 is «How long shall I see the standard»).",
+    "readings_index.json: Baruch 4:21-24 Jashots pdf p.123-124 (printed 117), heading «Բարուք. Գլ. Դ. 21»; Jeremiah 4:21-24 appears only with class other (no chain)"
+   ],
+   "dates": [
+    "all years where Hador 1 record 71 is placed (see H6_data/hador_slip_candidates.csv first_date..last_date)"
+   ]
+  },
+  {
+   "id": "R1-03",
+   "decision": "DATA_FIX",
+   "printed_or_engine": {
+    "reading": "Isaiah 44:22-45:8 (Եսայ. ԽԴ. 22 - ԽԵ. 8)",
+    "engine_now_2026-11-26_working_tree": "Engine now lists Isaiah 43:22-44:8 only (slip gone)"
+   },
+   "target": "Isaiah 43:22-44:8",
+   "likelihood": "high",
+   "tonatsoyts_scan_viewed": true,
+   "status": "decided",
+   "evidence": [
+    "pages/page_017.png (printed p.465), right column, Friday record: «Մարգարէ Եսայ. ԽԳ. 22. Ոչ այժմ ինչ. վ. ԽԴ. 8. այլ բաց յինէն» (zoom crop): start chapter glyph is the Գ form, end «ԽԴ. 8» ; «այլ բաց յինէն» = \"besides me\" = Isaiah 44:8. A range 44:22-44:8 or 44:22-45:8 does not fit the printed end words/verse.",
+    "readings_index.json: Isaiah 43:22-44:8 Jashoo, Jashots pdf p.136"
+   ],
+   "dates": [
+    "all years where Hador 1 record 77 is placed (see H6_data/hador_slip_candidates.csv first_date..last_date)"
+   ]
+  },
+  {
+   "id": "R1-04",
+   "decision": "DATA_FIX",
+   "printed_or_engine": {
+    "reading": "Isaiah 44:1-3 (Եսայ. ԽԴ. 1-3)",
+    "engine_now_2026-11-26_working_tree": "Engine now lists Isaiah 43:1-3 only"
+   },
+   "target": "Isaiah 43:1-3",
+   "likelihood": "high",
+   "tonatsoyts_scan_viewed": true,
+   "status": "decided",
+   "evidence": [
+    "pages/page_017.png, right column (40 Martyrs of Sebaste): «Մարգարէ Եսայ. ԽԳ. 1. Եւ արդ այսպէս ասէ ... վ.3 որ փրկեմ զքեզ»: numeral printed ԽԳ; text = \"Fear not ... I am the Lord your God who saves you\" = Isaiah 43:1-3. Same record: «Իմաստ. Գ. 1 Բայց ոգիք արդար»= Wisdom 3:1-8 (engine already right).",
+    "readings_index.json: Isaiah 43:1-3 Jashoo Jashots p.137, heading «Գլ. ԽԳ. 1»"
+   ],
+   "dates": [
+    "all years where Hador 1 record 78 is placed (see H6_data/hador_slip_candidates.csv first_date..last_date)"
+   ]
+  },
+  {
+   "id": "R1-05",
+   "decision": "DATA_FIX",
+   "printed_or_engine": {
+    "reading": "1 Peter 4:1-9 (Կաթ. ա. Պետ. Դ. 1-9)",
+    "engine_now_2026-11-26_working_tree": "Engine now lists I Peter 3:1-9; the slip 4:1-9 is not shown (a separate 1 Peter 4:1-11 belongs to another record)"
+   },
+   "target": "1 Peter 3:1-9",
+   "likelihood": "high",
+   "tonatsoyts_scan_viewed": true,
+   "status": "decided",
+   "evidence": [
+    "pages/page_038.png (printed p.486), left column, Wednesday record (Luke 7:30-50 / Acts 10:24-48 / 1 Peter / John 4:1-23): «Կաթ. ա. Պետ. Գ. 1. Նոյնպէս եւ կանայք. վ.9 ժառանգիցէք» = \"Likewise, wives ... heirs\" = 1 Peter 3:1-9. 1 Peter 4:1 begins «Արդ քանզի քրիստոս չարչարեցաւ».",
+    "readings_index.json: I Peter 3:1-9 Jashoo, Jashots pdf p.339 (printed 332), heading «Գլ. Գ.1»"
+   ],
+   "dates": [
+    "all years where Hador 1 record 127 is placed (see H6_data/hador_slip_candidates.csv first_date..last_date)"
+   ]
+  },
+  {
+   "id": "R1-06",
+   "decision": "DATA_FIX",
+   "printed_or_engine": {
+    "reading": "Luke 14:22-35 (Ղուկ. ԺԴ. 22-35)",
+    "engine_now_2026-11-26_working_tree": "Engine now lists Luke 13:22-35 only"
+   },
+   "target": "Luke 13:22-35",
+   "likelihood": "high",
+   "tonatsoyts_scan_viewed": true,
+   "status": "decided",
+   "evidence": [
+    "pages/page_041.png (printed p.489), right column, Friday (Hinants) record: «Աւետարան Ղուկ. ժԳ/ժԴ. 22. Եւ շրջէր ընդ քաղաքս. վ.35 յանուն տեառն» = \"He went through towns and villages ... Blessed is he who comes in the name of the Lord\" = Luke 13:22-35 (Luke 14:22 is «Տէր, եղեւ որպէս հրամայեցեր»). Neighbouring lines of the same page use Ժ Գ for Luke 13:10 on Thursday.",
+    "readings_index.json: Luke 13:22-35 Jashots pdf p.399 (printed 393)"
+   ],
+   "dates": [
+    "all years where Hador 1 record 143 is placed (see H6_data/hador_slip_candidates.csv first_date..last_date)"
+   ]
+  },
+  {
+   "id": "R1-09",
+   "decision": "DATA_FIX",
+   "printed_or_engine": {
+    "reading": "John 11:11-16 (Աւետարան Յովհ. ԺԱ. 11-16)",
+    "engine_now_2026-11-26_working_tree": "Engine now lists John 10:11-16 only"
+   },
+   "target": "John 10:11-16",
+   "likelihood": "medium",
+   "tonatsoyts_scan_viewed": false,
+   "status": "needs_scan_check",
+   "evidence": [
+    "Records 28, 281, 320, 342, 356 (all hierarch-saint lists in the same Hador section) print «Յովհ. Ժ. 11-16» (Good Shepherd); record 320 verified in scan page_088.png (printed 536): «Յովհ. Ժ. 11. Ես եմ հովիւն քաջ. վ.16. եւ մի հովիւ».",
+    "readings_index.json: John 10:11-16 Jashoo Jashots p.46 (printed 40); John 11:11-16 has no Jashots lection",
+    "Record 188 is the relics of St Gregory the Illuminator (a hierarch)"
+   ],
+   "dates": [
+    "all years where Hador 1 record 188 is placed (see H6_data/hador_slip_candidates.csv first_date..last_date)"
+   ]
+  },
+  {
+   "id": "R1-10",
+   "decision": "DATA_FIX",
+   "printed_or_engine": {
+    "reading": "Wisdom 4:1-8 (Առակ Իմաս. Դ. 1-8)",
+    "engine_now_2026-11-26_working_tree": "Engine now lists BOTH Wisdom 4:1-8 (Jashots p.none) and 3:1-8"
+   },
+   "target": "Wisdom 3:1-8",
+   "likelihood": "medium",
+   "tonatsoyts_scan_viewed": false,
+   "status": "needs_scan_check",
+   "evidence": [
+    "readings_index.json: Wisdom 3:1-8 Jashoo Jashots p.80 (printed 74); Wisdom 4:1-8 not a Jashots lection. Record 78 (martyrs) prints «Իմաս. Գ. 1» with scan page_017.png («Բայց ոգիք արդար») = 3:1-8.",
+    "Record 190 is a martyrs record (SS Antoninus, Theophilus, Anicetus, Photinus)"
+   ],
+   "dates": [
+    "all years where Hador 1 record 190 is placed (see H6_data/hador_slip_candidates.csv first_date..last_date)"
+   ]
+  },
+  {
+   "id": "R1-11",
+   "decision": "DATA_FIX",
+   "printed_or_engine": {
+    "reading": "2 Kings 19:11-16 (Դ. Թագաւորաց ԺԹ. 11-16)",
+    "engine_now_2026-11-26_working_tree": "Engine lists BOTH 2 Kings 19:11-16 (p.none) and I Kings 19:11-16"
+   },
+   "target": "1 Kings 19:11-16 (Armenian «Գ. Թագաւորաց»)",
+   "likelihood": "medium",
+   "tonatsoyts_scan_viewed": false,
+   "status": "needs_scan_check",
+   "evidence": [
+    "readings_index.json: I Kings 19:11-16 is a Jashots lection (pdf p.573 and p.584, headings «Գլ. ԺԹ. 11»); 2 Kings 19:11-16 has none.",
+    "Record 212 is the Third day of the Transfiguration: Exodus 19:16-20 (Sinai) + Elijah at Horeb (1 Kings 19:11-16, still small voice) + Heb 12:18-27 + Luke 9:27-36: Moses and Elijah typology; the Armenian/LXX name «Գ. Թագաւորաց» = 3 Kingdoms = 1 Kings."
+   ],
+   "dates": [
+    "all years where Hador 1 record 212 is placed (see H6_data/hador_slip_candidates.csv first_date..last_date)"
+   ]
+  },
+  {
+   "id": "R1-12",
+   "decision": "DATA_FIX",
+   "printed_or_engine": {
+    "reading": "Matthew 12:2-9 (Աւետարան Մատթ. ԺԲ. 2-9)",
+    "engine_now_2026-11-26_working_tree": "Engine now lists Matthew 18:2-9 and 18:10-14, slip gone"
+   },
+   "target": "Matthew 18:2-9",
+   "likelihood": "medium",
+   "tonatsoyts_scan_viewed": false,
+   "status": "needs_scan_check",
+   "evidence": [
+    "Record 215 reads «Առաքեալն ա. Կորն. Ա. 10-18; Աւետարան Մատթ. ԺԲ. 2-9; Մատթ. ԺԸ. 10-14»: the second gospel (18:10-14) continues exactly where 18:2-9 ends.",
+    "readings_index.json: Matthew 18:2-9 Jashoo, Jashots p.587-588 (printed 161), adjacent to 1 Cor 1:10-18 at p.587; Matthew 12:2-9 not a Jashots lection"
+   ],
+   "dates": [
+    "all years where Hador 1 record 215 is placed (see H6_data/hador_slip_candidates.csv first_date..last_date)"
+   ]
+  },
+  {
+   "id": "R1-13",
+   "decision": "DATA_FIX",
+   "printed_or_engine": {
+    "reading": "Proverbs 14:1-7 (Առակ. ԺԴ. 1-7)",
+    "engine_now_2026-11-26_working_tree": "Engine lists Proverbs 14:1-6 and 13:1-7 on 2001-10-01"
+   },
+   "target": "Proverbs 13:1-7",
+   "likelihood": "medium",
+   "tonatsoyts_scan_viewed": false,
+   "status": "needs_scan_check",
+   "evidence": [
+    "readings_index.json: Proverbs 13:1-7 Jashoo Jashots p.684 (printed 258), heading «Գլ. ԺԳ. 1»; no chain for 14:1-7",
+    "Record 285 (SS David of Dvin and Lambeos): Luke 13:22-30 + Heb 12:1-7 sit with the Proverbs \"wise son\" lection 13:1-7"
+   ],
+   "dates": [
+    "all years where Hador 1 record 285 is placed (see H6_data/hador_slip_candidates.csv first_date..last_date)"
+   ]
+  },
+  {
+   "id": "R1-14",
+   "decision": "DATA_FIX",
+   "printed_or_engine": {
+    "reading": "Ephesians 3:7-13 (Եփես. Գ. 7-13)",
+    "engine_now_2026-11-26_working_tree": "Engine lists Ephesians 4:7-13 only (slip gone)"
+   },
+   "target": "Ephesians 4:7-13",
+   "likelihood": "medium",
+   "tonatsoyts_scan_viewed": false,
+   "status": "needs_scan_check",
+   "evidence": [
+    "readings_index.json: Ephesians 4:7-13 Jashoo Jashots p.707 (printed 281); 3:7-13 absent. Record 304 is the Holy Evangelists (Matthew, Mark, Luke, John); Eph 4:11 «some evangelists» is the thematic verse."
+   ],
+   "dates": [
+    "all years where Hador 1 record 304 is placed (see H6_data/hador_slip_candidates.csv first_date..last_date)"
+   ]
+  },
+  {
+   "id": "R1-15",
+   "decision": "DATA_FIX",
+   "printed_or_engine": {
+    "reading": "Ephesians 4:1-10 (Եփես. Դ. 1-10)",
+    "engine_now_2026-11-26_working_tree": "Engine now lists Ephesians 3:1-10 only"
+   },
+   "target": "Ephesians 3:1-10",
+   "likelihood": "high",
+   "tonatsoyts_scan_viewed": true,
+   "status": "decided",
+   "evidence": [
+    "pages/page_088.png (printed p.536), right column, Monday of St Stephen of Rome: «Առաքեալն Եփես. [Գ/Դ]. 1. Վասն այսորիկ ես Պօղոս ... վ.10 իմաստութիւնն աստուծոյ» = Eph 3:1 \"For this cause I Paul\" ... 3:10 \"the manifold wisdom of God\". Eph 4:1 is «Արդ աղաչեմ զձեզ ես կապեալս».",
+    "readings_index.json: Ephesians 3:1-10 Jashots pdf p.725-726 heading «Գլ. Գ. 1»"
+   ],
+   "dates": [
+    "all years where Hador 1 record 320 is placed (see H6_data/hador_slip_candidates.csv first_date..last_date)"
+   ]
+  },
+  {
+   "id": "R1-17",
+   "decision": "DATA_FIX",
+   "printed_or_engine": {
+    "reading": "1 Corinthians 3:9-16 (Առաքեալն ա. Կորն. Գ. 9-16)",
+    "engine_now_2026-11-26_working_tree": "Engine lists BOTH 1 Cor 3:9-16 (p.none) and 4:9-16"
+   },
+   "target": "1 Corinthians 4:9-16",
+   "likelihood": "medium",
+   "tonatsoyts_scan_viewed": false,
+   "status": "needs_scan_check",
+   "evidence": [
+    "readings_index.json: I Corinthians 4:9-16 Jashoo Jashots p.779 heading «Գլ. Դ. 9»; no chain for 3:9-16. Record 366 (hierarchs Ignatius, Addai, Marutha): 4:15 «fathers» and 4:9 apostles-as-spectacle suit hierarch memorials."
+   ],
+   "dates": [
+    "all years where Hador 1 record 366 is placed (see H6_data/hador_slip_candidates.csv first_date..last_date)"
+   ]
+  },
+  {
+   "id": "R1-19",
+   "decision": "DATA_FIX",
+   "printed_or_engine": {
+    "reading": "1 Peter 2:9-15 (printed «Կաթ. ա. Պետրոս. Բ. 9-15»)",
+    "engine_now_2026-11-26_working_tree": "Engine now lists II Peter 2:9-15 only"
+   },
+   "target": "2 Peter 2:9-15",
+   "likelihood": "high",
+   "tonatsoyts_scan_viewed": true,
+   "status": "decided",
+   "evidence": [
+    "pages/page_009.png (printed p.457), right column, SS Tripon, Parsam and Onophrius: printed «Աւաքեալ կաթ. ա. Պետրոս. Բ. 9. Գիտէ տէր զաստուածապաշտսն ... վ.15 անիրաւութեան սիրեցին» = \"The Lord knows how to rescue the godly ... loved the wages of unrighteousness\" = 2 Peter 2:9-15 (1 Peter 2:9 is «Դուք ազգ ընտրեալ»). The printed ordinal is «ա.» (first): a PRINTED book-ordinal slip that all lectionaries correct.",
+    "readings_index.json: II Peter 2:9-15 Jashoo Jashots p.370 heading «Գլ. Բ. 9»; 1 Peter 2:9-15 absent"
+   ],
+   "dates": [
+    "all years where Hador 1 record 24 is placed (see H6_data/hador_slip_candidates.csv first_date..last_date)"
+   ]
+  },
+  {
+   "id": "R2-01",
+   "decision": "DATA_FIX",
+   "printed_or_engine": {
+    "reading": "six Hador readings"
+   },
+   "target": "Add Habakkuk 1:2-3 and Haggai 2:10 as Jashoo-class readings of the day (provenance: Jashots p.607/printed 181; oracle Andy 27/27); flag Zephaniah 1:7, Zechariah 7:9(Է.9) and Malachi 1:6 (printed in the same Jashots block) as unresolved.",
+   "likelihood": "medium",
+   "tonatsoyts_scan_viewed": null,
+   "status": "needs_scan_check",
+   "evidence": [
+    "jashots_pages/jashots_page_0607.jpg (printed 181): consecutive lections headed Habakkuk «Գլ. Ա. 1» («Մինչեւ յերբ տէր»), Zephaniah «Ա. 7», Haggai «Բ. 10», Zechariah «Է. 9», Malachi «Ա. 6» = the remaining prophets of the twelve",
+    "readings_index.json: Habakkuk 1:2-3 and Haggai 2:10 both Jashoo p.607",
+    "H6_data/andy_failure_signatures.csv: 27 days, Andy-only Habakkuk 1:2-3 + Haggai 2:10 on every Twelve Prophets day"
+   ],
+   "dates": [
+    "01-30",
+    "07-23 (Twelve Prophets, Hador 1 record 226; 27 years)"
+   ]
+  },
+  {
+   "id": "R2-02",
+   "decision": "DATA_FIX",
+   "printed_or_engine": {
+    "reading": "Hador list"
+   },
+   "target": "Expand the printed Genesis run into the nine pericopes the lectionary tables read (Gen 5:3-11, 5:23-24, 5:32, 9:28-29, 14:14-20, 25:7-11, 35:27-29, 49:32-50:13, 50:24-26) plus Hosea 14:9-10; keep the printed run as source.",
+   "likelihood": "medium",
+   "tonatsoyts_scan_viewed": null,
+   "status": "needs_scan_check",
+   "evidence": [
+    "Hador 1 record 221 prints one range Genesis 4:1-50:26 (cannot be one reading); Andy lists exactly nine sub-pericopes inside that range (disagreements_all.csv 2009-07-30, 2020-07-30)",
+    "readings_index.json: all nine Genesis pericopes and Hosea 14:9-10 are Jashoo-class lections (chains found for 9:28-29 p.187, 50:24-26 p.595, Hosea 14:9-10 p.735; the other seven have the class but no page chain)"
+   ],
+   "dates": [
+    "Patriarchs (Hador 1 record 221), 27 years, e.g. 2001-08-02"
+   ]
+  },
+  {
+   "id": "R2-04",
+   "decision": "ENGINE_RULE",
+   "printed_or_engine": {
+    "reading": "feast list only"
+   },
+   "target": "R-FEAST-DISPLACED-SERIES: when Sept 8 or Nov 21 falls Mon-Fri, append the weekday series Epistle+Gospel the engine already computes for that date, as class other / \"displaced (not read at the Divine Liturgy)\" ; on Saturday append nothing; on Sunday append the Sunday series (Vemkar 2021-11-21 Isa 29:11-20/Phil 4:8-23/Luke 11:1-13, 2019 and 2024-09-08 Sunday Isa 13:2-11/2 Cor 7:4-16/Mark 7:31-37).",
+   "likelihood": "high",
+   "tonatsoyts_scan_viewed": null,
+   "status": "decided",
+   "evidence": [
+    "H6_data/vemkar_days.csv (11 of 11 weekday cases, independent of Andy), andy_failure_signatures.csv (17 signatures, 106 days, class \"feast on a weekday\")",
+    "readings_index.json / record_service.json already define the class «Displaced reading (not read at the Divine Liturgy on this date)»"
+   ],
+   "dates": [
+    "09-08, 11-21 on Mon-Fri and Sunday (2001-2040)"
+   ]
+  }
+ ]
+}
