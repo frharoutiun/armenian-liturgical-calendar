@@ -125,3 +125,30 @@ if __name__ == '__main__' and '--addtiers' in sys.argv:
     print(nmj, 'majority rules (Harts) added')
     d_['key'] += '; mj:<key> = majority hymn (Harts only, round 14d); ex:<Easter offset> outside -70..56 and wk:<weekday>|<label> as secondary keys for days the primary key does not cover (round 14b; leave-one-year-out on the whole engine: +2.2 Orhnutyun, +2.6 Harts, +7.6 Mankunk, +4.3 Jashoo, +2.2 Hampartsi points)'
     json.dump(d_, open(p_, 'w'), ensure_ascii=False, indent=1); print(dict(n), 'tier rules added')
+
+
+def emit_full(years, path):
+    """the shipped table (primary + ex/wk/fn + Harts majority) built from `years` only, for the final leave-one-year-out run"""
+    parts = ['orhnutyun', 'harts', 'jashoo', 'hampartsi', 'mankunk']
+    tab = {}
+    tab.update(S.learn(years, 3, ['orhnutyun'], ambiguous=False)); tab.update(S.learn(years, 4, ['harts', 'jashoo', 'hampartsi'], ambiguous=True)); tab.update(S.learn(years, 3, ['mankunk'], ambiguous=True))
+    rules = collections.defaultdict(dict)
+    for (k, p), (h, n, of) in tab.items(): rules[p][k] = {'hymnId': h, 'support': n, 'of': of}
+    for kind in ('ex', 'wk', 'fn'):
+        for (k, p), h in learn2(years, 3, kind, ['jashoo', 'hampartsi'] if kind == 'fn' else parts).items(): rules[p][k] = {'hymnId': h, 'support': 3, 'of': 3}
+    for kind, kf in (('primary', S.key_of), ('ex', lambda d: key2(d, 'ex')), ('wk', lambda d: key2(d, 'wk'))):
+        grp = collections.defaultdict(list)
+        for d, v in O.items():
+            if v['year'] not in years: continue
+            k = kf(d); t = v['parts'].get('harts')
+            if k and t and t['ids']: grp[k].append(t)
+        for k, lst in grp.items():
+            if len(lst) < 3 or ('mj:' + k) in rules['harts'] or k in rules['harts']: continue
+            c = collections.Counter(t['ids'][0] for t in lst if len(t['ids']) == 1)
+            if not c: continue
+            h, nn = c.most_common(1)[0]
+            if nn >= 3 and nn / len(lst) > 0.5: rules['harts']['mj:' + k] = {'hymnId': h, 'support': nn, 'of': len(lst)}
+    json.dump({'schema': 'situation-sets/1', 'rules': rules}, open(path, 'w'), ensure_ascii=False)
+if __name__ == '__main__' and '--loyo-final' in sys.argv:
+    for y in S.YEARS: emit_full([z for z in S.YEARS if z != y], f'/tmp/sit_f_{y}.json')
+    print('emitted final')
