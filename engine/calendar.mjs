@@ -120,6 +120,7 @@ export async function createCalendar(opts = {}) {
   const ptrDays = (year) => { if (!ptrYears.has(year)) { const out = []; for (let m = 1; m <= 12; m++) for (let dd = 1; dd <= 31; dd++) { if (new Date(Date.UTC(year, m - 1, dd)).getUTCMonth() !== m - 1) continue; const dy = engineResolveDay(rb, core.utc(year, m, dd)); if (pointerEligible(dy)) out.push(dy.date); } ptrYears.set(year, out); } return ptrYears.get(year); };
   setCategoryWords(await loadData('category_words.json').catch(() => null) || { priority: [], name_words: {}, hymn_cue_words: {} });   // F10 round 5: derived category per commemoration
   setOctaveConfig(await loadData('octave_families.json').catch(() => null));   // F10 round 6
+  const metsFeast = globalThis.__F10_METSFEAST || await loadData('mets_feast.json').catch(() => null);   // F10 round 10: R-METS-FEAST
   const sundaySeries = globalThis.__F10_SUNDAY || await loadData('sunday_series.json').catch(() => null);   // F10 round 8
   const regimeTable = globalThis.__F10_REGIME || await loadData('hador_regime.json').catch(() => null);   // F10 round 3: Hador weekday regime
   const mrtYears = new Map();   // F10 round 3: R-MRT-POINTER, per year: the days that consume a step of the martyrs' Harts cycle and the days where Hador 2 / Hador 1 name a hymn of the cycle (anchors)
@@ -387,6 +388,32 @@ export async function createCalendar(opts = {}) {
         const at = e2.hymns.findIndex((x) => x.hymnId === hp.hymnId);
         if (at >= 0) { let end = at + 1; while (end < e2.hymns.length && !/^հրց/i.test(String(e2.hymns[end].printedCategory || '').replace(/\s+/g, ''))) end++; e2.hymns = e2.hymns.slice(at, end); }
         if (e2.hymns[0]) { e2.hymns[0].basis = basis; e2.hymns[0].confidence = 0.8; e2.hymns[0].namedByRubric = true; } e2.source = hp.named ? 'rubric' : 'rule'; e2.note = hp.why; e2.needsReview = true; canonObj.parts[ix] = e2;
+      }
+    }
+    // F10 round 10 (owner's inheritance model, rule 1+2): a Metsatsutse / Voghormya / Der Hergnits that nothing names takes the FIRST hymn of its type AFTER the day's Harts
+    //   in the Harts' own canon (book order), not the first of the type in the canon and not from the Metsatsutse. Kill switches __F10_INH_OFF (all), __F10_INH_<PART>_OFF.
+    if (!globalThis.__F10_OFF && !globalThis.__F10_INH_OFF) {
+      const hx = canonObj.parts.find((x) => x.part === 'harts'), h0 = hx && hx.hymns && hx.hymns[0];
+      const cl = h0 && (refinedCanons.canons || {})[h0.canonId] && refinedCanons.canons[h0.canonId].hymns;
+      const at = cl ? cl.findIndex((x) => x.id === h0.hymnId) : -1;
+      if (at >= 0) for (const part of ['metsatsutse', 'voghormya', 'der_hergnits']) {
+        if (globalThis['__F10_INH_' + part.toUpperCase() + '_OFF']) continue;
+        const ix = canonObj.parts.findIndex((x) => x.part === part), e = canonObj.parts[ix];
+        if (!e || !['canon', 'generic_rule', 'generic_same_canon', 'generic_kind'].includes(e.source) || !e.hymns.length) continue;
+        const nx = cl.slice(at + 1).find((x) => x.part === part); if (!nx || e.hymns[0].hymnId === nx.id) continue;
+        const hit = e.hymns.find((x) => x.hymnId === nx.id); if (!hit) continue;
+        const basis = `rule R-INHERIT-HARTS (owner's inheritance model): the first ${part} after the Harts «${String(h0.incipit).slice(0, 24)}» in its canon; was «${String(e.hymns[0].incipit).slice(0, 24)}» (first of the type in the canon)`;
+        canonObj.parts[ix] = { ...e, source: 'rule', needsReview: true, note: basis, hymns: [{ ...hit, basis, confidence: 0.75 }, ...e.hymns.filter((x) => x !== hit)] };
+      }
+    }
+    // F10 round 10, R-METS-FEAST (learned from the printed directories): the Metsatsutse a feast carries on its fixed date is the one the directories print for it every year
+    //   (key = MM-DD + the Armenian commemoration key; data/calendar/mets_feast.json; held-out: tools/f12_build_mets.py). Explicit print beats inheritance. Kill switch __F10_METSFEAST_OFF.
+    if (!globalThis.__F10_OFF && !globalThis.__F10_METSFEAST_OFF && metsFeast && metsFeast.rules) {
+      const c0 = (day.commemorations || [])[0], rule = c0 && metsFeast.rules[String(day.date).slice(5) + '|' + armKey(c0.armenian || '').slice(0, 30)];
+      const ix = canonObj.parts.findIndex((x) => x.part === 'metsatsutse'), e = canonObj.parts[ix], hy = rule && hymnResolver.hymnById.get(rule.hymnId);
+      if (hy && e && e.source !== 'rubric' && !(e.hymns[0] && e.hymns[0].hymnId === rule.hymnId)) {
+        const v = hymnResolver.view(hy), basis = `rule R-METS-FEAST (learned from the printed directories): the Metsatsutse printed for this feast on this date in ${rule.support} of ${rule.of} directory years`;
+        canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: true, note: basis, hymns: [{ ...v, basis, confidence: 0.9, namedByRubric: false }] };
       }
     }
     const hymns = hymnsFromResolution(hr.hymns);
