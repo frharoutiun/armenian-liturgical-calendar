@@ -365,6 +365,377 @@
     "L1 sweep hampartsi: SH1966761862 (p459 «Զպսակիչն սրբոց») is catalogued ԳԿ but printed ԳՁ in all 7 non-Vank directory prints (hymn_index mode ԳԿ vs printed ԳՁ); the lists, not the glyph, decide (owner Ձ/Կ rule)",
     "same-class neighbours p457 ԲԿ, p461 ԳԿ (Այսօր մարտիրոսաց դասքն), p464 ԴՁ: the martyrs' set runs ԱՁ ԱԿ ԲՁ ԲԿ ԳՁ ԳԿ ԴՁ ԴԿ, so p459 is the ԳՁ member"
    ]
+  },
+  {
+   "id": "SHda74d0a56b",
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    28
+   ],
+   "incipit": "Ըզտէր օրհնեցէք բարձր արարէք",
+   "evidence": [
+    "status index_only; index ԴՁ; lists {}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԳՁ': 4, 'ԴԿ': 2, 'ԳԿ': 1}; detail {'left': ['SH44612b5e6f p28 ԳՁ (printed_margin; index ԴՁ)', 'SH1ed846ff8d p28 ԴԿ (reference_confirmed; index ԴԿ)'], 'right': ['SHf1a1e8b6f4 p28 ԳՁ (reference_vote; index ԴՁ)', 'SHb2068d5ad7 p29 ԳՁ (course_text; index ԴՁ)']}"
+   ]
+  },
+  {
+   "id": "SHe0398b12f4",
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    63
+   ],
+   "incipit": "Ըզտէր օրհնեցէք եւ բարձր արարէք",
+   "evidence": [
+    "status index_only; index ԴՁ; lists {}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԳՁ': 2, 'ԴԿ': 3, 'ԳԿ': 1}; detail {'left': ['SH78f00fda1e p63 ԳՁ (printed_margin; index ԴՁ)', 'SH3628bf69a6 p63 ԴԿ (reference_confirmed; index ԴԿ)'], 'right': ['SH6a27aa6286 p64 ԳՁ (reference_vote; index ԴՁ)', 'SH10725e0cb8 p64 ԳԿ (reference_confirmed; index ԳԿ)']}"
+   ]
+  },
+  {
+   "id": "SH686907bdf5",
+   "old": "ԴՁ",
+   "new": "ԱՁ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    74
+   ],
+   "incipit": "Ըզտէր օրհնեցէք բարձր արարէք",
+   "evidence": [
+    "status index_only; index ԴՁ; lists {}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԱՁ': 5}; detail {'left': ['SH8bb15ca669 p74 ԱՁ (printed_margin; index ԴՁ)'], 'right': ['SH6b0a1ce238 p74 ԱՁ (reference_vote; index ԴՁ)', 'SH480479eb5c p74 ԱՁ (reference_vote; index ԴՁ)']}"
+   ]
+  },
+  {
+   "id": "SHf63bd47f07",
+   "old": "ԴԿ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    128
+   ],
+   "incipit": "Ըզտէ՛ր օրհնեցէ՛ք",
+   "evidence": [
+    "status index_only; index ԴԿ; lists {}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԳԿ': 4, 'ԴՁ': 1, 'ԳՁ': 1}; detail {'left': ['SH500efed199 p128 ԳԿ (printed_margin; index ԴԿ)', 'SH9512834720 p127 ԴՁ (reference_single; index ԴՁ)'], 'right': ['SH1a999032d7 p128 ԳԿ (reference_vote; index ԴԿ)', 'SHdf1d6721e6 p128 ԳԿ (reference_vote; index ԴԿ)']}"
+   ]
+  },
+  {
+   "id": "SH26277d8806",
+   "old": "ԳՁ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    134
+   ],
+   "incipit": "Հովանի աջոյ ձեռին քո",
+   "evidence": [
+    "status index_only; index ԳՁ; lists {}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԳԿ': 5, 'ԳՁ': 1}; detail {'left': ['SHe4545db143 p134 ԳԿ (reference_vote; index ԳՁ)', 'SHfbd065b12c p134 ԳԿ (reference_vote; index ԳՁ)'], 'right': ['SH0ac474156b p134 ԳԿ (printed_margin; index ԴԿ)']}"
+   ]
+  },
+  {
+   "id": "SHb30c319ac8",
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    182
+   ],
+   "incipit": "Ըզտէր օրհնեցէք բարձր արարէք",
+   "evidence": [
+    "status index_only; index ԴՁ; lists {}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԳՁ': 4, 'ԲՁ': 3}; detail {'left': ['SHa76ebe6dc2 p182 ԳՁ (printed_margin; index ԴՁ)', 'SH76b20adddf p181 ԲՁ (reference_confirmed; index ԲՁ)'], 'right': ['SHb29ade8c35 p182 ԳՁ (reference_vote; index ԴՁ)', 'SHda1391d1f7 p182 ԳՁ (reference_vote; index ԴՁ)']}"
+   ]
+  },
+  {
+   "id": "SHf41b656b91",
+   "old": "ԴԿ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    222
+   ],
+   "incipit": "Ո՛ր յանքըննի՜ն ծոցոյ հօր խոնար֊հեալ",
+   "evidence": [
+    "status index_only; index ԴԿ; lists {}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԳԿ': 6, 'ԴՁ': 2}; detail {'left': ['SH42a7183385 p222 ԳԿ (ode_set_order; index ԴԿ)', 'SH42e6290e13 p222 ԳԿ (ode_set_order; index ԴԿ)'], 'right': ['SHc35e71a2e0 p222 ԴՁ (reference_confirmed; index ԴՁ)', 'SHe7eea2dcc8 p223 ԴՁ (reference_confirmed; index ԴՁ)']}"
+   ]
+  },
+  {
+   "id": "SHe2b8dd5026",
+   "old": "ԴԿ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    222
+   ],
+   "incipit": "Ո՛ր յաթոռըս հրակերպեա՛նըս բազմէիր",
+   "evidence": [
+    "status index_only; index ԴԿ; lists {}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԳԿ': 5, 'ԴՁ': 3}; detail {'left': ['SH42a7183385 p222 ԳԿ (ode_set_order; index ԴԿ)', 'SH42e6290e13 p222 ԳԿ (ode_set_order; index ԴԿ)'], 'right': ['SHc35e71a2e0 p222 ԴՁ (reference_confirmed; index ԴՁ)', 'SHe7eea2dcc8 p223 ԴՁ (reference_confirmed; index ԴՁ)']}"
+   ]
+  },
+  {
+   "id": "SH1ee48db6df",
+   "old": "ԴԿ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    222
+   ],
+   "incipit": "Ո՛ր կուսական ծըննդեամբ ՚ի փըր֊կութիւն",
+   "evidence": [
+    "status index_only; index ԴԿ; lists {}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԳԿ': 4, 'ԴՁ': 3}; detail {'left': ['SH42a7183385 p222 ԳԿ (ode_set_order; index ԴԿ)', 'SH42e6290e13 p222 ԳԿ (ode_set_order; index ԴԿ)'], 'right': ['SHc35e71a2e0 p222 ԴՁ (reference_confirmed; index ԴՁ)', 'SHe7eea2dcc8 p223 ԴՁ (reference_confirmed; index ԴՁ)']}"
+   ]
+  },
+  {
+   "id": "SH409e7e1430",
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    289
+   ],
+   "incipit": "Ըզտէր օրհնեցէք բարձր արարէք",
+   "evidence": [
+    "status index_only; index ԴՁ; lists {}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԳՁ': 4, 'ԴԿ': 1}; detail {'left': ['SH34ad48d9bc p289 ԳՁ (printed_margin; index ԴՁ)', 'SH19206ab4b4 p288 ԴԿ (reference_confirmed; index ԴԿ)'], 'right': ['SH321fb4e29b p289 ԳՁ (reference_vote; index ԴՁ)', 'SH1a42d4ac63 p289 ԳՁ (reference_vote; index ԴՁ)']}"
+   ]
+  },
+  {
+   "id": "SHfa8a91a5d7",
+   "old": "ԴԿ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    345,
+    346
+   ],
+   "incipit": "Ըզտէր օրհնեցէք",
+   "evidence": [
+    "status index_only; index ԴԿ; lists {}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԳԿ': 3, 'ԱՁ': 2, 'ԳՁ': 2, 'ԱԿ': 1}; detail {'left': ['SH6d10802777 p345 ԳԿ (printed_margin; index ԴԿ)', 'SH76207c27db p345 ԱՁ (reference_confirmed; index ԱՁ)'], 'right': ['SH09806c2973 p346 ԳԿ (reference_vote; index ԴԿ)', 'SHfbe8855a02 p346 ԳՁ (reference_vote; index ԴՁ)']}"
+   ]
+  },
+  {
+   "id": "SH0ce08177b5",
+   "old": "ԴԿ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    383
+   ],
+   "incipit": "Այսօր ցընծան դասք առաքե",
+   "evidence": [
+    "status index_only; index ԴԿ; lists {}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԳԿ': 3}; detail {'left': ['SHfee5966cc5 p382 ԳԿ (reference_vote; index ԴԿ)', 'SH6b08ecc722 p382 ԳԿ (printed_margin; index ԴԿ)'], 'right': ['SH313e38e74d p383 ԳԿ (reference_vote; index ԴԿ)']}"
+   ]
+  },
+  {
+   "id": "SH2701c36c0b",
+   "old": "ԴՁ",
+   "new": "ԴԿ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    423
+   ],
+   "incipit": "Էական բանն որ ընդ հօր",
+   "evidence": [
+    "status index_only; index ԴՁ; lists {'E': 'ԴԿ', 'L': 'ԴԿ'}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԴԿ': 3, 'ԳԿ': 1}; detail {'left': ['SHf2c6d4dd59 p422 ԴԿ (reference_vote; index ԲՁ)', 'SH2c053700c0 p422 ԴԿ (reference_confirmed; index ԴԿ)'], 'right': ['SHeaef6e81ed p424 ԴԿ (reference_vote; index ԴՁ)']}"
+   ]
+  },
+  {
+   "id": "SHe8d63c6019",
+   "old": "ԴՁ",
+   "new": "ԴԿ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    423,
+    424
+   ],
+   "incipit": "Խաւարն անգոյ եւ սկըզբնածին",
+   "evidence": [
+    "status index_only; index ԴՁ; lists {'E': 'ԴԿ'}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԴԿ': 5, 'ԳԿ': 1}; detail {'left': ['SHf2c6d4dd59 p422 ԴԿ (reference_vote; index ԲՁ)', 'SH2c053700c0 p422 ԴԿ (reference_confirmed; index ԴԿ)'], 'right': ['SHeaef6e81ed p424 ԴԿ (reference_vote; index ԴՁ)', 'SH3d61569fb9 p425 ԴԿ (reference_vote; index ԴՁ)']}"
+   ]
+  },
+  {
+   "id": "SH9bfdd2cbfb",
+   "old": "ԴԿ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    426
+   ],
+   "incipit": "Ճըգնաւորք աստուծոյ , եւ ժառանգորդք",
+   "evidence": [
+    "status index_only; index ԴԿ; lists {}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԳԿ': 2, 'ԴԿ': 1}; detail {'left': ['SH22565c2bb3 p426 ԳԿ (printed_margin; index ԴԿ)', 'SHec784fc4ab p425 ԴԿ (reference_vote; index ԴՁ)'], 'right': ['SH3adace3176 p427 ԳԿ (printed_margin; index ԳՁ)']}"
+   ]
+  },
+  {
+   "id": "SHf1b086235f",
+   "old": "ԴԿ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    427
+   ],
+   "incipit": "Ճանապա՜րհ եւ ճըշմարտութիւն",
+   "evidence": [
+    "status index_only; index ԴԿ; lists {}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԳԿ': 2, 'ԴԿ': 1}; detail {'left': ['SH22565c2bb3 p426 ԳԿ (printed_margin; index ԴԿ)', 'SHec784fc4ab p425 ԴԿ (reference_vote; index ԴՁ)'], 'right': ['SH3adace3176 p427 ԳԿ (printed_margin; index ԳՁ)']}"
+   ]
+  },
+  {
+   "id": "SH8b11bb8cca",
+   "old": "ԳՁ",
+   "new": "ԴԿ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    447,
+    448
+   ],
+   "incipit": "Աստուածային հաւատոյ հարցըն սրբոց",
+   "evidence": [
+    "status index_only; index ԳՁ; lists {}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԴԿ': 2, 'ԳՁ': 2}; detail {'left': ['SH53d9ccf6a8 p447 ԴԿ (reference_vote; index ԲՁ)', 'SH03d9daeb84 p446 ԴԿ (printed_margin; index ԴԿ)'], 'right': ['SH287e6dda75 p448 ԳՁ (reference_single; index ԳՁ)', 'SH15078a5471 p448 ԳՁ (reference_single; index ԳՁ)']}",
+    "F15 low-confidence tail-of-block fix (not applied in mode_overrides.json); scan p446-448 viewed here (v447, v448): the margin of p447 carries two-line labels beside most hymns (not decidable by glyph); the Կանոն heading with «Հարց. Առաջին ձայն:» opens p448 right column"
+   ]
+  },
+  {
+   "id": "SH6b4b144d0f",
+   "old": "ԴՁ",
+   "new": "ԴԿ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    504
+   ],
+   "incipit": "Յորժամ գըրեալքըն կատարին",
+   "evidence": [
+    "pp.498-505 are the funeral cycle (Երգ ննջեցելոց, Երկուշաբթի..Կիրակի Շաբաթ): E lists 12 hymns of pp.499-502 as ԴԿ and L lists 10 as ԴԿ (all of them, none dissent); J gives ԲՁ for 3 (not a confusable pair: other hymns of the same opening)",
+    "this hymn: lists {'L': 'ԴԿ'}; old index ԴՁ; Unicode tag None",
+    "scan pp.502 and 504 viewed here (v502, v504): left/right margin boxes are two-line genre/day + mode labels; p504 right margin labels read only day/genre words (շող, ննջ, տապ, ուր, աւգ ուր, կիր, շաբ)"
+   ]
+  },
+  {
+   "id": "SH912ed59a17",
+   "old": "ԴՁ",
+   "new": "ԴԿ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    504
+   ],
+   "incipit": "՚Ի դնել բեմին բազմի փեսայն",
+   "evidence": [
+    "pp.498-505 are the funeral cycle (Երգ ննջեցելոց, Երկուշաբթի..Կիրակի Շաբաթ): E lists 12 hymns of pp.499-502 as ԴԿ and L lists 10 as ԴԿ (all of them, none dissent); J gives ԲՁ for 3 (not a confusable pair: other hymns of the same opening)",
+    "this hymn: lists {}; old index ԴՁ; Unicode tag None",
+    "scan pp.502 and 504 viewed here (v502, v504): left/right margin boxes are two-line genre/day + mode labels; p504 right margin labels read only day/genre words (շող, ննջ, տապ, ուր, աւգ ուր, կիր, շաբ)"
+   ]
+  },
+  {
+   "id": "SH2eeb56a34d",
+   "old": "ԴՁ",
+   "new": "ԴԿ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    504
+   ],
+   "incipit": "Յորժամ հընչիւն փողոյն լինի",
+   "evidence": [
+    "pp.498-505 are the funeral cycle (Երգ ննջեցելոց, Երկուշաբթի..Կիրակի Շաբաթ): E lists 12 hymns of pp.499-502 as ԴԿ and L lists 10 as ԴԿ (all of them, none dissent); J gives ԲՁ for 3 (not a confusable pair: other hymns of the same opening)",
+    "this hymn: lists {}; old index ԴՁ; Unicode tag None",
+    "scan pp.502 and 504 viewed here (v502, v504): left/right margin boxes are two-line genre/day + mode labels; p504 right margin labels read only day/genre words (շող, ննջ, տապ, ուր, աւգ ուր, կիր, շաբ)"
+   ]
+  },
+  {
+   "id": "SH71d6688e72",
+   "old": "ԴՁ",
+   "new": "ԴԿ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    504
+   ],
+   "incipit": "Ահեղ խորհուրդ քահանային",
+   "evidence": [
+    "pp.498-505 are the funeral cycle (Երգ ննջեցելոց, Երկուշաբթի..Կիրակի Շաբաթ): E lists 12 hymns of pp.499-502 as ԴԿ and L lists 10 as ԴԿ (all of them, none dissent); J gives ԲՁ for 3 (not a confusable pair: other hymns of the same opening)",
+    "this hymn: lists {}; old index ԴՁ; Unicode tag None",
+    "scan pp.502 and 504 viewed here (v502, v504): left/right margin boxes are two-line genre/day + mode labels; p504 right margin labels read only day/genre words (շող, ննջ, տապ, ուր, աւգ ուր, կիր, շաբ)"
+   ]
+  },
+  {
+   "id": "SH7fef5d8ddc",
+   "old": "ԴՁ",
+   "new": "ԴԿ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    504
+   ],
+   "incipit": "Տըրտմահաղորդ չարչարանօք",
+   "evidence": [
+    "pp.498-505 are the funeral cycle (Երգ ննջեցելոց, Երկուշաբթի..Կիրակի Շաբաթ): E lists 12 hymns of pp.499-502 as ԴԿ and L lists 10 as ԴԿ (all of them, none dissent); J gives ԲՁ for 3 (not a confusable pair: other hymns of the same opening)",
+    "this hymn: lists {}; old index ԴՁ; Unicode tag None",
+    "scan pp.502 and 504 viewed here (v502, v504): left/right margin boxes are two-line genre/day + mode labels; p504 right margin labels read only day/genre words (շող, ննջ, տապ, ուր, աւգ ուր, կիր, շաբ)"
+   ]
+  },
+  {
+   "id": "SHf56e50ec2b",
+   "old": "ԴՁ",
+   "new": "ԴԿ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    504
+   ],
+   "incipit": "Զարհուրեցան զօրք երկնայինք",
+   "evidence": [
+    "pp.498-505 are the funeral cycle (Երգ ննջեցելոց, Երկուշաբթի..Կիրակի Շաբաթ): E lists 12 hymns of pp.499-502 as ԴԿ and L lists 10 as ԴԿ (all of them, none dissent); J gives ԲՁ for 3 (not a confusable pair: other hymns of the same opening)",
+    "this hymn: lists {}; old index ԴՁ; Unicode tag None",
+    "scan pp.502 and 504 viewed here (v502, v504): left/right margin boxes are two-line genre/day + mode labels; p504 right margin labels read only day/genre words (շող, ննջ, տապ, ուր, աւգ ուր, կիր, շաբ)"
+   ]
+  },
+  {
+   "id": "SHb589c12004",
+   "old": "ԴՁ",
+   "new": "ԴԿ",
+   "confidence": "medium",
+   "class": "L1-sweep-modes",
+   "page": [
+    504
+   ],
+   "incipit": "Ուրախացան ազգըք մարդկան",
+   "evidence": [
+    "pp.498-505 are the funeral cycle (Երգ ննջեցելոց, Երկուշաբթի..Կիրակի Շաբաթ): E lists 12 hymns of pp.499-502 as ԴԿ and L lists 10 as ԴԿ (all of them, none dissent); J gives ԲՁ for 3 (not a confusable pair: other hymns of the same opening)",
+    "this hymn: lists {}; old index ԴՁ; Unicode tag None",
+    "scan pp.502 and 504 viewed here (v502, v504): left/right margin boxes are two-line genre/day + mode labels; p504 right margin labels read only day/genre words (շող, ննջ, տապ, ուր, աւգ ուր, կիր, շաբ)"
+   ]
   }
  ]
 }
