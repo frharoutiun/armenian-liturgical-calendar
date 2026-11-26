@@ -1,0 +1,59 @@
+{
+ "schema": "data-fixes-r23/1",
+ "note": "L1 sweep situation-keyed DATA_FIX entries (fixed date or Easter offset + optional commemoration key; they recur every year). Applied only where no Hador record names a linked_exact opening for the part. Kill switch __F10_DATAFIX_OFF.",
+ "fixes": [
+  {
+   "id": "DF-0113-harts",
+   "md": "01-13",
+   "comm_key": "յայտնւթեանեւթլփատւթեան",
+   "part": "harts",
+   "hymnId": "SHf52fa6b5d5",
+   "evidence": "sitedays SD-001: Octave-8 of the Nativity Harts «Տնօրինեցաւ յարգանդի Կուսին» p45 (the learned leaf was a Feb-14-only artefact); site 2026",
+   "source": "sitedays"
+  },
+  {
+   "id": "DF-1223-jashoo",
+   "md": "12-23",
+   "comm_key": "դաւթիմարգարէինեւյակովբայ",
+   "part": "jashoo",
+   "hymnId": "SH6b5caebc16",
+   "evidence": "jashoo DATA_FIX: David the prophet and James the Lord's brother -> «Անսկիզբն Աստուած» p45 (7 of 8 years)",
+   "source": "jashoo"
+  },
+  {
+   "id": "DF-palm-hamp",
+   "eo": -7,
+   "part": "hampartsi",
+   "hymnId": "SH949cc18ffe",
+   "evidence": "hampartsi DATA_FIX: Easter offset -7 «Որ յանէից» ԲՁ p169",
+   "source": "hampartsi"
+  },
+  {
+   "id": "DF-0213-hamp",
+   "md": "02-13",
+   "part": "hampartsi",
+   "hymnId": "SH380fb914ed",
+   "evidence": "hampartsi DATA_FIX: fixed 02-13 «Մարմնացեալդ ի Կուսէն» p47",
+   "source": "hampartsi"
+  },
+  {
+   "id": "DF-0214-hamp",
+   "md": "02-14",
+   "not_weekday": "Sat",
+   "part": "hampartsi",
+   "hymnId": "SHe7a3fa073c",
+   "evidence": "hampartsi DATA_FIX: fixed 02-14 (not Saturday) «Այսօր ի Տաճարն» ԴԿ p47",
+   "source": "hampartsi"
+  }
+ ],
+ "not_applied": [
+  {
+   "id": "DF-1031-der",
+   "why": "a Hador record names the Der Hergnits (linked to p377 by the resolver): the guard keeps Hador first; the right fix is R-NAMED-IN-OWN-CANON (opt-in __F10_NAMEDOWN_ON)"
+  },
+  {
+   "id": "DF-easter11-hamp",
+   "why": "Easter+11 «Քրիստոս յարեաւ»: the page (p200) is certain but the stanza anchor is not in the catalog"
+  }
+ ]
+}

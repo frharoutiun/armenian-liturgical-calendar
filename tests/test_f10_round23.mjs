@@ -33,4 +33,7 @@ const baseHamp = await hampYear('__F10_NEVER'); for (const f of ['__F10_SUNPREV_
 // R-ANNUN-ORH: 7 April (not a Sunday) takes the night Orhnutyun p16
 const orhp = (c, iso) => c.resolveDay(iso).canon.parts.find((x) => x.part === 'orhnutyun').hymns[0].page;
 assert.equal(orhp(cal, '2028-04-07'), 16); globalThis.__F10_ANNUN_OFF = true; assert.notEqual(orhp(cal, '2028-04-07'), 16); globalThis.__F10_ANNUN_OFF = false;
+// data fixes: 2026-01-13 Octave-8 Harts p45 and Palm Sunday Hampartsi p169 (kill switch __F10_DATAFIX_OFF)
+const pg = (c, iso, pt) => { const p = c.resolveDay(iso).canon.parts.find((x) => x.part === pt); return p && p.hymns[0] ? p.hymns[0].page : null; };
+assert.equal(pg(cal, '2026-01-13', 'harts'), 45); globalThis.__F10_DATAFIX_OFF = true; assert.notEqual(pg(cal, '2026-01-13', 'harts'), 45); globalThis.__F10_DATAFIX_OFF = false;
 console.log('ok round 23: R-ORH-SAINT-NOCUE, ER-J1 opt-in, ER-J2/J4/J5, pointer windows, martyrs E1/E2/E4, E5 Friday cycle');

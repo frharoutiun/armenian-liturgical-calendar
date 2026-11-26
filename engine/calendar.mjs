@@ -130,6 +130,7 @@ export async function createCalendar(opts = {}) {
   const gospelPages = await loadData('gospel_pages.json').catch(() => null);   // ja / kg pages of the Jashoo Gospel (engine/bookpages.mjs)
   const metsFeast = globalThis.__F10_METSFEAST || await loadData('mets_feast.json').catch(() => null);   // F10 round 10: R-METS-FEAST
   const inheritPrint = globalThis.__F10_INHPRINT || await loadData('inherit_print.json').catch(() => null);   // F10 round 19: commemorations whose own Voghormya / Der Hergnits the directories print
+  const dataFixes = globalThis.__F10_DATAFIXES || await loadData('data_fixes_r23.json').catch(() => null);   // round 23: L1 sweep data fixes
   const sundaySeries = globalThis.__F10_SUNDAY || await loadData('sunday_series.json').catch(() => null);   // F10 round 8
   const regimeTable = globalThis.__F10_REGIME || await loadData('hador_regime.json').catch(() => null);   // F10 round 3: Hador weekday regime
   const janYears = new Map(); const janDaysOf = (year) => { if (!janYears.has(year)) { const out = []; for (let m = 1; m <= 3; m++) for (let dd = 1; dd <= 31; dd++) { if (new Date(Date.UTC(year, m - 1, dd)).getUTCMonth() !== m - 1) continue; const dy = engineResolveDay(rb, core.utc(year, m, dd)); dy.penitCue = penCueOf(dy); if (eligibleJan(dy)) out.push(dy.date); } janYears.set(year, out); } return janYears.get(year); };
@@ -595,6 +596,19 @@ export async function createCalendar(opts = {}) {
       if (e && e.status !== 'not_applicable' && at >= 0 && !(e.hymns && e.hymns[0] && e.hymns[0].hymnId === id)) {
         const h = cl[at], basis = 'rule R-ANNUN-ORH (L1 sweep): the night Orhnutyun of the Annunciation (7 April) is «Խորհուրդն անճառ ծածկեալն» p16';
         canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: false, note: basis, hymns: [{ hymnId: h.id, canonId: cid, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: false, cues: h.cues || null, ode: h.ode || null, odeSet: h.ode_set || null, toneSet: null, basis, confidence: 0.9 }], from: [{ canonId: cid, title: refinedCanons.canons[cid].title, startPage: (refinedCanons.canons[cid].pages || [])[0] || null }] };
+      }
+    }
+    // F10 round 23, DATA FIXES of the L1 sweep (data/calendar/data_fixes_r23.json): situation-keyed hymns (fixed date or Easter offset, optional commemoration key); only where no Hador record names a linked_exact opening for the part. Kill switch __F10_DATAFIX_OFF.
+    if (!globalThis.__F10_OFF && !globalThis.__F10_DATAFIX_OFF && dataFixes && dataFixes.fixes) {
+      const nk = armKey((day.commemorations || []).map((c) => c.armenian).join(' ')), md = String(day.date).slice(5);
+      for (const fx of dataFixes.fixes) {
+        if (fx.md && fx.md !== md) continue; if (fx.eo != null && day.easterOffset !== fx.eo) continue; if (fx.not_weekday && day.weekday === fx.not_weekday) continue; if (fx.comm_key && !nk.includes(fx.comm_key)) continue;
+        const ix = canonObj.parts.findIndex((x) => x.part === fx.part), e = canonObj.parts[ix]; if (!e || e.status === 'not_applicable') continue;
+        if (hr.hymns.some((h) => !h.ruleLayer && /^hador/.test(h.source || '') && h.resolved && partsOfType(h.type).includes(fx.part) && h.status === 'linked_exact')) continue;
+        const id = fx.hymnId, cid = canonOf(id), cl = cid && refinedCanons.canons[cid].hymns, at = cl ? cl.findIndex((x) => x.id === id) : -1;
+        if (at < 0 || (e.hymns && e.hymns[0] && e.hymns[0].hymnId === id)) continue;
+        const h = cl[at], basis = `rule ${fx.id} (L1 sweep data fix): ${String(fx.evidence).slice(0, 110)}`;
+        canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: true, note: basis, hymns: [{ hymnId: h.id, canonId: cid, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: false, cues: h.cues || null, ode: h.ode || null, odeSet: h.ode_set || null, toneSet: null, basis, confidence: 0.85 }], from: [{ canonId: cid, title: refinedCanons.canons[cid].title, startPage: (refinedCanons.canons[cid].pages || [])[0] || null }] };
       }
     }
     // F10 round 22, R-PRINTED-OVERLAY (year scrub): a confident printed pick of the year's directory replaces the engine's hymn for that date and part; it comes BEFORE R-HADOR-NAMED, so a stated Hador opening still wins (and the conflict is flagged) and BEFORE the inheritance, so the unprinted parts follow the printed Harts.
