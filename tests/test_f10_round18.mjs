@@ -2,12 +2,13 @@
 import assert from 'node:assert';
 import { createCalendar } from '../engine/calendar.mjs';
 const cal = await createCalendar();
+globalThis.__F10_HNAMED_OFF = true; globalThis.__F10_MRTCARRY_OFF = true;   // round 20 rules have their own test (test_f10_round20.mjs); these assertions are about the earlier rules in isolation
 const part = (iso, p) => cal.resolveDay(iso).canon.parts.find((x) => x.part === p).hymns[0];
 assert.equal(part('2026-04-12', 'jashoo').page, 192); assert.equal(part('2026-04-18', 'jashoo').page, 192);
 globalThis.__F10_EASTJ_OFF = true; assert.notEqual(part('2026-04-12', 'jashoo').page, 192); globalThis.__F10_EASTJ_OFF = false;
 const ak = (x) => x.replace(/[^ա-ֆԱ-Ֆ]/g, '').toLowerCase();
 assert.ok(ak(part('2013-09-23', 'harts').incipit).includes('բարձրեալդես'));
-globalThis.__F10_H2FIRST_OFF = true; assert.ok(!ak(part('2013-09-23', 'harts').incipit).includes('բարձրեալդես')); globalThis.__F10_H2FIRST_OFF = false;
+globalThis.__F10_H2FIRST_OFF = true; assert.ok(!ak(part('2013-09-23', 'harts').incipit).includes('բարձրեալդես')); globalThis.__F10_H2FIRST_OFF = false
 // H2PROT: with the switch the learned table may replace the Taregir-named Harts again on some day of 2013-2026
 let diff = 0;
 for (let i = 0; i < 365; i += 1) { const iso = new Date(Date.UTC(2015, 0, 1 + i)).toISOString().slice(0, 10), a = part(iso, 'harts'); globalThis.__F10_H2PROT_OFF = true; const b = part(iso, 'harts'); globalThis.__F10_H2PROT_OFF = false; if (a && b && a.hymnId !== b.hymnId) diff++; }

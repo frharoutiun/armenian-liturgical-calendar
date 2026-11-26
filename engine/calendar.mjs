@@ -121,7 +121,7 @@ export async function createCalendar(opts = {}) {
   const ptrDays = (year) => { if (!ptrYears.has(year)) { const out = []; for (let m = 1; m <= 12; m++) for (let dd = 1; dd <= 31; dd++) { if (new Date(Date.UTC(year, m - 1, dd)).getUTCMonth() !== m - 1) continue; const dy = engineResolveDay(rb, core.utc(year, m, dd)); if (pointerEligible(dy)) out.push(dy.date); } ptrYears.set(year, out); } return ptrYears.get(year); };
   setCategoryWords(await loadData('category_words.json').catch(() => null) || { priority: [], name_words: {}, hymn_cue_words: {} });   // F10 round 5: derived category per commemoration
   setOctaveConfig(await loadData('octave_families.json').catch(() => null));   // F10 round 6
-  let harts9 = null;
+  let harts9 = null; let hnIdx = null;
   let canonOfMap = null; const canonOf = (id) => { if (!canonOfMap) { canonOfMap = new Map(); for (const [cid, c] of Object.entries(refinedCanons.canons || {})) for (const h of c.hymns || []) if (!canonOfMap.has(h.id)) canonOfMap.set(h.id, cid); } return canonOfMap.get(id); };
   const sitSets = globalThis.__F10_SITSET || await loadData('situation_sets.json').catch(() => null);   // F10 round 12: situation-consensus table
   const gospelPages = await loadData('gospel_pages.json').catch(() => null);   // ja / kg pages of the Jashoo Gospel (engine/bookpages.mjs)
@@ -131,25 +131,29 @@ export async function createCalendar(opts = {}) {
   const regimeTable = globalThis.__F10_REGIME || await loadData('hador_regime.json').catch(() => null);   // F10 round 3: Hador weekday regime
   const janYears = new Map(); const janDaysOf = (year) => { if (!janYears.has(year)) { const out = []; for (let m = 1; m <= 3; m++) for (let dd = 1; dd <= 31; dd++) { if (new Date(Date.UTC(year, m - 1, dd)).getUTCMonth() !== m - 1) continue; const dy = engineResolveDay(rb, core.utc(year, m, dd)); if (eligibleJan(dy)) out.push(dy.date); } janYears.set(year, out); } return janYears.get(year); };
   const mrtYears = new Map();   // F10 round 3: R-MRT-POINTER, per year: the days that consume a step of the martyrs' Harts cycle and the days where Hador 2 / Hador 1 name a hymn of the cycle (anchors)
-  const mrtScan = (year) => {
-    if (mrtYears.has(year)) return mrtYears.get(year);
+  const mrtScan = (year, early) => {
+    const ck = early ? 'e' + year : year;
+    if (mrtYears.has(ck)) return mrtYears.get(ck);
     const cyc = ptrTable.martyrs.cycle.map((e) => e.hymnId), own = new Set(ptrTable.martyrs.own.map((e) => e.hymnId).filter(Boolean)), days = [];
     globalThis.__F10_MRT_SCAN = true;
     try {
       for (let m = 1; m <= 12; m++) for (let dd = 1; dd <= 31; dd++) {
         if (new Date(Date.UTC(year, m - 1, dd)).getUTCMonth() !== m - 1) continue;
         const iso = `${year}-${String(m).padStart(2, '0')}-${String(dd).padStart(2, '0')}`, r = resolve(iso);
-        if (r.easterOffset == null || r.easterOffset < ptrTable.martyrs.eoMin) continue;
+        if (r.easterOffset == null || (early ? (r.easterOffset >= ptrTable.martyrs.eoMin || r.easterOffset > -49) : r.easterOffset < ptrTable.martyrs.eoMin)) continue;
         const orh = r.canon.parts.find((x) => x.part === 'orhnutyun'), isM = !!orh && orh.source === 'orhnutyun_series_martyrs';
         const named = (r.hymns || []).find((h) => !/^rule /.test(h.source || '') && h.resolved && ['linked_exact', 'linked_section'].includes(h.status) && partsOfType(h.type).includes('harts') && (globalThis.__F10_MRTANCH_OFF || h.status === 'linked_exact' || String(h.source).startsWith('hador2')) && (cyc.includes(h.resolved.hymnId) || own.has(h.resolved.hymnId)));   // round 18: an anchor is a Harts whose OPENING is named (linked_exact); the generic cue «Մարտիրոսաց» of Hador 1 resolved to the first item of the cycle and reset the pointer on every martyrs' day (kill switch __F10_MRTANCH_OFF)
         days.push({ iso, isM, place: named && cyc.includes(named.resolved.hymnId) ? cyc.indexOf(named.resolved.hymnId) : null, own: !!(named && own.has(named.resolved.hymnId)) });
       }
     } finally { globalThis.__F10_MRT_SCAN = false; }
-    mrtYears.set(year, days); return days;
+    mrtYears.set(ck, days); return days;
   };
   const mrtPointer = (iso, y) => {
     if (globalThis.__F10_OFF || globalThis.__F10_PTR_OFF || globalThis.__F10_MRT_OFF || globalThis.__F10_MRT_SCAN || !ptrTable || !ptrTable.martyrs || !ptrTable.martyrs.enabled) return null;
-    const days = mrtScan(y), at = days.findIndex((x) => x.iso === iso); if (at < 0 || !days[at].isM || days[at].own || days[at].place != null) return null;
+    // round 20 (Hador 2 preface, item 4): the order of the Harts of the martyrs is counted on from the previous year through the new year (Nativity) to Bun Barekendan: the pointer of the days before Easter+eoMin continues the chain of the previous year's days. Kill switch __F10_MRTCARRY_OFF.
+    const eo0 = Math.round((Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) - core.easter(y)) / 864e5);
+    const carry = !globalThis.__F10_MRTCARRY_OFF && eo0 < ptrTable.martyrs.eoMin && eo0 <= -49;
+    const days = carry ? mrtScan(y - 1).concat(mrtScan(y, true)) : mrtScan(y), at = days.findIndex((x) => x.iso === iso); if (at < 0 || !days[at].isM || days[at].own || days[at].place != null) return null;
     let steps = 0;
     for (let i = at - 1; i >= 0; i--) { const x = days[i]; if (x.place != null) { const n = ptrTable.martyrs.cycle.length, e = ptrTable.martyrs.cycle[(x.place + steps + 1) % n]; return e && e.hymnId ? { hymnId: e.hymnId, id: 'R-MRT-POINTER', why: `martyrs' Harts: running pointer, ${steps + 1} step(s) after the last day (${x.iso}) that names a hymn of the 12-hymn cycle (Hador 1 ord.178; anchors from Hador 2)`, support: 'directories: 217 of 259 consecutive days step by one (HADOR_RULINGS.md)' } : null; } if (x.isM && !x.own) steps++; }
     return null;
@@ -468,6 +472,29 @@ export async function createCalendar(opts = {}) {
             canonObj.parts[ix] = { ...e, source: 'rule', needsReview: true, note: basis, hymns: [{ hymnId: h.id, canonId: alt.cid, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: false, cues: h.cues || null, ode: h.ode || null, odeSet: h.ode_set || null, toneSet: null, basis, confidence: 0.85 }], from: [{ canonId: alt.cid, title: c.title, startPage: (c.pages || [])[0] || null }] };
           }
         }
+      }
+    }
+    // F10 round 20, R-HADOR-NAMED (hybrid of the pure-Hador engine, tools/hador_pure.mjs; Hador 2 preface item 1 + Hador 1 rubrics): an opening the Tonatsoyts NAMES for the Harts, Jashoo or Mankunk of the day (the Taregir row first, then the records) stands, whatever
+    //   the pointer, the situation table or the canon order put there: if the engine's hymn is not one of the hymns that carry that opening (same part and mode), the first such hymn in book order replaces it.
+    //   Held-out (2019 left out of training): Harts +5, Jashoo +6, Mankunk +1 directory tags, 2019 +1/+2/0, site days +0/0/+2. Kill switch __F10_HNAMED_OFF.
+    if (!globalThis.__F10_OFF && !globalThis.__F10_HNAMED_OFF) {
+      if (!hnIdx) { hnIdx = {}; for (const [cid, c] of Object.entries(refinedCanons.canons || {})) (c.hymns || []).forEach((h, i) => { if (h.part) (hnIdx[h.part] = hnIdx[h.part] || []).push({ cid, i, h, key: armKey(h.incipit) }); }); }
+      const normM = (m) => { const t = String(m || '').toUpperCase().replace(/\s+/g, ''); return t.length === 2 ? t : ''; };
+      const namedList = [];
+      for (const row of day.hador2Rows) for (const h of row.hymns || []) if (typeof h !== 'string') namedList.push({ src: `Hador 2 row ${row.id}`, type: h.type, incipit: h.incipit, mode: h.mode });
+      for (const o of [...day.records, ...day.overlays]) { const rec = rb.H1.get(o); for (const h of (rec && rec.hymns) || []) namedList.push({ src: `Hador 1 record ${o}`, type: h.canon_type, incipit: h.incipit, mode: h.mode_verbatim }); }
+      for (const part of ['harts', 'jashoo', 'mankunk']) {
+        const ix = canonObj.parts.findIndex((x) => x.part === part), e = canonObj.parts[ix]; if (!e || e.status === 'not_applicable' || e.suppressed) continue;
+        let pick = null, nm = null;
+        for (const n of namedList) {
+          if (!partsOfType(n.type).includes(part)) continue; const k = armKey(n.incipit); if (k.length < 4) continue;
+          const N = Math.min(k.length, 12), pool = (hnIdx[part] || []).filter((x) => x.key.slice(0, N) === k.slice(0, N)), m = normM(n.mode), mm = m ? pool.filter((x) => normM(x.h.mode) === m) : pool, use = mm.length ? mm : pool;
+          if (use.length) { pick = use; nm = n; break; }
+        }
+        if (!pick) continue;
+        const cur = e.hymns && e.hymns[0]; if (cur && (pick.some((x) => x.h.id === cur.hymnId) || pick.some((x) => armKey(cur.incipit).slice(0, 8) === x.key.slice(0, 8)))) continue;
+        const { cid, h } = pick[0], basis = `rule R-HADOR-NAMED (${nm.src}): the Tonatsoyts names the opening «${String(nm.incipit).slice(0, 30)}» for this part; the pointer, the situation table and the canon order do not override a named opening${cur ? `; was «${String(cur.incipit).slice(0, 24)}»` : ''}`;
+        canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: true, note: basis, hymns: [{ hymnId: h.id, canonId: cid, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: true, cues: h.cues || null, ode: h.ode || null, odeSet: h.ode_set || null, toneSet: null, basis, confidence: 0.8 }], from: [{ canonId: cid, title: refinedCanons.canons[cid].title, startPage: (refinedCanons.canons[cid].pages || [])[0] || null }] };
       }
     }
     // F10 round 10/15 (owner's inheritance model, rule 1+2): a Metsatsutse / Voghormya / Der Hergnits that nothing names takes the first hymn of its type in the PLACE of the day's Harts: the run of hymns after the

@@ -231,3 +231,20 @@ json.dump({'rules': res, 'generated': datetime.datetime.now().isoformat(timespec
 for k, v in res.items():
     f = lambda x: '-' if not x else f"{x['agree']}/{x['n']}"
     print(f"{k:18} engine2026-30 {f(v.get('engine')):>10}  engine@dirdates {f(v.get('engine_on_directory_dates')):>9}  directories {f(v.get('directories')):>10}  site {f(v.get('site')):>8}")
+# ---- round 20: swing of each Hador statement on the directory dates (directory follows the statement x engine follows it)
+swing = {}
+for R in RULES:
+    if not R['check']: continue
+    t = collections.Counter()
+    for d in sorted(DIR):
+        if DIR[d]['year'] == 2019 or d not in E: continue
+        try:
+            if not R['applies'](d): continue
+            cd = R['check'](d, 'directories'); ce = R['check'](d, 'engine')
+        except Exception: continue
+        if cd is None or ce is None: continue
+        t[('dir_follows' if cd else 'dir_departs', 'engine_follows' if ce else 'engine_departs')] += 1
+    if t: swing[R['id']] = {f'{a}|{b}': n for (a, b), n in t.items()}
+json.dump(swing, open(OUT + '_swing.json', 'w'), ensure_ascii=False, indent=1)
+print('swing (directory x engine; 2019 excluded):')
+for k, v in swing.items(): print(' ', k, v, '=> switching the engine to the statement: +%d / -%d' % (v.get('dir_follows|engine_departs', 0), v.get('dir_departs|engine_follows', 0)))

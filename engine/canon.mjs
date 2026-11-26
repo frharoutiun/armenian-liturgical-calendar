@@ -237,7 +237,9 @@ export function assembleCanon(refined, hr, ctx = {}) {
       }
     }
     // F9: a hymn the Tonatsoyts NAMES for a part is that part; it is not replaced by the first hymn of whatever canon the day's other parts come from
-    const namedForPart = !globalThis.__F9_OFF && hr.hymns.find((h) => h.resolved && partsOfType(h.type).includes(part) && ['linked_exact', 'linked_section'].includes(h.status));
+    const namedOkP = (h) => h.resolved && partsOfType(h.type).includes(part) && ['linked_exact', 'linked_section'].includes(h.status);
+    const namedFirstP = hr.hymns.find(namedOkP), namedH2P = !globalThis.__F10_H2NAMED_OFF && !globalThis.__F10_OFF && hr.hymns.find((h) => namedOkP(h) && !h.ruleLayer && String(h.source).startsWith('hador2'));
+    const namedForPart = !globalThis.__F9_OFF && ((namedH2P && namedFirstP && armKey(namedH2P.resolved.incipit || '').slice(0, 7) !== armKey(namedFirstP.resolved.incipit || '').slice(0, 7)) ? namedH2P : namedFirstP);   // round 20: Volume II governs Volume I (record 392): the opening a Taregir row names for a part outranks the one Volume I names
     const noCanonSrc = !!(namedForPart && ((part === 'orhnutyun' ? orhKind === 'named' : ['mankunk', 'jashoo', 'hampartsi'].includes(part)) && (!primary || namedForPart.resolved.sectionId !== primary.section) ));
     let src = null;
     if (primary && !noCanonSrc) { const hs = take(primary.section, primaryGeneric ? wantModes : null); if (hs.length) src = { cid: primary.section, hs, basis: 'the day\'s canon', conf: primaryGeneric ? 0.55 : 0.85, review: primaryGeneric }; }
@@ -253,7 +255,8 @@ export function assembleCanon(refined, hr, ctx = {}) {
       entry.from = [fromOf(src.cid)]; if (!lastCanon || !lastCanon.generic) lastCanon = { cid: src.cid, generic: genericOk(src.cid) };
     } else {
       const items = []; const seen = new Set();
-      for (const h of hr.hymns) if (h.resolved && partsOfType(h.type).includes(part) && !seen.has(h.resolved.hymnId)) { seen.add(h.resolved.hymnId); items.push(h); }
+      const h2n = namedForPart && namedH2P === namedForPart && namedFirstP !== namedForPart && ['mankunk', 'jashoo', 'hampartsi'].includes(part);
+      for (const h of hr.hymns) if (h.resolved && partsOfType(h.type).includes(part) && !seen.has(h.resolved.hymnId) && !(h2n && !String(h.source).startsWith('hador2'))) { seen.add(h.resolved.hymnId); items.push(h); }
       if (items.length) {
         const single = ['mankunk', 'jashoo', 'hampartsi'].includes(part);   // a one-sharagan part: the opening the rubric names IS the part
         entry.status = 'from_rubric'; entry.source = items.some((h) => h.ruleLayer) ? 'rule' : 'rubric'; entry.complete = single; entry.needsReview = !single || items.some((h) => h.status !== 'linked_exact');
