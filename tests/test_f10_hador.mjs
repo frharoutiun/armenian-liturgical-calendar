@@ -20,7 +20,7 @@ ok('R-FRIDAY-HNK-CYCLE: the Friday of Pentecost week (2026-05-29) is place 1 (Ա
 });
 ok('named Harts: a Harts the Tonatsoyts (Hador 1 / Hador 2 row) names and the book resolves is the first hymn of the part', () => {
   let found = 0, agree = 0;
-  for (let i = 0; i < 365; i++) { const iso = new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10); const r = cal.resolveDay(iso); const cand = (r.hymns || []).filter((h) => !/^rule /.test(h.source || '') && h.resolved && ['linked_exact', 'linked_section'].includes(h.status) && /Հարց/.test(h.type || '')); const nm = cand.find((h) => String(h.source).startsWith('hador2')) || cand[0]; const p = r.canon.parts.find((x) => x.part === 'harts'); const first = p && p.hymns[0]; if (nm && first && !/R-LENT|R-PENIT|R-FRIDAY|R-SITUATION/.test(first.basis || '')) { found++; if (first.hymnId === nm.resolved.hymnId) agree++; } }
+  for (let i = 0; i < 365; i++) { const iso = new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10); const r = cal.resolveDay(iso); const cand = (r.hymns || []).filter((h) => !/^rule /.test(h.source || '') && h.resolved && ['linked_exact', 'linked_section'].includes(h.status) && /Հարց/.test(h.type || '')); const nm = cand.find((h) => String(h.source).startsWith('hador2')) || cand[0]; const p = r.canon.parts.find((x) => x.part === 'harts'); const first = p && p.hymns[0]; if (nm && first && !/R-LENT|R-PENIT|R-FRIDAY|R-SITUATION|R-MRT|R-AGHTSMI/.test(first.basis || '')) { found++; if (first.hymnId === nm.resolved.hymnId) agree++; } }
   assert.ok(found >= 40 && agree / found >= 0.9, `${agree}/${found}`);
 });
 ok('without the learned table the Hador rules alone carry the Harts: >= 60% of the frozen sample (and the table adds nothing for Harts)', async () => {

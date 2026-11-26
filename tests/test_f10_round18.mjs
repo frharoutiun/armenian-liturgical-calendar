@@ -13,4 +13,10 @@ let diff = 0;
 for (let i = 0; i < 365; i += 1) { const iso = new Date(Date.UTC(2015, 0, 1 + i)).toISOString().slice(0, 10), a = part(iso, 'harts'); globalThis.__F10_H2PROT_OFF = true; const b = part(iso, 'harts'); globalThis.__F10_H2PROT_OFF = false; if (a && b && a.hymnId !== b.hymnId) diff++; }
 assert.ok(diff >= 1, 'H2PROT changes ' + diff + ' days of 2015');
 globalThis.__F10_MRT_OFF = true; const off = ['2015-06-18', '2015-06-22', '2015-06-29'].map((d) => part(d, 'harts').hymnId).join(); globalThis.__F10_MRT_OFF = false;
+// martyrs' pointer anchors: only a Harts whose opening is named (or a Taregir row) anchors it; the generic cue no longer resets it
+globalThis.__F10_SITSET_OFF = true; let md = 0; const calOff = await (async () => { globalThis.__F10_MRTANCH_OFF = true; const c2 = await createCalendar(); c2.resolveDay('2015-07-01'); globalThis.__F10_MRTANCH_OFF = false; return c2; })();
+for (let i = 150; i < 300; i += 1) { const iso = new Date(Date.UTC(2015, 0, 1 + i)).toISOString().slice(0, 10), a = part(iso, 'harts'), b = calOff.resolveDay(iso).canon.parts.find((x) => x.part === 'harts').hymns[0]; if (a && b && a.hymnId !== b.hymnId) md++; }
+globalThis.__F10_SITSET_OFF = false; assert.ok(md >= 3, 'martyrs anchor fix changes ' + md + ' days of 2015');
+// Hador 2 row on the Monday of the Arajavorats week (late-Easter table, 2022-02-07 ԲԿ) outranks the Aghtsmi pointer
+assert.equal(part('2022-02-07', 'harts').mode, 'ԲԿ'); globalThis.__F10_H2OVERPTR_OFF = true; assert.notEqual(part('2022-02-07', 'harts').mode, 'ԲԿ'); globalThis.__F10_H2OVERPTR_OFF = false;
 console.log('ok round 18: Easter Jashoo, Volume II first, Taregir-named Harts protected (' + diff + ' days of 2015), martyrs pointer switch');

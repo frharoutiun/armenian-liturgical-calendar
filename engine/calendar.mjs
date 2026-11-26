@@ -140,7 +140,7 @@ export async function createCalendar(opts = {}) {
         const iso = `${year}-${String(m).padStart(2, '0')}-${String(dd).padStart(2, '0')}`, r = resolve(iso);
         if (r.easterOffset == null || r.easterOffset < ptrTable.martyrs.eoMin) continue;
         const orh = r.canon.parts.find((x) => x.part === 'orhnutyun'), isM = !!orh && orh.source === 'orhnutyun_series_martyrs';
-        const named = (r.hymns || []).find((h) => !/^rule /.test(h.source || '') && h.resolved && ['linked_exact', 'linked_section'].includes(h.status) && partsOfType(h.type).includes('harts') && (cyc.includes(h.resolved.hymnId) || own.has(h.resolved.hymnId)));
+        const named = (r.hymns || []).find((h) => !/^rule /.test(h.source || '') && h.resolved && ['linked_exact', 'linked_section'].includes(h.status) && partsOfType(h.type).includes('harts') && (globalThis.__F10_MRTANCH_OFF || h.status === 'linked_exact' || String(h.source).startsWith('hador2')) && (cyc.includes(h.resolved.hymnId) || own.has(h.resolved.hymnId)));   // round 18: an anchor is a Harts whose OPENING is named (linked_exact); the generic cue «Մարտիրոսաց» of Hador 1 resolved to the first item of the cycle and reset the pointer on every martyrs' day (kill switch __F10_MRTANCH_OFF)
         days.push({ iso, isM, place: named && cyc.includes(named.resolved.hymnId) ? cyc.indexOf(named.resolved.hymnId) : null, own: !!(named && own.has(named.resolved.hymnId)) });
       }
     } finally { globalThis.__F10_MRT_SCAN = false; }
@@ -386,7 +386,7 @@ export async function createCalendar(opts = {}) {
     // round 18: Volume II governs Volume I (record 392 Ա «Երկրորդ հատորը կանոն եւ կառավարիչ է առաջնոյն»): a Harts a Taregir row names outranks the generic cue of Hador 1 (kill switch __F10_H2FIRST_OFF)
     const namedHarts = globalThis.__F10_OFF || globalThis.__F10_NAMED_OFF ? null : ((!globalThis.__F10_H2FIRST_OFF && hr.hymns.find((h) => namedOk(h) && String(h.source).startsWith('hador2'))) || hr.hymns.find(namedOk));
     canonObj.h2Harts = !!(namedHarts && String(namedHarts.source).startsWith('hador2'));
-    const hp = namedHarts && !(ptr && !globalThis.__F10_NAMED_FIRST) ? { hymnId: namedHarts.resolved.hymnId, id: 'R-NAMED-HARTS', why: `the Tonatsoyts (${namedHarts.source}) names this Harts`, support: namedHarts.status, named: true } : ptr;
+    const hp = namedHarts && !(ptr && !globalThis.__F10_NAMED_FIRST && !(canonObj.h2Harts && namedHarts.status === 'linked_exact' && !globalThis.__F10_H2OVERPTR_OFF)) ? { hymnId: namedHarts.resolved.hymnId, id: 'R-NAMED-HARTS', why: `the Tonatsoyts (${namedHarts.source}) names this Harts`, support: namedHarts.status, named: true } : ptr;
     if (hp && hymnResolver.hymnById.get(hp.hymnId)) {   // F10 round 2/3
       const v = hymnResolver.view(hymnResolver.hymnById.get(hp.hymnId)); const basis = hp.named ? `rule ${hp.id}: ${hp.why} (${hp.support})` : `rule ${hp.id}: ${hp.why} (${hp.support})`;
       const ph = { source: `rule ${hp.id}`, sources: [`rule ${hp.id}`], type: 'Հարց', incipit: v.incipit, mode: v.mode || '', status: 'linked_exact', resolved: { ...v, basis, confidence: 0.8 }, candidates: [], basis, confidence: 0.8, ruleLayer: true };
