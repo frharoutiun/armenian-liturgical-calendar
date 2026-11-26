@@ -1,637 +1,858 @@
 {
-"schema": "harts-pointers/1",
-"sources": "Hador 1 ord.171 p.55, ord.178, p.11; printed directories 2013,2015,2016,2017,2019,2020,2022,2026",
-"penitential": {
-"eoMin": 56,
-"rule": "every ordinary fast weekday that is not a Friday (class fast_weekday or ferial, fasting status fast) from Easter offset 56 takes the next place of the penitence-Harts list",
-"places": [
-{
-"mode": "ԱՁ",
-"series": "Ա",
-"hymnId": "SH87e940ef45",
-"p": 0
-},
-{
-"mode": "ԱՁ",
-"series": "Բ",
-"hymnId": "SH8082c518a1",
-"p": 1
-},
-{
-"mode": "ԱՁ",
-"series": "Գ",
-"hymnId": "SH723614a0f6",
-"p": 2
-},
-{
-"mode": "ԱՁ",
-"series": "Ե",
-"hymnId": "SH2a2498ec30",
-"p": 4
-},
-{
-"mode": "ԱԿ",
-"series": "Ա",
-"hymnId": "SHb788344dff",
-"p": 6
-},
-{
-"mode": "ԱԿ",
-"series": "Բ",
-"hymnId": "SH7f5fe37021",
-"p": 7
-},
-{
-"mode": "ԱԿ",
-"series": "Գ",
-"hymnId": "SH4cf5476dab",
-"p": 8
-},
-{
-"mode": "ԱԿ",
-"series": "Դ",
-"hymnId": "SH083744f455",
-"p": 9
-},
-{
-"mode": "ԱԿ",
-"series": "Ե",
-"hymnId": "SHaacef9a799",
-"p": 10
-},
-{
-"mode": "ԱԿ",
-"series": "Զ",
-"hymnId": "SHb282993f89",
-"p": 11
-},
-{
-"mode": "ԲՁ",
-"series": "Ա",
-"hymnId": "SH5f61680696",
-"p": 12
-},
-{
-"mode": "ԲՁ",
-"series": "Բ",
-"hymnId": "SH060f19733d",
-"p": 13
-},
-{
-"mode": "ԲՁ",
-"series": "Գ",
-"hymnId": "SHff4308d431",
-"p": 14
-},
-{
-"mode": "ԲՁ",
-"series": "Դ",
-"hymnId": "SHc7d3ba79e4",
-"p": 15
-},
-{
-"mode": "ԲԿ",
-"series": "Ա",
-"hymnId": "SHcf0e432d36",
-"p": 18
-},
-{
-"mode": "ԲԿ",
-"series": "Բ",
-"hymnId": "SH470c9d4a7f",
-"p": 19
-},
-{
-"mode": "ԲԿ",
-"series": "Գ",
-"hymnId": "SH8e83eb8fbd",
-"p": 20
-},
-{
-"mode": "ԲԿ",
-"series": "Դ",
-"hymnId": "SH91443bb05e",
-"p": 21
-},
-{
-"mode": "ԲԿ",
-"series": "Ե",
-"hymnId": "SH0619c68b99",
-"p": 22
-},
-{
-"mode": "ԳՁ",
-"series": "Ա",
-"hymnId": "SH8abcdbe93d",
-"p": 24
-},
-{
-"mode": "ԳՁ",
-"series": "Բ",
-"hymnId": "SHbc3328c9c0",
-"p": 25
-},
-{
-"mode": "ԳՁ",
-"series": "Գ",
-"hymnId": null,
-"p": 26
-},
-{
-"mode": "ԳՁ",
-"series": "Դ",
-"hymnId": "SHb9275fc04e",
-"p": 27
-},
-{
-"mode": "ԳՁ",
-"series": "Ե",
-"hymnId": null,
-"p": 28
-},
-{
-"mode": "ԳՁ",
-"series": "Զ",
-"hymnId": null,
-"p": 29
-},
-{
-"mode": "ԳԿ",
-"series": "Ա",
-"hymnId": "SH86c39b46ec",
-"p": 30
-},
-{
-"mode": "ԳԿ",
-"series": "Բ",
-"hymnId": "SH9aa541239e",
-"p": 31
-},
-{
-"mode": "ԴՁ",
-"series": "Ա",
-"hymnId": "SH1eefd32cb2",
-"p": 36
-},
-{
-"mode": "ԴՁ",
-"series": "Բ",
-"hymnId": "SH1eefd32cb2",
-"p": 37
-},
-{
-"mode": "ԴՁ",
-"series": "Գ",
-"hymnId": null,
-"p": 38
-},
-{
-"mode": "ԴՁ",
-"series": "Դ",
-"hymnId": "SH862726f424",
-"p": 39
-},
-{
-"mode": "ԴՁ",
-"series": "Ե",
-"hymnId": "SH5f068b9a8d",
-"p": 40
-},
-{
-"mode": "ԴՁ",
-"series": "Զ",
-"hymnId": "SH89e4e07f72",
-"p": 41
-},
-{
-"mode": "ԴԿ",
-"series": "Գ",
-"hymnId": "SH5f56ee241f",
-"p": 44
-},
-{
-"mode": "ԴԿ",
-"series": "Դ",
-"hymnId": "SHa4fd18f53d",
-"p": 45
-}
-],
-"excluded": [
-{
-"mode": "ԴԿ",
-"series": "Ա"
-},
-{
-"mode": "ԴԿ",
-"series": "Բ"
-}
-],
-"start": 34,
-"N": 35,
-"fit": {
-"points": 230,
-"same_phase": 0.97,
-"years": [
-"2013",
-"2015",
-"2016",
-"2017",
-"2019",
-"2020",
-"2022",
-"2026"
-]
-}
-},
-"lent": {
-"-48": {
-"mode": "ԱՁ",
-"series": "Ա",
-"hymnId": "SH87e940ef45",
-"n": 8,
-"of": 8
-},
-"-47": {
-"mode": "ԱՁ",
-"series": "Բ",
-"hymnId": "SH8082c518a1",
-"n": 8,
-"of": 8
-},
-"-46": {
-"mode": "ԱՁ",
-"series": "Գ",
-"hymnId": "SH723614a0f6",
-"n": 8,
-"of": 8
-},
-"-45": {
-"mode": "ԱՁ",
-"series": "Ե",
-"hymnId": "SH2a2498ec30",
-"n": 7,
-"of": 7
-},
-"-44": {
-"mode": "ԱՁ",
-"series": "Զ",
-"hymnId": "SHa2d46711e1",
-"n": 8,
-"of": 8
-},
-"-41": {
-"mode": "ԱԿ",
-"series": "Ա",
-"hymnId": "SHb788344dff",
-"n": 8,
-"of": 8
-},
-"-40": {
-"mode": "ԱԿ",
-"series": "Բ",
-"hymnId": "SH7f5fe37021",
-"n": 8,
-"of": 8
-},
-"-39": {
-"mode": "ԱԿ",
-"series": "Գ",
-"hymnId": "SH4cf5476dab",
-"n": 8,
-"of": 8
-},
-"-38": {
-"mode": "ԱԿ",
-"series": "Դ",
-"hymnId": "SH083744f455",
-"n": 8,
-"of": 8
-},
-"-37": {
-"mode": "ԱԿ",
-"series": "Զ",
-"hymnId": "SHb282993f89",
-"n": 7,
-"of": 7
-},
-"-34": {
-"mode": "ԲՁ",
-"series": "Ա",
-"hymnId": "SH5f61680696",
-"n": 8,
-"of": 8
-},
-"-33": {
-"mode": "ԲՁ",
-"series": "Դ",
-"hymnId": "SHc7d3ba79e4",
-"n": 7,
-"of": 7
-},
-"-32": {
-"mode": "ԲԿ",
-"series": "Բ",
-"hymnId": "SH470c9d4a7f",
-"n": 7,
-"of": 7
-},
-"-31": {
-"mode": "ԲԿ",
-"series": "Գ",
-"hymnId": "SH8e83eb8fbd",
-"n": 8,
-"of": 8
-},
-"-27": {
-"mode": "ԳՁ",
-"series": "Ա",
-"hymnId": "SH8abcdbe93d",
-"n": 8,
-"of": 8
-},
-"-26": {
-"mode": "ԳՁ",
-"series": "Բ",
-"hymnId": "SHbc3328c9c0",
-"n": 8,
-"of": 8
-},
-"-25": {
-"mode": "ԳՁ",
-"series": "Դ",
-"hymnId": "SHb9275fc04e",
-"n": 8,
-"of": 8
-},
-"-24": {
-"mode": "ԳՁ",
-"series": "Զ",
-"hymnId": null,
-"n": 8,
-"of": 8
-},
-"-23": {
-"mode": "ԳԿ",
-"series": "Բ",
-"hymnId": "SH9aa541239e",
-"n": 8,
-"of": 8
-},
-"-20": {
-"mode": "ԴՁ",
-"series": "Ա",
-"hymnId": "SH1eefd32cb2",
-"n": 8,
-"of": 8
-},
-"-19": {
-"mode": "ԴՁ",
-"series": "Բ",
-"hymnId": "SH1eefd32cb2",
-"n": 8,
-"of": 8
-},
-"-18": {
-"mode": "ԴՁ",
-"series": "Դ",
-"hymnId": "SH862726f424",
-"n": 8,
-"of": 8
-},
-"-17": {
-"mode": "ԴՁ",
-"series": "Ե",
-"hymnId": "SH5f068b9a8d",
-"n": 7,
-"of": 7
-},
-"-13": {
-"mode": "ԴԿ",
-"series": "Բ",
-"hymnId": null,
-"n": 5,
-"of": 7
-},
-"-12": {
-"mode": "ԴԿ",
-"series": "Գ",
-"hymnId": "SH5f56ee241f",
-"n": 8,
-"of": 8
-},
-"-11": {
-"mode": "ԴԿ",
-"series": "Դ",
-"hymnId": "SHa4fd18f53d",
-"n": 8,
-"of": 8
-},
-"-10": {
-"mode": "ԴԿ",
-"series": "Ե",
-"hymnId": "SHc66af36764",
-"n": 7,
-"of": 7
-}
-},
-"friday": {
-"rule": "R-FRIDAY-HNK-CYCLE (Hador 1 ord.178): every ordinary fast Friday outside Lent and the Easter season takes LIST[k mod 8], k = whole weeks from the Friday of Pentecost week (k=0, mode ԱՁ); every Friday consumes a step, also unprinted ones; the cycle carries over the new year until the Arajavorats fast",
-"list": [
-{
-"mode": "ԱՁ",
-"hymnId": "SH1418fe0c40",
-"page": 484,
-"votes": {
-"SH1418fe0c40": 36
-}
-},
-{
-"mode": "ԱԿ",
-"hymnId": "SHd33095b375",
-"page": 485,
-"votes": {
-"SHd33095b375": 32
-}
-},
-{
-"mode": "ԲՁ",
-"hymnId": "SHddd1b0550f",
-"page": 486,
-"votes": {
-"book": "Hador 1: «Որ թագաւորդ ես»"
-}
-},
-{
-"mode": "ԲԿ",
-"hymnId": "SH5c99d638a5",
-"page": 488,
-"votes": {
-"SH5c99d638a5": 27
-}
-},
-{
-"mode": "ԳՁ",
-"hymnId": "SH2c638a7794",
-"page": 491,
-"votes": {
-"book": "Hador 1: «Օրհնեմք զքեզ»"
-}
-},
-{
-"mode": "ԳԿ",
-"hymnId": "SH9847617e48",
-"page": 493,
-"votes": {
-"SH9847617e48": 35
-}
-},
-{
-"mode": "ԴՁ",
-"hymnId": "SH7aa19311f1",
-"page": 495,
-"votes": {
-"SH7aa19311f1": 33
-}
-},
-{
-"mode": "ԴԿ",
-"hymnId": "SH720e331c55",
-"page": 498,
-"votes": {
-"SH720e331c55": 40
-}
-}
-],
-"eoMinAfterPentecost": 54,
-"eoMaxBefore": -70,
-"swap_BK_DK": false,
-"decision": {
-"swap_BK_DK": false,
-"date": "2026-11-25",
-"evidence": "Scans p488 and p498 (viewed): p488 is headed «Հարց՝ Աւագ կողմն» (ԲԿ, margin հրց բկ) and p498 «Հարց․ Վերջ ձայն» (the LAST mode, margin հրց դկ); the Friday Harts stand in the book in mode order p484 ԱՁ, p485 ԱԿ, p486 ԲՁ, p488 ԲԿ, p491 ԳՁ, p493 ԳԿ, p495 ԴՁ, p498 ԴԿ; Hador 1 ord.178 «յառաջին ձայնէն մինչեւ ՚ի վերջ ձայնն, ... ի վերջանալն վերստին սկսիր» makes «Վերջ ձայն» the eighth place, so «Արարիչ» (Աւագ կողմն) is the fourth and «Յաւիտենից» the eighth.",
-"agrees_with": [
-"2026 (30 of 30 Fridays)",
-"2013 in part"
-],
-"disagrees_with": [
-"2015",
-"2016",
-"2017",
-"2019",
-"2020",
-"2022 (they print «Յաւիտենից» at the fourth place and «Արարիչ» at the eighth)"
-],
-"confidence": "high for the book order and the Hador wording; medium that the six directories are a local variant (they agree with each other, not with Hador 1)"
-}
-},
-"martyrs": {
-"cycle": [
-{
-"mode": "ԱՁ",
-"series": null,
-"hymnId": "SHa06453786e",
-"page": 448,
-"incipit": "Զքեզ արդար եւ ուղիղ"
-},
-{
-"mode": "ԱԿ",
-"series": "Ա",
-"hymnId": "SH3f6322413a",
-"page": 451,
-"incipit": "Սո՛ւրբ աստուած արարիչ"
-},
-{
-"mode": "ԱԿ",
-"series": "Բ",
-"hymnId": "SHaeaa104a5e",
-"page": 451,
-"incipit": "Ո՛ր բարձրեա՛լդ ես եւ ՚ի "
-},
-{
-"mode": "ԲՁ",
-"series": "Ա",
-"hymnId": "SHc036009758",
-"page": 453,
-"incipit": "Անոխակալ եւ բարեգութ"
-},
-{
-"mode": "ԲՁ",
-"series": "Բ",
-"hymnId": "SH7500bcc3fa",
-"page": 453,
-"incipit": "Ընդ սուրբըս քո բարեբանեմ"
-},
-{
-"mode": "ԲԿ",
-"series": "Ա",
-"hymnId": "SHed19af946e",
-"page": 455,
-"incipit": "Օրհնեմք ըզքեզ տէր անըսկի"
-},
-{
-"mode": "ԲԿ",
-"series": "Բ",
-"hymnId": "SHac871683cc",
-"page": 455,
-"incipit": "Որք ՚ի մարտի անօրինացըն"
-},
-{
-"mode": "ԳՁ",
-"series": "Ա",
-"hymnId": "SH371a6ccc15",
-"page": 457,
-"incipit": "Որք ըզտանջանս յանօրինաց"
-},
-{
-"mode": "ԴՁ",
-"series": "Ա",
-"hymnId": "SH64c54ab4bc",
-"page": 461,
-"incipit": "Յուսացեալքն յանուն քո սո"
-},
-{
-"mode": "ԴՁ",
-"series": "Բ",
-"hymnId": "SH11fd322877",
-"page": 462,
-"incipit": "Սուրբ ես տէր զօրութեա՛նց"
-},
-{
-"mode": "ԴԿ",
-"series": "Ա",
-"hymnId": "SH9e53940b8d",
-"page": 464,
-"incipit": "Առ քեզ աստուած հարցըն մերոց"
-},
-{
-"mode": "ԴԿ",
-"series": "Բ",
-"hymnId": "SH2940df3702",
-"page": 465,
-"incipit": "Ո՞ր ըզհրա՛շափառ քո զօրու"
-}
-],
-"own": [
-{
-"mode": "ԳՁ",
-"series": "Բ",
-"hymnId": "SHbc9f8e356a"
-},
-{
-"mode": "ԴՁ",
-"series": "Գ",
-"hymnId": "SH552094aeee"
-},
-{
-"mode": "ԳԿ",
-"series": null,
-"hymnId": "SH02867ef58a",
-"note": "«Զինուորութիւնք հրեշտակաց»: seen on the scan p460, first hymn under «Հարց՝ Վառ ձայն», margin tag հրց + գկ/դկ (the glyph Գ/Դ is not separable: review queue); the book heading «Վառ ձայն» is the ԳԿ series in the catalog; confidence high for the hymn, mode glyph in review"
-}
-],
-"rule": "R-MRT-POINTER (Hador 1 ord.178): martyrs and common saints without proper Harts take the next place of a 12-hymn cycle that wraps; three Harts (own days) never take a step; the pointer is resynchronised at every day Hador 2 names a hymn of the cycle",
-"eoMin": 56,
-"enabled": false,
-"note": "tested 2026-11-25: 93 days, 19% same hymn/page: the anchors do not yet resynchronise the cycle; NOT enabled"
-}
+ "schema": "harts-pointers/1",
+ "sources": "Hador 1 ord.171 p.55, ord.178, p.11; printed directories 2013,2015,2016,2017,2019,2020,2022,2026",
+ "penitential": {
+  "eoMin": 56,
+  "rule": "every ordinary fast weekday that is not a Friday (class fast_weekday or ferial, fasting status fast) from Easter offset 56 takes the next place of the penitence-Harts list",
+  "places": [
+   {
+    "mode": "ԱՁ",
+    "series": "Ա",
+    "hymnId": "SH87e940ef45",
+    "p": 0
+   },
+   {
+    "mode": "ԱՁ",
+    "series": "Բ",
+    "hymnId": "SH8082c518a1",
+    "p": 1
+   },
+   {
+    "mode": "ԱՁ",
+    "series": "Գ",
+    "hymnId": "SH723614a0f6",
+    "p": 2
+   },
+   {
+    "mode": "ԱՁ",
+    "series": "Ե",
+    "hymnId": "SH2a2498ec30",
+    "p": 4
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Ա",
+    "hymnId": "SHb788344dff",
+    "p": 6
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Բ",
+    "hymnId": "SH7f5fe37021",
+    "p": 7
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Գ",
+    "hymnId": "SH4cf5476dab",
+    "p": 8
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Դ",
+    "hymnId": "SH083744f455",
+    "p": 9
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Ե",
+    "hymnId": "SHaacef9a799",
+    "p": 10
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Զ",
+    "hymnId": "SHb282993f89",
+    "p": 11
+   },
+   {
+    "mode": "ԲՁ",
+    "series": "Ա",
+    "hymnId": "SH5f61680696",
+    "p": 12
+   },
+   {
+    "mode": "ԲՁ",
+    "series": "Բ",
+    "hymnId": "SH060f19733d",
+    "p": 13
+   },
+   {
+    "mode": "ԲՁ",
+    "series": "Գ",
+    "hymnId": "SHff4308d431",
+    "p": 14
+   },
+   {
+    "mode": "ԲՁ",
+    "series": "Դ",
+    "hymnId": "SHc7d3ba79e4",
+    "p": 15
+   },
+   {
+    "mode": "ԲԿ",
+    "series": "Ա",
+    "hymnId": "SHcf0e432d36",
+    "p": 18
+   },
+   {
+    "mode": "ԲԿ",
+    "series": "Բ",
+    "hymnId": "SH470c9d4a7f",
+    "p": 19
+   },
+   {
+    "mode": "ԲԿ",
+    "series": "Գ",
+    "hymnId": "SH8e83eb8fbd",
+    "p": 20
+   },
+   {
+    "mode": "ԲԿ",
+    "series": "Դ",
+    "hymnId": "SH91443bb05e",
+    "p": 21
+   },
+   {
+    "mode": "ԲԿ",
+    "series": "Ե",
+    "hymnId": "SH0619c68b99",
+    "p": 22
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Ա",
+    "hymnId": "SH8abcdbe93d",
+    "p": 24
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Բ",
+    "hymnId": "SHbc3328c9c0",
+    "p": 25
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Գ",
+    "hymnId": null,
+    "p": 26
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Դ",
+    "hymnId": "SHb9275fc04e",
+    "p": 27
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Ե",
+    "hymnId": null,
+    "p": 28
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Զ",
+    "hymnId": null,
+    "p": 29
+   },
+   {
+    "mode": "ԳԿ",
+    "series": "Ա",
+    "hymnId": "SH86c39b46ec",
+    "p": 30
+   },
+   {
+    "mode": "ԳԿ",
+    "series": "Բ",
+    "hymnId": "SH9aa541239e",
+    "p": 31
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Ա",
+    "hymnId": "SH1eefd32cb2",
+    "p": 36
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Բ",
+    "hymnId": "SH1eefd32cb2",
+    "p": 37
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Գ",
+    "hymnId": null,
+    "p": 38
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Դ",
+    "hymnId": "SH862726f424",
+    "p": 39
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Ե",
+    "hymnId": "SH5f068b9a8d",
+    "p": 40
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Զ",
+    "hymnId": "SH89e4e07f72",
+    "p": 41
+   },
+   {
+    "mode": "ԴԿ",
+    "series": "Գ",
+    "hymnId": "SH5f56ee241f",
+    "p": 44
+   },
+   {
+    "mode": "ԴԿ",
+    "series": "Դ",
+    "hymnId": "SHa4fd18f53d",
+    "p": 45
+   }
+  ],
+  "excluded": [
+   {
+    "mode": "ԴԿ",
+    "series": "Ա"
+   },
+   {
+    "mode": "ԴԿ",
+    "series": "Բ"
+   }
+  ],
+  "start": 34,
+  "N": 35,
+  "fit": {
+   "points": 230,
+   "same_phase": 0.97,
+   "years": [
+    "2013",
+    "2015",
+    "2016",
+    "2017",
+    "2019",
+    "2020",
+    "2022",
+    "2026"
+   ]
+  },
+  "st_places": [
+   {
+    "mode": "ԱՁ",
+    "series": "Ա",
+    "hymnId": "SH87e940ef45",
+    "p": 0
+   },
+   {
+    "mode": "ԱՁ",
+    "series": "Բ",
+    "hymnId": "SH8082c518a1",
+    "p": 1
+   },
+   {
+    "mode": "ԱՁ",
+    "series": "Գ",
+    "hymnId": "SH723614a0f6",
+    "p": 2
+   },
+   {
+    "mode": "ԱՁ",
+    "series": "Դ",
+    "hymnId": "SH154b8e208d",
+    "p": null,
+    "learned_from": "sacredtradition.am 2026-01-26 and 2026-06-24 (Հրց. ապաշխարութեան աձ. Դ., «Երգէին մանկունքն ի հնոցին»)"
+   },
+   {
+    "mode": "ԱՁ",
+    "series": "Ե",
+    "hymnId": "SH2a2498ec30",
+    "p": 4
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Ա",
+    "hymnId": "SHb788344dff",
+    "p": 6
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Բ",
+    "hymnId": "SH7f5fe37021",
+    "p": 7
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Գ",
+    "hymnId": "SH4cf5476dab",
+    "p": 8
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Դ",
+    "hymnId": "SH083744f455",
+    "p": 9
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Ե",
+    "hymnId": "SHaacef9a799",
+    "p": 10
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Զ",
+    "hymnId": "SHb282993f89",
+    "p": 11
+   },
+   {
+    "mode": "ԲՁ",
+    "series": "Ա",
+    "hymnId": "SH5f61680696",
+    "p": 12
+   },
+   {
+    "mode": "ԲՁ",
+    "series": "Բ",
+    "hymnId": "SH060f19733d",
+    "p": 13
+   },
+   {
+    "mode": "ԲՁ",
+    "series": "Գ",
+    "hymnId": "SHff4308d431",
+    "p": 14
+   },
+   {
+    "mode": "ԲՁ",
+    "series": "Դ",
+    "hymnId": "SHc7d3ba79e4",
+    "p": 15
+   },
+   {
+    "mode": "ԲԿ",
+    "series": "Ա",
+    "hymnId": "SHcf0e432d36",
+    "p": 18
+   },
+   {
+    "mode": "ԲԿ",
+    "series": "Բ",
+    "hymnId": "SH470c9d4a7f",
+    "p": 19
+   },
+   {
+    "mode": "ԲԿ",
+    "series": "Գ",
+    "hymnId": "SH8e83eb8fbd",
+    "p": 20
+   },
+   {
+    "mode": "ԲԿ",
+    "series": "Դ",
+    "hymnId": "SH91443bb05e",
+    "p": 21
+   },
+   {
+    "mode": "ԲԿ",
+    "series": "Ե",
+    "hymnId": "SH0619c68b99",
+    "p": 22
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Ա",
+    "hymnId": "SH8abcdbe93d",
+    "p": 24
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Բ",
+    "hymnId": "SHbc3328c9c0",
+    "p": 25
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Գ",
+    "hymnId": null,
+    "p": 26
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Դ",
+    "hymnId": "SHb9275fc04e",
+    "p": 27
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Ե",
+    "hymnId": null,
+    "p": 28
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Զ",
+    "hymnId": null,
+    "p": 29
+   },
+   {
+    "mode": "ԳԿ",
+    "series": "Ա",
+    "hymnId": "SH86c39b46ec",
+    "p": 30
+   },
+   {
+    "mode": "ԳԿ",
+    "series": "Բ",
+    "hymnId": "SH9aa541239e",
+    "p": 31
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Ա",
+    "hymnId": "SH1eefd32cb2",
+    "p": 36
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Բ",
+    "hymnId": "SH1eefd32cb2",
+    "p": 37
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Գ",
+    "hymnId": null,
+    "p": 38
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Դ",
+    "hymnId": "SH862726f424",
+    "p": 39
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Ե",
+    "hymnId": "SH5f068b9a8d",
+    "p": 40
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Զ",
+    "hymnId": "SH89e4e07f72",
+    "p": 41
+   },
+   {
+    "mode": "ԴԿ",
+    "series": "Գ",
+    "hymnId": "SH5f56ee241f",
+    "p": 44
+   },
+   {
+    "mode": "ԴԿ",
+    "series": "Դ",
+    "hymnId": "SHa4fd18f53d",
+    "p": 45
+   }
+  ],
+  "st_start": 0,
+  "st_note": "learned from sacredtradition.am (2026-06-17 ԱՁ Գ, 06-24 ԱՁ Դ, 07-01 ԱՁ Ե, 11-25 ԴՁ Զ): method=spot-check of printed tags; confidence 0.85; adds place ԱՁ Դ (SH154b8e208d) and re-phases the pointer (start 0, N 36). Directories 8 yrs: harts strict 69.4->70.9, loose 72.7->73.4. Kill switch __F10_STPEN_OFF."
+ },
+ "lent": {
+  "-48": {
+   "mode": "ԱՁ",
+   "series": "Ա",
+   "hymnId": "SH87e940ef45",
+   "n": 8,
+   "of": 8
+  },
+  "-47": {
+   "mode": "ԱՁ",
+   "series": "Բ",
+   "hymnId": "SH8082c518a1",
+   "n": 8,
+   "of": 8
+  },
+  "-46": {
+   "mode": "ԱՁ",
+   "series": "Գ",
+   "hymnId": "SH723614a0f6",
+   "n": 8,
+   "of": 8
+  },
+  "-45": {
+   "mode": "ԱՁ",
+   "series": "Ե",
+   "hymnId": "SH2a2498ec30",
+   "n": 7,
+   "of": 7
+  },
+  "-44": {
+   "mode": "ԱՁ",
+   "series": "Զ",
+   "hymnId": "SHa2d46711e1",
+   "n": 8,
+   "of": 8
+  },
+  "-41": {
+   "mode": "ԱԿ",
+   "series": "Ա",
+   "hymnId": "SHb788344dff",
+   "n": 8,
+   "of": 8
+  },
+  "-40": {
+   "mode": "ԱԿ",
+   "series": "Բ",
+   "hymnId": "SH7f5fe37021",
+   "n": 8,
+   "of": 8
+  },
+  "-39": {
+   "mode": "ԱԿ",
+   "series": "Գ",
+   "hymnId": "SH4cf5476dab",
+   "n": 8,
+   "of": 8
+  },
+  "-38": {
+   "mode": "ԱԿ",
+   "series": "Դ",
+   "hymnId": "SH083744f455",
+   "n": 8,
+   "of": 8
+  },
+  "-37": {
+   "mode": "ԱԿ",
+   "series": "Զ",
+   "hymnId": "SHb282993f89",
+   "n": 7,
+   "of": 7
+  },
+  "-34": {
+   "mode": "ԲՁ",
+   "series": "Ա",
+   "hymnId": "SH5f61680696",
+   "n": 8,
+   "of": 8
+  },
+  "-33": {
+   "mode": "ԲՁ",
+   "series": "Դ",
+   "hymnId": "SHc7d3ba79e4",
+   "n": 7,
+   "of": 7
+  },
+  "-32": {
+   "mode": "ԲԿ",
+   "series": "Բ",
+   "hymnId": "SH470c9d4a7f",
+   "n": 7,
+   "of": 7
+  },
+  "-31": {
+   "mode": "ԲԿ",
+   "series": "Գ",
+   "hymnId": "SH8e83eb8fbd",
+   "n": 8,
+   "of": 8
+  },
+  "-27": {
+   "mode": "ԳՁ",
+   "series": "Ա",
+   "hymnId": "SH8abcdbe93d",
+   "n": 8,
+   "of": 8
+  },
+  "-26": {
+   "mode": "ԳՁ",
+   "series": "Բ",
+   "hymnId": "SHbc3328c9c0",
+   "n": 8,
+   "of": 8
+  },
+  "-25": {
+   "mode": "ԳՁ",
+   "series": "Դ",
+   "hymnId": "SHb9275fc04e",
+   "n": 8,
+   "of": 8
+  },
+  "-24": {
+   "mode": "ԳՁ",
+   "series": "Զ",
+   "hymnId": null,
+   "n": 8,
+   "of": 8
+  },
+  "-23": {
+   "mode": "ԳԿ",
+   "series": "Բ",
+   "hymnId": "SH9aa541239e",
+   "n": 8,
+   "of": 8
+  },
+  "-20": {
+   "mode": "ԴՁ",
+   "series": "Ա",
+   "hymnId": "SH1eefd32cb2",
+   "n": 8,
+   "of": 8
+  },
+  "-19": {
+   "mode": "ԴՁ",
+   "series": "Բ",
+   "hymnId": "SH1eefd32cb2",
+   "n": 8,
+   "of": 8
+  },
+  "-18": {
+   "mode": "ԴՁ",
+   "series": "Դ",
+   "hymnId": "SH862726f424",
+   "n": 8,
+   "of": 8
+  },
+  "-17": {
+   "mode": "ԴՁ",
+   "series": "Ե",
+   "hymnId": "SH5f068b9a8d",
+   "n": 7,
+   "of": 7
+  },
+  "-13": {
+   "mode": "ԴԿ",
+   "series": "Բ",
+   "hymnId": null,
+   "n": 5,
+   "of": 7
+  },
+  "-12": {
+   "mode": "ԴԿ",
+   "series": "Գ",
+   "hymnId": "SH5f56ee241f",
+   "n": 8,
+   "of": 8
+  },
+  "-11": {
+   "mode": "ԴԿ",
+   "series": "Դ",
+   "hymnId": "SHa4fd18f53d",
+   "n": 8,
+   "of": 8
+  },
+  "-10": {
+   "mode": "ԴԿ",
+   "series": "Ե",
+   "hymnId": "SHc66af36764",
+   "n": 7,
+   "of": 7
+  }
+ },
+ "friday": {
+  "rule": "R-FRIDAY-HNK-CYCLE (Hador 1 ord.178): every ordinary fast Friday outside Lent and the Easter season takes LIST[k mod 8], k = whole weeks from the Friday of Pentecost week (k=0, mode ԱՁ); every Friday consumes a step, also unprinted ones; the cycle carries over the new year until the Arajavorats fast",
+  "list": [
+   {
+    "mode": "ԱՁ",
+    "hymnId": "SH1418fe0c40",
+    "page": 484,
+    "votes": {
+     "SH1418fe0c40": 36
+    }
+   },
+   {
+    "mode": "ԱԿ",
+    "hymnId": "SHd33095b375",
+    "page": 485,
+    "votes": {
+     "SHd33095b375": 32
+    }
+   },
+   {
+    "mode": "ԲՁ",
+    "hymnId": "SHddd1b0550f",
+    "page": 486,
+    "votes": {
+     "book": "Hador 1: «Որ թագաւորդ ես»"
+    }
+   },
+   {
+    "mode": "ԲԿ",
+    "hymnId": "SH5c99d638a5",
+    "page": 488,
+    "votes": {
+     "SH5c99d638a5": 27
+    }
+   },
+   {
+    "mode": "ԳՁ",
+    "hymnId": "SH2c638a7794",
+    "page": 491,
+    "votes": {
+     "book": "Hador 1: «Օրհնեմք զքեզ»"
+    }
+   },
+   {
+    "mode": "ԳԿ",
+    "hymnId": "SH9847617e48",
+    "page": 493,
+    "votes": {
+     "SH9847617e48": 35
+    }
+   },
+   {
+    "mode": "ԴՁ",
+    "hymnId": "SH7aa19311f1",
+    "page": 495,
+    "votes": {
+     "SH7aa19311f1": 33
+    }
+   },
+   {
+    "mode": "ԴԿ",
+    "hymnId": "SH720e331c55",
+    "page": 498,
+    "votes": {
+     "SH720e331c55": 40
+    }
+   }
+  ],
+  "eoMinAfterPentecost": 54,
+  "eoMaxBefore": -70,
+  "swap_BK_DK": false,
+  "decision": {
+   "swap_BK_DK": false,
+   "date": "2026-11-25",
+   "evidence": "Scans p488 and p498 (viewed): p488 is headed «Հարց՝ Աւագ կողմն» (ԲԿ, margin հրց բկ) and p498 «Հարց․ Վերջ ձայն» (the LAST mode, margin հրց դկ); the Friday Harts stand in the book in mode order p484 ԱՁ, p485 ԱԿ, p486 ԲՁ, p488 ԲԿ, p491 ԳՁ, p493 ԳԿ, p495 ԴՁ, p498 ԴԿ; Hador 1 ord.178 «յառաջին ձայնէն մինչեւ ՚ի վերջ ձայնն, ... ի վերջանալն վերստին սկսիր» makes «Վերջ ձայն» the eighth place, so «Արարիչ» (Աւագ կողմն) is the fourth and «Յաւիտենից» the eighth.",
+   "agrees_with": [
+    "2026 (30 of 30 Fridays)",
+    "2013 in part"
+   ],
+   "disagrees_with": [
+    "2015",
+    "2016",
+    "2017",
+    "2019",
+    "2020",
+    "2022 (they print «Յաւիտենից» at the fourth place and «Արարիչ» at the eighth)"
+   ],
+   "confidence": "high for the book order and the Hador wording; medium that the six directories are a local variant (they agree with each other, not with Hador 1)"
+  }
+ },
+ "martyrs": {
+  "cycle": [
+   {
+    "mode": "ԱՁ",
+    "series": null,
+    "hymnId": "SHa06453786e",
+    "page": 448,
+    "incipit": "Զքեզ արդար եւ ուղիղ"
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Ա",
+    "hymnId": "SH3f6322413a",
+    "page": 451,
+    "incipit": "Սո՛ւրբ աստուած արարիչ"
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Բ",
+    "hymnId": "SHaeaa104a5e",
+    "page": 451,
+    "incipit": "Ո՛ր բարձրեա՛լդ ես եւ ՚ի "
+   },
+   {
+    "mode": "ԲՁ",
+    "series": "Ա",
+    "hymnId": "SHc036009758",
+    "page": 453,
+    "incipit": "Անոխակալ եւ բարեգութ"
+   },
+   {
+    "mode": "ԲՁ",
+    "series": "Բ",
+    "hymnId": "SH7500bcc3fa",
+    "page": 453,
+    "incipit": "Ընդ սուրբըս քո բարեբանեմ"
+   },
+   {
+    "mode": "ԲԿ",
+    "series": "Ա",
+    "hymnId": "SHed19af946e",
+    "page": 455,
+    "incipit": "Օրհնեմք ըզքեզ տէր անըսկի"
+   },
+   {
+    "mode": "ԲԿ",
+    "series": "Բ",
+    "hymnId": "SHac871683cc",
+    "page": 455,
+    "incipit": "Որք ՚ի մարտի անօրինացըն"
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Ա",
+    "hymnId": "SH371a6ccc15",
+    "page": 457,
+    "incipit": "Որք ըզտանջանս յանօրինաց"
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Ա",
+    "hymnId": "SH64c54ab4bc",
+    "page": 461,
+    "incipit": "Յուսացեալքն յանուն քո սո"
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Բ",
+    "hymnId": "SH11fd322877",
+    "page": 462,
+    "incipit": "Սուրբ ես տէր զօրութեա՛նց"
+   },
+   {
+    "mode": "ԴԿ",
+    "series": "Ա",
+    "hymnId": "SH9e53940b8d",
+    "page": 464,
+    "incipit": "Առ քեզ աստուած հարցըն մերոց"
+   },
+   {
+    "mode": "ԴԿ",
+    "series": "Բ",
+    "hymnId": "SH2940df3702",
+    "page": 465,
+    "incipit": "Ո՞ր ըզհրա՛շափառ քո զօրու"
+   }
+  ],
+  "own": [
+   {
+    "mode": "ԳՁ",
+    "series": "Բ",
+    "hymnId": "SHbc9f8e356a"
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Գ",
+    "hymnId": "SH552094aeee"
+   },
+   {
+    "mode": "ԳԿ",
+    "series": null,
+    "hymnId": "SH02867ef58a",
+    "note": "«Զինուորութիւնք հրեշտակաց»: seen on the scan p460, first hymn under «Հարց՝ Վառ ձայն», margin tag հրց + գկ/դկ (the glyph Գ/Դ is not separable: review queue); the book heading «Վառ ձայն» is the ԳԿ series in the catalog; confidence high for the hymn, mode glyph in review"
+   }
+  ],
+  "rule": "R-MRT-POINTER (Hador 1 ord.178): martyrs and common saints without proper Harts take the next place of a 12-hymn cycle that wraps; three Harts (own days) never take a step; the pointer is resynchronised at every day Hador 2 names a hymn of the cycle",
+  "eoMin": 56,
+  "enabled": false,
+  "note": "tested 2026-11-25: 93 days, 19% same hymn/page: the anchors do not yet resynchronise the cycle; NOT enabled"
+ }
 }

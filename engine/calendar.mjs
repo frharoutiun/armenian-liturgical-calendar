@@ -364,6 +364,16 @@ export async function createCalendar(opts = {}) {
     const genericLinks = linkGeneric(hr, canonObj, { modeArmenian: day.mode && day.mode.armenian, names: nameList, weekday: day.weekday }, hymnResolver);
     canonObj.nameMatch = nameMatch || null;   // F10 round 7: method, confidence and evidence of the match of the day's saint to a canon of his own
     primaryCanon(hr.hymns, canonObj);   // F6: the day's feast canon holds exactly one candidate
+    // F10 round 9 (Hador 1, record 50 «Պահոց կիւրակէից կարգն այս է»): on the Sundays of Lent the Jashoo sharagan is the FIRST hymn of that Sunday's Orhnutyun and the evening Hampartsi the LAST one
+    //   «Ի պահոցս կիւրակէս՝ Ճաշու շարական զՕրհնութեան առաջինն ասա, իսկ զյետինն՝ յերեկոյին Համբարձի». kill switch __F10_LENTSUN_OFF
+    if (!globalThis.__F10_OFF && !globalThis.__F10_LENTSUN_OFF && day.weekday === 'Sun' && day.easterOffset != null && day.easterOffset >= -42 && day.easterOffset <= -7) {
+      const oh = canonObj.parts.find((x) => x.part === 'orhnutyun'), pj = canonObj.parts.findIndex((x) => x.part === 'jashoo'), ph2 = canonObj.parts.findIndex((x) => x.part === 'hampartsi');
+      if (oh && oh.hymns.length >= 2 && ['canon', 'canon_via_rubric'].includes(oh.source)) {
+        const mkEntry = (old, h, which) => ({ ...old, status: 'present', source: 'rule', complete: true, needsReview: true, note: `Hador 1 record 50: on the Sundays of Lent the Jashoo is the first hymn of the Orhnutyun and the Hampartsi the last (${which}).`, hymns: [{ ...h, basis: `rule R-LENT-SUNDAY (Hador 1 record 50): the ${which} hymn of this Sunday's Orhnutyun`, confidence: 0.85, namedByRubric: true }], from: oh.from });
+        if (pj >= 0) canonObj.parts[pj] = mkEntry(canonObj.parts[pj], oh.hymns[0], 'first');
+        if (ph2 >= 0) canonObj.parts[ph2] = mkEntry(canonObj.parts[ph2], oh.hymns[oh.hymns.length - 1], 'last');
+      }
+    }
     // F10 round 3: the Harts is the item the Tonatsoyts (Hador 1 or Hador 2 row) NAMES when it names one that is found; otherwise the running pointer / Great Lent table names it
     const namedHarts = globalThis.__F10_OFF || globalThis.__F10_NAMED_OFF ? null : hr.hymns.find((h) => !h.ruleLayer && h.resolved && partsOfType(h.type).includes('harts') && ['linked_exact', 'linked_section'].includes(h.status));
     const hp = namedHarts && !(ptr && !globalThis.__F10_NAMED_FIRST) ? { hymnId: namedHarts.resolved.hymnId, id: 'R-NAMED-HARTS', why: `the Tonatsoyts (${namedHarts.source}) names this Harts`, support: namedHarts.status, named: true } : ptr;

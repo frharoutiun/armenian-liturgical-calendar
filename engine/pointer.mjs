@@ -15,8 +15,10 @@ export function pointerHarts(day, table, yearDays) {
   const pen = table.penitential;
   if (eligible(day)) {
     const k = yearDays.indexOf(day.date); if (k < 0) return null;
-    const pl = pen.places[(pen.start + k) % pen.N]; if (!pl || !pl.hymnId) return null;
-    return { hymnId: pl.hymnId, id: 'R-PENIT-POINTER', why: `running pointer: the ${k + 1}th ordinary fast weekday since the week of Pentecost takes place ${((pen.start + k) % pen.N) + 1} of ${pen.N} of the Penitence-Harts list (${pl.mode} ${pl.series}); Hador 1 ord.171 «ասա կարգաւ զամենայն ապաշխարութեան Հարցսն բաց ՚ի յերկուց»`, support: `${pen.fit.same_phase * 100}% of ${pen.fit.points} printed days agree` };
+    // round 9: sacredtradition.am prints the place ԱՁ Դ («Երգէին մանկունքն», SH154b8e208d) that the directories' list lacked; st_places has it (kill switch __F10_STPEN_OFF)
+    const useSt = !globalThis.__F10_STPEN_OFF && pen.st_places, places = useSt ? pen.st_places : pen.places, N = places.length, start = useSt ? (globalThis.__F10_STPEN_START ?? pen.st_start ?? 0) : pen.start;
+    const pl = places[(start + k) % N]; if (!pl || !pl.hymnId) return null;
+    return { hymnId: pl.hymnId, id: 'R-PENIT-POINTER', why: `running pointer: the ${k + 1}th ordinary fast weekday since the week of Pentecost takes place ${((start + k) % N) + 1} of ${N} of the Penitence-Harts list (${pl.mode} ${pl.series}); Hador 1 ord.171 «ասա կարգաւ զամենայն ապաշխարութեան Հարցսն բաց ՚ի յերկուց»`, support: `${pen.fit.same_phase * 100}% of ${pen.fit.points} printed days agree` };
   }
   return null;
 }
