@@ -228,6 +228,9 @@ def fix_modes_from_printed_headings(hymns, secs):
                     margin[hid] = (m, t)
     ANY_MODE = re.compile(r'(Առաջին|Երկրորդ|Երրորդ|Չորրորդ|Վերջ|Վառ|Աւագ)\s+(ձայն|կողմ)', re.I)
     HEAD = re.compile(r'^(?:\d+\.\s*)?(?:Հարց|Օրհնութիւն)\b[^:։]{0,22}?\b(Առաջին|Երկրորդ|Երրորդ|Չորրորդ)\s+ձայն', re.I)
+    # F15/round 11: the printed headings of the Կ side name the whole mode: Առաջին կողմ ԱԿ, Աւագ կողմ ԲԿ, Վառ ձայն ԳԿ, Վերջ ձայն ԴԿ (the old rule missed them and ended the span)
+    HEAD_K = re.compile(r'^(?:\d+\.\s*)?(?:Հարց|Օրհնութիւն)\b[^:։]{0,22}?\b(Առաջին\s+կողմ|Աւագ\s+կողմ|Վառ\s+ձայն|Վերջ\s+ձայն)', re.I)
+    K_LETTER = {'առաջինկողմ': 'Ա', 'աւագկողմ': 'Բ', 'վառձայն': 'Գ', 'վերջձայն': 'Դ'}
     TITLE = re.compile(r'^\W*(?:Կ\s*Ա\s*Ն\s*Ո\s*Ն|ԿԱՆՈՆ|Կանոն|ՇԱՐԱԿԱՆ|Շարական)')
     letter_of = {k.lower(): v for k, v in ORDINAL_LETTER.items()}
     # 1. spans
@@ -236,8 +239,11 @@ def fix_modes_from_printed_headings(hymns, secs):
         if x['kind'] == 'heading':
             t = x.get('text') or ''
             if len(t) < 60 and ANY_MODE.search(t):
-                m = HEAD.search(t)
-                cur = {'letter': letter_of[m.group(1).lower()], 'text': t.strip(), 'page': (x.get('scan_pages') or [None])[0], 'hymns': []} if m else None
+                m = HEAD.search(t); mk = None if m else HEAD_K.search(t)
+                if mk:
+                    cur = {'letter': K_LETTER[re.sub(r'\s+', '', mk.group(1).lower())], 'half': 'Կ', 'text': t.strip(), 'page': (x.get('scan_pages') or [None])[0], 'hymns': []}
+                else:
+                    cur = {'letter': letter_of[m.group(1).lower()], 'text': t.strip(), 'page': (x.get('scan_pages') or [None])[0], 'hymns': []} if m else None
                 if cur:
                     spans.append(cur)
             elif TITLE.search(t):
@@ -260,7 +266,12 @@ def fix_modes_from_printed_headings(hymns, secs):
             continue
         for h in sp['hymns']:
             mode = h['_idx']
-            if mode[:1] != sp['letter'] and len(mode) == 2:
+            tgt = sp['letter'] + sp['half'] if sp.get('half') else None
+            if tgt and mode != tgt and len(mode) == 2:
+                h['_head'] = tgt
+                h['_head_why'] = f"printed heading «{sp['text']}» (p{sp['page']}) names the whole mode {tgt}: the index's {mode} is read as {tgt}"
+                n += 1
+            elif mode[:1] != sp['letter'] and len(mode) == 2 and not sp.get('half'):
                 h['_head'] = sp['letter'] + mode[1]
                 h['_head_why'] = f"printed heading «{sp['text']}» (p{sp['page']}): the index's {mode} is read as {h['_head']}"
                 n += 1
@@ -813,10 +824,37 @@ def build_record_canons(secs):
     return out
 
 
+def apply_mode_overrides():
+    """Round 11: the F15 high and medium confidence mode fixes (data/calendar/mode_overrides.json). Applied last, to hymn_index.json and canon_parts.json; each change keeps the old
+    value (`mode_prev`) and the evidence on the hymn (`mode_override`); delete the entry (or the file) and rebuild to revert."""
+    p = os.path.join(OUT, 'mode_overrides.json')
+    if not os.path.exists(p) or os.environ.get('F17_NO_MODE_OVERRIDES') == '1':
+        return 0
+    ov = {o['id']: o for o in json.load(open(p, encoding='utf-8')).get('overrides', [])}
+    n = 0
+    hp, cpp = os.path.join(OUT, 'hymn_index.json'), os.path.join(OUT, 'canon_parts.json')
+    hi = json.load(open(hp, encoding='utf-8')); cp = json.load(open(cpp, encoding='utf-8'))
+    def one(h):
+        o = ov.get(h.get('id'))
+        if o and h.get('mode') != o['new']:
+            h['mode_prev'] = h.get('mode'); h['mode'] = o['new']
+            h['mode_override'] = {'class': o['class'], 'confidence': o['confidence'], 'evidence': o['evidence'], 'source': o['source'], 'review_status': o['review_status']}
+            if h.get('mode_index') == o['new']:   # the override restores the index's own reading: nothing is 'corrected' any more, the old (wrong) value stays in mode_prev
+                h.pop('mode_index', None)
+            return 1
+        return 0
+    for h in hi['hymns']: n += one(h)
+    for c in cp['canons'].values():
+        for h in c['hymns']: one(h)
+    write_json(hp, hi); write_json(cpp, cp)
+    return n
+
+
 if __name__ == '__main__':
     r = build_readings_index()
     h, s = build_hymn_index()
     build_hymn_openings()
     build_canon_parts()
     c = build_record_canons(s)
-    print(json.dumps({'reading_keys': len(r), 'hymns': len(h), 'sections': len(s), 'records_with_canons': len(c)}))
+    n_ov = apply_mode_overrides()
+    print(json.dumps({'reading_keys': len(r), 'hymns': len(h), 'sections': len(s), 'records_with_canons': len(c), 'mode_overrides_applied': n_ov}))

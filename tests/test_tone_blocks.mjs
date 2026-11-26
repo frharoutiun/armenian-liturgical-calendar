@@ -28,7 +28,8 @@ let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
   for (let i = 0; i < 365; i++) { const iso = new Date(Date.UTC(2027, 0, 1 + i)).toISOString().slice(0, 10); const r = await cal.resolveDay(iso);
     for (const p of r.canon.parts) { const ts = p.hymns.filter((h) => h.toneSet); if (!ts.length) continue; blocks++;
       assert.ok(ts.every((h) => h.toneSet.tone === ts[0].toneSet.tone && h.mode === h.toneSet.tone || h.toneSet.tone === ts[0].toneSet.tone), iso + ' ' + p.part + ' mixes tones'); } }
-  ok(blocks > 100, 'tone blocks selected on many part-days: ' + blocks); }
+  // round 11: 101 -> 92: the printed headings Առաջին կողմ / Աւագ կողմ / Վառ ձայն / Վերջ ձայն now relabel pp.433-439 and 460-461 (were ԴՁ/ԳՁ), so 15 part-days whose tone had no block there state the gap instead }
+  ok(blocks > 80, 'tone blocks selected on many part-days: ' + blocks); }
 
 // 4. a feast canon (Ascension) keeps all its hymns of different tones
 { const r = await cal.resolveDay('2026-05-14'); const p = part(r, 'harts');

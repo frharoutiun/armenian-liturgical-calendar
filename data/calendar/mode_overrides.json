@@ -1,0 +1,357 @@
+{
+ "schema": "mode-overrides/1",
+ "note": "F15 high and medium confidence mode fixes, applied by tools/build_calendar_data.py (apply_mode_overrides). Every change keeps the old value (mode_prev) and the evidence per hymn. To revert: delete an entry (or the file) and rebuild; the pre-change tables are in output/backups/F10-round11-modes. NOT applied: the 8 low-confidence p447-448 hymns and SH0b4cac2211, the 44 hymns where the sources disagree, and the stacked-tag p501-504 hymns.",
+ "overrides": [
+  {
+   "id": "SH9e53940b8d",
+   "old": "ԳԿ",
+   "new": "ԴԿ",
+   "confidence": "high",
+   "class": "heading-vs-tag",
+   "page": 464,
+   "incipit": "Առ քեզ աստուած հարցըն մերոց",
+   "evidence": [
+    "scan p464 viewed: the right column is headed «Հարց․ Վերջ ձայն» (printed word; Վերջ = Դ, as p498 and p264 «Վերջ ձայն» = ԴԿ) and the hymn is its first; the margin shows հրց + a Գ/Դ glyph not separable at 1825x2750",
+    "Unicode doc text «487. (հ)/(գկ) Առ քեզ ...» types գկ: the only witness for Գ",
+    "lists: E ԴԿ, J ԴԿ, L ԴԿ; Krapar ԴԿ; old index ԴԿ",
+    "F10_SCAN_REVIEW_QUEUE.json p464 already said so"
+   ],
+   "source": "F15_MODE_CHECK.md (read-only cross-check of E, J, L, Krapar, directories, printed headings)",
+   "review_status": "needs_review",
+   "applied": "round 11, 2026-11-25"
+  },
+  {
+   "id": "SH03d9daeb84",
+   "old": "ԳԿ",
+   "new": "ԴԿ",
+   "confidence": "high",
+   "class": "heading-vs-tag",
+   "page": 446,
+   "incipit": "՚Ի յիշատակըս վըկայից քոց",
+   "evidence": [
+    "scan p446 viewed: «Օրհնութիւն՝ Վերջ ձայն» heading in the left column, the hymn «Ի յիշատակըս վըկայից քոց» is its head, margin օրհ + Գ/Դ glyph not separable",
+    "Unicode text «(ահ)/(գկ) Ի յիշատակըս ...» types գկ",
+    "Krapar ԴԿ, old index ԴԿ; no list entry (E/J/L silent)",
+    "same series as p264/p464 where Վերջ ձայն = ԴԿ"
+   ],
+   "source": "F15_MODE_CHECK.md (read-only cross-check of E, J, L, Krapar, directories, printed headings)",
+   "review_status": "needs_review",
+   "applied": "round 11, 2026-11-25"
+  },
+  {
+   "id": "SH3aafac72a7",
+   "old": "ԳԿ",
+   "new": "ԲԿ",
+   "confidence": "high",
+   "class": "heading-span-tail",
+   "page": 457,
+   "incipit": "Հրաշափառ ճըգնութեամբ",
+   "evidence": [
+    "scan p457 viewed: both hymns («Հրաշափառ ճըգնութեամբ» Jashoo, «Որ պըսակիչդ ես» Hampartsi) stand in the LEFT column ABOVE the heading «Հարց՝ Երրորդ ձայն» (right column) = tail of the ԲԿ block; the heading span rule gave them the next block's letter Գ",
+    "lists: E ԲԿ, L ԲԿ (both); J ԲԿ and Krapar ԲԿ for «Որ պըսակիչդ»; old index ԲԿ",
+    "directories print ԲԿ for these openings (22 and 9 directory-days)"
+   ],
+   "source": "F15_MODE_CHECK.md (read-only cross-check of E, J, L, Krapar, directories, printed headings)",
+   "review_status": "needs_review",
+   "applied": "round 11, 2026-11-25"
+  },
+  {
+   "id": "SH6c1e365bf5",
+   "old": "ԳԿ",
+   "new": "ԲԿ",
+   "confidence": "high",
+   "class": "heading-span-tail",
+   "page": 457,
+   "incipit": "Որ պըսակիչդ ես ամենայն",
+   "evidence": [
+    "scan p457 viewed: both hymns («Հրաշափառ ճըգնութեամբ» Jashoo, «Որ պըսակիչդ ես» Hampartsi) stand in the LEFT column ABOVE the heading «Հարց՝ Երրորդ ձայն» (right column) = tail of the ԲԿ block; the heading span rule gave them the next block's letter Գ",
+    "lists: E ԲԿ, L ԲԿ (both); J ԲԿ and Krapar ԲԿ for «Որ պըսակիչդ»; old index ԲԿ",
+    "directories print ԲԿ for these openings (22 and 9 directory-days)"
+   ],
+   "source": "F15_MODE_CHECK.md (read-only cross-check of E, J, L, Krapar, directories, printed headings)",
+   "review_status": "needs_review",
+   "applied": "round 11, 2026-11-25"
+  },
+  {
+   "id": "SH2a2498ec30",
+   "old": "ԳԿ",
+   "new": "ԱՁ",
+   "confidence": "medium",
+   "class": "tag-without-printed-label",
+   "page": 98,
+   "incipit": "Բարեբանեալ ես թագաւոր անմահ",
+   "evidence": [
+    "scan p98 viewed: no mode label stands beside this Harts (margin shows only հրց; the lone «գ» further down the left column is Գործք); the Unicode «(գկ)» is not a printed mode label here",
+    "L ԱՁ; directories print ԱՁ place Ե for «Բարեբանեալ ես թագաւոր» (6 directory-days; 8 directories); F10: place ԱՁ Ե; the p99 neighbours of this penitence block are E-confirmed ԱՁ"
+   ],
+   "source": "F15_MODE_CHECK.md (read-only cross-check of E, J, L, Krapar, directories, printed headings)",
+   "review_status": "needs_review",
+   "applied": "round 11, 2026-11-25"
+  },
+  {
+   "id": "SHabd222d065",
+   "old": "ԳՁ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "heading-span-gap",
+   "page": 442,
+   "incipit": "Առաքեա ՚ի մեզ տէր",
+   "evidence": [
+    "p441-443: the Orhnutyun block headed by SH585e81cabb «Այսօր հրեշտակաց դասքն» (Unicode tag ահ/գկ, J ԳԿ) has NO printed-heading line in the Unicode doc (the series order Երրորդ ձայն ԳՁ p439, [Վառ ձայն ԳԿ], Չորրորդ ձայն ԴՁ p444 leaves exactly this gap); the span rule stretched the p439 heading (Գ+Ձ) over it",
+    "p443 viewed: these hymns run to the block end (Jashoo «Այսօր եւ մեք տօնեսցուք», Hampartsi «Լրցէք»), after which the next series starts",
+    "list witnesses where present: E ԳԿ (SH454e085c2a), L ԳԿ (SH6597cf0861, SH13131ac301); J ԴԿ for two (letter dissent); Krapar/old index ԴՁ/ԲՁ (shared confusion)",
+    "letter Գ is kept; only the half Ձ -> Կ changes; hymns without list entries rest on the block structure alone"
+   ],
+   "source": "F15_MODE_CHECK.md (read-only cross-check of E, J, L, Krapar, directories, printed headings)",
+   "review_status": "needs_review",
+   "applied": "round 11, 2026-11-25"
+  },
+  {
+   "id": "SH493712f74f",
+   "old": "ԳՁ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "heading-span-gap",
+   "page": 442,
+   "incipit": "Խոստովանող քրիստոսի",
+   "evidence": [
+    "p441-443: the Orhnutyun block headed by SH585e81cabb «Այսօր հրեշտակաց դասքն» (Unicode tag ահ/գկ, J ԳԿ) has NO printed-heading line in the Unicode doc (the series order Երրորդ ձայն ԳՁ p439, [Վառ ձայն ԳԿ], Չորրորդ ձայն ԴՁ p444 leaves exactly this gap); the span rule stretched the p439 heading (Գ+Ձ) over it",
+    "p443 viewed: these hymns run to the block end (Jashoo «Այսօր եւ մեք տօնեսցուք», Hampartsi «Լրցէք»), after which the next series starts",
+    "list witnesses where present: E ԳԿ (SH454e085c2a), L ԳԿ (SH6597cf0861, SH13131ac301); J ԴԿ for two (letter dissent); Krapar/old index ԴՁ/ԲՁ (shared confusion)",
+    "letter Գ is kept; only the half Ձ -> Կ changes; hymns without list entries rest on the block structure alone"
+   ],
+   "source": "F15_MODE_CHECK.md (read-only cross-check of E, J, L, Krapar, directories, printed headings)",
+   "review_status": "needs_review",
+   "applied": "round 11, 2026-11-25"
+  },
+  {
+   "id": "SH454e085c2a",
+   "old": "ԳՁ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "heading-span-gap",
+   "page": 442,
+   "incipit": "Այսօր ցընծայ Եկեղեցի",
+   "evidence": [
+    "p441-443: the Orhnutyun block headed by SH585e81cabb «Այսօր հրեշտակաց դասքն» (Unicode tag ահ/գկ, J ԳԿ) has NO printed-heading line in the Unicode doc (the series order Երրորդ ձայն ԳՁ p439, [Վառ ձայն ԳԿ], Չորրորդ ձայն ԴՁ p444 leaves exactly this gap); the span rule stretched the p439 heading (Գ+Ձ) over it",
+    "p443 viewed: these hymns run to the block end (Jashoo «Այսօր եւ մեք տօնեսցուք», Hampartsi «Լրցէք»), after which the next series starts",
+    "list witnesses where present: E ԳԿ (SH454e085c2a), L ԳԿ (SH6597cf0861, SH13131ac301); J ԴԿ for two (letter dissent); Krapar/old index ԴՁ/ԲՁ (shared confusion)",
+    "letter Գ is kept; only the half Ձ -> Կ changes; hymns without list entries rest on the block structure alone"
+   ],
+   "source": "F15_MODE_CHECK.md (read-only cross-check of E, J, L, Krapar, directories, printed headings)",
+   "review_status": "needs_review",
+   "applied": "round 11, 2026-11-25"
+  },
+  {
+   "id": "SH362c347046",
+   "old": "ԳՁ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "heading-span-gap",
+   "page": 443,
+   "incipit": "Ա՛յսօր ընդ անմարմնոցըն դասս",
+   "evidence": [
+    "p441-443: the Orhnutyun block headed by SH585e81cabb «Այսօր հրեշտակաց դասքն» (Unicode tag ահ/գկ, J ԳԿ) has NO printed-heading line in the Unicode doc (the series order Երրորդ ձայն ԳՁ p439, [Վառ ձայն ԳԿ], Չորրորդ ձայն ԴՁ p444 leaves exactly this gap); the span rule stretched the p439 heading (Գ+Ձ) over it",
+    "p443 viewed: these hymns run to the block end (Jashoo «Այսօր եւ մեք տօնեսցուք», Hampartsi «Լրցէք»), after which the next series starts",
+    "list witnesses where present: E ԳԿ (SH454e085c2a), L ԳԿ (SH6597cf0861, SH13131ac301); J ԴԿ for two (letter dissent); Krapar/old index ԴՁ/ԲՁ (shared confusion)",
+    "letter Գ is kept; only the half Ձ -> Կ changes; hymns without list entries rest on the block structure alone"
+   ],
+   "source": "F15_MODE_CHECK.md (read-only cross-check of E, J, L, Krapar, directories, printed headings)",
+   "review_status": "needs_review",
+   "applied": "round 11, 2026-11-25"
+  },
+  {
+   "id": "SH75bd8a44cd",
+   "old": "ԳՁ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "heading-span-gap",
+   "page": 443,
+   "incipit": "Զանըսկըզբնաբա՛ր բըղխումն ՚ի",
+   "evidence": [
+    "p441-443: the Orhnutyun block headed by SH585e81cabb «Այսօր հրեշտակաց դասքն» (Unicode tag ահ/գկ, J ԳԿ) has NO printed-heading line in the Unicode doc (the series order Երրորդ ձայն ԳՁ p439, [Վառ ձայն ԳԿ], Չորրորդ ձայն ԴՁ p444 leaves exactly this gap); the span rule stretched the p439 heading (Գ+Ձ) over it",
+    "p443 viewed: these hymns run to the block end (Jashoo «Այսօր եւ մեք տօնեսցուք», Hampartsi «Լրցէք»), after which the next series starts",
+    "list witnesses where present: E ԳԿ (SH454e085c2a), L ԳԿ (SH6597cf0861, SH13131ac301); J ԴԿ for two (letter dissent); Krapar/old index ԴՁ/ԲՁ (shared confusion)",
+    "letter Գ is kept; only the half Ձ -> Կ changes; hymns without list entries rest on the block structure alone"
+   ],
+   "source": "F15_MODE_CHECK.md (read-only cross-check of E, J, L, Krapar, directories, printed headings)",
+   "review_status": "needs_review",
+   "applied": "round 11, 2026-11-25"
+  },
+  {
+   "id": "SH6597cf0861",
+   "old": "ԳՁ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "heading-span-gap",
+   "page": 443,
+   "incipit": "Փա՜ռք քեզ աստուած փառաւորեալ",
+   "evidence": [
+    "p441-443: the Orhnutyun block headed by SH585e81cabb «Այսօր հրեշտակաց դասքն» (Unicode tag ահ/գկ, J ԳԿ) has NO printed-heading line in the Unicode doc (the series order Երրորդ ձայն ԳՁ p439, [Վառ ձայն ԳԿ], Չորրորդ ձայն ԴՁ p444 leaves exactly this gap); the span rule stretched the p439 heading (Գ+Ձ) over it",
+    "p443 viewed: these hymns run to the block end (Jashoo «Այսօր եւ մեք տօնեսցուք», Hampartsi «Լրցէք»), after which the next series starts",
+    "list witnesses where present: E ԳԿ (SH454e085c2a), L ԳԿ (SH6597cf0861, SH13131ac301); J ԴԿ for two (letter dissent); Krapar/old index ԴՁ/ԲՁ (shared confusion)",
+    "letter Գ is kept; only the half Ձ -> Կ changes; hymns without list entries rest on the block structure alone"
+   ],
+   "source": "F15_MODE_CHECK.md (read-only cross-check of E, J, L, Krapar, directories, printed headings)",
+   "review_status": "needs_review",
+   "applied": "round 11, 2026-11-25"
+  },
+  {
+   "id": "SH450d601257",
+   "old": "ԳՁ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "heading-span-gap",
+   "page": 443,
+   "incipit": "Ո՛ր բա՛րձրացար ՚ի խաչին վասն ադամայ",
+   "evidence": [
+    "p441-443: the Orhnutyun block headed by SH585e81cabb «Այսօր հրեշտակաց դասքն» (Unicode tag ահ/գկ, J ԳԿ) has NO printed-heading line in the Unicode doc (the series order Երրորդ ձայն ԳՁ p439, [Վառ ձայն ԳԿ], Չորրորդ ձայն ԴՁ p444 leaves exactly this gap); the span rule stretched the p439 heading (Գ+Ձ) over it",
+    "p443 viewed: these hymns run to the block end (Jashoo «Այսօր եւ մեք տօնեսցուք», Hampartsi «Լրցէք»), after which the next series starts",
+    "list witnesses where present: E ԳԿ (SH454e085c2a), L ԳԿ (SH6597cf0861, SH13131ac301); J ԴԿ for two (letter dissent); Krapar/old index ԴՁ/ԲՁ (shared confusion)",
+    "letter Գ is kept; only the half Ձ -> Կ changes; hymns without list entries rest on the block structure alone"
+   ],
+   "source": "F15_MODE_CHECK.md (read-only cross-check of E, J, L, Krapar, directories, printed headings)",
+   "review_status": "needs_review",
+   "applied": "round 11, 2026-11-25"
+  },
+  {
+   "id": "SHe773cea369",
+   "old": "ԳՁ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "heading-span-gap",
+   "page": 443,
+   "incipit": "Զաստուածածի՛նն եւ զմի՜շտ կոյսն",
+   "evidence": [
+    "p441-443: the Orhnutyun block headed by SH585e81cabb «Այսօր հրեշտակաց դասքն» (Unicode tag ահ/գկ, J ԳԿ) has NO printed-heading line in the Unicode doc (the series order Երրորդ ձայն ԳՁ p439, [Վառ ձայն ԳԿ], Չորրորդ ձայն ԴՁ p444 leaves exactly this gap); the span rule stretched the p439 heading (Գ+Ձ) over it",
+    "p443 viewed: these hymns run to the block end (Jashoo «Այսօր եւ մեք տօնեսցուք», Hampartsi «Լրցէք»), after which the next series starts",
+    "list witnesses where present: E ԳԿ (SH454e085c2a), L ԳԿ (SH6597cf0861, SH13131ac301); J ԴԿ for two (letter dissent); Krapar/old index ԴՁ/ԲՁ (shared confusion)",
+    "letter Գ is kept; only the half Ձ -> Կ changes; hymns without list entries rest on the block structure alone"
+   ],
+   "source": "F15_MODE_CHECK.md (read-only cross-check of E, J, L, Krapar, directories, printed headings)",
+   "review_status": "needs_review",
+   "applied": "round 11, 2026-11-25"
+  },
+  {
+   "id": "SH13131ac301",
+   "old": "ԳՁ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "heading-span-gap",
+   "page": 443,
+   "incipit": "Յաղթո՛ղ ե՛ւ զնոր օրհնութիւն",
+   "evidence": [
+    "p441-443: the Orhnutyun block headed by SH585e81cabb «Այսօր հրեշտակաց դասքն» (Unicode tag ահ/գկ, J ԳԿ) has NO printed-heading line in the Unicode doc (the series order Երրորդ ձայն ԳՁ p439, [Վառ ձայն ԳԿ], Չորրորդ ձայն ԴՁ p444 leaves exactly this gap); the span rule stretched the p439 heading (Գ+Ձ) over it",
+    "p443 viewed: these hymns run to the block end (Jashoo «Այսօր եւ մեք տօնեսցուք», Hampartsi «Լրցէք»), after which the next series starts",
+    "list witnesses where present: E ԳԿ (SH454e085c2a), L ԳԿ (SH6597cf0861, SH13131ac301); J ԴԿ for two (letter dissent); Krapar/old index ԴՁ/ԲՁ (shared confusion)",
+    "letter Գ is kept; only the half Ձ -> Կ changes; hymns without list entries rest on the block structure alone"
+   ],
+   "source": "F15_MODE_CHECK.md (read-only cross-check of E, J, L, Krapar, directories, printed headings)",
+   "review_status": "needs_review",
+   "applied": "round 11, 2026-11-25"
+  },
+  {
+   "id": "SHc005d28987",
+   "old": "ԳՁ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "heading-span-gap",
+   "page": 443,
+   "incipit": "Ա՛յսօր ե՛ւ մեք տօնեսցուք",
+   "evidence": [
+    "p441-443: the Orhnutyun block headed by SH585e81cabb «Այսօր հրեշտակաց դասքն» (Unicode tag ահ/գկ, J ԳԿ) has NO printed-heading line in the Unicode doc (the series order Երրորդ ձայն ԳՁ p439, [Վառ ձայն ԳԿ], Չորրորդ ձայն ԴՁ p444 leaves exactly this gap); the span rule stretched the p439 heading (Գ+Ձ) over it",
+    "p443 viewed: these hymns run to the block end (Jashoo «Այսօր եւ մեք տօնեսցուք», Hampartsi «Լրցէք»), after which the next series starts",
+    "list witnesses where present: E ԳԿ (SH454e085c2a), L ԳԿ (SH6597cf0861, SH13131ac301); J ԴԿ for two (letter dissent); Krapar/old index ԴՁ/ԲՁ (shared confusion)",
+    "letter Գ is kept; only the half Ձ -> Կ changes; hymns without list entries rest on the block structure alone"
+   ],
+   "source": "F15_MODE_CHECK.md (read-only cross-check of E, J, L, Krapar, directories, printed headings)",
+   "review_status": "needs_review",
+   "applied": "round 11, 2026-11-25"
+  },
+  {
+   "id": "SHb8c7d3c93c",
+   "old": "ԳՁ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "heading-span-gap",
+   "page": 443,
+   "incipit": "Լըցէ՛ք ըզտեղի անկելոցն",
+   "evidence": [
+    "p441-443: the Orhnutyun block headed by SH585e81cabb «Այսօր հրեշտակաց դասքն» (Unicode tag ահ/գկ, J ԳԿ) has NO printed-heading line in the Unicode doc (the series order Երրորդ ձայն ԳՁ p439, [Վառ ձայն ԳԿ], Չորրորդ ձայն ԴՁ p444 leaves exactly this gap); the span rule stretched the p439 heading (Գ+Ձ) over it",
+    "p443 viewed: these hymns run to the block end (Jashoo «Այսօր եւ մեք տօնեսցուք», Hampartsi «Լրցէք»), after which the next series starts",
+    "list witnesses where present: E ԳԿ (SH454e085c2a), L ԳԿ (SH6597cf0861, SH13131ac301); J ԴԿ for two (letter dissent); Krapar/old index ԴՁ/ԲՁ (shared confusion)",
+    "letter Գ is kept; only the half Ձ -> Կ changes; hymns without list entries rest on the block structure alone"
+   ],
+   "source": "F15_MODE_CHECK.md (read-only cross-check of E, J, L, Krapar, directories, printed headings)",
+   "review_status": "needs_review",
+   "applied": "round 11, 2026-11-25"
+  },
+  {
+   "id": "SHc7029c5324",
+   "old": "ԲԿ",
+   "new": "ԱԿ",
+   "confidence": "medium",
+   "class": "heading-span-tail",
+   "page": 453,
+   "incipit": "Աղբիւր կենաց էք յաշխարհի",
+   "evidence": [
+    "p451-453 block «Հարց Առաջին կողմ» (ԱԿ, head p451 tag ակ); this Jashoo stands before the next heading «Հարց Երկրորդ ձայն» (the heading span rule gave it Բ although the hymn precedes the heading on the page)",
+    "old index ԱԿ and Krapar ԱԿ; no list entry"
+   ],
+   "source": "F15_MODE_CHECK.md (read-only cross-check of E, J, L, Krapar, directories, printed headings)",
+   "review_status": "needs_review",
+   "applied": "round 11, 2026-11-25"
+  },
+  {
+   "id": "SH089a8662b3",
+   "old": "ԴԿ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "block-consistency",
+   "page": 460,
+   "incipit": "Ը՛զտէր օրհնեցէ՛ք",
+   "evidence": [
+    "p460 viewed: inside the block «Հարց՝ Վառ ձայն» (ԳԿ; head SH02867ef58a confirmed by E, J, L, Krapar); the other hymns of the block are already ԳԿ (E-confirmed)",
+    "SHf5d9dcc0fa: J ԳԿ; SH089a8662b3: Gordzk, Krapar ԴԿ (shares the old confusion); SH607a7c3f3d: index only",
+    "block-structure inference for the two without list entry"
+   ],
+   "source": "F15_MODE_CHECK.md (read-only cross-check of E, J, L, Krapar, directories, printed headings)",
+   "review_status": "needs_review",
+   "applied": "round 11, 2026-11-25"
+  },
+  {
+   "id": "SHf5d9dcc0fa",
+   "old": "ԴԿ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "block-consistency",
+   "page": 460,
+   "incipit": "Այսօր հրեշտակաց դասքն",
+   "evidence": [
+    "p460 viewed: inside the block «Հարց՝ Վառ ձայն» (ԳԿ; head SH02867ef58a confirmed by E, J, L, Krapar); the other hymns of the block are already ԳԿ (E-confirmed)",
+    "SHf5d9dcc0fa: J ԳԿ; SH089a8662b3: Gordzk, Krapar ԴԿ (shares the old confusion); SH607a7c3f3d: index only",
+    "block-structure inference for the two without list entry"
+   ],
+   "source": "F15_MODE_CHECK.md (read-only cross-check of E, J, L, Krapar, directories, printed headings)",
+   "review_status": "needs_review",
+   "applied": "round 11, 2026-11-25"
+  },
+  {
+   "id": "SH607a7c3f3d",
+   "old": "ԴԿ",
+   "new": "ԳԿ",
+   "confidence": "medium",
+   "class": "block-consistency",
+   "page": 461,
+   "incipit": "Սըրբոյ հոգւոյն",
+   "evidence": [
+    "p460 viewed: inside the block «Հարց՝ Վառ ձայն» (ԳԿ; head SH02867ef58a confirmed by E, J, L, Krapar); the other hymns of the block are already ԳԿ (E-confirmed)",
+    "SHf5d9dcc0fa: J ԳԿ; SH089a8662b3: Gordzk, Krapar ԴԿ (shares the old confusion); SH607a7c3f3d: index only",
+    "block-structure inference for the two without list entry"
+   ],
+   "source": "F15_MODE_CHECK.md (read-only cross-check of E, J, L, Krapar, directories, printed headings)",
+   "review_status": "needs_review",
+   "applied": "round 11, 2026-11-25"
+  }
+ ]
+}
