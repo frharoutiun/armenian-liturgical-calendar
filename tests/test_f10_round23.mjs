@@ -24,4 +24,7 @@ for (const f of ['__F10_MRTCUE_OFF', '__F10_MRTE2_OFF', '__F10_MRTE4_OFF']) { co
 assert.equal(mg, 3, 'E1, E2 and E4 each change days of 2026-2028');
 // E5 / Friday swap: from 2026 the Friday cycle without the older editions' swap outranks the learned table (2026-06-19 prints ԲԿ = book order)
 assert.equal(cal.resolveDay('2026-06-19').canon.parts.find((x) => x.part === 'harts').hymns[0].mode, 'ԲԿ');
+// new Hampartsi / Mankunk rules each change days of 2027-2028 and have a working switch
+const part2 = (c, iso, pt) => { const p = c.resolveDay(iso).canon.parts.find((x) => x.part === pt); return p && p.hymns[0] ? p.hymns[0].hymnId : null; };
+for (const [f, pt] of [['__F10_MARTSET_OFF', 'hampartsi'], ['__F10_MKFRI_OFF', 'mankunk'], ['__F10_MKSAINT_OFF', 'mankunk']]) { let diff = false; for (let t = Date.UTC(2027, 0, 1); t < Date.UTC(2029, 0, 1) && !diff; t += 864e5) { const iso = new Date(t).toISOString().slice(0, 10); globalThis[f] = false; const a = part2(cal, iso, pt); globalThis[f] = true; const b = part2(cal, iso, pt); globalThis[f] = false; if (a !== b) diff = true; } assert.ok(diff, f + ' changes a day of 2027-2028'); }
 console.log('ok round 23: R-ORH-SAINT-NOCUE, ER-J1 opt-in, ER-J2/J4/J5, pointer windows, martyrs E1/E2/E4, E5 Friday cycle');

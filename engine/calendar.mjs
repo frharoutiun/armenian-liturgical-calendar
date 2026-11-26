@@ -567,6 +567,22 @@ export async function createCalendar(opts = {}) {
         }
       }
     }
+    // F10 round 23, R-FRI-CROSS-MANKUNK and R-SAINT-TONE-MANKUNK (L1 sweep, mankunk): (a) the Mankunk of a Friday (not Great Lent / Eastertide, not an octave day) with no Hador-named opening is the Cross Mankunk «Խաչի 'ի ձայնէն» of the day's tone (Hador 1 rec 173; 259 of 264 printed Fridays); (b) a martyrs / soldiers / unclassified saints day (Mon-Thu) with no own Mankunk takes the saints' tone set. Kill switches __F10_MKFRI_OFF, __F10_MKSAINT_OFF.
+    if (!globalThis.__F10_OFF) {
+      const c0 = (day.commemorations || [])[0], eo = day.easterOffset, ix = canonObj.parts.findIndex((x) => x.part === 'mankunk'), e = canonObj.parts[ix];
+      if (e && e.status !== 'not_applicable' && c0) {
+        const namedM = hr.hymns.some((h) => !h.ruleLayer && /^hador/.test(h.source || '') && h.resolved && partsOfType(h.type).includes('mankunk') && h.status === 'linked_exact');
+        const dm = String(day.mode && day.mode.armenian || '').replace(/[^Ա-Ֆա-և]/g, '').toUpperCase(), cat = featuresOf(day, hymnsRaw).cat;
+        let id = null, rid = null;
+        if (!namedM && !globalThis.__F10_MKFRI_OFF && day.weekday === 'Fri' && !(eo != null && ((eo >= -48 && eo <= 55) || eo === -65)) && !['dominical_feast', 'numbered_day'].includes(c0.kind)) { id = { 'ԱՁ': 'SH1d9ca67ef9', 'ԱԿ': 'SHe04f19cf1f', 'ԲՁ': 'SH76b20adddf', 'ԲԿ': 'SH51278bcfca', 'ԳՁ': 'SHfbe8855a02', 'ԳԿ': 'SH56c8ec8dca', 'ԴՁ': 'SHfd181ae1ef', 'ԴԿ': 'SHcbc3e98afa' }[dm]; rid = 'R-FRI-CROSS-MANKUNK'; }
+        else if (!namedM && !globalThis.__F10_MKSAINT_OFF && ['saints_group', 'saint'].includes(c0.kind) && ['Mon', 'Tue', 'Wed', 'Thu'].includes(day.weekday) && !(eo != null && eo >= -48 && eo <= 55) && ['martyr', 'soldier', ''].includes(cat || '')) { id = { 'ԱՁ': 'SHa405ad2b38', 'ԱԿ': 'SH701bb20844', 'ԲՁ': 'SH33f1c309ea', 'ԲԿ': 'SH7681ee4f49', 'ԳՁ': 'SHbcde27254c', 'ԳԿ': 'SH0dc306e240', 'ԴՁ': 'SH1cb25216ef', 'ԴԿ': 'SH1dd9374761' }[dm]; rid = 'R-SAINT-TONE-MANKUNK'; }
+        const cid = id && canonOf(id), cl = cid && refinedCanons.canons[cid].hymns, at = cl ? cl.findIndex((x) => x.id === id) : -1;
+        if (at >= 0 && !(e.hymns && e.hymns[0] && e.hymns[0].hymnId === id)) {
+          const h = cl[at], basis = `rule ${rid} (L1 sweep): the Mankunk by the day's tone ${dm}`;
+          canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: true, note: basis, hymns: [{ hymnId: h.id, canonId: cid, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: false, cues: h.cues || null, ode: h.ode || null, odeSet: h.ode_set || null, toneSet: null, basis, confidence: 0.85 }], from: [{ canonId: cid, title: refinedCanons.canons[cid].title, startPage: (refinedCanons.canons[cid].pages || [])[0] || null }] };
+        }
+      }
+    }
     // F10 round 22, R-PRINTED-OVERLAY (year scrub): a confident printed pick of the year's directory replaces the engine's hymn for that date and part; it comes BEFORE R-HADOR-NAMED, so a stated Hador opening still wins (and the conflict is flagged) and BEFORE the inheritance, so the unprinted parts follow the printed Harts.
     { const dov = overlayOf(p.y) && overlayOf(p.y).days && overlayOf(p.y).days[day.date];
       if (dov) for (const [part, pk] of Object.entries(dov)) {
