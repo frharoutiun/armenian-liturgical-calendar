@@ -513,17 +513,17 @@ export async function createCalendar(opts = {}) {
       if (at >= 0) for (const part of ['metsatsutse', 'voghormya', 'der_hergnits']) {
         if (globalThis['__F10_INH_' + part.toUpperCase() + '_OFF']) continue;
         const ix = canonObj.parts.findIndex((x) => x.part === part), e = canonObj.parts[ix];
-        if (!e || e.status === 'not_applicable' || !e.hymns.length) continue;
+        if (!e || e.status === 'not_applicable' || (!(e.hymns || []).length && (globalThis.__F10_INHEMPTY_OFF || !!e.suppressed))) continue;   // round 21: a part the day has no hymn for (2026-07-19, 09-06 Voghormya / Der Hergnits) still follows the Harts' place when the place has one; kill switch __F10_INHEMPTY_OFF
         const series = !globalThis.__F10_INHSERIES_OFF;
         if (series ? ['rubric', 'rule'].includes(e.source) : !['canon', 'generic_rule', 'generic_same_canon', 'generic_kind'].includes(e.source)) continue;
         let nx;
         if (series) { const md = cl[at].mode; let a = at; while (a > 0 && !isHead(cl[a]) && cl[a - 1].mode === md && cl[a].part === 'harts') a--; let b = at + 1; const isGordzk = (x) => !globalThis.__F10_GORDZK_OFF && (/^գ$/i.test(String(x.cat_printed || '').replace(/\s+/g, '')) || armKey(x.incipit || '').startsWith(armKey('Ըզտէր օրհնեցէք'))); while (b < cl.length && !isHead(cl[b]) && !(cl[b].part === 'harts' && cl[b].mode !== md && !isGordzk(cl[b]))) b++; nx = cl.slice(a + 1, b).find((x) => x.part === part); }
         else nx = cl.slice(at + 1).find((x) => x.part === part);
-        if (!nx || e.hymns[0].hymnId === nx.id) continue;
-        if (series && !globalThis.__F10_INHPRIM_OFF) { const pc = (canonObj.canons || []).find((c) => c.role === 'primary'); if (pc && pc.canonId === e.hymns[0].canonId && !String(pc.kind).startsWith('generic') && pc.canonId !== h0.canonId && (globalThis.__F10_INHPRINT_OFF || !inheritPrint || Object.keys((inheritPrint.keys || {})[armKey(((day.commemorations || [])[0] || {}).armenian || '').slice(0, 30)] || {}).length)) continue; }   // the part comes from the day's own feast canon and the Harts from another series: the feast's own hymn stays
-        const basis = `rule R-INHERIT-HARTS (owner's inheritance model): the first ${part} in the place of the Harts «${String(h0.incipit).slice(0, 24)}» in its canon; was «${String(e.hymns[0].incipit).slice(0, 24)}»`;
-        const hit = e.hymns.find((x) => x.hymnId === nx.id);
-        if (hit) canonObj.parts[ix] = { ...e, source: 'rule', needsReview: true, note: basis, hymns: [{ ...hit, basis, confidence: 0.75 }, ...e.hymns.filter((x) => x !== hit)] };
+        if (!nx || (e.hymns && e.hymns[0] && e.hymns[0].hymnId) === nx.id) continue;
+        if (series && !globalThis.__F10_INHPRIM_OFF) { const pc = (canonObj.canons || []).find((c) => c.role === 'primary'); if (pc && pc.canonId === (e.hymns[0] || {}).canonId && !String(pc.kind).startsWith('generic') && pc.canonId !== h0.canonId && (globalThis.__F10_INHPRINT_OFF || !inheritPrint || Object.keys((inheritPrint.keys || {})[armKey(((day.commemorations || [])[0] || {}).armenian || '').slice(0, 30)] || {}).length)) continue; }   // the part comes from the day's own feast canon and the Harts from another series: the feast's own hymn stays
+        const basis = `rule R-INHERIT-HARTS (owner's inheritance model): the first ${part} in the place of the Harts «${String(h0.incipit).slice(0, 24)}» in its canon; was «${String((e.hymns && e.hymns[0] || {}).incipit || '').slice(0, 24)}»`;
+        const hit = (e.hymns || []).find((x) => x.hymnId === nx.id);
+        if (hit) canonObj.parts[ix] = { ...e, source: 'rule', needsReview: true, note: basis, hymns: [{ ...hit, basis, confidence: 0.75 }, ...(e.hymns || []).filter((x) => x !== hit)] };
         else if (series) canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: true, note: basis, hymns: [{ hymnId: nx.id, canonId: h0.canonId, sectionId: nx.block, incipit: nx.incipit, mode: nx.mode || null, page: nx.page, pagesAll: nx.pages || [nx.page], stanzaIds: nx.stanza_ids || [], heading: nx.heading || null, printedCategory: nx.cat_printed || null, subpart: nx.subpart || null, partBasis: nx.part_basis, namedByRubric: false, cues: nx.cues || null, ode: nx.ode || null, odeSet: nx.ode_set || null, toneSet: null, basis, confidence: 0.75 }], from: [{ canonId: h0.canonId, title: refinedCanons.canons[h0.canonId].title, startPage: (refinedCanons.canons[h0.canonId].pages || [])[0] || null }] };
       }
     }

@@ -11,4 +11,8 @@ globalThis.__F10_MRTPEN_OFF = true; const c3 = await createCalendar(); assert.no
 const dh = async (c, iso) => c.resolveDay(iso).canon.parts.find((x) => x.part === 'der_hergnits').hymns[0].page;
 assert.equal(await dh(cal, '2026-06-07'), 355);
 globalThis.__F10_GORDZK_OFF = true; const c4 = await createCalendar(); assert.notEqual(await dh(c4, '2026-06-07'), 355); globalThis.__F10_GORDZK_OFF = false;
+// an empty Voghormya follows the Harts' place: 2026-07-19 has a Voghormya now
+const vo = (c, iso) => c.resolveDay(iso).canon.parts.find((x) => x.part === 'voghormya').hymns.length;
+assert.ok(await vo(cal, '2026-07-19') >= 1);
+globalThis.__F10_INHEMPTY_OFF = true; const c5 = await createCalendar(); assert.equal(await vo(c5, '2026-07-19'), 0); globalThis.__F10_INHEMPTY_OFF = false;
 console.log('ok round 21: martyrs cycle day set (own-day opening, penitential saints days), Gordzk inside a place, kill switches');
