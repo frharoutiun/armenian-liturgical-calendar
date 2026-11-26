@@ -500,14 +500,14 @@ export async function createCalendar(opts = {}) {
         }
       }
     }
-    // F10 round 23, ER-J1 (L1 sweep, jashoo): the Jashoo of a martyrs / soldiers / unclassified saints day (not Saturday, not Sunday, not Great Lent) that no Hador record names with an opening is the common-series hymn of the DAY's own mode (martyrs' common canon pp. 448-466; record 248 names only the cue «Մարտիրոսաց»). Exceptions the sweep found in the printed directories: the princes Sahak and Hovsep (Pentecost+67 Thursday) take «Հրաշափառ» p457; Ghunkianos and Cornelius take «Որ սիրողդ էք» p75. Kill switch __F10_ERJ1_OFF.
-    if (!globalThis.__F10_OFF && !globalThis.__F10_ERJ1_OFF) {
+    // F10 round 23, ER-J1 (L1 sweep, jashoo): the Jashoo of a martyrs / soldiers / unclassified saints day (not Saturday, not Sunday, not Great Lent) that no Hador record names with an opening is the common-series hymn of the DAY's own mode (martyrs' common canon pp. 448-466; record 248 names only the cue «Մարտիրոսաց»). Exceptions the sweep found in the printed directories: the princes Sahak and Hovsep (Pentecost+67 Thursday) take «Հրաշափառ» p457; Ghunkianos and Cornelius take «Որ սիրողդ էք» p75. Opt-in switch __F10_ERJ1_ON (default off, see SER).
+    if (!globalThis.__F10_OFF && globalThis.__F10_ERJ1_ON && !globalThis.__F10_ERJ1_OFF) {
       const c0 = (day.commemorations || [])[0], eo = day.easterOffset, ix = canonObj.parts.findIndex((x) => x.part === 'jashoo'), e = canonObj.parts[ix];
       if (e && e.status !== 'not_applicable' && c0 && ['saints_group', 'saint'].includes(c0.kind) && day.weekday !== 'Sat' && day.weekday !== 'Sun' && !(eo != null && eo >= -48 && eo <= 6)) {
         const cat = featuresOf(day, hymnsRaw).cat, namedJ = hr.hymns.some((h) => !h.ruleLayer && /^hador/.test(h.source || '') && h.resolved && partsOfType(h.type).includes('jashoo') && h.status === 'linked_exact');
         const nk = armKey((day.commemorations || []).map((c) => c.armenian).join(' '));
         if (!namedJ && ['martyr', 'soldier', ''].includes(cat || '')) {
-          const SER = { 'ԱՁ': 'SH28ca43522e', 'ԱԿ': 'SH7a2e2f9f46', 'ԲՁ': 'SH0b8c3e46dc', 'ԲԿ': 'SH647d6dac89', 'ԳՁ': 'SH962168767e', 'ԳԿ': 'SH3b1ac1eaf6', 'ԴՁ': 'SHe6d0e7c550', 'ԴԿ': 'SH8595571133' };
+          const SER = { 'ԱՁ': 'SH28ca43522e', 'ԱԿ': 'SH7a2e2f9f46', 'ԲՁ': 'SH0b8c3e46dc', 'ԲԿ': 'SH647d6dac89', 'ԳՁ': 'SH962168767e', 'ԳԿ': 'SH3b1ac1eaf6', 'ԴՁ': 'SHe6d0e7c550', 'ԴԿ': 'SH8595571133' };   // OPT-IN (__F10_ERJ1_ON): with all modes held-out Jashoo 94.0 -> 94.6 but ALL of the gain is the ԲԿ member (Յիշեա զմեզ p303: +13 net), which is the owner's decision; without ԲԿ the series nets -3. Default OFF until the owner decides the ԲԿ member.   // measured leave-one-year-out per day mode: ԱՁ +2, ԱԿ +2 net; ԲՁ -3, ԳԿ -1, ԳՁ -1, ԴՁ -2 net (not applied); ԲԿ is the owner's decision (Յիշեա զմեզ p303 vs p456 vs 2013 Հրաշափառ): not applied
           const dm = String(day.mode && day.mode.armenian || '').replace(/[^Ա-Ֆա-և]/g, '').toUpperCase();
           let id = SER[dm], why = `the common series of the day's mode ${dm}`;
           if (nk.includes(armKey('Սահակայ եւ Յովսեփայ'))) { id = 'SH3aafac72a7'; why = 'the princes Sahak and Hovsep (exception found in the printed directories)'; }
