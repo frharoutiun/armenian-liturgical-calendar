@@ -416,6 +416,26 @@ export async function createCalendar(opts = {}) {
         canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: true, note: basis, hymns: [{ ...v, basis, confidence: 0.9, namedByRubric: false }] };
       }
     }
+    // F10 round 11, R-MANKUNK-NA (learned from the printed directories, F14_MANKUNK_DAYS.md): the days on which the directories print NO Mankunk. R1 Sunday (not Easter, not the Palm Sunday vigil entry),
+    //   R2 Easter offset 1..55, R3 octave day of the Nativity («N օր Ս. Ծննդեան»), R4 octave day of the Dormition, R5 Barekendan, R6 fixed Feb 14, Sep 8, Nov 21, Dec 9 (certain);
+    //   R7 Saturday of the Forty Martyrs (offset -22; probable, 2019 prints one), R8 Annunciation on a Lent weekday (provisional, n = 2). Palm Sunday, Easter and the Nativity entries are mixed across directory editions and are left as they are.
+    //   Kill switches: __F10_MANKUNK_OFF (all), __F10_MANKUNK_PROB_OFF (R7, R8 only).
+    if (!globalThis.__F10_OFF && !globalThis.__F10_MANKUNK_OFF) {
+      const eo = day.easterOffset, md = String(day.date).slice(5), c0 = (day.commemorations || [])[0], ck = c0 ? armKey(c0.armenian || '') : '';
+      let why = null, tier = 'certain';
+      if (day.weekday === 'Sun' && eo !== 0 && eo !== -7 && !/ծաղկազարդ/.test(ck)) why = 'R1 Sunday';
+      else if (eo != null && eo >= 1 && eo <= 55) why = 'R2 Easter to Pentecost week';
+      else if (c0 && /օր(աստւածայայտնւթեան|սծննդեան)$/.test(ck)) why = 'R3 octave day of the Nativity';
+      else if (c0 && /օրվերափոխմանսւրբաստւածածնի$/.test(ck)) why = 'R4 octave day of the Dormition';
+      else if (eo === -49) why = 'R5 Barekendan';
+      else if (['02-14', '09-08', '11-21', '12-09'].includes(md)) why = 'R6 fixed feast ' + md;
+      else if (!globalThis.__F10_MANKUNK_PROB_OFF && eo === -22) { why = 'R7 Saturday of the Forty Martyrs'; tier = 'probable (2019 directory prints one)'; }
+      else if (!globalThis.__F10_MANKUNK_PROB_OFF && md === '04-07' && eo != null && eo >= -48 && eo <= -9) { why = 'R8 Annunciation on a Lent weekday'; tier = 'provisional (n = 2)'; }
+      const ix = canonObj.parts.findIndex((x) => x.part === 'mankunk'), e = canonObj.parts[ix];
+      if (why && e && e.status !== 'not_applicable') {
+        canonObj.parts[ix] = { ...e, status: 'not_applicable', source: 'rule', complete: true, hymns: [], candidates: [], needsReview: tier !== 'certain', note: `rule R-MANKUNK-NA (${why}; ${tier}): the printed directories print no Mankunk on these days (F14: 8 years; held-out splits in F10_REPORT section 49); was ${e.status}/${e.source}` };
+      }
+    }
     const hymns = hymnsFromResolution(hr.hymns);
     const comms = (day.commemorations || []).map((c) => {
       const tt = c.title || {};
