@@ -2,7 +2,7 @@
 import assert from 'node:assert';
 import { createCalendar } from '../engine/calendar.mjs';
 const cal = await createCalendar();
-globalThis.__F10_HNAMED_OFF = true; globalThis.__F10_MRTCARRY_OFF = true;   // round 20 rules have their own test (test_f10_round20.mjs); these assertions are about the earlier rules in isolation
+globalThis.__F10_HNAMED_OFF = true; globalThis.__F10_MRTCARRY_OFF = true; globalThis.__F10_MRTCUE_OFF = true; globalThis.__F10_MRTE2_OFF = true; globalThis.__F10_MRTE4_OFF = true;   // round 20 rules have their own test (test_f10_round20.mjs); these assertions are about the earlier rules in isolation
 const part = (iso, p) => cal.resolveDay(iso).canon.parts.find((x) => x.part === p).hymns[0];
 assert.equal(part('2026-04-12', 'jashoo').page, 192); assert.equal(part('2026-04-18', 'jashoo').page, 192);
 globalThis.__F10_EASTJ_OFF = true; assert.notEqual(part('2026-04-12', 'jashoo').page, 192); globalThis.__F10_EASTJ_OFF = false;

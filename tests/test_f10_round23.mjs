@@ -17,4 +17,9 @@ assert.equal(found, 3, 'ER-J2, J4 and J5 each change at least one day of 2027-20
 const hh = (c, iso) => { const p = c.resolveDay(iso).canon.parts.find((x) => x.part === 'harts'); return p && p.hymns[0] ? p.hymns[0].hymnId : null; };
 let wdiff = 0; for (let t = Date.UTC(2027, 0, 1); t < Date.UTC(2028, 0, 1); t += 864e5) { const iso = new Date(t).toISOString().slice(0, 10); globalThis.__F10_PTRWIN_OFF = false; const a = hh(cal, iso); globalThis.__F10_PTRWIN_OFF = true; const b = hh(cal, iso); globalThis.__F10_PTRWIN_OFF = false; if (a !== b) wdiff += 1; }
 assert.ok(wdiff >= 3, 'the pointer windows change days of 2027 (' + wdiff + ')');
-console.log('ok round 23: R-ORH-SAINT-NOCUE, ER-J1 opt-in, ER-J2/J4/J5, pointer-over-consensus windows');
+// martyrs pointer E1 / E2 / E4: each switch changes days of 2026-2028 (fresh calendars: the martyrs scan is memoised per calendar)
+const yearHarts = async (flag) => { globalThis[flag] = true; const c = await createCalendar(); const out = []; for (let t = Date.UTC(2026, 0, 1); t < Date.UTC(2029, 0, 1); t += 864e5) out.push(hh(c, new Date(t).toISOString().slice(0, 10))); globalThis[flag] = false; return out; };
+const baseH = await yearHarts('__F10_NEVER'); let mg = 0;
+for (const f of ['__F10_MRTCUE_OFF', '__F10_MRTE2_OFF', '__F10_MRTE4_OFF']) { const alt = await yearHarts(f); if (alt.some((x, i) => x !== baseH[i])) mg += 1; }
+assert.equal(mg, 3, 'E1, E2 and E4 each change days of 2026-2028');
+console.log('ok round 23: R-ORH-SAINT-NOCUE, ER-J1 opt-in, ER-J2/J4/J5, pointer windows, martyrs E1/E2/E4');
