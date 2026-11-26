@@ -1,6 +1,6 @@
 {
  "schema": "situation-sets/1",
- "method": "consensus of the printed directories 2013-2026: the same hymn (id, page or opening) printed in at least 3 years for the same situation, no year printing another",
+ "method": "consensus of the printed directories 2013-2026: one hymn that every print accepts (id, page or opening) for the same situation, in at least 3 years (Orhnutyun) or 4 years (other parts); ambiguous prints count when one hymn fits all of them",
  "key": "eo:<Easter offset> for -70..56; lb:<commemoration label> for Sundays and numbered days outside it; fx:<MM-DD>|<label> otherwise; wn:<Sundays before the Sunday of Dec 22-28>:<Sundays in the run Oct 30..Dec 28> for the Harts of the winter Sunday run (round 13)",
  "confidence": 0.9,
  "evidence": "leave-one-year-out and splits A/B/C: output/site_build/F10_REPORT.md section 50",
@@ -30,6 +30,11 @@
     "hymnId": "SH5f56ee241f",
     "support": 8,
     "of": 8
+   },
+   "eo:-13": {
+    "hymnId": "SH4c9ed87430",
+    "support": 7,
+    "of": 7
    },
    "eo:-15": {
     "hymnId": "SHa2a7dc73d9",
@@ -66,8 +71,23 @@
     "support": 8,
     "of": 8
    },
+   "eo:-24": {
+    "hymnId": "SH8f54c4874e",
+    "support": 8,
+    "of": 8
+   },
    "eo:-25": {
     "hymnId": "SHb9275fc04e",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-26": {
+    "hymnId": "SHbc3328c9c0",
+    "support": 5,
+    "of": 5
+   },
+   "eo:-27": {
+    "hymnId": "SHbc3328c9c0",
     "support": 8,
     "of": 8
    },
@@ -88,6 +108,11 @@
    },
    "eo:-34": {
     "hymnId": "SH5f61680696",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-36": {
+    "hymnId": "SHc9465a38ed",
     "support": 8,
     "of": 8
    },
@@ -113,6 +138,11 @@
    },
    "eo:-41": {
     "hymnId": "SHb788344dff",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-43": {
+    "hymnId": "SH5e05d5b647",
     "support": 8,
     "of": 8
    },
@@ -166,6 +196,16 @@
     "support": 7,
     "of": 7
    },
+   "eo:-60": {
+    "hymnId": "SH25c96e4d18",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-64": {
+    "hymnId": "SH5e05d5b647",
+    "support": 8,
+    "of": 8
+   },
    "eo:1": {
     "hymnId": "SH1418fe0c40",
     "support": 8,
@@ -198,6 +238,11 @@
    },
    "eo:15": {
     "hymnId": "SH647a9de598",
+    "support": 8,
+    "of": 8
+   },
+   "eo:16": {
+    "hymnId": "SH7a45363411",
     "support": 8,
     "of": 8
    },
@@ -356,6 +401,11 @@
     "support": 8,
     "of": 8
    },
+   "eo:45": {
+    "hymnId": "SHbc3328c9c0",
+    "support": 8,
+    "of": 8
+   },
    "eo:46": {
     "hymnId": "SHcdbc067642",
     "support": 8,
@@ -401,75 +451,15 @@
     "support": 8,
     "of": 8
    },
-   "fx:06-10|չորեքշաբաթպահք": {
-    "hymnId": "SH8082c518a1",
-    "support": 3,
-    "of": 3
-   },
-   "fx:07-22|չորեքշաբաթպահք": {
-    "hymnId": "SHaacef9a799",
-    "support": 3,
-    "of": 3
-   },
-   "fx:08-26|չորեքշաբաթպահք": {
-    "hymnId": "SH470c9d4a7f",
-    "support": 3,
-    "of": 3
-   },
-   "fx:08-27|սրբոյներեմիայիմարգարէին": {
-    "hymnId": "SH50f396fb43",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-07|երկւշաբաթպահք": {
-    "hymnId": "SH91443bb05e",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-16|տօնէեկեղեցւոյ": {
-    "hymnId": "SH0469c0a875",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-12|սրբոյնգրիգորիսիաղւանիցկաթւղիկոսինգ": {
-    "hymnId": "SH43c448ac6d",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-04|չորեքշաբաթպահք": {
-    "hymnId": "SH9aa541239e",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-16|երկւշաբաթպահք": {
-    "hymnId": "SH1eefd32cb2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-25|չորեքշաբաթպահք": {
-    "hymnId": "SH89e4e07f72",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-26|սրբոցնկղեմայհայրապետինեւբագարատայտ": {
-    "hymnId": "SHbc9f8e356a",
-    "support": 3,
-    "of": 3
-   },
-   "fx:12-08|սրբոցնկւռնելիոսիհարիւրապետինշմաւոն": {
-    "hymnId": "SHa2a7dc73d9",
-    "support": 3,
-    "of": 3
-   },
-   "fx:12-27|կիրակիիմէջաւագտօնիցպատահեալ": {
-    "hymnId": "SH4dd7f49fed",
-    "support": 3,
-    "of": 3
-   },
    "lb:առաջինկիւրակէզկնիւթօրէից": {
     "hymnId": "SH87c7f0be11",
     "support": 6,
     "of": 6
+   },
+   "lb:աօրպահոցծննդեանեւյայտնւթեան": {
+    "hymnId": "SHa4fd18f53d",
+    "support": 5,
+    "of": 5
    },
    "lb:աօրվարդավառիպահոց": {
     "hymnId": "SHa2d46711e1",
@@ -668,6 +658,11 @@
     "support": 8,
     "of": 8
    },
+   "eo:-29": {
+    "hymnId": "SHa02030ce1c",
+    "support": 8,
+    "of": 8
+   },
    "eo:-30": {
     "hymnId": "SHe792197672",
     "support": 8,
@@ -783,6 +778,11 @@
     "support": 3,
     "of": 3
    },
+   "fx:08-15|տօնէշողակաթինսրբոյէջմիածնիստտեսլեա": {
+    "hymnId": "SH26a68a2691",
+    "support": 3,
+    "of": 3
+   },
    "fx:08-25|տօնէյովակիմայեւաննայիծնողացսւրբաստ": {
     "hymnId": "SH7f214c86c0",
     "support": 3,
@@ -798,6 +798,11 @@
     "support": 3,
     "of": 3
    },
+   "fx:10-10|սրբոցթարգմանչացվարդապետացնմերոցմես": {
+    "hymnId": "SHa02030ce1c",
+    "support": 3,
+    "of": 3
+   },
    "fx:10-12|սրբոյնգրիգորիսիաղւանիցկաթւղիկոսինգ": {
     "hymnId": "SH60c9c5406d",
     "support": 3,
@@ -810,6 +815,11 @@
    },
    "fx:10-24|սրբոցերկոտասանվարդապետացնռեթէոսիաթ": {
     "hymnId": "SH8c79751ee2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-31|ամենայնսրբոցհնոցեւնորոցյայտիցեւանյ": {
+    "hymnId": "SH653079f37f",
     "support": 3,
     "of": 3
    },
@@ -1732,6 +1742,16 @@
     "support": 8,
     "of": 8
    },
+   "eo:-21": {
+    "hymnId": "SHc8e88e9aaa",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-22": {
+    "hymnId": "SH250a3920d6",
+    "support": 7,
+    "of": 7
+   },
    "eo:-23": {
     "hymnId": "SH947d17957b",
     "support": 8,
@@ -1761,6 +1781,11 @@
     "hymnId": "SH3a49cb7ff1",
     "support": 7,
     "of": 7
+   },
+   "eo:-29": {
+    "hymnId": "SH3c70ccab14",
+    "support": 8,
+    "of": 8
    },
    "eo:-30": {
     "hymnId": "SHcfccbfcbee",
@@ -1822,20 +1847,10 @@
     "support": 8,
     "of": 8
    },
-   "eo:-43": {
-    "hymnId": "SHb0a4731fc5",
-    "support": 6,
-    "of": 6
-   },
    "eo:-44": {
     "hymnId": "SH79c68b1221",
     "support": 8,
     "of": 8
-   },
-   "eo:-46": {
-    "hymnId": "SHcfccbfcbee",
-    "support": 7,
-    "of": 7
    },
    "eo:-47": {
     "hymnId": "SH947d17957b",
@@ -1952,6 +1967,11 @@
     "support": 8,
     "of": 8
    },
+   "eo:28": {
+    "hymnId": "SH8abcdbe93d",
+    "support": 8,
+    "of": 8
+   },
    "eo:29": {
     "hymnId": "SH97f7b5dcd5",
     "support": 8,
@@ -2007,6 +2027,11 @@
     "support": 8,
     "of": 8
    },
+   "eo:4": {
+    "hymnId": "SH89e9e5b106",
+    "support": 8,
+    "of": 8
+   },
    "eo:40": {
     "hymnId": "SHb10008aa28",
     "support": 8,
@@ -2047,6 +2072,11 @@
     "support": 8,
     "of": 8
    },
+   "eo:48": {
+    "hymnId": "SH75a8a06b04",
+    "support": 8,
+    "of": 8
+   },
    "eo:49": {
     "hymnId": "SHc0249b8328",
     "support": 8,
@@ -2054,6 +2084,16 @@
    },
    "eo:5": {
     "hymnId": "SH43ff58afb0",
+    "support": 8,
+    "of": 8
+   },
+   "eo:50": {
+    "hymnId": "SHc7b4a69e96",
+    "support": 8,
+    "of": 8
+   },
+   "eo:51": {
+    "hymnId": "SHc63bdd4e9f",
     "support": 8,
     "of": 8
    },
@@ -2072,11 +2112,6 @@
     "support": 7,
     "of": 7
    },
-   "eo:6": {
-    "hymnId": "SHe93b942564",
-    "support": 6,
-    "of": 6
-   },
    "eo:9": {
     "hymnId": "SHf8b7f28561",
     "support": 8,
@@ -2087,173 +2122,38 @@
     "support": 7,
     "of": 7
    },
+   "fx:01-06|աստւածայայտնւթեանեւծննդեանքրիստոսի": {
+    "hymnId": "SH737affa173",
+    "support": 7,
+    "of": 7
+   },
    "fx:01-13|տօնյայտնւթեանեւթլփատւթեանտեառնմերո": {
     "hymnId": "SHbe78d6464c",
     "support": 8,
     "of": 8
-   },
-   "fx:08-08|իբարեկենդանիշաբաթօրնմիշտտօնէեփեսոս": {
-    "hymnId": "SHd277a1ec27",
-    "support": 3,
-    "of": 3
-   },
-   "fx:08-15|տօնէշողակաթինսրբոյէջմիածնիստտեսլեա": {
-    "hymnId": "SHc4bd2d52f8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:08-19|չորրորդօրվերափոխմանսւրբաստւածածնի": {
-    "hymnId": "SHe50f9a4ead",
-    "support": 3,
-    "of": 3
-   },
-   "fx:08-22|եօթներորդօրվերափոխմանսւրբաստւածածն": {
-    "hymnId": "SHe50f9a4ead",
-    "support": 3,
-    "of": 3
-   },
-   "fx:08-25|տօնէյովակիմայեւաննայիծնողացսւրբաստ": {
-    "hymnId": "SH7e5b7982bd",
-    "support": 3,
-    "of": 3
-   },
-   "fx:08-29|սրբոցառաքելոցնթովմայիյակոբայեւշմաւ": {
-    "hymnId": "SHd277a1ec27",
-    "support": 3,
-    "of": 3
-   },
-   "fx:08-31|սրբոցնստեփանոսիւլնեցւոյնեւվկայիցնգ": {
-    "hymnId": "SH39f7e76723",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-05|սւրբժողովոյննիկիոյերեքհարիւրւթեւտա": {
-    "hymnId": "SHd277a1ec27",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-12|տօնէսրբոյեկեղեցւոյինաւակատիսսրբոյխ": {
-    "hymnId": "SHca3d0081f3",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-13|սրբոյխաչիվերացմանկիւրակէ": {
-    "hymnId": "SHfd181ae1ef",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-14|տօնէխաչի": {
-    "hymnId": "SH51278bcfca",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-16|տօնէեկեղեցւոյ": {
-    "hymnId": "SH1e8bf4c018",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-17|տօնէեկեղեցւոյ": {
-    "hymnId": "SHe4afb34e4e",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-19|տօնէխաչի": {
-    "hymnId": "SHd805fb0132",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-26|սրբոցնգէորգայզօրավարինեւադոկտոսիեւ": {
-    "hymnId": "SHd2d3fdaf6f",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-03|սրբոցեւթանասւնեւերկւաշակերտացնքրիս": {
-    "hymnId": "SHd277a1ec27",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-10|սրբոցթարգմանչացվարդապետացնմերոցմես": {
-    "hymnId": "SHd277a1ec27",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-12|սրբոյնգրիգորիսիաղւանիցկաթւղիկոսինգ": {
-    "hymnId": "SHe7c4ce7029",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-17|սրբոցաւետարանչացնմատթէոսիմարկոսիղւ": {
-    "hymnId": "SHd277a1ec27",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-19|սրբոցնղւնկիանոսիհարիւրապետինորհաւա": {
-    "hymnId": "SH7e5b7982bd",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-24|սրբոցերկոտասանվարդապետացնռեթէոսիաթ": {
-    "hymnId": "SH1d9ca67ef9",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-31|ամենայնսրբոցհնոցեւնորոցյայտիցեւանյ": {
-    "hymnId": "SHd277a1ec27",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-02|սրբոցնստեփանոսիհռոմայհայրապետինեւք": {
-    "hymnId": "SH39f7e76723",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-05|սրբոցհայրապետացնմետրոփանոսիաղէքսան": {
-    "hymnId": "SH8c79751ee2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-07|սրբոցհրեշտակապետացնգաբրիէլիեւմիքայ": {
-    "hymnId": "SHd277a1ec27",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-14|սրբոցառաքելոցնանդրէիեւփիլիպպոսի": {
-    "hymnId": "SHd277a1ec27",
-    "support": 3,
-    "of": 3
    },
    "fx:11-21|տօննծայմաներիցամացսւրբկւսինիտաճարն": {
     "hymnId": "SH27041820d7",
     "support": 8,
     "of": 8
    },
-   "fx:11-28|սրբոցառաքելոցնեւառաջինլւսաւորչացնմ": {
-    "hymnId": "SHd277a1ec27",
-    "support": 3,
-    "of": 3
-   },
-   "fx:12-05|սրբոցնգրիգորիսքանչելագործիննիկողայ": {
-    "hymnId": "SHd277a1ec27",
-    "support": 3,
-    "of": 3
-   },
    "fx:12-09|տօնյղւթեանսրբոյկւսինմարիամւիյաննայ": {
     "hymnId": "SH27041820d7",
     "support": 6,
     "of": 6
    },
-   "fx:12-12|սրբոյնյակոբայմծբնայհայրապետինմարւգ": {
-    "hymnId": "SHd277a1ec27",
-    "support": 3,
-    "of": 3
-   },
-   "fx:12-19|սրբոյնաբգարւնախավկայեւանդրանիկթագա": {
-    "hymnId": "SHd277a1ec27",
-    "support": 3,
-    "of": 3
-   },
    "lb:աօրվարդավառիպահոց": {
     "hymnId": "SH79c68b1221",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երկրորդկիւրակէզկնիհոգւոյնգալստեան": {
+    "hymnId": "SH15471861b7",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երկրորդկիւրակէզկնիվարդավառին": {
+    "hymnId": "SH265d0d0d9a",
     "support": 8,
     "of": 8
    },
@@ -2277,13 +2177,13 @@
     "support": 7,
     "of": 7
    },
-   "lb:երրորդօրաստւածայայտնւթեան": {
-    "hymnId": "SH68e72bfc04",
-    "support": 6,
-    "of": 6
-   },
    "lb:երրորդօրվերափոխմանսւրբաստւածածնի": {
     "hymnId": "SHc4bd2d52f8",
+    "support": 8,
+    "of": 8
+   },
+   "lb:եօթներորդկիւրակէ": {
+    "hymnId": "SH76b20adddf",
     "support": 8,
     "of": 8
    },
@@ -2311,6 +2211,11 @@
     "hymnId": "SH43ff58afb0",
     "support": 7,
     "of": 7
+   },
+   "lb:չորրորդկիւրակէզկնիվարդավառին": {
+    "hymnId": "SH6ffb1298ff",
+    "support": 5,
+    "of": 5
    },
    "lb:չորրորդօրաստւածայայտնւթեան": {
     "hymnId": "SHe075fef563",
@@ -2343,6 +2248,11 @@
     "hymnId": "SHf5b82678df",
     "support": 6,
     "of": 6
+   },
+   "eo:-21": {
+    "hymnId": "SH250a3920d6",
+    "support": 8,
+    "of": 8
    },
    "eo:-22": {
     "hymnId": "SH04e1c7f6b3",
@@ -2479,6 +2389,21 @@
     "support": 7,
     "of": 7
    },
+   "eo:50": {
+    "hymnId": "SH3631a0af0e",
+    "support": 8,
+    "of": 8
+   },
+   "eo:51": {
+    "hymnId": "SHc7b4a69e96",
+    "support": 8,
+    "of": 8
+   },
+   "eo:52": {
+    "hymnId": "SHc63bdd4e9f",
+    "support": 8,
+    "of": 8
+   },
    "eo:53": {
     "hymnId": "SH784bbb8d38",
     "support": 7,
@@ -2509,480 +2434,35 @@
     "support": 8,
     "of": 8
    },
-   "fx:01-15|տօնծննդեանսրբոյնյովհաննւկարապետին": {
-    "hymnId": "SHbfb55bcedc",
-    "support": 3,
-    "of": 3
-   },
-   "fx:01-16|սրբոյնպետրոսիհայրապետինվլասայեպիսկ": {
-    "hymnId": "SH3a98b3eaec",
-    "support": 3,
-    "of": 3
-   },
-   "fx:01-17|սրբոյնանտոնիճգնաւորին": {
-    "hymnId": "SH3bfa271c64",
-    "support": 3,
-    "of": 3
-   },
-   "fx:01-17|սրբոյնպետրոսիհայրապետինվլասայեպիսկ": {
-    "hymnId": "SH3a98b3eaec",
-    "support": 3,
-    "of": 3
-   },
-   "fx:06-10|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:06-12|ւրբաթպահք": {
-    "hymnId": "SHc862b137f2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:06-17|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:06-19|ւրբաթպահք": {
-    "hymnId": "SHc862b137f2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:06-24|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:06-26|ւրբաթպահք": {
-    "hymnId": "SHc862b137f2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:07-01|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:07-03|ւրբաթպահք": {
-    "hymnId": "SHc862b137f2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:07-15|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:07-22|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:07-24|ւրբաթպահք": {
-    "hymnId": "SHc862b137f2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:07-29|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:07-31|ւրբաթպահք": {
-    "hymnId": "SHc862b137f2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:08-05|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:08-07|ւրբաթպահք": {
-    "hymnId": "SHc862b137f2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:08-08|իբարեկենդանիշաբաթօրնմիշտտօնէեփեսոս": {
-    "hymnId": "SH3a98b3eaec",
-    "support": 3,
-    "of": 3
-   },
-   "fx:08-10|երկւշաբաթպահք": {
-    "hymnId": "SH09720204af",
-    "support": 3,
-    "of": 3
-   },
-   "fx:08-11|երեքշաբաթպահք": {
-    "hymnId": "SH09720204af",
-    "support": 3,
-    "of": 3
-   },
-   "fx:08-15|տօնէշողակաթինսրբոյէջմիածնիստտեսլեա": {
-    "hymnId": "SHfaa352fbf4",
-    "support": 3,
-    "of": 3
-   },
-   "fx:08-25|տօնէյովակիմայեւաննայիծնողացսւրբաստ": {
-    "hymnId": "SH7c819c6504",
-    "support": 3,
-    "of": 3
-   },
-   "fx:08-26|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:08-28|ւրբաթպահք": {
-    "hymnId": "SHc862b137f2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:08-29|սրբոցառաքելոցնթովմայիյակոբայեւշմաւ": {
-    "hymnId": "SH808bbaf980",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-02|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-04|ւրբաթպահք": {
-    "hymnId": "SHc862b137f2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-05|սւրբժողովոյննիկիոյերեքհարիւրւթեւտա": {
-    "hymnId": "SH3a98b3eaec",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-07|երկւշաբաթպահք": {
-    "hymnId": "SH09720204af",
-    "support": 3,
-    "of": 3
-   },
    "fx:09-08|տօնծննդեանսրբւհւոյկւսինմարիամւաստւ": {
     "hymnId": "SHf281a4c66e",
     "support": 6,
     "of": 6
-   },
-   "fx:09-09|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-10|հինգշաբաթպահք": {
-    "hymnId": "SH09720204af",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-12|տօնէսրբոյեկեղեցւոյինաւակատիսսրբոյխ": {
-    "hymnId": "SHe04f19cf1f",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-13|սրբոյխաչիվերացմանկիւրակէ": {
-    "hymnId": "SH4f05519ccc",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-15|տօնէեկեղեցւոյ": {
-    "hymnId": "SHfaa352fbf4",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-19|տօնէխաչի": {
-    "hymnId": "SH493f7ad9ec",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-23|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-24|սրբոցհայրապետացնբարաղամւանթիմոսիեւ": {
-    "hymnId": "SH857f282061",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-25|ւրբաթպահք": {
-    "hymnId": "SHc862b137f2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-26|սրբոցնգէորգայզօրավարինեւադոկտոսիեւ": {
-    "hymnId": "SH1b8bd85fac",
-    "support": 3,
-    "of": 3
-   },
-   "fx:09-30|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-02|ւրբաթպահք": {
-    "hymnId": "SHc862b137f2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-03|սրբոցեւթանասւնեւերկւաշակերտացնքրիս": {
-    "hymnId": "SH808bbaf980",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-07|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-09|ւրբաթպահք": {
-    "hymnId": "SHc862b137f2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-12|սրբոյնգրիգորիսիաղւանիցկաթւղիկոսինգ": {
-    "hymnId": "SH77ca2047a5",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-13|սրբոցառաքելոցնանանիայիմատաթիայբառն": {
-    "hymnId": "SH808bbaf980",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-14|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-15|սրբոցնդիոնեսիոսիարիպագացւոյնեւառաք": {
-    "hymnId": "SH808bbaf980",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-16|ւրբաթպահք": {
-    "hymnId": "SHc862b137f2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-17|սրբոցաւետարանչացնմատթէոսիմարկոսիղւ": {
-    "hymnId": "SH808bbaf980",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-19|սրբոցնղւնկիանոսիհարիւրապետինորհաւա": {
-    "hymnId": "SHdc93610048",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-21|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-23|ւրբաթպահք": {
-    "hymnId": "SHc862b137f2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-24|սրբոցերկոտասանվարդապետացնռեթէոսիաթ": {
-    "hymnId": "SH3a98b3eaec",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-28|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
    },
    "fx:10-29|սրբոյնյովհաննւոսկեբերանհայրապետին": {
     "hymnId": "SH857f282061",
     "support": 5,
     "of": 5
    },
-   "fx:10-30|ւրբաթպահք": {
-    "hymnId": "SHc862b137f2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:10-31|ամենայնսրբոցհնոցեւնորոցյայտիցեւանյ": {
-    "hymnId": "SHf164a31d59",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-02|սրբոցնստեփանոսիհռոմայհայրապետինեւք": {
-    "hymnId": "SH857f282061",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-04|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-05|սրբոցհայրապետացնմետրոփանոսիաղէքսան": {
-    "hymnId": "SH857f282061",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-06|ւրբաթպահք": {
-    "hymnId": "SHc862b137f2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-07|սրբոցհրեշտակապետացնգաբրիէլիեւմիքայ": {
-    "hymnId": "SH8a1ae01a8b",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-09|սրբոցնմելիտոսիանտիոքայհայրապետինեւ": {
-    "hymnId": "SH857f282061",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-11|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-13|ւրբաթպահք": {
-    "hymnId": "SHc862b137f2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-14|սրբոցառաքելոցնանդրէիեւփիլիպպոսի": {
-    "hymnId": "SH808bbaf980",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-16|երկւշաբաթպահք": {
-    "hymnId": "SH09720204af",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-17|երեքշաբաթպահք": {
-    "hymnId": "SH09720204af",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-18|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-19|հինգշաբաթպահք": {
-    "hymnId": "SH09720204af",
-    "support": 3,
-    "of": 3
-   },
    "fx:11-21|տօննծայմաներիցամացսւրբկւսինիտաճարն": {
     "hymnId": "SHf281a4c66e",
     "support": 8,
     "of": 8
-   },
-   "fx:11-24|սրբոցնղւկիանոսիքահանայինտարագրոսիպ": {
-    "hymnId": "SH808bbaf980",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-25|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-26|սրբոցնկղեմայհայրապետինեւբագարատայտ": {
-    "hymnId": "SH857f282061",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-27|ւրբաթպահք": {
-    "hymnId": "SHc862b137f2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:11-28|սրբոցառաքելոցնեւառաջինլւսաւորչացնմ": {
-    "hymnId": "SH808bbaf980",
-    "support": 3,
-    "of": 3
-   },
-   "fx:12-02|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:12-03|սրբոցհարցնեգիպտացւոցպօղոսիպօղայմակ": {
-    "hymnId": "SH3bfa271c64",
-    "support": 3,
-    "of": 3
-   },
-   "fx:12-04|ւրբաթպահք": {
-    "hymnId": "SHc862b137f2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:12-05|սրբոցնգրիգորիսքանչելագործիննիկողայ": {
-    "hymnId": "SH9ee948c128",
-    "support": 3,
-    "of": 3
-   },
-   "fx:12-08|սրբոցնկւռնելիոսիհարիւրապետինշմաւոն": {
-    "hymnId": "SH808bbaf980",
-    "support": 3,
-    "of": 3
    },
    "fx:12-09|տօնյղւթեանսրբոյկւսինմարիամւիյաննայ": {
     "hymnId": "SHf281a4c66e",
     "support": 8,
     "of": 8
    },
-   "fx:12-11|ւրբաթպահք": {
-    "hymnId": "SHc862b137f2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:12-12|սրբոյնյակոբայմծբնայհայրապետինմարւգ": {
-    "hymnId": "SH3d1cdc78fe",
-    "support": 3,
-    "of": 3
-   },
-   "fx:12-14|սրբոցհայրապետացնիգնատիոսիեւադդէիեւ": {
-    "hymnId": "SH857f282061",
-    "support": 3,
-    "of": 3
-   },
-   "fx:12-16|չորեքշաբաթպահք": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
-   },
-   "fx:12-18|ւրբաթպահք": {
-    "hymnId": "SHc862b137f2",
-    "support": 3,
-    "of": 3
-   },
-   "fx:12-23|չորեքշաբաթիմէջաւագտօնիցպատահեալ": {
-    "hymnId": "SH57c78e3ff8",
-    "support": 3,
-    "of": 3
+   "fx:12-24|սրբոցնդաւթիմարգարէինեւյակոբայառաքե": {
+    "hymnId": "SH6b5caebc16",
+    "support": 5,
+    "of": 5
    },
    "fx:12-26|սրբոյնստեփանոսինախավկայինեւառաջինմ": {
     "hymnId": "SH3344ba7cd3",
     "support": 5,
     "of": 5
-   },
-   "fx:12-26|սրբոցառաքելոցնպետրոսիեւպօղոսի": {
-    "hymnId": "SHccbadd9e1a",
-    "support": 3,
-    "of": 3
-   },
-   "fx:12-28|սրբոցառաքելոցնպետրոսիեւպօղոսի": {
-    "hymnId": "SHccbadd9e1a",
-    "support": 3,
-    "of": 3
    },
    "fx:12-29|սրբոցորդւոցնորոտմանյակոբայառաքելոյ": {
     "hymnId": "SHf97e64a38b",
@@ -3001,6 +2481,11 @@
    },
    "lb:երկրորդաււրպայծառակերպւթեան": {
     "hymnId": "SHb13b9e16bd",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երկրորդկիւրակէզկնիհոգւոյնգալստեան": {
+    "hymnId": "SH15471861b7",
     "support": 8,
     "of": 8
    },
@@ -3039,10 +2524,30 @@
     "support": 7,
     "of": 7
    },
+   "lb:երրորդօրվերափոխմանսւրբաստւածածնի": {
+    "hymnId": "SH0f861b0845",
+    "support": 8,
+    "of": 8
+   },
    "lb:եօթներորդաււրծննդեանւթօրէից": {
     "hymnId": "SHb36df5eb25",
     "support": 6,
     "of": 6
+   },
+   "lb:եօթներորդկիւրակէ": {
+    "hymnId": "SH682e3dcf68",
+    "support": 7,
+    "of": 7
+   },
+   "lb:իններորդօրվերափոխմանսւրբաստւածածնի": {
+    "hymnId": "SH0f861b0845",
+    "support": 8,
+    "of": 8
+   },
+   "lb:հինգերորդաււրծննդեանւթօրէից": {
+    "hymnId": "SH65f38bc48a",
+    "support": 8,
+    "of": 8
    },
    "lb:հինգերորդկիւրակէզկնիհոգւոյգալստեան": {
     "hymnId": "SHc7dd913aa6",
@@ -3083,6 +2588,11 @@
     "hymnId": "SHdd7768cefd",
     "support": 7,
     "of": 7
+   },
+   "lb:վեցերորդօրվերափոխմանսւրբաստւածածնի": {
+    "hymnId": "SH0f861b0845",
+    "support": 8,
+    "of": 8
    },
    "lb:ւթերորդօրվերափոխմանսւրբաստւածածնի": {
     "hymnId": "SHc93333cc3b",

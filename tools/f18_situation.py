@@ -18,8 +18,7 @@ def key_of(d):
 def okey7(s): return armkey(s)[:7]
 def same(printed, hid):          # printed = oracle entry; hid = hymn id
     return hid in printed['ids'] or HY.get(hid, {}).get('page') in printed['pages'] or (printed['inc'] and len(okey7(printed['inc'])) >= 5 and okey7(HY[hid]['incipit']) == okey7(printed['inc']))
-def learn(years, minsup, parts=PARTS, minpur=1.0):
-    g = collections.defaultdict(lambda: collections.defaultdict(list))   # (key, part) -> hymn id -> [years]
+def learn(years, minsup, parts=PARTS, minpur=1.0, ambiguous=True):
     pr = collections.defaultdict(list)
     for d, v in O.items():
         if v['year'] not in years: continue
@@ -27,15 +26,19 @@ def learn(years, minsup, parts=PARTS, minpur=1.0):
         if not k: continue
         for p in parts:
             t = v['parts'].get(p)
-            if t and len(t['ids']) == 1: pr[(k, p)].append((v['year'], t))
+            if t and (len(t['ids']) == 1 or (ambiguous and t['ids'])): pr[(k, p)].append((v['year'], t))
     tab = {}
     for (k, p), lst in pr.items():
         if len({y for y, _ in lst}) < minsup: continue
-        cands = collections.Counter(t['ids'][0] for _, t in lst)
-        best, n = cands.most_common(1)[0]
-        # purity: share of the training prints that are 'the same' as best
-        same_n = sum(1 for _, t in lst if same(t, best))
-        if same_n / len(lst) >= minpur and len({y for y, t in lst if same(t, best)}) >= minsup: tab[(k, p)] = (best, same_n, len(lst))
+        # candidate hymns: every id any print names; the rule hymn is the one that every training print accepts (same id, page or opening)
+        cand = collections.Counter(i for _, t in lst for i in t['ids'])
+        best = None
+        for h, n in cand.most_common():
+            sm = [(y, t) for y, t in lst if same(t, h)]
+            if len(sm) / len(lst) >= minpur and len({y for y, _ in sm}) >= minsup:
+                # prefer a hymn named explicitly (single-id print) over one only inside candidate lists
+                best = (h, len(sm), len(lst)); break
+        if best: tab[(k, p)] = best
     return tab
 def evaluate(train, test, minsup, parts=PARTS):
     tab = learn(train, minsup, parts); R = collections.defaultdict(collections.Counter)
@@ -70,10 +73,12 @@ if __name__ == '__main__':
         v = tot[k]; print(f'{str(k):32} {v["n"]:5} {v["rule"]:5} {v["engine"]:5} {v["gain"]:5} {v["loss"]:5}  net {v["gain"]-v["loss"]:+d}')
 
 if __name__ == '__main__' and '--build' in sys.argv:
-    tab = learn(YEARS, minsup)
+    tab = {}
+    tab.update(learn(YEARS, 3, ['orhnutyun'], ambiguous=False))             # Orhnutyun: unique prints only (ambiguous prints lowered it held-out)
+    tab.update(learn(YEARS, 4, ['harts', 'jashoo', 'hampartsi'], ambiguous=True)); tab.update(learn(YEARS, 3, ['mankunk'], ambiguous=True))   # round 14: ambiguous prints accepted when one hymn fits every year's print; >= 4 years
     rules = collections.defaultdict(dict)
     for (k, p), (h, n, of) in sorted(tab.items()): rules[p][k] = {'hymnId': h, 'support': n, 'of': of}
-    out = {'schema': 'situation-sets/1', 'method': 'consensus of the printed directories 2013-2026: the same hymn (id, page or opening) printed in at least %d years for the same situation, no year printing another' % minsup,
+    out = {'schema': 'situation-sets/1', 'method': 'consensus of the printed directories 2013-2026: one hymn that every print accepts (id, page or opening) for the same situation, in at least 3 years (Orhnutyun) or 4 years (other parts); ambiguous prints count when one hymn fits all of them',
            'key': 'eo:<Easter offset> for -70..56; lb:<commemoration label> for Sundays and numbered days outside it; fx:<MM-DD>|<label> otherwise',
            'confidence': 0.9, 'evidence': 'leave-one-year-out and splits A/B/C: output/site_build/F10_REPORT.md section 50', 'years': YEARS, 'rules': rules}
     json.dump(out, open(os.path.join(ROOT, 'data/calendar/situation_sets.json'), 'w'), ensure_ascii=False, indent=1)
