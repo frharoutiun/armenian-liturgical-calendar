@@ -2,7 +2,7 @@
 """Round 14b: secondary situation keys. A day without a rule under its primary key (eo window / label / fixed date) may have one under 'ex:<Easter offset>' (movable cycles outside the window: Vardavar, Dormition,
 Cross, Advent fasts keep the same offset every year) or 'wd:<fixed date>' (fixed date only). Leave-one-year-out on the days with no primary rule.
   python3 tools/f21_tiers.py engine.json"""
-import sys, json, collections, os
+import sys, json, collections, os, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 import f18_situation as S
 raw = S.raw; E = S.E; O = S.O
@@ -12,6 +12,9 @@ def key2(d, kind):
     if kind == 'ex': return None if -70 <= eo <= 56 else f'ex:{eo}'
     if kind == 'md': return f'md:{d[5:]}'
     if kind == 'wk': return f"wk:{e['wd']}|{S.armkey(e['name'])[:20]}"
+    if kind == 'fn':   # weekday + label of the Sunday that ends this week (round 14c: Fridays near Dormition, Cross and Presentation Sundays)
+        dt = datetime.date.fromisoformat(d); n = E.get((dt + datetime.timedelta(days=(6 - dt.weekday()) % 7)).isoformat())
+        return f"fn:{e['wd']}|{S.armkey(n['name'])[:24]}" if n else None
 def learn2(years, minsup, kind, parts):
     pr = collections.defaultdict(list)
     for d, v in O.items():
@@ -100,10 +103,10 @@ if __name__ == '__main__' and '--loyo' in sys.argv:
 if __name__ == '__main__' and '--addtiers' in sys.argv:
     parts = ['orhnutyun', 'harts', 'jashoo', 'hampartsi', 'mankunk']; p_ = os.path.join(S.ROOT, 'data/calendar/situation_sets.json'); d_ = json.load(open(p_))
     for pt in parts:
-        for k in [k for k in d_['rules'].get(pt, {}) if k.startswith(('ex:', 'wk:'))]: del d_['rules'][pt][k]
+        for k in [k for k in d_['rules'].get(pt, {}) if k.startswith(('ex:', 'wk:', 'fn:'))]: del d_['rules'][pt][k]
     n = collections.Counter()
-    for kind in ('ex', 'wk'):
-        for (k, p), h in learn2(S.YEARS, 3, kind, parts).items():
+    for kind in ('ex', 'wk', 'fn'):
+        for (k, p), h in learn2(S.YEARS, 3, kind, ['jashoo', 'hampartsi'] if kind == 'fn' else parts).items():
             sup = sum(1 for d, v in O.items() if key2(d, kind) == k and v['parts'].get(p) and S.same(v['parts'][p], h)); of = sum(1 for d, v in O.items() if key2(d, kind) == k and v['parts'].get(p))
             d_['rules'][p][k] = {'hymnId': h, 'support': sup, 'of': of}; n[kind] += 1
     d_['key'] += '; ex:<Easter offset> outside -70..56 and wk:<weekday>|<label> as secondary keys for days the primary key does not cover (round 14b; leave-one-year-out on the whole engine: +2.2 Orhnutyun, +2.6 Harts, +7.6 Mankunk, +4.3 Jashoo, +2.2 Hampartsi points)'

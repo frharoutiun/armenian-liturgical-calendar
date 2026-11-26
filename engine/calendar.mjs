@@ -344,7 +344,7 @@ export async function createCalendar(opts = {}) {
       : (hr.secStats.some((x) => x.title >= 0.3 && x.title < 1.0) ? { status: 'weak', sections: hr.secStats.filter((x) => x.title >= 0.3 && x.title < 1.0).map((x) => x.section), method: 'one rare stem only: not applied', confidence: 0.3 } : null);
     const ruleRaw = globalThis.__F10_OWN_ON && nameMatch && nameMatch.status === 'applied' ? { add: [], first: [] } : ordinaryHymns(day, hymnsRaw, ordinaryTable, regimeTable);   // F10: resolved apart so they never change which canon is chosen for the day
     let sundayRaw = null;
-    { const sh = sundayHampartsi(day, hymnsRaw, sundaySeries, (dd) => { const dy = engineResolveDay(rb, core.utc(p.y, p.m, p.d) - 56); const c0 = (dy.commemorations || [])[0]; return !!c0 && c0.kind === 'sunday'; }); if (sh) sundayRaw = sh; }   // F10 round 8
+    { const sh = sundayHampartsi(day, hymnsRaw, sundaySeries, (dd) => { const dy = engineResolveDay(rb, core.utc(p.y, p.m, p.d) - (globalThis.__F10_PREVTURN_BUG ? 56 : 56 * 864e5)); const c0 = (dy.commemorations || [])[0]; return !!c0 && c0.kind === 'sunday'; }); if (sh) sundayRaw = sh; }   // F10 round 8
     if (sundayRaw) {   // the Sunday series hymns are looked for among the Resurrection sections, the ordinary reading only if that finds nothing
       const hS = hymnResolver.resolve(sundayRaw.map(({ rule, ...x }) => x), { names: ['Յարութեան'], categoryStems: [] }), hD = hymnResolver.resolve(sundayRaw.map(({ rule, ...x }) => x), { names: nameList, categoryStems: categoriesOfNames(nameList) });
       const picked = hS.hymns.map((h, i) => (['linked_exact', 'linked_section'].includes(h.status) ? h : hD.hymns[i]));
@@ -410,7 +410,9 @@ export async function createCalendar(opts = {}) {
         if (globalThis['__F10_SITSET_' + part.toUpperCase() + '_OFF']) continue;
         // round 14b: secondary keys for the days the primary key does not cover: 'ex:<Easter offset>' outside the window (movable cycles keep their offset), then 'wk:<weekday>|<label>' (same weekday and feast name)
         const RS = sitSets.rules[part] || {}, tiersOn = !globalThis.__F10_SITTIER_OFF;
-        const rule = (part === 'harts' && wnKey && RS[wnKey]) || RS[key] || (tiersOn && ((eo != null && !(eo >= -70 && eo <= 56) && RS['ex:' + eo]) || RS['wk:' + day.weekday + '|' + nm.slice(0, 20)]));
+        let fnKey = null;   // round 14c: weekday + label of the Sunday that ends the week (Jashoo and Hampartsi only: the tables hold fn: keys for those parts)
+        if (tiersOn && (part === 'jashoo' || part === 'hampartsi') && Object.keys(RS).length) { const k7 = (7 - ((new Date(Date.UTC(p.y, p.m - 1, p.d))).getUTCDay())) % 7, ns = k7 === 0 ? c0 : ((engineResolveDay(rb, core.utc(p.y, p.m, p.d) + k7 * 864e5).commemorations || [])[0]); fnKey = ns ? 'fn:' + day.weekday + '|' + armKey(ns.armenian || '').slice(0, 24) : null; }
+        const rule = (part === 'harts' && wnKey && RS[wnKey]) || RS[key] || (tiersOn && ((eo != null && !(eo >= -70 && eo <= 56) && RS['ex:' + eo]) || RS['wk:' + day.weekday + '|' + nm.slice(0, 20)] || (fnKey && RS[fnKey])));
         if (!rule) continue;
         const ix = canonObj.parts.findIndex((x) => x.part === part), e = canonObj.parts[ix], hy = hymnResolver.hymnById.get(rule.hymnId);
         if (!e || !hy || e.status === 'not_applicable' || (e.hymns[0] && e.hymns[0].hymnId === rule.hymnId)) continue;
