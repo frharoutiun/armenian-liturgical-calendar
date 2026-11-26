@@ -520,6 +520,21 @@ export async function createCalendar(opts = {}) {
         }
       }
     }
+    // F10 round 23, ER-J4 / ER-J5 / ER-J6 (L1 sweep, jashoo): the Jashoo of a prophets' day is «Ճառագայթ» ԱՁ p376 (Hador names it in every prophet record), of an ascetics' day «Որ անմարմնական վարուք» p54, of an apostles' day «Որ սիրողդ էք» p75, when no Hador record names an opening. Kill switches __F10_ERJ4_OFF, __F10_ERJ5_OFF, __F10_ERJ6_OFF.
+    if (!globalThis.__F10_OFF) {
+      const c0 = (day.commemorations || [])[0], eo = day.easterOffset, ix = canonObj.parts.findIndex((x) => x.part === 'jashoo'), e = canonObj.parts[ix];
+      if (e && e.status !== 'not_applicable' && c0 && ['saints_group', 'saint'].includes(c0.kind) && day.weekday !== 'Sat' && day.weekday !== 'Sun' && !(eo != null && eo >= -48 && eo <= 6)) {
+        const cat = featuresOf(day, hymnsRaw).cat, namedJ = hr.hymns.some((h) => !h.ruleLayer && /^hador/.test(h.source || '') && h.resolved && partsOfType(h.type).includes('jashoo') && h.status === 'linked_exact');
+        const MAP = { prophet: ['SH8b75ad1d35', '__F10_ERJ4_OFF', 'ER-J4 prophets'], ascetic: ['SH3bfa271c64', '__F10_ERJ5_OFF', 'ER-J5 ascetics'], apostle: ['SH808bbaf980', globalThis.__F10_ERJ6_ON ? '__none' : '__F10_ERJ6_OPTIN', 'ER-J6 apostles'] }[cat];   // ER-J6 measured -0.1 held-out: opt-in only (__F10_ERJ6_ON)
+        if (!namedJ && MAP && !globalThis[MAP[1]] && !(cat === 'apostle' && !globalThis.__F10_ERJ6_ON)) {
+          const id = MAP[0], cid = canonOf(id), cl = cid && refinedCanons.canons[cid].hymns, at = cl ? cl.findIndex((x) => x.id === id) : -1;
+          if (at >= 0 && !(e.hymns && e.hymns[0] && e.hymns[0].hymnId === id)) {
+            const h = cl[at], basis = `rule ${MAP[2]} (L1 sweep): the Jashoo of a ${cat}s' day with no Hador-named opening`;
+            canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: true, note: basis, hymns: [{ hymnId: h.id, canonId: cid, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: false, cues: h.cues || null, ode: h.ode || null, odeSet: h.ode_set || null, toneSet: null, basis, confidence: 0.85 }], from: [{ canonId: cid, title: refinedCanons.canons[cid].title, startPage: (refinedCanons.canons[cid].pages || [])[0] || null }] };
+          }
+        }
+      }
+    }
     // F10 round 22, R-PRINTED-OVERLAY (year scrub): a confident printed pick of the year's directory replaces the engine's hymn for that date and part; it comes BEFORE R-HADOR-NAMED, so a stated Hador opening still wins (and the conflict is flagged) and BEFORE the inheritance, so the unprinted parts follow the printed Harts.
     { const dov = overlayOf(p.y) && overlayOf(p.y).days && overlayOf(p.y).days[day.date];
       if (dov) for (const [part, pk] of Object.entries(dov)) {
@@ -545,7 +560,8 @@ export async function createCalendar(opts = {}) {
         let pick = null, nm = null;
         for (const n of namedList) {
           if (!partsOfType(n.type).includes(part)) continue; const k = armKey(n.incipit); if (k.length < 4) continue;
-          const N = Math.min(k.length, 12), pool = (n.anyPart ? Object.values(hnIdx).flat() : (hnIdx[part] || [])).filter((x) => x.key.slice(0, N) === k.slice(0, N)), m = normM(n.mode), mm = m ? pool.filter((x) => normM(x.h.mode) === m) : pool, use = mm.length ? mm : pool;
+          const N = Math.min(k.length, 12), pool0 = (n.anyPart ? Object.values(hnIdx).flat() : (hnIdx[part] || [])).filter((x) => x.key.slice(0, N) === k.slice(0, N)), pool = (pool0.length || part !== 'jashoo' || globalThis.__F10_ERJ2_OFF || !String(n.src).startsWith('Hador 1')) ? pool0 : Object.values(hnIdx).flat().filter((x) => x.key.slice(0, N) === k.slice(0, N) && normM(x.h.mode) === normM(n.mode) && x.h.part !== 'harts'), // ER-J2 (L1 sweep): a Hador-named Jashoo opening the catalog files under another part (Stephen of Rome «Զառաջնորդս» ԳՁ p440) resolves to that hymn's head, not to an inner stanza of the day's canon; kill switch __F10_ERJ2_OFF
+ m = normM(n.mode), mm = m ? pool.filter((x) => normM(x.h.mode) === m) : pool, use = mm.length ? mm : pool;
           if (use.length) { pick = use; nm = n; break; }
         }
         if (!pick) continue;

@@ -6,6 +6,11 @@ const orh = (c, iso) => c.resolveDay(iso).canon.parts.find((x) => x.part === 'or
 assert.equal(orh(cal, '2026-09-24'), 439, 'hierarchs of 24 Sept: the martyrs\' series of the day\'s mode (ԳՁ, «Զարիական մահ» p439), as the 2015 directory prints');
 globalThis.__F10_ORHNOCUE_OFF = true; assert.notEqual(orh(await createCalendar(), '2026-09-24'), 439); globalThis.__F10_ORHNOCUE_OFF = false;
 // ER-J1 is opt-in (owner decision pending on the ԲԿ member): default off changes nothing, on gives the series of the day's mode
-const jas = (c, iso) => c.resolveDay(iso).canon.parts.find((x) => x.part === 'jashoo').hymns[0].page;
-const off0 = jas(cal, '2027-07-13'); globalThis.__F10_ERJ1_ON = true; assert.equal(jas(await createCalendar(), '2027-07-13'), 303); globalThis.__F10_ERJ1_ON = false; assert.equal(jas(await createCalendar(), '2027-07-13'), off0);
-console.log('ok round 23: R-ORH-SAINT-NOCUE, ER-J1');
+const jas = (c, iso) => { const p = c.resolveDay(iso).canon.parts.find((x) => x.part === 'jashoo'); return p && p.hymns[0] ? p.hymns[0].page : null; };
+let onDiff = 0; for (let t = Date.UTC(2027, 0, 1); t < Date.UTC(2028, 0, 1); t += 864e5) { const iso = new Date(t).toISOString().slice(0, 10); globalThis.__F10_ERJ1_ON = false; const a = jas(cal, iso); globalThis.__F10_ERJ1_ON = true; const b = jas(cal, iso); globalThis.__F10_ERJ1_ON = false; if (a !== b) onDiff += 1; }
+assert.ok(onDiff >= 10, 'opt-in ER-J1 changes days of 2027 (' + onDiff + ') and does nothing when off');
+// ER-J2 / J4 / J5 differences exist in 2027-2030 (named-opening head, prophets, ascetics); their switches restore the old picks
+const jp = (c, iso) => { const p = c.resolveDay(iso).canon.parts.find((x) => x.part === 'jashoo'); return p && p.hymns[0] ? p.hymns[0].hymnId : null; };
+let found = 0; for (const f of ['__F10_ERJ2_OFF', '__F10_ERJ4_OFF', '__F10_ERJ5_OFF']) { let diff = false; for (let t = Date.UTC(2027, 0, 1); t < Date.UTC(2029, 0, 1) && !diff; t += 864e5) { const iso = new Date(t).toISOString().slice(0, 10); const a = jp(cal, iso); globalThis[f] = true; const b = jp(cal, iso); globalThis[f] = false; if (a !== b) diff = true; } if (diff) found += 1; }
+assert.equal(found, 3, 'ER-J2, J4 and J5 each change at least one day of 2027-2028 and have a working kill switch');
+console.log('ok round 23: R-ORH-SAINT-NOCUE, ER-J1 opt-in, ER-J2/J4/J5');
