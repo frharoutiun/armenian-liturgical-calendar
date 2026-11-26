@@ -352,6 +352,19 @@
    "source": "F15_MODE_CHECK.md (read-only cross-check of E, J, L, Krapar, directories, printed headings)",
    "review_status": "needs_review",
    "applied": "round 11, 2026-11-25"
+  },
+  {
+   "id": "SH1966761862",
+   "old": "ԳԿ",
+   "new": "ԳՁ",
+   "confidence": "high",
+   "class": "prints-vs-catalog",
+   "page": 459,
+   "incipit": "Զպսակիչն սրբոց",
+   "evidence": [
+    "L1 sweep hampartsi: SH1966761862 (p459 «Զպսակիչն սրբոց») is catalogued ԳԿ but printed ԳՁ in all 7 non-Vank directory prints (hymn_index mode ԳԿ vs printed ԳՁ); the lists, not the glyph, decide (owner Ձ/Կ rule)",
+    "same-class neighbours p457 ԲԿ, p461 ԳԿ (Այսօր մարտիրոսաց դասքն), p464 ԴՁ: the martyrs' set runs ԱՁ ԱԿ ԲՁ ԲԿ ԳՁ ԳԿ ԴՁ ԴԿ, so p459 is the ԳՁ member"
+   ]
   }
  ]
 }
