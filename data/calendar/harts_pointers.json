@@ -134,8 +134,10 @@
    {
     "mode": "ԳՁ",
     "series": "Գ",
-    "hymnId": null,
-    "p": 26
+    "hymnId": "SH8f54c4874e",
+    "p": 26,
+    "hymnId_prev_r23": null,
+    "learned_from": "L1 sweep harts1/harts2: place id from the scan (p130/p131/p132/p142 margin «հրց աղց մի») and page order"
    },
    {
     "mode": "ԳՁ",
@@ -146,14 +148,18 @@
    {
     "mode": "ԳՁ",
     "series": "Ե",
-    "hymnId": null,
-    "p": 28
+    "hymnId": "SHfe32d809cc",
+    "p": 28,
+    "hymnId_prev_r23": null,
+    "learned_from": "L1 sweep harts1/harts2: place id from the scan (p130/p131/p132/p142 margin «հրց աղց մի») and page order"
    },
    {
     "mode": "ԳՁ",
     "series": "Զ",
-    "hymnId": null,
-    "p": 29
+    "hymnId": "SH774f2e4e7b",
+    "p": 29,
+    "hymnId_prev_r23": null,
+    "learned_from": "L1 sweep harts1/harts2: place id from the scan (p130/p131/p132/p142 margin «հրց աղց մի») and page order"
    },
    {
     "mode": "ԳԿ",
@@ -176,14 +182,18 @@
    {
     "mode": "ԴՁ",
     "series": "Բ",
-    "hymnId": "SH1eefd32cb2",
-    "p": 37
+    "hymnId": "SHf648b7008f",
+    "p": 37,
+    "hymnId_prev_r23": "SH1eefd32cb2",
+    "learned_from": "L1 sweep harts1/harts2: place id from the scan (p130/p131/p132/p142 margin «հրց աղց մի») and page order"
    },
    {
     "mode": "ԴՁ",
     "series": "Գ",
-    "hymnId": null,
-    "p": 38
+    "hymnId": "SH26bb5acda5",
+    "p": 38,
+    "hymnId_prev_r23": null,
+    "learned_from": "L1 sweep harts1/harts2: place id from the scan (p130/p131/p132/p142 margin «հրց աղց մի») and page order"
    },
    {
     "mode": "ԴՁ",
@@ -379,10 +389,11 @@
    {
     "mode": "ԳՁ",
     "series": "Գ",
-    "hymnId": null,
+    "hymnId": "SH8f54c4874e",
     "p": 26,
-    "learned_from": "round 11: NOT assigned (candidate by book order + margin «աղց մի»; truth cannot be checked: the directories print the three heads under one opening)",
-    "candidate_hymnId": "SH8f54c4874e"
+    "learned_from": "L1 sweep harts1/harts2: place id from the scan (p130/p131/p132/p142 margin «հրց աղց մի») and page order",
+    "candidate_hymnId": "SH8f54c4874e",
+    "hymnId_prev_r23": null
    },
    {
     "mode": "ԳՁ",
@@ -393,18 +404,20 @@
    {
     "mode": "ԳՁ",
     "series": "Ե",
-    "hymnId": null,
+    "hymnId": "SHfe32d809cc",
     "p": 28,
-    "learned_from": "round 11: NOT assigned (candidate by book order + margin «աղց մի»; truth cannot be checked: the directories print the three heads under one opening)",
-    "candidate_hymnId": "SHfe32d809cc"
+    "learned_from": "L1 sweep harts1/harts2: place id from the scan (p130/p131/p132/p142 margin «հրց աղց մի») and page order",
+    "candidate_hymnId": "SHfe32d809cc",
+    "hymnId_prev_r23": null
    },
    {
     "mode": "ԳՁ",
     "series": "Զ",
-    "hymnId": null,
+    "hymnId": "SH774f2e4e7b",
     "p": 29,
-    "learned_from": "round 11: NOT assigned (candidate by book order + margin «աղց մի»; truth cannot be checked: the directories print the three heads under one opening)",
-    "candidate_hymnId": "SH774f2e4e7b"
+    "learned_from": "L1 sweep harts1/harts2: place id from the scan (p130/p131/p132/p142 margin «հրց աղց մի») and page order",
+    "candidate_hymnId": "SH774f2e4e7b",
+    "hymnId_prev_r23": null
    },
    {
     "mode": "ԳԿ",
@@ -427,14 +440,18 @@
    {
     "mode": "ԴՁ",
     "series": "Բ",
-    "hymnId": "SH1eefd32cb2",
-    "p": 37
+    "hymnId": "SHf648b7008f",
+    "p": 37,
+    "hymnId_prev_r23": "SH1eefd32cb2",
+    "learned_from": "L1 sweep harts1/harts2: place id from the scan (p130/p131/p132/p142 margin «հրց աղց մի») and page order"
    },
    {
     "mode": "ԴՁ",
     "series": "Գ",
-    "hymnId": null,
-    "p": 38
+    "hymnId": "SH26bb5acda5",
+    "p": 38,
+    "hymnId_prev_r23": null,
+    "learned_from": "L1 sweep harts1/harts2: place id from the scan (p130/p131/p132/p142 margin «հրց աղց մի») and page order"
    },
    {
     "mode": "ԴՁ",
@@ -606,10 +623,11 @@
    {
     "mode": "ԳՁ",
     "series": "Գ",
-    "hymnId": null,
+    "hymnId": "SH8f54c4874e",
     "p": 26,
-    "learned_from": "round 11: NOT assigned (candidate by book order + margin «աղց մի»; truth cannot be checked: the directories print the three heads under one opening)",
-    "candidate_hymnId": "SH8f54c4874e"
+    "learned_from": "L1 sweep harts1/harts2: place id from the scan (p130/p131/p132/p142 margin «հրց աղց մի») and page order",
+    "candidate_hymnId": "SH8f54c4874e",
+    "hymnId_prev_r23": null
    },
    {
     "mode": "ԳՁ",
@@ -620,18 +638,20 @@
    {
     "mode": "ԳՁ",
     "series": "Ե",
-    "hymnId": null,
+    "hymnId": "SHfe32d809cc",
     "p": 28,
-    "learned_from": "round 11: NOT assigned (candidate by book order + margin «աղց մի»; truth cannot be checked: the directories print the three heads under one opening)",
-    "candidate_hymnId": "SHfe32d809cc"
+    "learned_from": "L1 sweep harts1/harts2: place id from the scan (p130/p131/p132/p142 margin «հրց աղց մի») and page order",
+    "candidate_hymnId": "SHfe32d809cc",
+    "hymnId_prev_r23": null
    },
    {
     "mode": "ԳՁ",
     "series": "Զ",
-    "hymnId": null,
+    "hymnId": "SH774f2e4e7b",
     "p": 29,
-    "learned_from": "round 11: NOT assigned (candidate by book order + margin «աղց մի»; truth cannot be checked: the directories print the three heads under one opening)",
-    "candidate_hymnId": "SH774f2e4e7b"
+    "learned_from": "L1 sweep harts1/harts2: place id from the scan (p130/p131/p132/p142 margin «հրց աղց մի») and page order",
+    "candidate_hymnId": "SH774f2e4e7b",
+    "hymnId_prev_r23": null
    },
    {
     "mode": "ԳԿ",
@@ -654,14 +674,18 @@
    {
     "mode": "ԴՁ",
     "series": "Բ",
-    "hymnId": "SH1eefd32cb2",
-    "p": 37
+    "hymnId": "SHf648b7008f",
+    "p": 37,
+    "hymnId_prev_r23": "SH1eefd32cb2",
+    "learned_from": "L1 sweep harts1/harts2: place id from the scan (p130/p131/p132/p142 margin «հրց աղց մի») and page order"
    },
    {
     "mode": "ԴՁ",
     "series": "Գ",
-    "hymnId": null,
-    "p": 38
+    "hymnId": "SH26bb5acda5",
+    "p": 38,
+    "hymnId_prev_r23": null,
+    "learned_from": "L1 sweep harts1/harts2: place id from the scan (p130/p131/p132/p142 margin «հրց աղց մի») and page order"
    },
    {
     "mode": "ԴՁ",
