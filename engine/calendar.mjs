@@ -544,6 +544,14 @@ export async function createCalendar(opts = {}) {
         }
       }
     }
+    // F10 round 23, E6 (L1 sweep harts2): the Harts of the Presentation (14 Feb, «Տեառնընդառաջ», p145 SH3d3229147d) is printed on all eight Feb 14 whatever the Easter offset (-66 .. -42): it outranks the Lent list, the Aghtsmi list, the Sunday day-canon and the eo-keyed consensus. Kill switch __F10_E6_OFF.
+    if (!globalThis.__F10_OFF && !globalThis.__F10_E6_OFF && String(day.date).slice(5) === '02-14' && armKey((day.commemorations || []).map((c) => c.armenian).join(' ')).includes(armKey('քառասնօրեայ գալստեան'))) {
+      const ix = canonObj.parts.findIndex((x) => x.part === 'harts'), e = canonObj.parts[ix], id = 'SH3d3229147d', cid = canonOf(id), cl = cid && refinedCanons.canons[cid].hymns, at = cl ? cl.findIndex((x) => x.id === id) : -1;
+      if (e && e.status !== 'not_applicable' && at >= 0 && !(e.hymns && e.hymns[0] && e.hymns[0].hymnId === id)) {
+        const h = cl[at], basis = 'rule E6 (L1 sweep): the Harts of the Presentation outranks the Lent / Aghtsmi lists and the learned table (printed on all eight 14 February)';
+        canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: false, note: basis, hymns: [{ hymnId: h.id, canonId: cid, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: false, cues: h.cues || null, ode: h.ode || null, odeSet: h.ode_set || null, toneSet: null, basis, confidence: 0.9 }], from: [{ canonId: cid, title: refinedCanons.canons[cid].title, startPage: (refinedCanons.canons[cid].pages || [])[0] || null }] };
+      }
+    }
     // F10 round 22, R-PRINTED-OVERLAY (year scrub): a confident printed pick of the year's directory replaces the engine's hymn for that date and part; it comes BEFORE R-HADOR-NAMED, so a stated Hador opening still wins (and the conflict is flagged) and BEFORE the inheritance, so the unprinted parts follow the printed Harts.
     { const dov = overlayOf(p.y) && overlayOf(p.y).days && overlayOf(p.y).days[day.date];
       if (dov) for (const [part, pk] of Object.entries(dov)) {
