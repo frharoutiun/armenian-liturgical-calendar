@@ -1,0 +1,3024 @@
+{
+ "schema": "situation-sets/1",
+ "method": "consensus of the printed directories 2013-2026: the same hymn (id, page or opening) printed in at least 3 years for the same situation, no year printing another",
+ "key": "eo:<Easter offset> for -70..56; lb:<commemoration label> for Sundays and numbered days outside it; fx:<MM-DD>|<label> otherwise",
+ "confidence": 0.9,
+ "evidence": "leave-one-year-out and splits A/B/C: output/site_build/F10_REPORT.md section 50",
+ "years": [
+  2013,
+  2015,
+  2016,
+  2017,
+  2019,
+  2020,
+  2022,
+  2026
+ ],
+ "rules": {
+  "harts": {
+   "eo:-10": {
+    "hymnId": "SHc66af36764",
+    "support": 6,
+    "of": 6
+   },
+   "eo:-11": {
+    "hymnId": "SHa4fd18f53d",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-12": {
+    "hymnId": "SH5f56ee241f",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-15": {
+    "hymnId": "SHa2a7dc73d9",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-16": {
+    "hymnId": "SH89e4e07f72",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-17": {
+    "hymnId": "SH5f068b9a8d",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-18": {
+    "hymnId": "SH862726f424",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-19": {
+    "hymnId": "SH1eefd32cb2",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-20": {
+    "hymnId": "SH1eefd32cb2",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-23": {
+    "hymnId": "SH9aa541239e",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-25": {
+    "hymnId": "SHb9275fc04e",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-31": {
+    "hymnId": "SH8e83eb8fbd",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-32": {
+    "hymnId": "SH470c9d4a7f",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-33": {
+    "hymnId": "SHc7d3ba79e4",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-34": {
+    "hymnId": "SH5f61680696",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-37": {
+    "hymnId": "SHb282993f89",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-38": {
+    "hymnId": "SH083744f455",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-39": {
+    "hymnId": "SH4cf5476dab",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-40": {
+    "hymnId": "SH7f5fe37021",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-41": {
+    "hymnId": "SHb788344dff",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-44": {
+    "hymnId": "SHa2d46711e1",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-46": {
+    "hymnId": "SH723614a0f6",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-47": {
+    "hymnId": "SH8082c518a1",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-48": {
+    "hymnId": "SH87e940ef45",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-51": {
+    "hymnId": "SH720e331c55",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-52": {
+    "hymnId": "SHd8e2668a87",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-53": {
+    "hymnId": "SH7aa19311f1",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-54": {
+    "hymnId": "SHd8e2668a87",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-56": {
+    "hymnId": "SH1141192923",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-57": {
+    "hymnId": "SH43c448ac6d",
+    "support": 7,
+    "of": 7
+   },
+   "eo:1": {
+    "hymnId": "SH1418fe0c40",
+    "support": 8,
+    "of": 8
+   },
+   "eo:10": {
+    "hymnId": "SH6a4ac17055",
+    "support": 7,
+    "of": 7
+   },
+   "eo:11": {
+    "hymnId": "SH5c0022a509",
+    "support": 6,
+    "of": 6
+   },
+   "eo:12": {
+    "hymnId": "SHb453ba8ad0",
+    "support": 6,
+    "of": 6
+   },
+   "eo:13": {
+    "hymnId": "SHe65e9468fd",
+    "support": 7,
+    "of": 7
+   },
+   "eo:14": {
+    "hymnId": "SHb6cb507675",
+    "support": 8,
+    "of": 8
+   },
+   "eo:15": {
+    "hymnId": "SH647a9de598",
+    "support": 8,
+    "of": 8
+   },
+   "eo:17": {
+    "hymnId": "SHd6193d8f47",
+    "support": 7,
+    "of": 7
+   },
+   "eo:18": {
+    "hymnId": "SH690db298b6",
+    "support": 8,
+    "of": 8
+   },
+   "eo:19": {
+    "hymnId": "SH7e004d6c34",
+    "support": 7,
+    "of": 7
+   },
+   "eo:2": {
+    "hymnId": "SH42bb5a61d7",
+    "support": 6,
+    "of": 6
+   },
+   "eo:20": {
+    "hymnId": "SH61c9592808",
+    "support": 8,
+    "of": 8
+   },
+   "eo:21": {
+    "hymnId": "SH799c945b20",
+    "support": 8,
+    "of": 8
+   },
+   "eo:22": {
+    "hymnId": "SH2d47a85eb1",
+    "support": 8,
+    "of": 8
+   },
+   "eo:23": {
+    "hymnId": "SH42811dd85d",
+    "support": 8,
+    "of": 8
+   },
+   "eo:24": {
+    "hymnId": "SH76931f5e9d",
+    "support": 8,
+    "of": 8
+   },
+   "eo:25": {
+    "hymnId": "SHf565369c85",
+    "support": 8,
+    "of": 8
+   },
+   "eo:26": {
+    "hymnId": "SHaa1ba31c48",
+    "support": 8,
+    "of": 8
+   },
+   "eo:27": {
+    "hymnId": "SHa131160778",
+    "support": 8,
+    "of": 8
+   },
+   "eo:28": {
+    "hymnId": "SH77a3843ea7",
+    "support": 8,
+    "of": 8
+   },
+   "eo:29": {
+    "hymnId": "SH0d9ed4b6fb",
+    "support": 8,
+    "of": 8
+   },
+   "eo:3": {
+    "hymnId": "SH406409d23a",
+    "support": 7,
+    "of": 7
+   },
+   "eo:30": {
+    "hymnId": "SH0ed13f3d0d",
+    "support": 8,
+    "of": 8
+   },
+   "eo:31": {
+    "hymnId": "SHe08f4eb688",
+    "support": 8,
+    "of": 8
+   },
+   "eo:32": {
+    "hymnId": "SH4dd7f49fed",
+    "support": 8,
+    "of": 8
+   },
+   "eo:33": {
+    "hymnId": "SH392d9187c8",
+    "support": 8,
+    "of": 8
+   },
+   "eo:34": {
+    "hymnId": "SHcf4d0eabf2",
+    "support": 8,
+    "of": 8
+   },
+   "eo:35": {
+    "hymnId": "SH01b404b119",
+    "support": 8,
+    "of": 8
+   },
+   "eo:36": {
+    "hymnId": "SH21efad0dc3",
+    "support": 8,
+    "of": 8
+   },
+   "eo:37": {
+    "hymnId": "SH3c66516d71",
+    "support": 8,
+    "of": 8
+   },
+   "eo:38": {
+    "hymnId": "SHee2bce0e6c",
+    "support": 8,
+    "of": 8
+   },
+   "eo:39": {
+    "hymnId": "SHe684f1863a",
+    "support": 8,
+    "of": 8
+   },
+   "eo:4": {
+    "hymnId": "SH161cce44bf",
+    "support": 8,
+    "of": 8
+   },
+   "eo:40": {
+    "hymnId": "SH87c7f0be11",
+    "support": 8,
+    "of": 8
+   },
+   "eo:41": {
+    "hymnId": "SH047b070335",
+    "support": 7,
+    "of": 7
+   },
+   "eo:42": {
+    "hymnId": "SH6d21d43219",
+    "support": 8,
+    "of": 8
+   },
+   "eo:43": {
+    "hymnId": "SH5f810e70f2",
+    "support": 8,
+    "of": 8
+   },
+   "eo:44": {
+    "hymnId": "SH0c6c565c24",
+    "support": 8,
+    "of": 8
+   },
+   "eo:46": {
+    "hymnId": "SHcdbc067642",
+    "support": 8,
+    "of": 8
+   },
+   "eo:47": {
+    "hymnId": "SHe09834d1eb",
+    "support": 8,
+    "of": 8
+   },
+   "eo:48": {
+    "hymnId": "SH1141192923",
+    "support": 8,
+    "of": 8
+   },
+   "eo:49": {
+    "hymnId": "SH1124182d12",
+    "support": 8,
+    "of": 8
+   },
+   "eo:5": {
+    "hymnId": "SHd2509e6eef",
+    "support": 8,
+    "of": 8
+   },
+   "eo:56": {
+    "hymnId": "SH479dd32ff6",
+    "support": 8,
+    "of": 8
+   },
+   "eo:6": {
+    "hymnId": "SHca65428da9",
+    "support": 8,
+    "of": 8
+   },
+   "eo:8": {
+    "hymnId": "SH0a9aa0acfd",
+    "support": 7,
+    "of": 7
+   },
+   "eo:9": {
+    "hymnId": "SHcae9028207",
+    "support": 8,
+    "of": 8
+   },
+   "fx:06-10|չորեքշաբաթպահք": {
+    "hymnId": "SH8082c518a1",
+    "support": 3,
+    "of": 3
+   },
+   "fx:07-22|չորեքշաբաթպահք": {
+    "hymnId": "SHaacef9a799",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-26|չորեքշաբաթպահք": {
+    "hymnId": "SH470c9d4a7f",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-27|սրբոյներեմիայիմարգարէին": {
+    "hymnId": "SH50f396fb43",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-07|երկւշաբաթպահք": {
+    "hymnId": "SH91443bb05e",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-16|տօնէեկեղեցւոյ": {
+    "hymnId": "SH0469c0a875",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-12|սրբոյնգրիգորիսիաղւանիցկաթւղիկոսինգ": {
+    "hymnId": "SH43c448ac6d",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-04|չորեքշաբաթպահք": {
+    "hymnId": "SH9aa541239e",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-16|երկւշաբաթպահք": {
+    "hymnId": "SH1eefd32cb2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-25|չորեքշաբաթպահք": {
+    "hymnId": "SH89e4e07f72",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-26|սրբոցնկղեմայհայրապետինեւբագարատայտ": {
+    "hymnId": "SHbc9f8e356a",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-08|սրբոցնկւռնելիոսիհարիւրապետինշմաւոն": {
+    "hymnId": "SHa2a7dc73d9",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-27|կիրակիիմէջաւագտօնիցպատահեալ": {
+    "hymnId": "SH4dd7f49fed",
+    "support": 3,
+    "of": 3
+   },
+   "lb:առաջինկիւրակէզկնիւթօրէից": {
+    "hymnId": "SH87c7f0be11",
+    "support": 6,
+    "of": 6
+   },
+   "lb:աօրվարդավառիպահոց": {
+    "hymnId": "SHa2d46711e1",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երկրորդկիւրակէզկնիհոգւոյնգալստեան": {
+    "hymnId": "SH0469c0a875",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երկրորդկիւրակէզկնիսրբոյխաչին": {
+    "hymnId": "SHcf4d0eabf2",
+    "support": 7,
+    "of": 7
+   },
+   "lb:երկրորդօրվերափոխմանսւրբաստւածածնի": {
+    "hymnId": "SH0ff6488096",
+    "support": 7,
+    "of": 7
+   },
+   "lb:իններորդկիւրակէզկնիսրբոյխաչին": {
+    "hymnId": "SH0c6c565c24",
+    "support": 8,
+    "of": 8
+   },
+   "lb:հինգերորդկիւրակէզկնիսրբոյխաչին": {
+    "hymnId": "SH21efad0dc3",
+    "support": 8,
+    "of": 8
+   },
+   "lb:չորրորդկիւրակէզկնիսրբոյխաչին": {
+    "hymnId": "SH01b404b119",
+    "support": 8,
+    "of": 8
+   },
+   "lb:վեցերորդկիւրակէզկնիսրբոյխաչին": {
+    "hymnId": "SH3c66516d71",
+    "support": 8,
+    "of": 8
+   },
+   "lb:տասներորդկիւրակէզկնիսրբոյխաչին": {
+    "hymnId": "SH479dd32ff6",
+    "support": 8,
+    "of": 8
+   },
+   "lb:ւթերորդկիւրակէզկնիսրբոյխաչին": {
+    "hymnId": "SH5f810e70f2",
+    "support": 8,
+    "of": 8
+   }
+  },
+  "mankunk": {
+   "eo:-10": {
+    "hymnId": "SH0111678fd7",
+    "support": 6,
+    "of": 6
+   },
+   "eo:-11": {
+    "hymnId": "SHfbd065b12c",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-12": {
+    "hymnId": "SH8a69b20294",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-13": {
+    "hymnId": "SHc4130c2a8d",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-15": {
+    "hymnId": "SHaebf6e4b97",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-16": {
+    "hymnId": "SH3c0bd8e161",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-17": {
+    "hymnId": "SH31f768f1ce",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-18": {
+    "hymnId": "SH0111678fd7",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-19": {
+    "hymnId": "SHfbd065b12c",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-20": {
+    "hymnId": "SH8a69b20294",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-23": {
+    "hymnId": "SHc95a8b1670",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-24": {
+    "hymnId": "SH3c0bd8e161",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-25": {
+    "hymnId": "SH31f768f1ce",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-26": {
+    "hymnId": "SH0111678fd7",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-27": {
+    "hymnId": "SHfbd065b12c",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-30": {
+    "hymnId": "SHe792197672",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-31": {
+    "hymnId": "SHc95a8b1670",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-32": {
+    "hymnId": "SH3c0bd8e161",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-33": {
+    "hymnId": "SH31f768f1ce",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-34": {
+    "hymnId": "SH0111678fd7",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-36": {
+    "hymnId": "SHa0e973df85",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-37": {
+    "hymnId": "SHc4130c2a8d",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-38": {
+    "hymnId": "SHe792197672",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-39": {
+    "hymnId": "SHc95a8b1670",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-40": {
+    "hymnId": "SH3c0bd8e161",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-41": {
+    "hymnId": "SH31f768f1ce",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-43": {
+    "hymnId": "SH9d31801200",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-44": {
+    "hymnId": "SH8a69b20294",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-45": {
+    "hymnId": "SHc4130c2a8d",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-46": {
+    "hymnId": "SHe792197672",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-47": {
+    "hymnId": "SHc95a8b1670",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-48": {
+    "hymnId": "SH3c0bd8e161",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-50": {
+    "hymnId": "SHe092860a61",
+    "support": 5,
+    "of": 5
+   },
+   "eo:-54": {
+    "hymnId": "SH0ae79d349f",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-57": {
+    "hymnId": "SH8a785ca174",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-65": {
+    "hymnId": "SHf7ec94b1f4",
+    "support": 8,
+    "of": 8
+   },
+   "fx:01-05|ճրագալոյցծննդեանտեառնմերոյյիսւսիքր": {
+    "hymnId": "SHca4828885c",
+    "support": 7,
+    "of": 7
+   },
+   "fx:08-08|իբարեկենդանիշաբաթօրնմիշտտօնէեփեսոս": {
+    "hymnId": "SHe092860a61",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-25|տօնէյովակիմայեւաննայիծնողացսւրբաստ": {
+    "hymnId": "SH7f214c86c0",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-31|սրբոցնստեփանոսիւլնեցւոյնեւվկայիցնգ": {
+    "hymnId": "SH2a8484484d",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-05|սւրբժողովոյննիկիոյերեքհարիւրւթեւտա": {
+    "hymnId": "SHe092860a61",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-12|սրբոյնգրիգորիսիաղւանիցկաթւղիկոսինգ": {
+    "hymnId": "SH60c9c5406d",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-17|սրբոցաւետարանչացնմատթէոսիմարկոսիղւ": {
+    "hymnId": "SH7f214c86c0",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-24|սրբոցերկոտասանվարդապետացնռեթէոսիաթ": {
+    "hymnId": "SH8c79751ee2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-02|սրբոցնստեփանոսիհռոմայհայրապետինեւք": {
+    "hymnId": "SH2a8484484d",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-14|սրբոցառաքելոցնանդրէիեւփիլիպպոսի": {
+    "hymnId": "SH7f214c86c0",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-28|սրբոցառաքելոցնեւառաջինլւսաւորչացնմ": {
+    "hymnId": "SH7f214c86c0",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-12|սրբոյնյակոբայմծբնայհայրապետինմարւգ": {
+    "hymnId": "SH0d62073653",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-17|սրբոցկւսանացնինդոսիեւդոմնայիեւգղեր": {
+    "hymnId": "SHb3f46377b4",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-19|սրբոյնաբգարւնախավկայեւանդրանիկթագա": {
+    "hymnId": "SHbc20b9f94e",
+    "support": 3,
+    "of": 3
+   },
+   "lb:աօրվարդավառիպահոց": {
+    "hymnId": "SH8a69b20294",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երկրորդաււրպայծառակերպւթեան": {
+    "hymnId": "SH7a154fe50b",
+    "support": 7,
+    "of": 7
+   }
+  },
+  "orhnutyun": {
+   "eo:-10": {
+    "hymnId": "SH3147a90e78",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-11": {
+    "hymnId": "SH9a054b1530",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-12": {
+    "hymnId": "SH50905d6317",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-13": {
+    "hymnId": "SH8519e3944d",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-15": {
+    "hymnId": "SH209aa5edd0",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-16": {
+    "hymnId": "SHb519adef7c",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-17": {
+    "hymnId": "SHc1bfb8bc64",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-18": {
+    "hymnId": "SH3147a90e78",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-19": {
+    "hymnId": "SH9a054b1530",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-20": {
+    "hymnId": "SH50905d6317",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-21": {
+    "hymnId": "SH250a3920d6",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-22": {
+    "hymnId": "SH58ac99f676",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-23": {
+    "hymnId": "SH209aa5edd0",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-24": {
+    "hymnId": "SHb519adef7c",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-25": {
+    "hymnId": "SHc1bfb8bc64",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-26": {
+    "hymnId": "SH3147a90e78",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-27": {
+    "hymnId": "SH9a054b1530",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-28": {
+    "hymnId": "SHf03a5061f9",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-29": {
+    "hymnId": "SH8519e3944d",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-30": {
+    "hymnId": "SH58ac99f676",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-31": {
+    "hymnId": "SH209aa5edd0",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-32": {
+    "hymnId": "SHb519adef7c",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-33": {
+    "hymnId": "SHc1bfb8bc64",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-34": {
+    "hymnId": "SH3147a90e78",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-35": {
+    "hymnId": "SH3b835048e6",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-36": {
+    "hymnId": "SH50905d6317",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-37": {
+    "hymnId": "SH8519e3944d",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-38": {
+    "hymnId": "SH58ac99f676",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-39": {
+    "hymnId": "SH209aa5edd0",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-40": {
+    "hymnId": "SHb519adef7c",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-41": {
+    "hymnId": "SHc1bfb8bc64",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-42": {
+    "hymnId": "SHb0a4731fc5",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-43": {
+    "hymnId": "SH9a054b1530",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-44": {
+    "hymnId": "SH50905d6317",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-46": {
+    "hymnId": "SH58ac99f676",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-47": {
+    "hymnId": "SH209aa5edd0",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-48": {
+    "hymnId": "SHb519adef7c",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-49": {
+    "hymnId": "SH59e606014a",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-52": {
+    "hymnId": "SH6ddc20307e",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-54": {
+    "hymnId": "SH5f709cac2b",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-57": {
+    "hymnId": "SH34cdbe60d0",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-64": {
+    "hymnId": "SH7dc47a1605",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-7": {
+    "hymnId": "SHe93b942564",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-8": {
+    "hymnId": "SHbabb75b280",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-9": {
+    "hymnId": "SHc1bfb8bc64",
+    "support": 8,
+    "of": 8
+   },
+   "eo:0": {
+    "hymnId": "SHcd0de1bec4",
+    "support": 8,
+    "of": 8
+   },
+   "eo:1": {
+    "hymnId": "SH265d0d0d9a",
+    "support": 8,
+    "of": 8
+   },
+   "eo:10": {
+    "hymnId": "SHbd8fc0a892",
+    "support": 7,
+    "of": 7
+   },
+   "eo:12": {
+    "hymnId": "SHb34dc8fb6b",
+    "support": 6,
+    "of": 6
+   },
+   "eo:13": {
+    "hymnId": "SH54e1e96d10",
+    "support": 7,
+    "of": 7
+   },
+   "eo:14": {
+    "hymnId": "SHc35e71a2e0",
+    "support": 7,
+    "of": 7
+   },
+   "eo:15": {
+    "hymnId": "SH80b0b80e95",
+    "support": 8,
+    "of": 8
+   },
+   "eo:16": {
+    "hymnId": "SHfc5ab07e0a",
+    "support": 8,
+    "of": 8
+   },
+   "eo:17": {
+    "hymnId": "SH4505899521",
+    "support": 8,
+    "of": 8
+   },
+   "eo:18": {
+    "hymnId": "SHbd8fc0a892",
+    "support": 8,
+    "of": 8
+   },
+   "eo:19": {
+    "hymnId": "SH357e55fece",
+    "support": 7,
+    "of": 7
+   },
+   "eo:20": {
+    "hymnId": "SHb34dc8fb6b",
+    "support": 8,
+    "of": 8
+   },
+   "eo:21": {
+    "hymnId": "SH54e1e96d10",
+    "support": 8,
+    "of": 8
+   },
+   "eo:22": {
+    "hymnId": "SHc35e71a2e0",
+    "support": 8,
+    "of": 8
+   },
+   "eo:23": {
+    "hymnId": "SH80b0b80e95",
+    "support": 8,
+    "of": 8
+   },
+   "eo:24": {
+    "hymnId": "SHfc5ab07e0a",
+    "support": 8,
+    "of": 8
+   },
+   "eo:25": {
+    "hymnId": "SH4505899521",
+    "support": 8,
+    "of": 8
+   },
+   "eo:26": {
+    "hymnId": "SHbd8fc0a892",
+    "support": 8,
+    "of": 8
+   },
+   "eo:28": {
+    "hymnId": "SHb34dc8fb6b",
+    "support": 6,
+    "of": 6
+   },
+   "eo:29": {
+    "hymnId": "SHfd52dd2b7b",
+    "support": 8,
+    "of": 8
+   },
+   "eo:3": {
+    "hymnId": "SH683971ddde",
+    "support": 7,
+    "of": 7
+   },
+   "eo:30": {
+    "hymnId": "SHc35e71a2e0",
+    "support": 8,
+    "of": 8
+   },
+   "eo:31": {
+    "hymnId": "SH80b0b80e95",
+    "support": 8,
+    "of": 8
+   },
+   "eo:32": {
+    "hymnId": "SHfc5ab07e0a",
+    "support": 8,
+    "of": 8
+   },
+   "eo:33": {
+    "hymnId": "SH4505899521",
+    "support": 8,
+    "of": 8
+   },
+   "eo:34": {
+    "hymnId": "SHbd8fc0a892",
+    "support": 8,
+    "of": 8
+   },
+   "eo:36": {
+    "hymnId": "SHb34dc8fb6b",
+    "support": 8,
+    "of": 8
+   },
+   "eo:37": {
+    "hymnId": "SH54e1e96d10",
+    "support": 8,
+    "of": 8
+   },
+   "eo:38": {
+    "hymnId": "SHc35e71a2e0",
+    "support": 8,
+    "of": 8
+   },
+   "eo:39": {
+    "hymnId": "SH11ae68b14c",
+    "support": 8,
+    "of": 8
+   },
+   "eo:4": {
+    "hymnId": "SH89e9e5b106",
+    "support": 8,
+    "of": 8
+   },
+   "eo:40": {
+    "hymnId": "SHfc5ab07e0a",
+    "support": 4,
+    "of": 4
+   },
+   "eo:41": {
+    "hymnId": "SH4505899521",
+    "support": 8,
+    "of": 8
+   },
+   "eo:42": {
+    "hymnId": "SH33ea9035f3",
+    "support": 8,
+    "of": 8
+   },
+   "eo:43": {
+    "hymnId": "SH357e55fece",
+    "support": 7,
+    "of": 7
+   },
+   "eo:44": {
+    "hymnId": "SHb34dc8fb6b",
+    "support": 8,
+    "of": 8
+   },
+   "eo:45": {
+    "hymnId": "SHfd52dd2b7b",
+    "support": 8,
+    "of": 8
+   },
+   "eo:46": {
+    "hymnId": "SHc35e71a2e0",
+    "support": 8,
+    "of": 8
+   },
+   "eo:47": {
+    "hymnId": "SH80b0b80e95",
+    "support": 8,
+    "of": 8
+   },
+   "eo:48": {
+    "hymnId": "SHfc5ab07e0a",
+    "support": 8,
+    "of": 8
+   },
+   "eo:49": {
+    "hymnId": "SH8103c282ec",
+    "support": 8,
+    "of": 8
+   },
+   "eo:5": {
+    "hymnId": "SH43ff58afb0",
+    "support": 8,
+    "of": 8
+   },
+   "eo:50": {
+    "hymnId": "SH7c13e2da5f",
+    "support": 8,
+    "of": 8
+   },
+   "eo:51": {
+    "hymnId": "SHa9fe008d6d",
+    "support": 8,
+    "of": 8
+   },
+   "eo:52": {
+    "hymnId": "SHc74fa16ad0",
+    "support": 8,
+    "of": 8
+   },
+   "eo:53": {
+    "hymnId": "SHb7360d2fbc",
+    "support": 8,
+    "of": 8
+   },
+   "eo:54": {
+    "hymnId": "SHdecd7a0f60",
+    "support": 8,
+    "of": 8
+   },
+   "eo:56": {
+    "hymnId": "SHfc5ab07e0a",
+    "support": 8,
+    "of": 8
+   },
+   "eo:6": {
+    "hymnId": "SH98ec030859",
+    "support": 8,
+    "of": 8
+   },
+   "eo:7": {
+    "hymnId": "SHf9547d5732",
+    "support": 7,
+    "of": 7
+   },
+   "eo:8": {
+    "hymnId": "SHfc5ab07e0a",
+    "support": 7,
+    "of": 7
+   },
+   "eo:9": {
+    "hymnId": "SH4505899521",
+    "support": 8,
+    "of": 8
+   },
+   "fx:01-05|ճրագալոյցծննդեանտեառնմերոյյիսւսիքր": {
+    "hymnId": "SH338bfa7003",
+    "support": 8,
+    "of": 8
+   },
+   "fx:01-06|աստւածայայտնւթեանեւծննդեանքրիստոսի": {
+    "hymnId": "SH17de55e090",
+    "support": 8,
+    "of": 8
+   },
+   "fx:01-13|տօնյայտնւթեանեւթլփատւթեանտեառնմերո": {
+    "hymnId": "SH45dce56244",
+    "support": 7,
+    "of": 7
+   },
+   "fx:01-14|տօնծննդեանսրբոյնյովհաննւկարապետին": {
+    "hymnId": "SH3d42be87a7",
+    "support": 5,
+    "of": 5
+   },
+   "fx:01-15|տօնծննդեանսրբոյնյովհաննւկարապետին": {
+    "hymnId": "SH3d42be87a7",
+    "support": 3,
+    "of": 3
+   },
+   "fx:01-17|սրբոյնանտոնիճգնաւորին": {
+    "hymnId": "SH5f60928faf",
+    "support": 3,
+    "of": 3
+   },
+   "fx:01-17|սրբոյնպետրոսիհայրապետինվլասայեպիսկ": {
+    "hymnId": "SH2e57c0c61f",
+    "support": 3,
+    "of": 3
+   },
+   "fx:01-19|սրբոցնթէոդոսիթագաւորինեւմանկանցնեփ": {
+    "hymnId": "SH2309355cd3",
+    "support": 3,
+    "of": 3
+   },
+   "fx:01-20|սրբոցնթէոդոսիթագաւորինեւմանկանցնեփ": {
+    "hymnId": "SH2309355cd3",
+    "support": 4,
+    "of": 4
+   },
+   "fx:08-08|իբարեկենդանիշաբաթօրնմիշտտօնէեփեսոս": {
+    "hymnId": "SH027aad704b",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-16|սւրբաստւածածնիվերափոխմանկիւրակէ": {
+    "hymnId": "SH14b959f63a",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-19|չորրորդօրվերափոխմանսւրբաստւածածնի": {
+    "hymnId": "SH14b959f63a",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-22|եօթներորդօրվերափոխմանսւրբաստւածածն": {
+    "hymnId": "SH14b959f63a",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-25|տօնէյովակիմայեւաննայիծնողացսւրբաստ": {
+    "hymnId": "SH6d92b9a858",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-27|սրբոյներեմիայիմարգարէին": {
+    "hymnId": "SH19759b4954",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-29|սրբոցառաքելոցնթովմայիյակոբայեւշմաւ": {
+    "hymnId": "SH741dda2bcd",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-01|սրբոցմարգարէիցնեզեկիէլիեզրիեւզաքար": {
+    "hymnId": "SH19759b4954",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-03|սրբոցնյովհաննւկարապետինեւյոբայարդա": {
+    "hymnId": "SHb78a921402",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-05|սւրբժողովոյննիկիոյերեքհարիւրւթեւտա": {
+    "hymnId": "SH027aad704b",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-08|տօնծննդեանսրբւհւոյկւսինմարիամւաստւ": {
+    "hymnId": "SHfd52dd2b7b",
+    "support": 8,
+    "of": 8
+   },
+   "fx:09-12|տօնէսրբոյեկեղեցւոյինաւակատիսսրբոյխ": {
+    "hymnId": "SHf1b30eeb2a",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-13|սրբոյխաչիվերացմանկիւրակէ": {
+    "hymnId": "SH3b5aabd33b",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-14|տօնէխաչի": {
+    "hymnId": "SH347adb9226",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-19|տօնէխաչի": {
+    "hymnId": "SH7ffca0831d",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-03|սրբոցեւթանասւնեւերկւաշակերտացնքրիս": {
+    "hymnId": "SHa7ef2b42b7",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-12|սրբոյնգրիգորիսիաղւանիցկաթւղիկոսինգ": {
+    "hymnId": "SH34cdbe60d0",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-13|սրբոցառաքելոցնանանիայիմատաթիայբառն": {
+    "hymnId": "SHa7ef2b42b7",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-15|սրբոցնդիոնեսիոսիարիպագացւոյնեւառաք": {
+    "hymnId": "SHa7ef2b42b7",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-17|սրբոցաւետարանչացնմատթէոսիմարկոսիղւ": {
+    "hymnId": "SH741dda2bcd",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-19|սրբոցնղւնկիանոսիհարիւրապետինորհաւա": {
+    "hymnId": "SHa7ef2b42b7",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-31|ամենայնսրբոցհնոցեւնորոցյայտիցեւանյ": {
+    "hymnId": "SH741dda2bcd",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-07|սրբոցհրեշտակապետացնգաբրիէլիեւմիքայ": {
+    "hymnId": "SH286a26da2b",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-14|սրբոցառաքելոցնանդրէիեւփիլիպպոսի": {
+    "hymnId": "SH741dda2bcd",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-21|տօննծայմաներիցամացսւրբկւսինիտաճարն": {
+    "hymnId": "SHfd52dd2b7b",
+    "support": 8,
+    "of": 8
+   },
+   "fx:11-24|սրբոցնղւկիանոսիքահանայինտարագրոսիպ": {
+    "hymnId": "SHa7ef2b42b7",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-28|սրբոցառաքելոցնեւառաջինլւսաւորչացնմ": {
+    "hymnId": "SH741dda2bcd",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-03|սրբոցհարցնեգիպտացւոցպօղոսիպօղայմակ": {
+    "hymnId": "SH5f60928faf",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-09|տօնյղւթեանսրբոյկւսինմարիամւիյաննայ": {
+    "hymnId": "SHfd52dd2b7b",
+    "support": 7,
+    "of": 7
+   },
+   "fx:12-12|սրբոյնյակոբայմծբնայհայրապետինմարւգ": {
+    "hymnId": "SH6b08ecc722",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-19|սրբոյնաբգարւնախավկայեւանդրանիկթագա": {
+    "hymnId": "SH2309355cd3",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-24|սրբոցնդաւթիմարգարէինեւյակոբայառաքե": {
+    "hymnId": "SH420246e789",
+    "support": 5,
+    "of": 5
+   },
+   "fx:12-26|սրբոյնստեփանոսինախավկայինեւառաջինմ": {
+    "hymnId": "SH6e10b61981",
+    "support": 5,
+    "of": 5
+   },
+   "fx:12-26|սրբոցառաքելոցնպետրոսիեւպօղոսի": {
+    "hymnId": "SHd1f8abceed",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-28|սրբոցառաքելոցնպետրոսիեւպօղոսի": {
+    "hymnId": "SHd1f8abceed",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-28|սրբոցորդւոցնորոտմանյակոբայառաքելոյ": {
+    "hymnId": "SHfc60863089",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-29|սրբոցորդւոցնորոտմանյակոբայառաքելոյ": {
+    "hymnId": "SHfc60863089",
+    "support": 5,
+    "of": 5
+   },
+   "lb:աօրվարդավառիպահոց": {
+    "hymnId": "SH50905d6317",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երկրորդաււրպայծառակերպւթեան": {
+    "hymnId": "SHbb612aad7e",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երկրորդկիւրակէզկնիվարդավառին": {
+    "hymnId": "SH4505899521",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երկրորդօրաստւածայայտնւթեան": {
+    "hymnId": "SH737affa173",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երկրորդօրվերափոխմանսւրբաստւածածնի": {
+    "hymnId": "SHa991ac76ff",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երրորդկիւրակէզկնիհոգւոյգալստեան": {
+    "hymnId": "SHc35e71a2e0",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երրորդկիւրակէզկնիսրբոյխաչին": {
+    "hymnId": "SHd2d3fdaf6f",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երրորդկիւրակէզկնիսւրբաստւածածնին": {
+    "hymnId": "SHfd52dd2b7b",
+    "support": 7,
+    "of": 7
+   },
+   "lb:երրորդկիւրակէզկնիվարդավառին": {
+    "hymnId": "SHfc5ab07e0a",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երրորդօրաստւածայայտնւթեան": {
+    "hymnId": "SH77f9506c4c",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երրորդօրվերափոխմանսւրբաստւածածնի": {
+    "hymnId": "SH026761effe",
+    "support": 8,
+    "of": 8
+   },
+   "lb:եօթներորդաււրծննդեանւթօրէից": {
+    "hymnId": "SHa82e9766b3",
+    "support": 8,
+    "of": 8
+   },
+   "lb:եօթներորդկիւրակէ": {
+    "hymnId": "SH1d9ca67ef9",
+    "support": 8,
+    "of": 8
+   },
+   "lb:իններորդօրվերափոխմանսւրբաստւածածնի": {
+    "hymnId": "SH026761effe",
+    "support": 8,
+    "of": 8
+   },
+   "lb:հինգերորդաււրծննդեանւթօրէից": {
+    "hymnId": "SH8969fa6a46",
+    "support": 8,
+    "of": 8
+   },
+   "lb:հինգերորդկիւրակէզկնիհոգւոյգալստեան": {
+    "hymnId": "SHfd52dd2b7b",
+    "support": 8,
+    "of": 8
+   },
+   "lb:հինգերորդկիւրակէզկնիվարդավառին": {
+    "hymnId": "SHc35e71a2e0",
+    "support": 4,
+    "of": 4
+   },
+   "lb:հինգերորդօրվերափոխմանսւրբաստւածածն": {
+    "hymnId": "SHa991ac76ff",
+    "support": 8,
+    "of": 8
+   },
+   "lb:չորրորդկիւրակէզկնիհոգւոյգալստեան": {
+    "hymnId": "SH54e1e96d10",
+    "support": 8,
+    "of": 8
+   },
+   "lb:չորրորդկիւրակէզկնիվարդավառին": {
+    "hymnId": "SH80b0b80e95",
+    "support": 5,
+    "of": 5
+   },
+   "lb:չորրորդօրաստւածայայտնւթեան": {
+    "hymnId": "SHa9852adb82",
+    "support": 8,
+    "of": 8
+   },
+   "lb:վեցերորդաււրծննդեանւթօրէից": {
+    "hymnId": "SH7dc80af18a",
+    "support": 8,
+    "of": 8
+   },
+   "lb:վեցերորդօրվերափոխմանսւրբաստւածածնի": {
+    "hymnId": "SH026761effe",
+    "support": 8,
+    "of": 8
+   },
+   "lb:ւթերորդօրվերափոխմանսւրբաստւածածնի": {
+    "hymnId": "SHa991ac76ff",
+    "support": 8,
+    "of": 8
+   }
+  },
+  "hampartsi": {
+   "eo:-11": {
+    "hymnId": "SHe4545db143",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-12": {
+    "hymnId": "SH79c68b1221",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-13": {
+    "hymnId": "SH330695087a",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-15": {
+    "hymnId": "SH7b1078051d",
+    "support": 6,
+    "of": 6
+   },
+   "eo:-16": {
+    "hymnId": "SHb4e906d3b9",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-18": {
+    "hymnId": "SHf8fe52282b",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-19": {
+    "hymnId": "SHe4545db143",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-20": {
+    "hymnId": "SH8d02ea594b",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-23": {
+    "hymnId": "SH947d17957b",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-24": {
+    "hymnId": "SHb4e906d3b9",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-25": {
+    "hymnId": "SH4aeb0c4582",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-26": {
+    "hymnId": "SHf8fe52282b",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-27": {
+    "hymnId": "SHe4545db143",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-28": {
+    "hymnId": "SH3a49cb7ff1",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-30": {
+    "hymnId": "SHcfccbfcbee",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-31": {
+    "hymnId": "SH947d17957b",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-32": {
+    "hymnId": "SHb4e906d3b9",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-33": {
+    "hymnId": "SH4aeb0c4582",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-34": {
+    "hymnId": "SHf8fe52282b",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-35": {
+    "hymnId": "SH9ec387ddb4",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-36": {
+    "hymnId": "SH3adace3176",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-37": {
+    "hymnId": "SH330695087a",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-38": {
+    "hymnId": "SHcfccbfcbee",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-39": {
+    "hymnId": "SH947d17957b",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-40": {
+    "hymnId": "SHb4e906d3b9",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-41": {
+    "hymnId": "SH4aeb0c4582",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-43": {
+    "hymnId": "SHb0a4731fc5",
+    "support": 6,
+    "of": 6
+   },
+   "eo:-44": {
+    "hymnId": "SH79c68b1221",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-46": {
+    "hymnId": "SHcfccbfcbee",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-47": {
+    "hymnId": "SH947d17957b",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-48": {
+    "hymnId": "SHb4e906d3b9",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-50": {
+    "hymnId": "SH59e606014a",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-57": {
+    "hymnId": "SHd277a1ec27",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-64": {
+    "hymnId": "SHd277a1ec27",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-65": {
+    "hymnId": "SHf11455b616",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-8": {
+    "hymnId": "SHe93b942564",
+    "support": 8,
+    "of": 8
+   },
+   "eo:0": {
+    "hymnId": "SH4d15824d25",
+    "support": 5,
+    "of": 5
+   },
+   "eo:10": {
+    "hymnId": "SH084157ed19",
+    "support": 7,
+    "of": 7
+   },
+   "eo:13": {
+    "hymnId": "SHebf57a7baa",
+    "support": 7,
+    "of": 7
+   },
+   "eo:14": {
+    "hymnId": "SHb4e0c1777d",
+    "support": 8,
+    "of": 8
+   },
+   "eo:15": {
+    "hymnId": "SH3f5ee22b57",
+    "support": 8,
+    "of": 8
+   },
+   "eo:16": {
+    "hymnId": "SH7ef8aa60f3",
+    "support": 8,
+    "of": 8
+   },
+   "eo:17": {
+    "hymnId": "SHec5550e838",
+    "support": 8,
+    "of": 8
+   },
+   "eo:18": {
+    "hymnId": "SHc23efb3c08",
+    "support": 8,
+    "of": 8
+   },
+   "eo:20": {
+    "hymnId": "SHe93b942564",
+    "support": 8,
+    "of": 8
+   },
+   "eo:21": {
+    "hymnId": "SH7a6aead05b",
+    "support": 8,
+    "of": 8
+   },
+   "eo:22": {
+    "hymnId": "SH6a64992d5c",
+    "support": 8,
+    "of": 8
+   },
+   "eo:23": {
+    "hymnId": "SHdd698ef223",
+    "support": 8,
+    "of": 8
+   },
+   "eo:24": {
+    "hymnId": "SH7eb4600945",
+    "support": 8,
+    "of": 8
+   },
+   "eo:25": {
+    "hymnId": "SH3c36d22449",
+    "support": 8,
+    "of": 8
+   },
+   "eo:26": {
+    "hymnId": "SH46e006f858",
+    "support": 8,
+    "of": 8
+   },
+   "eo:27": {
+    "hymnId": "SHebf57a7baa",
+    "support": 8,
+    "of": 8
+   },
+   "eo:29": {
+    "hymnId": "SH97f7b5dcd5",
+    "support": 8,
+    "of": 8
+   },
+   "eo:30": {
+    "hymnId": "SHeb56bf6344",
+    "support": 8,
+    "of": 8
+   },
+   "eo:31": {
+    "hymnId": "SH9edda4512e",
+    "support": 7,
+    "of": 7
+   },
+   "eo:32": {
+    "hymnId": "SH2427a0d47b",
+    "support": 8,
+    "of": 8
+   },
+   "eo:33": {
+    "hymnId": "SH4bb5799056",
+    "support": 8,
+    "of": 8
+   },
+   "eo:34": {
+    "hymnId": "SHe93b942564",
+    "support": 8,
+    "of": 8
+   },
+   "eo:35": {
+    "hymnId": "SH65f8a7dfb4",
+    "support": 7,
+    "of": 7
+   },
+   "eo:36": {
+    "hymnId": "SH4779f2a372",
+    "support": 8,
+    "of": 8
+   },
+   "eo:37": {
+    "hymnId": "SH5022a0ee0a",
+    "support": 8,
+    "of": 8
+   },
+   "eo:38": {
+    "hymnId": "SH787812dbf0",
+    "support": 8,
+    "of": 8
+   },
+   "eo:39": {
+    "hymnId": "SHb10008aa28",
+    "support": 8,
+    "of": 8
+   },
+   "eo:40": {
+    "hymnId": "SHb10008aa28",
+    "support": 8,
+    "of": 8
+   },
+   "eo:41": {
+    "hymnId": "SHebf57a7baa",
+    "support": 8,
+    "of": 8
+   },
+   "eo:42": {
+    "hymnId": "SHb10008aa28",
+    "support": 7,
+    "of": 7
+   },
+   "eo:43": {
+    "hymnId": "SHb10008aa28",
+    "support": 8,
+    "of": 8
+   },
+   "eo:44": {
+    "hymnId": "SHb10008aa28",
+    "support": 8,
+    "of": 8
+   },
+   "eo:45": {
+    "hymnId": "SHb10008aa28",
+    "support": 8,
+    "of": 8
+   },
+   "eo:46": {
+    "hymnId": "SHb10008aa28",
+    "support": 8,
+    "of": 8
+   },
+   "eo:47": {
+    "hymnId": "SHb10008aa28",
+    "support": 8,
+    "of": 8
+   },
+   "eo:49": {
+    "hymnId": "SHc0249b8328",
+    "support": 8,
+    "of": 8
+   },
+   "eo:5": {
+    "hymnId": "SH43ff58afb0",
+    "support": 8,
+    "of": 8
+   },
+   "eo:52": {
+    "hymnId": "SH784bbb8d38",
+    "support": 8,
+    "of": 8
+   },
+   "eo:53": {
+    "hymnId": "SHdecd7a0f60",
+    "support": 8,
+    "of": 8
+   },
+   "eo:56": {
+    "hymnId": "SH4d15824d25",
+    "support": 7,
+    "of": 7
+   },
+   "eo:6": {
+    "hymnId": "SHe93b942564",
+    "support": 6,
+    "of": 6
+   },
+   "eo:9": {
+    "hymnId": "SHf8b7f28561",
+    "support": 8,
+    "of": 8
+   },
+   "fx:01-05|ճրագալոյցծննդեանտեառնմերոյյիսւսիքր": {
+    "hymnId": "SHd0b690c7ba",
+    "support": 7,
+    "of": 7
+   },
+   "fx:01-13|տօնյայտնւթեանեւթլփատւթեանտեառնմերո": {
+    "hymnId": "SHbe78d6464c",
+    "support": 8,
+    "of": 8
+   },
+   "fx:08-08|իբարեկենդանիշաբաթօրնմիշտտօնէեփեսոս": {
+    "hymnId": "SHd277a1ec27",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-15|տօնէշողակաթինսրբոյէջմիածնիստտեսլեա": {
+    "hymnId": "SHc4bd2d52f8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-19|չորրորդօրվերափոխմանսւրբաստւածածնի": {
+    "hymnId": "SHe50f9a4ead",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-22|եօթներորդօրվերափոխմանսւրբաստւածածն": {
+    "hymnId": "SHe50f9a4ead",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-25|տօնէյովակիմայեւաննայիծնողացսւրբաստ": {
+    "hymnId": "SH7e5b7982bd",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-29|սրբոցառաքելոցնթովմայիյակոբայեւշմաւ": {
+    "hymnId": "SHd277a1ec27",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-31|սրբոցնստեփանոսիւլնեցւոյնեւվկայիցնգ": {
+    "hymnId": "SH39f7e76723",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-05|սւրբժողովոյննիկիոյերեքհարիւրւթեւտա": {
+    "hymnId": "SHd277a1ec27",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-12|տօնէսրբոյեկեղեցւոյինաւակատիսսրբոյխ": {
+    "hymnId": "SHca3d0081f3",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-13|սրբոյխաչիվերացմանկիւրակէ": {
+    "hymnId": "SHfd181ae1ef",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-14|տօնէխաչի": {
+    "hymnId": "SH51278bcfca",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-16|տօնէեկեղեցւոյ": {
+    "hymnId": "SH1e8bf4c018",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-17|տօնէեկեղեցւոյ": {
+    "hymnId": "SHe4afb34e4e",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-19|տօնէխաչի": {
+    "hymnId": "SHd805fb0132",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-26|սրբոցնգէորգայզօրավարինեւադոկտոսիեւ": {
+    "hymnId": "SHd2d3fdaf6f",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-03|սրբոցեւթանասւնեւերկւաշակերտացնքրիս": {
+    "hymnId": "SHd277a1ec27",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-10|սրբոցթարգմանչացվարդապետացնմերոցմես": {
+    "hymnId": "SHd277a1ec27",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-12|սրբոյնգրիգորիսիաղւանիցկաթւղիկոսինգ": {
+    "hymnId": "SHe7c4ce7029",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-17|սրբոցաւետարանչացնմատթէոսիմարկոսիղւ": {
+    "hymnId": "SHd277a1ec27",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-19|սրբոցնղւնկիանոսիհարիւրապետինորհաւա": {
+    "hymnId": "SH7e5b7982bd",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-24|սրբոցերկոտասանվարդապետացնռեթէոսիաթ": {
+    "hymnId": "SH1d9ca67ef9",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-31|ամենայնսրբոցհնոցեւնորոցյայտիցեւանյ": {
+    "hymnId": "SHd277a1ec27",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-02|սրբոցնստեփանոսիհռոմայհայրապետինեւք": {
+    "hymnId": "SH39f7e76723",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-05|սրբոցհայրապետացնմետրոփանոսիաղէքսան": {
+    "hymnId": "SH8c79751ee2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-07|սրբոցհրեշտակապետացնգաբրիէլիեւմիքայ": {
+    "hymnId": "SHd277a1ec27",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-14|սրբոցառաքելոցնանդրէիեւփիլիպպոսի": {
+    "hymnId": "SHd277a1ec27",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-21|տօննծայմաներիցամացսւրբկւսինիտաճարն": {
+    "hymnId": "SH27041820d7",
+    "support": 8,
+    "of": 8
+   },
+   "fx:11-28|սրբոցառաքելոցնեւառաջինլւսաւորչացնմ": {
+    "hymnId": "SHd277a1ec27",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-05|սրբոցնգրիգորիսքանչելագործիննիկողայ": {
+    "hymnId": "SHd277a1ec27",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-09|տօնյղւթեանսրբոյկւսինմարիամւիյաննայ": {
+    "hymnId": "SH27041820d7",
+    "support": 6,
+    "of": 6
+   },
+   "fx:12-12|սրբոյնյակոբայմծբնայհայրապետինմարւգ": {
+    "hymnId": "SHd277a1ec27",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-19|սրբոյնաբգարւնախավկայեւանդրանիկթագա": {
+    "hymnId": "SHd277a1ec27",
+    "support": 3,
+    "of": 3
+   },
+   "lb:աօրվարդավառիպահոց": {
+    "hymnId": "SH79c68b1221",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երկրորդօրաստւածայայտնւթեան": {
+    "hymnId": "SH1fd7186c9c",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երրորդկիւրակէզկնիհոգւոյգալստեան": {
+    "hymnId": "SHb4e0c1777d",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երրորդկիւրակէզկնիսրբոյխաչին": {
+    "hymnId": "SHd116b7aa26",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երրորդկիւրակէզկնիսւրբաստւածածնին": {
+    "hymnId": "SH27041820d7",
+    "support": 7,
+    "of": 7
+   },
+   "lb:երրորդօրաստւածայայտնւթեան": {
+    "hymnId": "SH68e72bfc04",
+    "support": 6,
+    "of": 6
+   },
+   "lb:երրորդօրվերափոխմանսւրբաստւածածնի": {
+    "hymnId": "SHc4bd2d52f8",
+    "support": 8,
+    "of": 8
+   },
+   "lb:իններորդօրվերափոխմանսւրբաստւածածնի": {
+    "hymnId": "SH62a052e6d8",
+    "support": 8,
+    "of": 8
+   },
+   "lb:հինգերորդաււրծննդեանւթօրէից": {
+    "hymnId": "SH90d945e372",
+    "support": 8,
+    "of": 8
+   },
+   "lb:հինգերորդկիւրակէզկնիվարդավառին": {
+    "hymnId": "SH3bafe91c41",
+    "support": 4,
+    "of": 4
+   },
+   "lb:հինգերորդօրվերափոխմանսւրբաստւածածն": {
+    "hymnId": "SH026761effe",
+    "support": 7,
+    "of": 7
+   },
+   "lb:չորրորդկիւրակէզկնիհոգւոյգալստեան": {
+    "hymnId": "SH43ff58afb0",
+    "support": 7,
+    "of": 7
+   },
+   "lb:չորրորդօրաստւածայայտնւթեան": {
+    "hymnId": "SHe075fef563",
+    "support": 8,
+    "of": 8
+   },
+   "lb:վեցերորդաււրծննդեանւթօրէից": {
+    "hymnId": "SHa82e9766b3",
+    "support": 8,
+    "of": 8
+   },
+   "lb:վեցերորդօրվերափոխմանսւրբաստւածածնի": {
+    "hymnId": "SHc4bd2d52f8",
+    "support": 8,
+    "of": 8
+   },
+   "lb:ւթերորդօրվերափոխմանսւրբաստւածածնի": {
+    "hymnId": "SH026761effe",
+    "support": 8,
+    "of": 8
+   }
+  },
+  "jashoo": {
+   "eo:-14": {
+    "hymnId": "SH7b1078051d",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-15": {
+    "hymnId": "SHf5b82678df",
+    "support": 6,
+    "of": 6
+   },
+   "eo:-22": {
+    "hymnId": "SH04e1c7f6b3",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-29": {
+    "hymnId": "SH857f282061",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-35": {
+    "hymnId": "SH3adace3176",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-36": {
+    "hymnId": "SH857f282061",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-43": {
+    "hymnId": "SHc33bbab254",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-49": {
+    "hymnId": "SH59e606014a",
+    "support": 5,
+    "of": 5
+   },
+   "eo:-51": {
+    "hymnId": "SHc862b137f2",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-52": {
+    "hymnId": "SH463ce819ef",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-53": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-54": {
+    "hymnId": "SH962168767e",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-57": {
+    "hymnId": "SH77ca2047a5",
+    "support": 7,
+    "of": 7
+   },
+   "eo:-60": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-64": {
+    "hymnId": "SHc33bbab254",
+    "support": 8,
+    "of": 8
+   },
+   "eo:-8": {
+    "hymnId": "SH1655a96a23",
+    "support": 8,
+    "of": 8
+   },
+   "eo:0": {
+    "hymnId": "SHe8f2e862b8",
+    "support": 8,
+    "of": 8
+   },
+   "eo:28": {
+    "hymnId": "SHe8f2e862b8",
+    "support": 7,
+    "of": 7
+   },
+   "eo:39": {
+    "hymnId": "SHd42781908d",
+    "support": 8,
+    "of": 8
+   },
+   "eo:40": {
+    "hymnId": "SHb4a6226691",
+    "support": 8,
+    "of": 8
+   },
+   "eo:41": {
+    "hymnId": "SH2aa4ee462b",
+    "support": 7,
+    "of": 7
+   },
+   "eo:42": {
+    "hymnId": "SHde75579f84",
+    "support": 7,
+    "of": 7
+   },
+   "eo:43": {
+    "hymnId": "SHd42781908d",
+    "support": 8,
+    "of": 8
+   },
+   "eo:44": {
+    "hymnId": "SHb4a6226691",
+    "support": 8,
+    "of": 8
+   },
+   "eo:45": {
+    "hymnId": "SH2aa4ee462b",
+    "support": 8,
+    "of": 8
+   },
+   "eo:46": {
+    "hymnId": "SHd42781908d",
+    "support": 8,
+    "of": 8
+   },
+   "eo:47": {
+    "hymnId": "SHb4a6226691",
+    "support": 7,
+    "of": 7
+   },
+   "eo:48": {
+    "hymnId": "SH2aa4ee462b",
+    "support": 8,
+    "of": 8
+   },
+   "eo:49": {
+    "hymnId": "SHaac7e52fb9",
+    "support": 7,
+    "of": 7
+   },
+   "eo:53": {
+    "hymnId": "SH784bbb8d38",
+    "support": 7,
+    "of": 7
+   },
+   "eo:54": {
+    "hymnId": "SHdecd7a0f60",
+    "support": 7,
+    "of": 7
+   },
+   "eo:56": {
+    "hymnId": "SH0ac2665662",
+    "support": 8,
+    "of": 8
+   },
+   "eo:6": {
+    "hymnId": "SHe8f2e862b8",
+    "support": 8,
+    "of": 8
+   },
+   "fx:01-05|ճրագալոյցծննդեանտեառնմերոյյիսւսիքր": {
+    "hymnId": "SH2b060862a2",
+    "support": 7,
+    "of": 7
+   },
+   "fx:01-13|տօնյայտնւթեանեւթլփատւթեանտեառնմերո": {
+    "hymnId": "SH4ccaec8d01",
+    "support": 8,
+    "of": 8
+   },
+   "fx:01-15|տօնծննդեանսրբոյնյովհաննւկարապետին": {
+    "hymnId": "SHbfb55bcedc",
+    "support": 3,
+    "of": 3
+   },
+   "fx:01-16|սրբոյնպետրոսիհայրապետինվլասայեպիսկ": {
+    "hymnId": "SH3a98b3eaec",
+    "support": 3,
+    "of": 3
+   },
+   "fx:01-17|սրբոյնանտոնիճգնաւորին": {
+    "hymnId": "SH3bfa271c64",
+    "support": 3,
+    "of": 3
+   },
+   "fx:01-17|սրբոյնպետրոսիհայրապետինվլասայեպիսկ": {
+    "hymnId": "SH3a98b3eaec",
+    "support": 3,
+    "of": 3
+   },
+   "fx:06-10|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:06-12|ւրբաթպահք": {
+    "hymnId": "SHc862b137f2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:06-17|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:06-19|ւրբաթպահք": {
+    "hymnId": "SHc862b137f2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:06-24|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:06-26|ւրբաթպահք": {
+    "hymnId": "SHc862b137f2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:07-01|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:07-03|ւրբաթպահք": {
+    "hymnId": "SHc862b137f2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:07-15|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:07-22|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:07-24|ւրբաթպահք": {
+    "hymnId": "SHc862b137f2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:07-29|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:07-31|ւրբաթպահք": {
+    "hymnId": "SHc862b137f2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-05|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-07|ւրբաթպահք": {
+    "hymnId": "SHc862b137f2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-08|իբարեկենդանիշաբաթօրնմիշտտօնէեփեսոս": {
+    "hymnId": "SH3a98b3eaec",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-10|երկւշաբաթպահք": {
+    "hymnId": "SH09720204af",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-11|երեքշաբաթպահք": {
+    "hymnId": "SH09720204af",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-15|տօնէշողակաթինսրբոյէջմիածնիստտեսլեա": {
+    "hymnId": "SHfaa352fbf4",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-25|տօնէյովակիմայեւաննայիծնողացսւրբաստ": {
+    "hymnId": "SH7c819c6504",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-26|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-28|ւրբաթպահք": {
+    "hymnId": "SHc862b137f2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:08-29|սրբոցառաքելոցնթովմայիյակոբայեւշմաւ": {
+    "hymnId": "SH808bbaf980",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-02|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-04|ւրբաթպահք": {
+    "hymnId": "SHc862b137f2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-05|սւրբժողովոյննիկիոյերեքհարիւրւթեւտա": {
+    "hymnId": "SH3a98b3eaec",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-07|երկւշաբաթպահք": {
+    "hymnId": "SH09720204af",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-08|տօնծննդեանսրբւհւոյկւսինմարիամւաստւ": {
+    "hymnId": "SHf281a4c66e",
+    "support": 6,
+    "of": 6
+   },
+   "fx:09-09|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-10|հինգշաբաթպահք": {
+    "hymnId": "SH09720204af",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-12|տօնէսրբոյեկեղեցւոյինաւակատիսսրբոյխ": {
+    "hymnId": "SHe04f19cf1f",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-13|սրբոյխաչիվերացմանկիւրակէ": {
+    "hymnId": "SH4f05519ccc",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-15|տօնէեկեղեցւոյ": {
+    "hymnId": "SHfaa352fbf4",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-19|տօնէխաչի": {
+    "hymnId": "SH493f7ad9ec",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-23|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-24|սրբոցհայրապետացնբարաղամւանթիմոսիեւ": {
+    "hymnId": "SH857f282061",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-25|ւրբաթպահք": {
+    "hymnId": "SHc862b137f2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-26|սրբոցնգէորգայզօրավարինեւադոկտոսիեւ": {
+    "hymnId": "SH1b8bd85fac",
+    "support": 3,
+    "of": 3
+   },
+   "fx:09-30|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-02|ւրբաթպահք": {
+    "hymnId": "SHc862b137f2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-03|սրբոցեւթանասւնեւերկւաշակերտացնքրիս": {
+    "hymnId": "SH808bbaf980",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-07|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-09|ւրբաթպահք": {
+    "hymnId": "SHc862b137f2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-12|սրբոյնգրիգորիսիաղւանիցկաթւղիկոսինգ": {
+    "hymnId": "SH77ca2047a5",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-13|սրբոցառաքելոցնանանիայիմատաթիայբառն": {
+    "hymnId": "SH808bbaf980",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-14|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-15|սրբոցնդիոնեսիոսիարիպագացւոյնեւառաք": {
+    "hymnId": "SH808bbaf980",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-16|ւրբաթպահք": {
+    "hymnId": "SHc862b137f2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-17|սրբոցաւետարանչացնմատթէոսիմարկոսիղւ": {
+    "hymnId": "SH808bbaf980",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-19|սրբոցնղւնկիանոսիհարիւրապետինորհաւա": {
+    "hymnId": "SHdc93610048",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-21|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-23|ւրբաթպահք": {
+    "hymnId": "SHc862b137f2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-24|սրբոցերկոտասանվարդապետացնռեթէոսիաթ": {
+    "hymnId": "SH3a98b3eaec",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-28|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-29|սրբոյնյովհաննւոսկեբերանհայրապետին": {
+    "hymnId": "SH857f282061",
+    "support": 5,
+    "of": 5
+   },
+   "fx:10-30|ւրբաթպահք": {
+    "hymnId": "SHc862b137f2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:10-31|ամենայնսրբոցհնոցեւնորոցյայտիցեւանյ": {
+    "hymnId": "SHf164a31d59",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-02|սրբոցնստեփանոսիհռոմայհայրապետինեւք": {
+    "hymnId": "SH857f282061",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-04|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-05|սրբոցհայրապետացնմետրոփանոսիաղէքսան": {
+    "hymnId": "SH857f282061",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-06|ւրբաթպահք": {
+    "hymnId": "SHc862b137f2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-07|սրբոցհրեշտակապետացնգաբրիէլիեւմիքայ": {
+    "hymnId": "SH8a1ae01a8b",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-09|սրբոցնմելիտոսիանտիոքայհայրապետինեւ": {
+    "hymnId": "SH857f282061",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-11|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-13|ւրբաթպահք": {
+    "hymnId": "SHc862b137f2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-14|սրբոցառաքելոցնանդրէիեւփիլիպպոսի": {
+    "hymnId": "SH808bbaf980",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-16|երկւշաբաթպահք": {
+    "hymnId": "SH09720204af",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-17|երեքշաբաթպահք": {
+    "hymnId": "SH09720204af",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-18|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-19|հինգշաբաթպահք": {
+    "hymnId": "SH09720204af",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-21|տօննծայմաներիցամացսւրբկւսինիտաճարն": {
+    "hymnId": "SHf281a4c66e",
+    "support": 8,
+    "of": 8
+   },
+   "fx:11-24|սրբոցնղւկիանոսիքահանայինտարագրոսիպ": {
+    "hymnId": "SH808bbaf980",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-25|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-26|սրբոցնկղեմայհայրապետինեւբագարատայտ": {
+    "hymnId": "SH857f282061",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-27|ւրբաթպահք": {
+    "hymnId": "SHc862b137f2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:11-28|սրբոցառաքելոցնեւառաջինլւսաւորչացնմ": {
+    "hymnId": "SH808bbaf980",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-02|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-03|սրբոցհարցնեգիպտացւոցպօղոսիպօղայմակ": {
+    "hymnId": "SH3bfa271c64",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-04|ւրբաթպահք": {
+    "hymnId": "SHc862b137f2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-05|սրբոցնգրիգորիսքանչելագործիննիկողայ": {
+    "hymnId": "SH9ee948c128",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-08|սրբոցնկւռնելիոսիհարիւրապետինշմաւոն": {
+    "hymnId": "SH808bbaf980",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-09|տօնյղւթեանսրբոյկւսինմարիամւիյաննայ": {
+    "hymnId": "SHf281a4c66e",
+    "support": 8,
+    "of": 8
+   },
+   "fx:12-11|ւրբաթպահք": {
+    "hymnId": "SHc862b137f2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-12|սրբոյնյակոբայմծբնայհայրապետինմարւգ": {
+    "hymnId": "SH3d1cdc78fe",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-14|սրբոցհայրապետացնիգնատիոսիեւադդէիեւ": {
+    "hymnId": "SH857f282061",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-16|չորեքշաբաթպահք": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-18|ւրբաթպահք": {
+    "hymnId": "SHc862b137f2",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-23|չորեքշաբաթիմէջաւագտօնիցպատահեալ": {
+    "hymnId": "SH57c78e3ff8",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-26|սրբոյնստեփանոսինախավկայինեւառաջինմ": {
+    "hymnId": "SH3344ba7cd3",
+    "support": 5,
+    "of": 5
+   },
+   "fx:12-26|սրբոցառաքելոցնպետրոսիեւպօղոսի": {
+    "hymnId": "SHccbadd9e1a",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-28|սրբոցառաքելոցնպետրոսիեւպօղոսի": {
+    "hymnId": "SHccbadd9e1a",
+    "support": 3,
+    "of": 3
+   },
+   "fx:12-29|սրբոցորդւոցնորոտմանյակոբայառաքելոյ": {
+    "hymnId": "SHf97e64a38b",
+    "support": 4,
+    "of": 4
+   },
+   "lb:աօրվարդավառիպահոց": {
+    "hymnId": "SH09720204af",
+    "support": 7,
+    "of": 7
+   },
+   "lb:բօրպահոցծննդեանեւյայտնւթեան": {
+    "hymnId": "SH09720204af",
+    "support": 9,
+    "of": 9
+   },
+   "lb:երկրորդաււրպայծառակերպւթեան": {
+    "hymnId": "SHb13b9e16bd",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երկրորդկիւրակէզկնիվարդավառին": {
+    "hymnId": "SHbb31987ac1",
+    "support": 7,
+    "of": 7
+   },
+   "lb:երկրորդօրաստւածայայտնւթեան": {
+    "hymnId": "SH3b0a858131",
+    "support": 7,
+    "of": 7
+   },
+   "lb:երրորդաււրպայծառակերպւթեան": {
+    "hymnId": "SHe075fef563",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երրորդկիւրակէզկնիհոգւոյգալստեան": {
+    "hymnId": "SH4e46837848",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երրորդկիւրակէզկնիսրբոյխաչին": {
+    "hymnId": "SHba532dc242",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երրորդկիւրակէզկնիվարդավառին": {
+    "hymnId": "SH0ac2665662",
+    "support": 8,
+    "of": 8
+   },
+   "lb:երրորդօրաստւածայայտնւթեան": {
+    "hymnId": "SHe82b3722db",
+    "support": 7,
+    "of": 7
+   },
+   "lb:եօթներորդաււրծննդեանւթօրէից": {
+    "hymnId": "SHb36df5eb25",
+    "support": 6,
+    "of": 6
+   },
+   "lb:հինգերորդկիւրակէզկնիհոգւոյգալստեան": {
+    "hymnId": "SHc7dd913aa6",
+    "support": 7,
+    "of": 7
+   },
+   "lb:հինգերորդկիւրակէզկնիվարդավառին": {
+    "hymnId": "SH4e46837848",
+    "support": 4,
+    "of": 4
+   },
+   "lb:հինգերորդօրվերափոխմանսւրբաստւածածն": {
+    "hymnId": "SHc93333cc3b",
+    "support": 8,
+    "of": 8
+   },
+   "lb:չորրորդկիւրակէզկնիհոգւոյգալստեան": {
+    "hymnId": "SH94bc476eee",
+    "support": 8,
+    "of": 8
+   },
+   "lb:չորրորդկիւրակէզկնիվարդավառին": {
+    "hymnId": "SHe7ba21e2e0",
+    "support": 5,
+    "of": 5
+   },
+   "lb:չորրորդօրաստւածայայտնւթեան": {
+    "hymnId": "SH08bd29c88d",
+    "support": 8,
+    "of": 8
+   },
+   "lb:վեցերորդաււրծննդեանւթօրէից": {
+    "hymnId": "SH3422f1ba76",
+    "support": 8,
+    "of": 8
+   },
+   "lb:վեցերորդկիւրակէզկնիհոգւոյգալստեան": {
+    "hymnId": "SHdd7768cefd",
+    "support": 7,
+    "of": 7
+   },
+   "lb:ւթերորդօրվերափոխմանսւրբաստւածածնի": {
+    "hymnId": "SHc93333cc3b",
+    "support": 8,
+    "of": 8
+   }
+  }
+ }
+}

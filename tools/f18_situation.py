@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Round 12: situation-consensus table. Key = what the engine can compute for a day: Easter offset inside -70..56 (Aghtsmi week to Pentecost week), else the commemoration's label for Sundays and
+numbered days, else fixed date + label. A (key, part) rule exists when >= MINSUP training years print the SAME hymn (id, page or opening) and no training year prints another.
+  python3 tools/f18_situation.py engine.json [--build]      held-out report (leave-one-year-out, splits A/B/C); --build writes data/calendar/situation_sets.json from all years"""
+import json, sys, collections, os
+sys.path.insert(0, os.path.dirname(__file__))
+from f12_inherit import *
+E = json.load(open(sys.argv[1])); raw = json.load(open(D6 + 'directories_v4/oracle.json'))['days']; O = oracle_days()
+PARTS = ['orhnutyun', 'jashoo', 'hampartsi', 'harts', 'mankunk']
+YEARS = [2013, 2015, 2016, 2017, 2019, 2020, 2022, 2026]
+def key_of(d):
+    e = E.get(d); eo = raw[d].get('easter_offset')
+    if not e or eo is None: return None
+    name = armkey(e['name'])[:34]; md = d[5:]
+    if -70 <= eo <= 56: return f'eo:{eo}'
+    if e['ck'] in ('sunday', 'numbered_day'): return f'lb:{name}'
+    return f'fx:{md}|{name}'
+def okey7(s): return armkey(s)[:7]
+def same(printed, hid):          # printed = oracle entry; hid = hymn id
+    return hid in printed['ids'] or HY.get(hid, {}).get('page') in printed['pages'] or (printed['inc'] and len(okey7(printed['inc'])) >= 5 and okey7(HY[hid]['incipit']) == okey7(printed['inc']))
+def learn(years, minsup, parts=PARTS, minpur=1.0):
+    g = collections.defaultdict(lambda: collections.defaultdict(list))   # (key, part) -> hymn id -> [years]
+    pr = collections.defaultdict(list)
+    for d, v in O.items():
+        if v['year'] not in years: continue
+        k = key_of(d)
+        if not k: continue
+        for p in parts:
+            t = v['parts'].get(p)
+            if t and len(t['ids']) == 1: pr[(k, p)].append((v['year'], t))
+    tab = {}
+    for (k, p), lst in pr.items():
+        if len({y for y, _ in lst}) < minsup: continue
+        cands = collections.Counter(t['ids'][0] for _, t in lst)
+        best, n = cands.most_common(1)[0]
+        # purity: share of the training prints that are 'the same' as best
+        same_n = sum(1 for _, t in lst if same(t, best))
+        if same_n / len(lst) >= minpur and len({y for y, t in lst if same(t, best)}) >= minsup: tab[(k, p)] = (best, same_n, len(lst))
+    return tab
+def evaluate(train, test, minsup, parts=PARTS):
+    tab = learn(train, minsup, parts); R = collections.defaultdict(collections.Counter)
+    for d, v in O.items():
+        if v['year'] not in test: continue
+        k = key_of(d)
+        if not k: continue
+        for p in parts:
+            t = v['parts'].get(p); r = tab.get((k, p))
+            if not t or not r: continue
+            e = (E.get(d) or {}).get('parts', {}).get(p); er = bool(e and same(t, e['id']))
+            rr = same(t, r[0]); kt = k.split(':')[0]
+            for lab in (p, (p, kt)):
+                R[lab]['n'] += 1; R[lab]['rule'] += rr; R[lab]['engine'] += er; R[lab]['gain'] += rr and not er; R[lab]['loss'] += er and not rr
+    return R
+if __name__ == '__main__':
+    minsup = 3
+    for a in sys.argv:
+        if a.startswith('--minsup='): minsup = int(a.split('=')[1])
+    splits = {'A': (YEARS[:4], YEARS[4:]), 'B': (YEARS[4:], YEARS[:4]), 'C': ([2013, 2016, 2017, 2019, 2020, 2022], [2015, 2026])}
+    for y in YEARS: splits['LOYO' + str(y)] = ([z for z in YEARS if z != y], [y])
+    tot = collections.defaultdict(collections.Counter)
+    for name, (tr, te) in splits.items():
+        R = evaluate(tr, te, minsup)
+        if name in ('A', 'B', 'C'):
+            print('split', name, {str(k): dict(v) for k, v in R.items() if isinstance(k, str)})
+        if name.startswith('LOYO'):
+            for k, v in R.items():
+                for kk, vv in v.items(): tot[k][kk] += vv
+    print('\nLEAVE-ONE-YEAR-OUT totals (minsup=%d): part / key type: n  rule right  engine right  gain  loss' % minsup)
+    for k in sorted(tot, key=str):
+        v = tot[k]; print(f'{str(k):32} {v["n"]:5} {v["rule"]:5} {v["engine"]:5} {v["gain"]:5} {v["loss"]:5}  net {v["gain"]-v["loss"]:+d}')
+
+if __name__ == '__main__' and '--build' in sys.argv:
+    tab = learn(YEARS, minsup)
+    rules = collections.defaultdict(dict)
+    for (k, p), (h, n, of) in sorted(tab.items()): rules[p][k] = {'hymnId': h, 'support': n, 'of': of}
+    out = {'schema': 'situation-sets/1', 'method': 'consensus of the printed directories 2013-2026: the same hymn (id, page or opening) printed in at least %d years for the same situation, no year printing another' % minsup,
+           'key': 'eo:<Easter offset> for -70..56; lb:<commemoration label> for Sundays and numbered days outside it; fx:<MM-DD>|<label> otherwise',
+           'confidence': 0.9, 'evidence': 'leave-one-year-out and splits A/B/C: output/site_build/F10_REPORT.md section 50', 'years': YEARS, 'rules': rules}
+    json.dump(out, open(os.path.join(ROOT, 'data/calendar/situation_sets.json'), 'w'), ensure_ascii=False, indent=1)
+    print({p: len(v) for p, v in rules.items()}, 'rules written')

@@ -120,6 +120,8 @@ export async function createCalendar(opts = {}) {
   const ptrDays = (year) => { if (!ptrYears.has(year)) { const out = []; for (let m = 1; m <= 12; m++) for (let dd = 1; dd <= 31; dd++) { if (new Date(Date.UTC(year, m - 1, dd)).getUTCMonth() !== m - 1) continue; const dy = engineResolveDay(rb, core.utc(year, m, dd)); if (pointerEligible(dy)) out.push(dy.date); } ptrYears.set(year, out); } return ptrYears.get(year); };
   setCategoryWords(await loadData('category_words.json').catch(() => null) || { priority: [], name_words: {}, hymn_cue_words: {} });   // F10 round 5: derived category per commemoration
   setOctaveConfig(await loadData('octave_families.json').catch(() => null));   // F10 round 6
+  let canonOfMap = null; const canonOf = (id) => { if (!canonOfMap) { canonOfMap = new Map(); for (const [cid, c] of Object.entries(refinedCanons.canons || {})) for (const h of c.hymns || []) if (!canonOfMap.has(h.id)) canonOfMap.set(h.id, cid); } return canonOfMap.get(id); };
+  const sitSets = globalThis.__F10_SITSET || await loadData('situation_sets.json').catch(() => null);   // F10 round 12: situation-consensus table
   const metsFeast = globalThis.__F10_METSFEAST || await loadData('mets_feast.json').catch(() => null);   // F10 round 10: R-METS-FEAST
   const sundaySeries = globalThis.__F10_SUNDAY || await loadData('sunday_series.json').catch(() => null);   // F10 round 8
   const regimeTable = globalThis.__F10_REGIME || await loadData('hador_regime.json').catch(() => null);   // F10 round 3: Hador weekday regime
@@ -414,6 +416,37 @@ export async function createCalendar(opts = {}) {
       if (hy && e && e.source !== 'rubric' && !(e.hymns[0] && e.hymns[0].hymnId === rule.hymnId)) {
         const v = hymnResolver.view(hy), basis = `rule R-METS-FEAST (learned from the printed directories): the Metsatsutse printed for this feast on this date in ${rule.support} of ${rule.of} directory years`;
         canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: true, note: basis, hymns: [{ ...v, basis, confidence: 0.9, namedByRubric: false }] };
+      }
+    }
+    // F10 round 12, R-SITUATION-CONSENSUS (learned from the printed directories, tools/f18_situation.py): for a situation (Easter offset -70..56; the label of a Sunday or numbered day; fixed date + label)
+    //   in which at least 3 directory years print the SAME hymn of a part and none prints another, that hymn is the part's first hymn (the rest of the hymn's own run in its canon follows).
+    //   Held-out (leave-one-year-out and splits A/B/C): net +153 Orhnutyun, +80 Hampartsi, +34 Harts, +29 Jashoo tags. A Jashoo, Hampartsi or Mankunk the Tonatsoyts names is never replaced.
+    //   Kill switches: __F10_SITSET_OFF (all), __F10_SITSET_<PART>_OFF.
+    if (!globalThis.__F10_OFF && !globalThis.__F10_SITSET_OFF && sitSets && sitSets.rules) {
+      const eo = day.easterOffset, c0 = (day.commemorations || [])[0], nm = c0 ? armKey(c0.armenian || '').slice(0, 34) : '';
+      const key = eo != null && eo >= -70 && eo <= 56 ? 'eo:' + eo : (c0 && ['sunday', 'numbered_day'].includes(c0.kind) ? 'lb:' + nm : 'fx:' + String(day.date).slice(5) + '|' + nm);
+      const replaced = {};
+      for (const part of ['orhnutyun', 'harts', 'jashoo', 'hampartsi', 'mankunk']) {
+        if (globalThis['__F10_SITSET_' + part.toUpperCase() + '_OFF']) continue;
+        const rule = sitSets.rules[part] && sitSets.rules[part][key]; if (!rule) continue;
+        const ix = canonObj.parts.findIndex((x) => x.part === part), e = canonObj.parts[ix], hy = hymnResolver.hymnById.get(rule.hymnId);
+        if (!e || !hy || e.status === 'not_applicable' || (e.hymns[0] && e.hymns[0].hymnId === rule.hymnId)) continue;
+        if (['jashoo', 'hampartsi', 'mankunk'].includes(part) && e.source === 'rubric') continue;
+        const cid = canonOf(rule.hymnId), cl = cid && refinedCanons.canons[cid].hymns, at = cl ? cl.findIndex((x) => x.id === rule.hymnId) : -1;
+        if (at < 0) continue;
+        const run = [at]; for (let j = at + 1; j < cl.length && cl[j].part === cl[at].part && part === 'orhnutyun'; j++) run.push(j);
+        const basis = `rule R-SITUATION-CONSENSUS (learned from the printed directories): in ${rule.support} of ${rule.of} directory years the same ${part} is printed for this situation (${key.split(':')[0]})`;
+        const hs = run.map((j, i) => { const h = cl[j]; return { hymnId: h.id, canonId: cid, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: false, cues: h.cues || null, ode: h.ode || null, odeSet: h.ode_set || null, toneSet: null, basis: i === 0 ? basis : basis + ' (continues the same run)', confidence: 0.9 }; });
+        canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: true, note: basis, hymns: hs, from: [{ canonId: cid, title: refinedCanons.canons[cid].title, startPage: (refinedCanons.canons[cid].pages || [])[0] || null }] };
+        replaced[part] = true;
+      }
+      // Lenten Sundays (Hador 1 record 50): Jashoo = the first hymn of the Orhnutyun, Hampartsi = the last: follows the Orhnutyun when the consensus changed it
+      if (replaced.orhnutyun && day.weekday === 'Sun' && eo != null && eo >= -42 && eo <= -7) {
+        const oh = canonObj.parts.find((x) => x.part === 'orhnutyun');
+        for (const [pn, h] of [['jashoo', oh.hymns[0]]]) {
+          const j2 = canonObj.parts.findIndex((x) => x.part === pn), e2 = canonObj.parts[j2];
+          if (e2 && !(e2.hymns[0] && /R-SITUATION/.test(e2.hymns[0].basis || ''))) canonObj.parts[j2] = { ...e2, status: 'present', source: 'rule', complete: true, needsReview: true, note: 'Hador 1 record 50 (follows the Orhnutyun)', hymns: [{ ...h, basis: 'rule R-LENT-SUNDAY (Hador 1 record 50): the ' + (pn === 'jashoo' ? 'first' : 'last') + " hymn of this Sunday's Orhnutyun", confidence: 0.85, namedByRubric: true }] };
+        }
       }
     }
     // F10 round 11, R-MANKUNK-NA (learned from the printed directories, F14_MANKUNK_DAYS.md): the days on which the directories print NO Mankunk. R1 Sunday (not Easter, not the Palm Sunday vigil entry),
