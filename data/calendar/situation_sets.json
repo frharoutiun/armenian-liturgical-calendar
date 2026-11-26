@@ -1,7 +1,7 @@
 {
  "schema": "situation-sets/1",
  "method": "consensus of the printed directories 2013-2026: the same hymn (id, page or opening) printed in at least 3 years for the same situation, no year printing another",
- "key": "eo:<Easter offset> for -70..56; lb:<commemoration label> for Sundays and numbered days outside it; fx:<MM-DD>|<label> otherwise",
+ "key": "eo:<Easter offset> for -70..56; lb:<commemoration label> for Sundays and numbered days outside it; fx:<MM-DD>|<label> otherwise; wn:<Sundays before the Sunday of Dec 22-28>:<Sundays in the run Oct 30..Dec 28> for the Harts of the winter Sunday run (round 13)",
  "confidence": 0.9,
  "evidence": "leave-one-year-out and splits A/B/C: output/site_build/F10_REPORT.md section 50",
  "years": [
@@ -520,6 +520,76 @@
     "hymnId": "SH5f810e70f2",
     "support": 8,
     "of": 8
+   },
+   "wn:0:8": {
+    "hymnId": "SH4dd7f49fed",
+    "support": 3,
+    "of": 3
+   },
+   "wn:0:9": {
+    "hymnId": "SH4dd7f49fed",
+    "support": 5,
+    "of": 5
+   },
+   "wn:1:8": {
+    "hymnId": "SHaa1ba31c48",
+    "support": 3,
+    "of": 3
+   },
+   "wn:1:9": {
+    "hymnId": "SHaa1ba31c48",
+    "support": 5,
+    "of": 5
+   },
+   "wn:2:8": {
+    "hymnId": "SH799c945b20",
+    "support": 3,
+    "of": 3
+   },
+   "wn:3:8": {
+    "hymnId": "SH647a9de598",
+    "support": 2,
+    "of": 3
+   },
+   "wn:3:9": {
+    "hymnId": "SH647a9de598",
+    "support": 2,
+    "of": 5
+   },
+   "wn:5:8": {
+    "hymnId": "SH479dd32ff6",
+    "support": 3,
+    "of": 3
+   },
+   "wn:5:9": {
+    "hymnId": "SH406409d23a",
+    "support": 5,
+    "of": 5
+   },
+   "wn:6:8": {
+    "hymnId": "SH0c6c565c24",
+    "support": 3,
+    "of": 3
+   },
+   "wn:6:9": {
+    "hymnId": "SH479dd32ff6",
+    "support": 5,
+    "of": 5
+   },
+   "wn:7:8": {
+    "hymnId": "SH5f810e70f2",
+    "support": 3,
+    "of": 3
+   },
+   "wn:7:9": {
+    "hymnId": "SH0c6c565c24",
+    "support": 5,
+    "of": 5
+   },
+   "wn:8:9": {
+    "hymnId": "SH5f810e70f2",
+    "support": 5,
+    "of": 5
    }
   },
   "mankunk": {

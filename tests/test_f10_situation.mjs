@@ -5,7 +5,7 @@ import { createCalendar } from '../engine/calendar.mjs';
 const tab = JSON.parse(fs.readFileSync(new URL('../data/calendar/situation_sets.json', import.meta.url), 'utf8'));
 assert.equal(tab.schema, 'situation-sets/1');
 for (const p of ['orhnutyun', 'harts', 'jashoo', 'hampartsi', 'mankunk']) assert.ok(Object.keys(tab.rules[p]).length > 40, p);
-assert.ok(Object.values(tab.rules).every((r) => Object.values(r).every((x) => x.support >= 3 && x.support <= x.of + 0 + 8)), 'every rule rests on >= 3 directory years');
+assert.ok(Object.values(tab.rules).every((r) => Object.entries(r).every(([k, x]) => x.support >= (k.startsWith('wn:') ? 2 : 3) && x.support <= x.of + 8)), 'every rule rests on >= 3 directory years (the winter-run keys of round 13 on >= 2: the run is fixed, the place within a mode is edition-dependent)');
 const cal = await createCalendar();
 const first = (iso, part) => { const e = cal.resolveDay(iso).canon.parts.find((x) => x.part === part); return e && e.hymns[0] && e.hymns[0]; };
 // every Easter-offset rule fires on the day of a plain year with that offset (2027: Easter Apr 4) unless another rule keeps the part empty

@@ -120,6 +120,7 @@ export async function createCalendar(opts = {}) {
   const ptrDays = (year) => { if (!ptrYears.has(year)) { const out = []; for (let m = 1; m <= 12; m++) for (let dd = 1; dd <= 31; dd++) { if (new Date(Date.UTC(year, m - 1, dd)).getUTCMonth() !== m - 1) continue; const dy = engineResolveDay(rb, core.utc(year, m, dd)); if (pointerEligible(dy)) out.push(dy.date); } ptrYears.set(year, out); } return ptrYears.get(year); };
   setCategoryWords(await loadData('category_words.json').catch(() => null) || { priority: [], name_words: {}, hymn_cue_words: {} });   // F10 round 5: derived category per commemoration
   setOctaveConfig(await loadData('octave_families.json').catch(() => null));   // F10 round 6
+  let harts9 = null;
   let canonOfMap = null; const canonOf = (id) => { if (!canonOfMap) { canonOfMap = new Map(); for (const [cid, c] of Object.entries(refinedCanons.canons || {})) for (const h of c.hymns || []) if (!canonOfMap.has(h.id)) canonOfMap.set(h.id, cid); } return canonOfMap.get(id); };
   const sitSets = globalThis.__F10_SITSET || await loadData('situation_sets.json').catch(() => null);   // F10 round 12: situation-consensus table
   const metsFeast = globalThis.__F10_METSFEAST || await loadData('mets_feast.json').catch(() => null);   // F10 round 10: R-METS-FEAST
@@ -426,9 +427,12 @@ export async function createCalendar(opts = {}) {
       const eo = day.easterOffset, c0 = (day.commemorations || [])[0], nm = c0 ? armKey(c0.armenian || '').slice(0, 34) : '';
       const key = eo != null && eo >= -70 && eo <= 56 ? 'eo:' + eo : (c0 && ['sunday', 'numbered_day'].includes(c0.kind) ? 'lb:' + nm : 'fx:' + String(day.date).slice(5) + '|' + nm);
       const replaced = {};
+      // round 13: the Harts of a Sunday in the winter run (Oct 30 .. Dec 28) is keyed by its distance from the Sunday of Dec 22-28 and the length of the run
+      let wnKey = null;
+      if (day.weekday === 'Sun' && !globalThis.__F10_WINTERSUN_OFF) { const y = p.y, sd = new Date(Date.UTC(y, 9, 30)); while (sd.getUTCDay() !== 0) sd.setUTCDate(sd.getUTCDate() + 1); const ed = new Date(Date.UTC(y, 11, 22)); while (ed.getUTCDay() !== 0) ed.setUTCDate(ed.getUTCDate() + 1); const dd = new Date(Date.UTC(y, p.m - 1, p.d)); if (dd >= sd && dd <= ed) wnKey = 'wn:' + Math.round((ed - dd) / 6048e5) + ':' + (Math.round((ed - sd) / 6048e5) + 1); }
       for (const part of ['orhnutyun', 'harts', 'jashoo', 'hampartsi', 'mankunk']) {
         if (globalThis['__F10_SITSET_' + part.toUpperCase() + '_OFF']) continue;
-        const rule = sitSets.rules[part] && sitSets.rules[part][key]; if (!rule) continue;
+        const rule = (part === 'harts' && wnKey && sitSets.rules.harts && sitSets.rules.harts[wnKey]) || (sitSets.rules[part] && sitSets.rules[part][key]); if (!rule) continue;
         const ix = canonObj.parts.findIndex((x) => x.part === part), e = canonObj.parts[ix], hy = hymnResolver.hymnById.get(rule.hymnId);
         if (!e || !hy || e.status === 'not_applicable' || (e.hymns[0] && e.hymns[0].hymnId === rule.hymnId)) continue;
         if (['jashoo', 'hampartsi', 'mankunk'].includes(part) && e.source === 'rubric') continue;
@@ -446,6 +450,28 @@ export async function createCalendar(opts = {}) {
         for (const [pn, h] of [['jashoo', oh.hymns[0]]]) {
           const j2 = canonObj.parts.findIndex((x) => x.part === pn), e2 = canonObj.parts[j2];
           if (e2 && !(e2.hymns[0] && /R-SITUATION/.test(e2.hymns[0].basis || ''))) canonObj.parts[j2] = { ...e2, status: 'present', source: 'rule', complete: true, needsReview: true, note: 'Hador 1 record 50 (follows the Orhnutyun)', hymns: [{ ...h, basis: 'rule R-LENT-SUNDAY (Hador 1 record 50): the ' + (pn === 'jashoo' ? 'first' : 'last') + " hymn of this Sunday's Orhnutyun", confidence: 0.85, namedByRubric: true }] };
+        }
+      }
+    }
+    // F10 round 13, R-WINTER-SUNDAY-MODE: the winter run of the Sunday series is anchored at both ends (tools/f19_winter.py, all 8 directory years agree): start = first Sunday on/after Oct 30 (ԴԿ Ա),
+    //   end = the Sunday in Dec 22..28 (ԳԿ); the Sundays between take the modes ԴԿ, ԴԿ, ԱՁ, ԱԿ, ԲՁ, ԲԿ, ԳՁ, ԳԿ (8 Sundays) or the same with ԱՁ twice (9 Sundays). Where the Harts the engine gives has the
+    //   opening of that Sunday's mode but another mode (the same opening is printed in two modes: «Որ եկիր», «Անսկիզբն Աստուած», «Անսկիզբն բանդ»), the one of the right mode replaces it. Kill switch __F10_WINTERSUN_OFF.
+    if (!globalThis.__F10_OFF && !globalThis.__F10_WINTERSUN_OFF && day.weekday === 'Sun') {
+      const y = p.y, md = String(day.date).slice(5);
+      if (md >= '10-30' && md <= '12-28') {
+        const sd = new Date(Date.UTC(y, 9, 30)); while (sd.getUTCDay() !== 0) sd.setUTCDate(sd.getUTCDate() + 1);
+        const ed = new Date(Date.UTC(y, 11, 22)); while (ed.getUTCDay() !== 0) ed.setUTCDate(ed.getUTCDate() + 1);
+        const dd = new Date(Date.UTC(y, p.m - 1, p.d)), n = Math.round((ed - sd) / 6048e5) + 1, k = Math.round((ed - dd) / 6048e5);
+        const seq = n === 8 ? ['ԳԿ', 'ԳՁ', 'ԲԿ', 'ԲՁ', 'ԱԿ', 'ԱՁ', 'ԴԿ', 'ԴԿ'] : (n === 9 ? ['ԳԿ', 'ԳՁ', 'ԲԿ', 'ԲՁ', 'ԱԿ', 'ԱՁ', 'ԱՁ', 'ԴԿ', 'ԴԿ'] : null);
+        const want = seq && dd >= sd && dd <= ed ? seq[k] : null;
+        const ix = canonObj.parts.findIndex((x) => x.part === 'harts'), e = canonObj.parts[ix];
+        if (want && e && e.hymns[0] && normMode(e.hymns[0].mode) !== want) {
+          if (!harts9) { harts9 = new Map(); for (const [cid, c] of Object.entries(refinedCanons.canons || {})) c.hymns.forEach((h, j) => { if (h.part === 'harts') { const kk = armKey(h.incipit).slice(0, 9); if (!harts9.has(kk)) harts9.set(kk, []); harts9.get(kk).push({ cid, j }); } }); }
+          const alt = (harts9.get(armKey(e.hymns[0].incipit).slice(0, 9)) || []).find((r) => normMode(refinedCanons.canons[r.cid].hymns[r.j].mode) === want);
+          if (alt) {
+            const c = refinedCanons.canons[alt.cid], h = c.hymns[alt.j], basis = `rule R-WINTER-SUNDAY-MODE: the winter run of the Sunday series has mode ${want} on this Sunday (${k} Sundays before the Sunday of Dec 22-28, run of ${n}); the same opening in the other mode was replaced`;
+            canonObj.parts[ix] = { ...e, source: 'rule', needsReview: true, note: basis, hymns: [{ hymnId: h.id, canonId: alt.cid, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: false, cues: h.cues || null, ode: h.ode || null, odeSet: h.ode_set || null, toneSet: null, basis, confidence: 0.85 }], from: [{ canonId: alt.cid, title: c.title, startPage: (c.pages || [])[0] || null }] };
+          }
         }
       }
     }
