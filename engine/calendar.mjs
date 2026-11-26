@@ -382,7 +382,10 @@ export async function createCalendar(opts = {}) {
       }
     }
     // F10 round 3: the Harts is the item the Tonatsoyts (Hador 1 or Hador 2 row) NAMES when it names one that is found; otherwise the running pointer / Great Lent table names it
-    const namedHarts = globalThis.__F10_OFF || globalThis.__F10_NAMED_OFF ? null : hr.hymns.find((h) => !h.ruleLayer && h.resolved && partsOfType(h.type).includes('harts') && ['linked_exact', 'linked_section'].includes(h.status));
+    const namedOk = (h) => !h.ruleLayer && h.resolved && partsOfType(h.type).includes('harts') && ['linked_exact', 'linked_section'].includes(h.status);
+    // round 18: Volume II governs Volume I (record 392 Ա «Երկրորդ հատորը կանոն եւ կառավարիչ է առաջնոյն»): a Harts a Taregir row names outranks the generic cue of Hador 1 (kill switch __F10_H2FIRST_OFF)
+    const namedHarts = globalThis.__F10_OFF || globalThis.__F10_NAMED_OFF ? null : ((!globalThis.__F10_H2FIRST_OFF && hr.hymns.find((h) => namedOk(h) && String(h.source).startsWith('hador2'))) || hr.hymns.find(namedOk));
+    canonObj.h2Harts = !!(namedHarts && String(namedHarts.source).startsWith('hador2'));
     const hp = namedHarts && !(ptr && !globalThis.__F10_NAMED_FIRST) ? { hymnId: namedHarts.resolved.hymnId, id: 'R-NAMED-HARTS', why: `the Tonatsoyts (${namedHarts.source}) names this Harts`, support: namedHarts.status, named: true } : ptr;
     if (hp && hymnResolver.hymnById.get(hp.hymnId)) {   // F10 round 2/3
       const v = hymnResolver.view(hymnResolver.hymnById.get(hp.hymnId)); const basis = hp.named ? `rule ${hp.id}: ${hp.why} (${hp.support})` : `rule ${hp.id}: ${hp.why} (${hp.support})`;
@@ -412,6 +415,7 @@ export async function createCalendar(opts = {}) {
       let wnKey = null;
       if (day.weekday === 'Sun' && !globalThis.__F10_WINTERSUN_OFF) { const y = p.y, sd = new Date(Date.UTC(y, 9, 30)); while (sd.getUTCDay() !== 0) sd.setUTCDate(sd.getUTCDate() + 1); const ed = new Date(Date.UTC(y, 11, 22)); while (ed.getUTCDay() !== 0) ed.setUTCDate(ed.getUTCDate() + 1); const dd = new Date(Date.UTC(y, p.m - 1, p.d)); if (dd >= sd && dd <= ed) wnKey = 'wn:' + Math.round((ed - dd) / 6048e5) + ':' + (Math.round((ed - sd) / 6048e5) + 1); }
       for (const part of ['orhnutyun', 'harts', 'jashoo', 'hampartsi', 'mankunk']) {
+        if (part === 'harts' && canonObj.h2Harts && !globalThis.__F10_H2PROT_OFF) continue;   // round 18: a Harts the Taregir (Hador 2) names is not replaced by a learned rule (Volume II governs); kill switch __F10_H2PROT_OFF
         if (globalThis['__F10_SITSET_' + part.toUpperCase() + '_OFF']) continue;
         // round 14b: secondary keys for the days the primary key does not cover: 'ex:<Easter offset>' outside the window (movable cycles keep their offset), then 'wk:<weekday>|<label>' (same weekday and feast name)
         const RS = sitSets.rules[part] || {}, tiersOn = !globalThis.__F10_SITTIER_OFF;
@@ -498,6 +502,15 @@ export async function createCalendar(opts = {}) {
       if (hy && e && e.source !== 'rubric' && !(e.hymns[0] && e.hymns[0].hymnId === rule.hymnId)) {
         const v = hymnResolver.view(hy), basis = `rule R-METS-FEAST (learned from the printed directories): the Metsatsutse printed for this feast on this date in ${rule.support} of ${rule.of} directory years`;
         canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: true, note: basis, hymns: [{ ...v, basis, confidence: 0.9, namedByRubric: false }] };
+      }
+    }
+    // F10 round 18, R-EASTER-JASHOO (Hador 1 records 111, 115, 117: «Ճաշու ժամամուտ՝ Քրիստոս յարեաւ (մինչեւ ՚ի Համբարձումն յամէն կիրակի և շաբաթի)»): on every Sunday and Saturday from Easter Monday to the Ascension
+    //   the Jashoo is «Յարեաւ Քրիստոս ՚ի մեռելոց» (p.192, the hymn the directories print on the 25 such days where they print a Jashoo; where they print none the Hador governs). Kill switch __F10_EASTJ_OFF.
+    if (!globalThis.__F10_OFF && !globalThis.__F10_EASTJ_OFF && (day.weekday === 'Sun' || day.weekday === 'Sat') && day.easterOffset != null && day.easterOffset >= 1 && day.easterOffset <= 39) {
+      const ix = canonObj.parts.findIndex((x) => x.part === 'jashoo'), e = canonObj.parts[ix], id = 'SHe8f2e862b8', cid = canonOf(id), cl = cid && refinedCanons.canons[cid].hymns, k = cl ? cl.findIndex((x) => x.id === id) : -1;
+      if (e && k >= 0 && !(e.hymns[0] && e.hymns[0].hymnId === id)) {
+        const h = cl[k], basis = 'rule R-EASTER-JASHOO (Hador 1 records 111, 115, 117): Sundays and Saturdays until the Ascension take «Քրիստոս յարեաւ» at the Jashoo';
+        canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: false, note: basis, hymns: [{ hymnId: h.id, canonId: cid, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: true, cues: h.cues || null, ode: h.ode || null, odeSet: h.ode_set || null, toneSet: null, basis, confidence: 0.9 }], from: [{ canonId: cid, title: refinedCanons.canons[cid].title, startPage: (refinedCanons.canons[cid].pages || [])[0] || null }] };
       }
     }
     // F10 round 11, R-MANKUNK-NA (learned from the printed directories, F14_MANKUNK_DAYS.md): the days on which the directories print NO Mankunk. R1 Sunday (not Easter, not the Palm Sunday vigil entry),
