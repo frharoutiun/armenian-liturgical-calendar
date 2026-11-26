@@ -504,6 +504,7 @@ export async function createCalendar(opts = {}) {
     // F10 round 10/15 (owner's inheritance model, rule 1+2): a Metsatsutse / Voghormya / Der Hergnits that nothing names takes the first hymn of its type in the PLACE of the day's Harts: the run of hymns after the
     //   Harts head in its canon up to the next head (same series, mode and place letter), wherever the engine's own pick for the part came from (round 15: the pick no longer has to sit in the Harts' canon; matched
     //   site days: 106 of 144 against the engine's 77). Kill switches __F10_INH_OFF (all), __F10_INH_<PART>_OFF, __F10_INHSERIES_OFF (back to the round-10 pool rule).
+    // round 21: the Gordzk («Ըզտէր օրհնեցէք», printed in a mode of its own, e.g. ԴԿ after a ԲՁ head) belongs to its place and does not end the run (kill switch __F10_GORDZK_OFF)
     if (!globalThis.__F10_OFF && !globalThis.__F10_INH_OFF) {
       const hx = canonObj.parts.find((x) => x.part === 'harts'), h0 = hx && hx.hymns && hx.hymns[0];
       const cl = h0 && (refinedCanons.canons || {})[h0.canonId] && refinedCanons.canons[h0.canonId].hymns;
@@ -516,7 +517,7 @@ export async function createCalendar(opts = {}) {
         const series = !globalThis.__F10_INHSERIES_OFF;
         if (series ? ['rubric', 'rule'].includes(e.source) : !['canon', 'generic_rule', 'generic_same_canon', 'generic_kind'].includes(e.source)) continue;
         let nx;
-        if (series) { const md = cl[at].mode; let a = at; while (a > 0 && !isHead(cl[a]) && cl[a - 1].mode === md && cl[a].part === 'harts') a--; let b = at + 1; while (b < cl.length && !isHead(cl[b]) && !(cl[b].part === 'harts' && cl[b].mode !== md)) b++; nx = cl.slice(a + 1, b).find((x) => x.part === part); }
+        if (series) { const md = cl[at].mode; let a = at; while (a > 0 && !isHead(cl[a]) && cl[a - 1].mode === md && cl[a].part === 'harts') a--; let b = at + 1; const isGordzk = (x) => !globalThis.__F10_GORDZK_OFF && (/^գ$/i.test(String(x.cat_printed || '').replace(/\s+/g, '')) || armKey(x.incipit || '').startsWith(armKey('Ըզտէր օրհնեցէք'))); while (b < cl.length && !isHead(cl[b]) && !(cl[b].part === 'harts' && cl[b].mode !== md && !isGordzk(cl[b]))) b++; nx = cl.slice(a + 1, b).find((x) => x.part === part); }
         else nx = cl.slice(at + 1).find((x) => x.part === part);
         if (!nx || e.hymns[0].hymnId === nx.id) continue;
         if (series && !globalThis.__F10_INHPRIM_OFF) { const pc = (canonObj.canons || []).find((c) => c.role === 'primary'); if (pc && pc.canonId === e.hymns[0].canonId && !String(pc.kind).startsWith('generic') && pc.canonId !== h0.canonId && (globalThis.__F10_INHPRINT_OFF || !inheritPrint || Object.keys((inheritPrint.keys || {})[armKey(((day.commemorations || [])[0] || {}).armenian || '').slice(0, 30)] || {}).length)) continue; }   // the part comes from the day's own feast canon and the Harts from another series: the feast's own hymn stays
