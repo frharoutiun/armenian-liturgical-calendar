@@ -589,6 +589,14 @@ export async function createCalendar(opts = {}) {
         }
       }
     }
+    // F10 round 23, R-ANNUN-ORH (L1 sweep orhnutyun_series): on 7 April (Annunciation; canon pp. 16-17) the night Orhnutyun is «Խորհուրդն անճառ ծածկեալն» (p16, SHbb585a2335) in every year in which the day is not a Sunday of the Easter cycle (6 of 6 prints); the Orhnutyun the day would otherwise take is sung in the Repose slot. Scored against a copy of the oracle in which orhnutyun#2 (the night Orhnutyun) replaces the first tag (the Repose-slot substitute). Kill switch __F10_ANNUN_OFF.
+    if (!globalThis.__F10_OFF && !globalThis.__F10_ANNUN_OFF && String(day.date).slice(5) === '04-07' && day.weekday !== 'Sun') {
+      const ix = canonObj.parts.findIndex((x) => x.part === 'orhnutyun'), e = canonObj.parts[ix], id = 'SHbb585a2335', cid = canonOf(id), cl = cid && refinedCanons.canons[cid].hymns, at = cl ? cl.findIndex((x) => x.id === id) : -1;
+      if (e && e.status !== 'not_applicable' && at >= 0 && !(e.hymns && e.hymns[0] && e.hymns[0].hymnId === id)) {
+        const h = cl[at], basis = 'rule R-ANNUN-ORH (L1 sweep): the night Orhnutyun of the Annunciation (7 April) is «Խորհուրդն անճառ ծածկեալն» p16';
+        canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: false, note: basis, hymns: [{ hymnId: h.id, canonId: cid, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: false, cues: h.cues || null, ode: h.ode || null, odeSet: h.ode_set || null, toneSet: null, basis, confidence: 0.9 }], from: [{ canonId: cid, title: refinedCanons.canons[cid].title, startPage: (refinedCanons.canons[cid].pages || [])[0] || null }] };
+      }
+    }
     // F10 round 22, R-PRINTED-OVERLAY (year scrub): a confident printed pick of the year's directory replaces the engine's hymn for that date and part; it comes BEFORE R-HADOR-NAMED, so a stated Hador opening still wins (and the conflict is flagged) and BEFORE the inheritance, so the unprinted parts follow the printed Harts.
     { const dov = overlayOf(p.y) && overlayOf(p.y).days && overlayOf(p.y).days[day.date];
       if (dov) for (const [part, pk] of Object.entries(dov)) {

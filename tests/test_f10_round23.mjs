@@ -30,4 +30,7 @@ for (const [f, pt] of [['__F10_MARTSET_OFF', 'hampartsi'], ['__F10_MKFRI_OFF', '
 // Hampartsi Sunday: counted from the previous Easter (Dec-Feb Sundays) and the displaced-turn chain; each switch changes days of 2026-2028 (fresh calendars)
 const hampYear = async (flag) => { globalThis[flag] = true; const c = await createCalendar(); const out = []; for (let t = Date.UTC(2026, 0, 1); t < Date.UTC(2029, 0, 1); t += 864e5) out.push(part2(c, new Date(t).toISOString().slice(0, 10), 'hampartsi')); globalThis[flag] = false; return out; };
 const baseHamp = await hampYear('__F10_NEVER'); for (const f of ['__F10_SUNPREV_OFF', '__F10_SUNCHAIN_OFF']) { const alt = await hampYear(f); assert.ok(alt.some((x, i) => x !== baseHamp[i]), f + ' changes a day'); }
+// R-ANNUN-ORH: 7 April (not a Sunday) takes the night Orhnutyun p16
+const orhp = (c, iso) => c.resolveDay(iso).canon.parts.find((x) => x.part === 'orhnutyun').hymns[0].page;
+assert.equal(orhp(cal, '2028-04-07'), 16); globalThis.__F10_ANNUN_OFF = true; assert.notEqual(orhp(cal, '2028-04-07'), 16); globalThis.__F10_ANNUN_OFF = false;
 console.log('ok round 23: R-ORH-SAINT-NOCUE, ER-J1 opt-in, ER-J2/J4/J5, pointer windows, martyrs E1/E2/E4, E5 Friday cycle');
