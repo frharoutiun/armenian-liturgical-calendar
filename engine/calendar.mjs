@@ -135,15 +135,17 @@ export async function createCalendar(opts = {}) {
     const ck = early ? 'e' + year : year;
     if (mrtYears.has(ck)) return mrtYears.get(ck);
     const cyc = ptrTable.martyrs.cycle.map((e) => e.hymnId), own = new Set(ptrTable.martyrs.own.map((e) => e.hymnId).filter(Boolean)), days = [];
+    // round 21: an own-day Harts is recognised by its OPENING as well as its id (the same opening is printed in several canons: 2026-02-02 «Զինուորութիւնք» was counted as a step of the cycle and every later martyrs day came one place late). Kill switch __F10_MRTOWNKEY_OFF.
+    const ownKeys = new Set(globalThis.__F10_MRTOWNKEY_OFF ? [] : [...own].map((id) => { const hh = hymnResolver.hymnById.get(id); return hh ? armKey(hh.incipit).slice(0, 8) : null; }).filter(Boolean));
     globalThis.__F10_MRT_SCAN = true;
     try {
       for (let m = 1; m <= 12; m++) for (let dd = 1; dd <= 31; dd++) {
         if (new Date(Date.UTC(year, m - 1, dd)).getUTCMonth() !== m - 1) continue;
         const iso = `${year}-${String(m).padStart(2, '0')}-${String(dd).padStart(2, '0')}`, r = resolve(iso);
         if (r.easterOffset == null || (early ? (r.easterOffset >= ptrTable.martyrs.eoMin || r.easterOffset > -49) : r.easterOffset < ptrTable.martyrs.eoMin)) continue;
-        const orh = r.canon.parts.find((x) => x.part === 'orhnutyun'), isM = !!orh && orh.source === 'orhnutyun_series_martyrs';
-        const named = (r.hymns || []).find((h) => !/^rule /.test(h.source || '') && h.resolved && ['linked_exact', 'linked_section'].includes(h.status) && partsOfType(h.type).includes('harts') && (globalThis.__F10_MRTANCH_OFF || h.status === 'linked_exact' || String(h.source).startsWith('hador2')) && (cyc.includes(h.resolved.hymnId) || own.has(h.resolved.hymnId)));   // round 18: an anchor is a Harts whose OPENING is named (linked_exact); the generic cue «Մարտիրոսաց» of Hador 1 resolved to the first item of the cycle and reset the pointer on every martyrs' day (kill switch __F10_MRTANCH_OFF)
-        days.push({ iso, isM, place: named && cyc.includes(named.resolved.hymnId) ? cyc.indexOf(named.resolved.hymnId) : null, own: !!(named && own.has(named.resolved.hymnId)) });
+        const orh = r.canon.parts.find((x) => x.part === 'orhnutyun'), isM = !!orh && (orh.source === 'orhnutyun_series_martyrs' || (!globalThis.__F10_MRTPEN_OFF && orh.source === 'orhnutyun_series_penitential' && ((r.commemorations || [])[0] || {}).kind === 'saints_group'));   // round 21: a martyrs/common-saints day inside a fast takes the penitential Orhnutyun (rec 33) but its Harts still takes a step of the cycle (2026-09-22): kill switch __F10_MRTPEN_OFF
+        const named = (r.hymns || []).find((h) => !/^rule /.test(h.source || '') && h.resolved && ['linked_exact', 'linked_section'].includes(h.status) && partsOfType(h.type).includes('harts') && (globalThis.__F10_MRTANCH_OFF || h.status === 'linked_exact' || String(h.source).startsWith('hador2')) && (cyc.includes(h.resolved.hymnId) || own.has(h.resolved.hymnId) || ownKeys.has(armKey(h.resolved.incipit || '').slice(0, 8))));   // round 18: an anchor is a Harts whose OPENING is named (linked_exact); the generic cue «Մարտիրոսաց» of Hador 1 resolved to the first item of the cycle and reset the pointer on every martyrs' day (kill switch __F10_MRTANCH_OFF)
+        days.push({ iso, isM, place: named && cyc.includes(named.resolved.hymnId) ? cyc.indexOf(named.resolved.hymnId) : null, own: !!(named && (own.has(named.resolved.hymnId) || ownKeys.has(armKey(named.resolved.incipit || '').slice(0, 8)))) || (ownKeys.size > 0 && (r.hymns || []).some((h) => !/^rule /.test(h.source || '') && h.resolved && ['linked_exact', 'linked_section'].includes(h.status) && partsOfType(h.type).includes('harts') && (ownKeys.has(armKey(h.incipit || '').slice(0, 8)) || ownKeys.has(armKey(h.resolved.incipit || '').slice(0, 8))))) });
       }
     } finally { globalThis.__F10_MRT_SCAN = false; }
     mrtYears.set(ck, days); return days;
