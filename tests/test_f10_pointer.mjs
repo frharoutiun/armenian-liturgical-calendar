@@ -24,7 +24,7 @@ ok('Great Lent pages rise monotonically from p96 to the end of the list (one pla
 ok('running pointer: the running pointer names a hymn of the list on 25+ days and moves on from day to day (a few places have no hymn id yet and fall back)', () => {
   const eligible = []; for (let i = 0; i < 366; i++) { const iso = new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10); const h = harts(iso); if (h && h.hymns[0] && /R-PENIT-POINTER/.test(h.hymns[0].basis || '')) eligible.push([iso, h.hymns[0].hymnId]); }
   assert.ok(eligible.length >= 25, String(eligible.length));
-  const ids = (data.penitential.st_places || data.penitential.places).map((p) => p.hymnId);
+  const ids = (data.penitential.st_places38 || data.penitential.st_places || data.penitential.places).map((p) => p.hymnId);
   assert.ok(eligible.every(([, id]) => ids.includes(id)));   // every pointer hymn is a place of the list
   const first = eligible.filter(([iso]) => iso >= '2026-06-01'); assert.ok(first.length >= 20 && new Set(first.map((x) => x[1])).size >= 15, 'the pointer moves on from day to day (not one hymn repeated)');
 });
@@ -36,3 +36,9 @@ console.log(`${n} F10 pointer tests passed`);
   const inc = (d) => cal2.resolveDay(d).canon.parts.find((x) => x.part === 'harts').hymns[0].incipit;
   assert.match(inc('2026-06-17'), /յամենայնի/); assert.match(inc('2026-06-24'), /Երգէին/); assert.match(inc('2026-07-01'), /Բարեբանեալ/);
   console.log('ok  - sacredtradition.am Wednesdays 2026-06-17/24/07-01'); }
+// round 11: R-AGHTSMI (Mon..Thu of the Arajavorats week) and its kill switch
+{ const cal3 = await (await import('../engine/calendar.mjs')).createCalendar();
+  const inc3 = (d) => cal3.resolveDay(d).canon.parts.find((x) => x.part === 'harts').hymns[0].incipit;
+  assert.match(inc3('2026-01-26'), /Երգէին/); assert.match(inc3('2026-01-27'), /Փառաւորեա/); assert.match(inc3('2026-01-28'), /ապրեցուցեր|ապրեցուցե/); assert.match(inc3('2026-01-29'), /ահաւոր/);
+  globalThis.__F10_AGH_OFF = true; assert.doesNotMatch(inc3('2026-01-26'), /Երգէին/); globalThis.__F10_AGH_OFF = false;
+  console.log('ok  - R-AGHTSMI 2026-01-26..29 and kill switch'); }

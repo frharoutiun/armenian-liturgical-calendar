@@ -380,7 +380,9 @@
     "mode": "ԳՁ",
     "series": "Գ",
     "hymnId": null,
-    "p": 26
+    "p": 26,
+    "learned_from": "round 11: NOT assigned (candidate by book order + margin «աղց մի»; truth cannot be checked: the directories print the three heads under one opening)",
+    "candidate_hymnId": "SH8f54c4874e"
    },
    {
     "mode": "ԳՁ",
@@ -392,13 +394,17 @@
     "mode": "ԳՁ",
     "series": "Ե",
     "hymnId": null,
-    "p": 28
+    "p": 28,
+    "learned_from": "round 11: NOT assigned (candidate by book order + margin «աղց մի»; truth cannot be checked: the directories print the three heads under one opening)",
+    "candidate_hymnId": "SHfe32d809cc"
    },
    {
     "mode": "ԳՁ",
     "series": "Զ",
     "hymnId": null,
-    "p": 29
+    "p": 29,
+    "learned_from": "round 11: NOT assigned (candidate by book order + margin «աղց մի»; truth cannot be checked: the directories print the three heads under one opening)",
+    "candidate_hymnId": "SH774f2e4e7b"
    },
    {
     "mode": "ԳԿ",
@@ -462,7 +468,246 @@
    }
   ],
   "st_start": 0,
-  "st_note": "learned from sacredtradition.am (2026-06-17 ԱՁ Գ, 06-24 ԱՁ Դ, 07-01 ԱՁ Ե, 11-25 ԴՁ Զ): method=spot-check of printed tags; confidence 0.85; adds place ԱՁ Դ (SH154b8e208d) and re-phases the pointer (start 0, N 36). Directories 8 yrs: harts strict 69.4->70.9, loose 72.7->73.4. Kill switch __F10_STPEN_OFF."
+  "st_note": "learned from sacredtradition.am (2026-06-17 ԱՁ Գ, 06-24 ԱՁ Դ, 07-01 ԱՁ Ե, 11-25 ԴՁ Զ): method=spot-check of printed tags; confidence 0.85; adds place ԱՁ Դ (SH154b8e208d) and re-phases the pointer (start 0, N 36). Directories 8 yrs: harts strict 69.4->70.9, loose 72.7->73.4. Kill switch __F10_STPEN_OFF.",
+  "st_places38": [
+   {
+    "mode": "ԱՁ",
+    "series": "Ա",
+    "hymnId": "SH87e940ef45",
+    "p": 0
+   },
+   {
+    "mode": "ԱՁ",
+    "series": "Բ",
+    "hymnId": "SH8082c518a1",
+    "p": 1
+   },
+   {
+    "mode": "ԱՁ",
+    "series": "Գ",
+    "hymnId": "SH723614a0f6",
+    "p": 2
+   },
+   {
+    "mode": "ԱՁ",
+    "series": "Դ",
+    "hymnId": "SH154b8e208d",
+    "p": null,
+    "learned_from": "sacredtradition.am 2026-01-26 and 2026-06-24 (Հրց. ապաշխարութեան աձ. Դ., «Երգէին մանկունքն ի հնոցին»)"
+   },
+   {
+    "mode": "ԱՁ",
+    "series": "Ե",
+    "hymnId": "SH2a2498ec30",
+    "p": 4
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Ա",
+    "hymnId": "SHb788344dff",
+    "p": 6
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Բ",
+    "hymnId": "SH7f5fe37021",
+    "p": 7
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Գ",
+    "hymnId": "SH4cf5476dab",
+    "p": 8
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Դ",
+    "hymnId": "SH083744f455",
+    "p": 9
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Ե",
+    "hymnId": "SHaacef9a799",
+    "p": 10
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Զ",
+    "hymnId": "SHb282993f89",
+    "p": 11
+   },
+   {
+    "mode": "ԲՁ",
+    "series": "Ա",
+    "hymnId": "SH5f61680696",
+    "p": 12
+   },
+   {
+    "mode": "ԲՁ",
+    "series": "Բ",
+    "hymnId": "SH060f19733d",
+    "p": 13
+   },
+   {
+    "mode": "ԲՁ",
+    "series": "Գ",
+    "hymnId": "SHff4308d431",
+    "p": 14
+   },
+   {
+    "mode": "ԲՁ",
+    "series": "Դ",
+    "hymnId": "SHc7d3ba79e4",
+    "p": 15
+   },
+   {
+    "mode": "ԲԿ",
+    "series": "Ա",
+    "hymnId": "SHcf0e432d36",
+    "p": 18
+   },
+   {
+    "mode": "ԲԿ",
+    "series": "Բ",
+    "hymnId": "SH470c9d4a7f",
+    "p": 19
+   },
+   {
+    "mode": "ԲԿ",
+    "series": "Գ",
+    "hymnId": "SH8e83eb8fbd",
+    "p": 20
+   },
+   {
+    "mode": "ԲԿ",
+    "series": "Դ",
+    "hymnId": "SH91443bb05e",
+    "p": 21
+   },
+   {
+    "mode": "ԲԿ",
+    "series": "Ե",
+    "hymnId": "SH0619c68b99",
+    "p": 22
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Ա",
+    "hymnId": "SH8abcdbe93d",
+    "p": 24
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Բ",
+    "hymnId": "SHbc3328c9c0",
+    "p": 25
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Գ",
+    "hymnId": null,
+    "p": 26,
+    "learned_from": "round 11: NOT assigned (candidate by book order + margin «աղց մի»; truth cannot be checked: the directories print the three heads under one opening)",
+    "candidate_hymnId": "SH8f54c4874e"
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Դ",
+    "hymnId": "SHb9275fc04e",
+    "p": 27
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Ե",
+    "hymnId": null,
+    "p": 28,
+    "learned_from": "round 11: NOT assigned (candidate by book order + margin «աղց մի»; truth cannot be checked: the directories print the three heads under one opening)",
+    "candidate_hymnId": "SHfe32d809cc"
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Զ",
+    "hymnId": null,
+    "p": 29,
+    "learned_from": "round 11: NOT assigned (candidate by book order + margin «աղց մի»; truth cannot be checked: the directories print the three heads under one opening)",
+    "candidate_hymnId": "SH774f2e4e7b"
+   },
+   {
+    "mode": "ԳԿ",
+    "series": "Ա",
+    "hymnId": "SH86c39b46ec",
+    "p": 30
+   },
+   {
+    "mode": "ԳԿ",
+    "series": "Բ",
+    "hymnId": "SH9aa541239e",
+    "p": 31
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Ա",
+    "hymnId": "SH1eefd32cb2",
+    "p": 36
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Բ",
+    "hymnId": "SH1eefd32cb2",
+    "p": 37
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Գ",
+    "hymnId": null,
+    "p": 38
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Դ",
+    "hymnId": "SH862726f424",
+    "p": 39
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Ե",
+    "hymnId": "SH5f068b9a8d",
+    "p": 40
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Զ",
+    "hymnId": "SH89e4e07f72",
+    "p": 41
+   },
+   {
+    "mode": "ԴԿ",
+    "series": "Գ",
+    "hymnId": "SH5f56ee241f",
+    "p": 44
+   },
+   {
+    "mode": "ԴԿ",
+    "series": "Դ",
+    "hymnId": "SHa4fd18f53d",
+    "p": 45
+   },
+   {
+    "mode": "ԴԿ",
+    "series": "Ե",
+    "hymnId": "SHc66af36764",
+    "p": null,
+    "learned_from": "sacredtradition.am 2026-01-14 «Օրհնեալ ես Տէր Աստուած հարցն մերոց» + directories 2015-01-21/2016-01-18 (ԴԿ Զ)"
+   },
+   {
+    "mode": "ԴԿ",
+    "series": "Զ",
+    "hymnId": "SH8fa1fb0b55",
+    "p": null,
+    "learned_from": "sacredtradition.am 2026-01-21 «Աստուա՛ծ հարցն մերոց»"
+   }
+  ]
  },
  "lent": {
   "-48": {
@@ -589,7 +834,9 @@
    "series": "Զ",
    "hymnId": null,
    "n": 8,
-   "of": 8
+   "of": 8,
+   "learned_from": "round 11: NOT assigned (candidate by book order + margin «աղց մի»; truth cannot be checked: the directories print the three heads under one opening)",
+   "candidate_hymnId": "SH774f2e4e7b"
   },
   "-23": {
    "mode": "ԳԿ",
@@ -853,6 +1100,17 @@
   "rule": "R-MRT-POINTER (Hador 1 ord.178): martyrs and common saints without proper Harts take the next place of a 12-hymn cycle that wraps; three Harts (own days) never take a step; the pointer is resynchronised at every day Hador 2 names a hymn of the cycle",
   "eoMin": 56,
   "enabled": false,
-  "note": "tested 2026-11-25: 93 days, 19% same hymn/page: the anchors do not yet resynchronise the cycle; NOT enabled"
+  "note": "tested 2026-11-25: 93 days, 19% same hymn/page: the anchors do not yet resynchronise the cycle; NOT enabled | retested 2026-11-25 (round 11): enabled, harts 71.3->71.1 % strict on the eight directories (4 fixed, 6 broken); on the 221 martyrs days with a cycle place the engine is right on 67 and the pointer on 70. From oracle anchors the step between two printed martyrs Harts is +1 whatever the number of days between (fast weekdays between consume nothing: 34 of 36; Sundays and Wednesday ferials are mixed), so the consuming days are not predictable from the day class; NOT enabled."
+ },
+ "aghtsmi": {
+  "rule": "R-AGHTSMI: Easter offset -69..-66 (Mon..Thu of the Arajavorats week): Harts ԱՁ Դ, ԱԿ Ե, ԲՁ Բ, ԲՁ Գ (Friday: psalm)",
+  "days": {
+   "-69": "SH154b8e208d",
+   "-68": "SHaacef9a799",
+   "-67": "SH060f19733d",
+   "-66": "SHff4308d431"
+  },
+  "evidence": "Taregir «Հարց աղց. աձ. Երգէին մանկունքն»; directories 2013, 2015, 2016; sacredtradition.am 2026-01-26..29",
+  "confidence": 0.85
  }
 }

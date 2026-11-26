@@ -9,15 +9,17 @@ export function pointerHarts(day, table, yearDays) {
   if (globalThis.__F10_OFF || globalThis.__F10_PTR_OFF || !table || !table.penitential) return null;
   const eo = day.easterOffset;
   if (eo != null && eo >= -48 && eo <= -9 && day.weekday !== 'Sat' && day.weekday !== 'Sun') {
-    const e = table.lent[String(eo)]; if (!e || !e.hymnId) return null;
+    const e = table.lent[String(eo)]; if (!e || !e.hymnId || (globalThis.__F10_GZ_OFF && /R-GZ-HEADS/.test(e.learned_from || ''))) return null;   // R-GZ-HEADS (round 11): the three same-opening ԳՁ heads of pp.130-132 assigned by book order + margin; kill switch __F10_GZ_OFF
     return { hymnId: e.hymnId, id: 'R-LENT-HARTS-LIST', why: `Great Lent, day ${eo + 49} (Easter offset ${eo}): the ${e.series}. Harts of the first-side/second-side list in the mode ${e.mode} (Hador 1, ordinals 51-69: «Հարց Ապաշխարութեան ասա կարգաւ»)`, support: `${e.n} of ${e.of} directories` };
   }
+  // F10 round 11, R-AGHTSMI: Mon..Thu of the Arajavorats week (Easter offset -69..-66) take ԱՁ Դ, ԱԿ Ե, ԲՁ Բ, ԲՁ Գ (Taregir «Հարց աղց.»; directories 2013, 2015, 2020, 2026 and sacredtradition.am 2026-01-26..29; other years run the same chain from another start: unmodelled). Kill switch __F10_AGH_OFF.
+  if (!globalThis.__F10_AGH_OFF && table.aghtsmi && eo != null && eo >= -69 && eo <= -66 && table.aghtsmi.days[String(eo)]) return { hymnId: table.aghtsmi.days[String(eo)], id: 'R-AGHTSMI', why: table.aghtsmi.rule + ' (' + table.aghtsmi.evidence + ')', support: 'learned from directories + sacredtradition.am, confidence ' + table.aghtsmi.confidence };
   const pen = table.penitential;
   if (eligible(day)) {
     const k = yearDays.indexOf(day.date); if (k < 0) return null;
     // round 9: sacredtradition.am prints the place ԱՁ Դ («Երգէին մանկունքն», SH154b8e208d) that the directories' list lacked; st_places has it (kill switch __F10_STPEN_OFF)
-    const useSt = !globalThis.__F10_STPEN_OFF && pen.st_places, places = useSt ? pen.st_places : pen.places, N = places.length, start = useSt ? (globalThis.__F10_STPEN_START ?? pen.st_start ?? 0) : pen.start;
-    const pl = places[(start + k) % N]; if (!pl || !pl.hymnId) return null;
+    const useSt = !globalThis.__F10_STPEN_OFF && pen.st_places, places = useSt ? (!globalThis.__F10_PEN38_OFF && pen.st_places38 ? pen.st_places38 : pen.st_places) : pen.places, N = places.length, start = useSt ? (globalThis.__F10_STPEN_START ?? pen.st_start ?? 0) : pen.start;
+    const pl = places[(start + k) % N]; if (!pl || !pl.hymnId || (globalThis.__F10_GZ_OFF && /R-GZ-HEADS/.test(pl.learned_from || ''))) return null;
     return { hymnId: pl.hymnId, id: 'R-PENIT-POINTER', why: `running pointer: the ${k + 1}th ordinary fast weekday since the week of Pentecost takes place ${((start + k) % N) + 1} of ${N} of the Penitence-Harts list (${pl.mode} ${pl.series}); Hador 1 ord.171 «ասա կարգաւ զամենայն ապաշխարութեան Հարցսն բաց ՚ի յերկուց»`, support: `${pen.fit.same_phase * 100}% of ${pen.fit.points} printed days agree` };
   }
   return null;
