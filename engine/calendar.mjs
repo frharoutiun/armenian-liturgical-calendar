@@ -468,6 +468,11 @@ export async function createCalendar(opts = {}) {
         if (rule2 && rule2.y2026 && p.y >= 2026 && !globalThis.__F10_ED2026_OFF) rule2 = { ...rule2, hymnId: rule2.y2026, support: 1, of: 1, ed: true };   // round 16: for years from 2026 the 2026 edition's print outranks the older years' majority
         if (globalThis.__F10_NOMJ26 && p.y >= 2026 && rule2 && !rule) rule2 = null;
         if (!rule2) continue;
+        // round 23, R-REPOSE-CANON (L1 sweep orhnutyun_series): when the Hador cue names the Harts as «Հանգստեան» (repose) the same-opening duplicate is the one of the repose canon (pp. 488-498), not the feast-season canon's (Presentation p50). Kill switch __F10_REPOSE_OFF.
+        if (!globalThis.__F10_REPOSE_OFF && part === 'harts' && hymnsRaw.some((h) => !/^rule /.test(h.source || '') && partsOfType(h.type).includes('harts') && armKey((h.incipit || '') + ' ' + (h.type || '')).includes(armKey('հանգստեան')))) {
+          const h1 = hymnResolver.hymnById.get(rule2.hymnId), rc = refinedCanons.canons['SCa1922f9df3'];
+          if (h1 && rc && canonOf(rule2.hymnId) !== 'SCa1922f9df3') { const k1 = armKey(h1.incipit).slice(0, 10), f = (rc.hymns || []).find((x) => x.part === 'harts' && armKey(x.incipit).slice(0, 10) === k1 && normMode(x.mode) === normMode(h1.mode)); if (f) rule2 = { ...rule2, hymnId: f.id }; }
+        }
         const ix = canonObj.parts.findIndex((x) => x.part === part), e = canonObj.parts[ix], hy = hymnResolver.hymnById.get(rule2.hymnId);
         if (!e || !hy || e.status === 'not_applicable' || (e.hymns[0] && e.hymns[0].hymnId === rule2.hymnId)) continue;
         if (['jashoo', 'hampartsi', 'mankunk'].includes(part) && e.source === 'rubric') continue;
