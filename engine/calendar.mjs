@@ -458,20 +458,29 @@ export async function createCalendar(opts = {}) {
         }
       }
     }
-    // F10 round 10 (owner's inheritance model, rule 1+2): a Metsatsutse / Voghormya / Der Hergnits that nothing names takes the FIRST hymn of its type AFTER the day's Harts
-    //   in the Harts' own canon (book order), not the first of the type in the canon and not from the Metsatsutse. Kill switches __F10_INH_OFF (all), __F10_INH_<PART>_OFF.
+    // F10 round 10/15 (owner's inheritance model, rule 1+2): a Metsatsutse / Voghormya / Der Hergnits that nothing names takes the first hymn of its type in the PLACE of the day's Harts: the run of hymns after the
+    //   Harts head in its canon up to the next head (same series, mode and place letter), wherever the engine's own pick for the part came from (round 15: the pick no longer has to sit in the Harts' canon; matched
+    //   site days: 106 of 144 against the engine's 77). Kill switches __F10_INH_OFF (all), __F10_INH_<PART>_OFF, __F10_INHSERIES_OFF (back to the round-10 pool rule).
     if (!globalThis.__F10_OFF && !globalThis.__F10_INH_OFF) {
       const hx = canonObj.parts.find((x) => x.part === 'harts'), h0 = hx && hx.hymns && hx.hymns[0];
       const cl = h0 && (refinedCanons.canons || {})[h0.canonId] && refinedCanons.canons[h0.canonId].hymns;
       const at = cl ? cl.findIndex((x) => x.id === h0.hymnId) : -1;
+      const isHead = (x) => /^հրց/i.test(String(x.cat_printed || '').replace(/\s+/g, ''));
       if (at >= 0) for (const part of ['metsatsutse', 'voghormya', 'der_hergnits']) {
         if (globalThis['__F10_INH_' + part.toUpperCase() + '_OFF']) continue;
         const ix = canonObj.parts.findIndex((x) => x.part === part), e = canonObj.parts[ix];
-        if (!e || !['canon', 'generic_rule', 'generic_same_canon', 'generic_kind'].includes(e.source) || !e.hymns.length) continue;
-        const nx = cl.slice(at + 1).find((x) => x.part === part); if (!nx || e.hymns[0].hymnId === nx.id) continue;
-        const hit = e.hymns.find((x) => x.hymnId === nx.id); if (!hit) continue;
-        const basis = `rule R-INHERIT-HARTS (owner's inheritance model): the first ${part} after the Harts «${String(h0.incipit).slice(0, 24)}» in its canon; was «${String(e.hymns[0].incipit).slice(0, 24)}» (first of the type in the canon)`;
-        canonObj.parts[ix] = { ...e, source: 'rule', needsReview: true, note: basis, hymns: [{ ...hit, basis, confidence: 0.75 }, ...e.hymns.filter((x) => x !== hit)] };
+        if (!e || e.status === 'not_applicable' || !e.hymns.length) continue;
+        const series = !globalThis.__F10_INHSERIES_OFF;
+        if (series ? ['rubric', 'rule'].includes(e.source) : !['canon', 'generic_rule', 'generic_same_canon', 'generic_kind'].includes(e.source)) continue;
+        let nx;
+        if (series) { const md = cl[at].mode; let a = at; while (a > 0 && !isHead(cl[a]) && cl[a - 1].mode === md && cl[a].part === 'harts') a--; let b = at + 1; while (b < cl.length && !isHead(cl[b]) && !(cl[b].part === 'harts' && cl[b].mode !== md)) b++; nx = cl.slice(a + 1, b).find((x) => x.part === part); }
+        else nx = cl.slice(at + 1).find((x) => x.part === part);
+        if (!nx || e.hymns[0].hymnId === nx.id) continue;
+        if (series && !globalThis.__F10_INHPRIM_OFF) { const pc = (canonObj.canons || []).find((c) => c.role === 'primary'); if (pc && pc.canonId === e.hymns[0].canonId && !String(pc.kind).startsWith('generic') && pc.canonId !== h0.canonId) continue; }   // the part comes from the day's own feast canon and the Harts from another series: the feast's own hymn stays
+        const basis = `rule R-INHERIT-HARTS (owner's inheritance model): the first ${part} in the place of the Harts «${String(h0.incipit).slice(0, 24)}» in its canon; was «${String(e.hymns[0].incipit).slice(0, 24)}»`;
+        const hit = e.hymns.find((x) => x.hymnId === nx.id);
+        if (hit) canonObj.parts[ix] = { ...e, source: 'rule', needsReview: true, note: basis, hymns: [{ ...hit, basis, confidence: 0.75 }, ...e.hymns.filter((x) => x !== hit)] };
+        else if (series) canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: true, note: basis, hymns: [{ hymnId: nx.id, canonId: h0.canonId, sectionId: nx.block, incipit: nx.incipit, mode: nx.mode || null, page: nx.page, pagesAll: nx.pages || [nx.page], stanzaIds: nx.stanza_ids || [], heading: nx.heading || null, printedCategory: nx.cat_printed || null, subpart: nx.subpart || null, partBasis: nx.part_basis, namedByRubric: false, cues: nx.cues || null, ode: nx.ode || null, odeSet: nx.ode_set || null, toneSet: null, basis, confidence: 0.75 }], from: [{ canonId: h0.canonId, title: refinedCanons.canons[h0.canonId].title, startPage: (refinedCanons.canons[h0.canonId].pages || [])[0] || null }] };
       }
     }
     // F10 round 10, R-METS-FEAST (learned from the printed directories): the Metsatsutse a feast carries on its fixed date is the one the directories print for it every year
