@@ -128,6 +128,14 @@ export function createHymnResolver(hymnIdx, openings, helpers = {}) {
       let pool = it.cands, via = 'incipit';
       const inSec = pool.filter((h) => daySections.includes(h.section));
       if (inSec.length) { pool = inSec; via = 'day canon'; }
+      // F10 round 11: the day's canon holds this opening only as ANOTHER part (2026-11-29 «Հարց Անսկիզբն բանդ»: p250 is a Voghormya): a hymn of the part the rubric names, in the rubric's mode, outranks it. Kill switch __F10_PARTFIT_OFF.
+      if (inSec.length && !globalThis.__F10_PARTFIT_OFF) {
+        const wantParts = partsOfType(it.spec.type);
+        if (wantParts.length) {
+          const known = (h) => h.category && partsOfType(h.category).length, fits = (h) => partsOfType(h.category).some((p) => wantParts.includes(p));
+          if (inSec.every((h) => known(h) && !fits(h))) { const alt = it.cands.filter((h) => known(h) && fits(h) && (!it.mode || h.m === it.mode)); if (alt.length) { pool = alt; via = 'part-type fit (the day canon prints this opening only as another part)'; } }
+        }
+      }
       const firsts = pool.filter((h) => !h.isStanza); if (firsts.length && firsts.length < pool.length) pool = firsts;   // a hymn's own opening outranks a stanza inside another hymn
       if (it.mode) { const mm = pool.filter((h) => h.m === it.mode); if (mm.length) { pool = mm; via += '+mode'; } }
       const ts = typeStem(it.spec.type);
