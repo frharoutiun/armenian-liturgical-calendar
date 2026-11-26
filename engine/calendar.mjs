@@ -381,7 +381,8 @@ export async function createCalendar(opts = {}) {
       : (hr.secStats.some((x) => x.title >= 0.3 && x.title < 1.0) ? { status: 'weak', sections: hr.secStats.filter((x) => x.title >= 0.3 && x.title < 1.0).map((x) => x.section), method: 'one rare stem only: not applied', confidence: 0.3 } : null);
     const ruleRaw = globalThis.__F10_OWN_ON && nameMatch && nameMatch.status === 'applied' ? { add: [], first: [] } : ordinaryHymns(day, hymnsRaw, ordinaryTable, regimeTable);   // F10: resolved apart so they never change which canon is chosen for the day
     let sundayRaw = null;
-    { const sh = sundayHampartsi(day, hymnsRaw, sundaySeries, (dd) => { const dy = engineResolveDay(rb, core.utc(p.y, p.m, p.d) - (globalThis.__F10_PREVTURN_BUG ? 56 : 56 * 864e5)); const c0 = (dy.commemorations || [])[0]; return !!c0 && c0.kind === 'sunday'; }); if (sh) sundayRaw = sh; }   // F10 round 8
+    day.prevN = Math.round((core.utc(p.y, p.m, p.d) - core.easter(p.y - 1)) / (7 * 864e5));
+    { const sh = sundayHampartsi(day, hymnsRaw, sundaySeries, (dd, wb = 8) => { const dy = engineResolveDay(rb, core.utc(p.y, p.m, p.d) - (globalThis.__F10_PREVTURN_BUG ? 56 : wb * 7 * 864e5)); const c0 = (dy.commemorations || [])[0]; return !!c0 && c0.kind === 'sunday'; }); if (sh) sundayRaw = sh; }   // F10 round 8
     if (sundayRaw) {   // the Sunday series hymns are looked for among the Resurrection sections, the ordinary reading only if that finds nothing
       const hS = hymnResolver.resolve(sundayRaw.map(({ rule, ...x }) => x), { names: ['Յարութեան'], categoryStems: [] }), hD = hymnResolver.resolve(sundayRaw.map(({ rule, ...x }) => x), { names: nameList, categoryStems: categoriesOfNames(nameList) });
       const picked = hS.hymns.map((h, i) => (['linked_exact', 'linked_section'].includes(h.status) ? h : hD.hymns[i]));

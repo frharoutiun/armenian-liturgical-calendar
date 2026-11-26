@@ -39,6 +39,13 @@
      "Հրաշալի",
      "Յարուցեալ"
     ]
+   },
+   "5": {
+    "incipit": "Երգեսցուք քեզ",
+    "votes": 1,
+    "of": 1,
+    "alternatives": [],
+    "source": "L1 sweep hampartsi: Hador 2 Jan-Feb Sunday rows (tools/f10_build_sunday.py discards month<3)"
    }
   },
   "ԱՁ": {
@@ -111,6 +118,13 @@
      "Կանխեցին կանայքն",
      "Կանխեցին. ցվերջն"
     ]
+   },
+   "5": {
+    "incipit": "Ըզյարութիւն Քրիստոսի",
+    "votes": 1,
+    "of": 1,
+    "alternatives": [],
+    "source": "L1 sweep hampartsi: Hador 2 Jan-Feb Sunday rows (tools/f10_build_sunday.py discards month<3)"
    }
   },
   "ԲՁ": {
@@ -148,6 +162,13 @@
      "Ի գերեզման",
      "Եկին ՚ի գերեզման"
     ]
+   },
+   "5": {
+    "incipit": "Սքանչելի կանայքն",
+    "votes": 1,
+    "of": 1,
+    "alternatives": [],
+    "source": "L1 sweep hampartsi: Hador 2 Jan-Feb Sunday rows (tools/f10_build_sunday.py discards month<3)"
    }
   },
   "ԳԿ": {
@@ -177,6 +198,13 @@
      "Առեալ",
      "Զքո յարութիւնդ"
     ]
+   },
+   "5": {
+    "incipit": "Տեսիլ փայլակնաձեւ",
+    "votes": 1,
+    "of": 1,
+    "alternatives": [],
+    "source": "L1 sweep hampartsi: Hador 2 Jan-Feb Sunday rows (tools/f10_build_sunday.py discards month<3)"
    }
   },
   "ԳՁ": {
@@ -212,6 +240,13 @@
      "Փառաւորեալ է քո. ցվերջն",
      "Փառաւորեալ է քո յարութիւնդ"
     ]
+   },
+   "5": {
+    "incipit": "Ի ձայն ահեղ",
+    "votes": 1,
+    "of": 1,
+    "alternatives": [],
+    "source": "L1 sweep hampartsi: Hador 2 Jan-Feb Sunday rows (tools/f10_build_sunday.py discards month<3)"
    }
   },
   "ԴԿ": {
@@ -247,6 +282,13 @@
      "Հրեշտակ քո տէր. ցվերջն",
      "Հրեշտակ քո"
     ]
+   },
+   "5": {
+    "incipit": "Փառք յարութեան",
+    "votes": 1,
+    "of": 1,
+    "alternatives": [],
+    "source": "L1 sweep hampartsi: Hador 2 Jan-Feb Sunday rows (tools/f10_build_sunday.py discards month<3)"
    }
   },
   "ԴՁ": {
@@ -282,6 +324,13 @@
      "Որ 'ի վերդ ես",
      "Որ ՚ի վերդ ես. ցվերջն"
     ]
+   },
+   "5": {
+    "incipit": "Զյարութիւն աստուածորդւոյն",
+    "votes": 1,
+    "of": 1,
+    "alternatives": [],
+    "source": "L1 sweep hampartsi: Hador 2 Jan-Feb Sunday rows (tools/f10_build_sunday.py discards month<3)"
    }
   }
  }

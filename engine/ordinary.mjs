@@ -68,13 +68,17 @@ export function sundayHampartsi(day, hymnsRaw, series, prevTurnPlain) {
   if (globalThis.__F10_OFF || globalThis.__F10_SUN_OFF || !series || !series.hampartsi) return null;
   const eo = day.easterOffset;
   if (day.weekday !== 'Sun' || eo == null || eo % 7 !== 0) return null;
-  const N = eo / 7; if (N < 1 || N > 44) return null;
+  // round 23 (L1 sweep hampartsi): before this year's Easter the Sunday is counted from the PREVIOUS Easter (N = whole weeks since it, day.prevN), up to the Sundays of Barekendan; turn = N // 8, turn 5 from the Hador 2 Jan-Feb rows. Kill switch __F10_SUNPREV_OFF.
+  let N = eo / 7; if (eo < 0 && !globalThis.__F10_SUNPREV_OFF && day.prevN != null && day.prevN >= 33 && day.prevN <= 47) N = day.prevN; if (N < 1 || N > (eo < 0 && !globalThis.__F10_SUNPREV_OFF ? 47 : 44)) return null;
   if (classOf(day) !== 'sunday|sun|not_fast') return null;
   for (const h of hymnsRaw) if (partsOfType(h.type).includes('hampartsi')) return null;   // a hymn the Tonatsoyts names is the hymn
   const mode = day.mode && day.mode.armenian, list = series.hampartsi[mode]; if (!list) return null;
   const own = list[String(Math.floor(N / 8))]; if (!own) return null;
   const out = [];
-  if (prevTurnPlain && !prevTurnPlain(day)) { const prev = list[String(Math.floor(N / 8) - 1)]; if (prev) out.push({ source: 'rule R-SUNDAY-HAMPARTSI (displaced turn)', type: 'Համբարձի', incipit: prev.incipit, mode, rule: { id: 'R-SUNDAY-HAMPARTSI', basis: `the turn of mode ${mode} eight weeks earlier was displaced by a feast: said with this one (Hador R-RESURRECTION-HAMPARTSI)`, support: prev.votes, of: prev.of, keys: ['N mod 8', 'N // 8'] } }); }
+  if (prevTurnPlain && !globalThis.__F10_SUNCHAIN_OFF) {   // round 23 (L1 sweep hampartsi, Hador 1 ord. 168): walk back over EVERY earlier same-mode turn whose Sunday was not plain and say them together, the earliest first. Kill switch __F10_SUNCHAIN_OFF.
+    const chainEntries = []; for (let k = 1; k <= 5; k++) { const t = Math.floor(N / 8) - k, prev = list[String(t)]; if (!prev) break; if (prevTurnPlain(day, 8 * k)) break; chainEntries.unshift({ source: 'rule R-SUNDAY-HAMPARTSI (displaced turn)', type: 'Համբարձի', incipit: prev.incipit, mode, rule: { id: 'R-SUNDAY-HAMPARTSI', basis: `the turn of mode ${mode} ${8 * k} weeks earlier was displaced by a feast: said with this one (Hador R-RESURRECTION-HAMPARTSI, the chain to the end)`, support: prev.votes, of: prev.of } }); }
+    out.push(...chainEntries);
+  } else if (prevTurnPlain && !prevTurnPlain(day)) { const prev = list[String(Math.floor(N / 8) - 1)]; if (prev) out.push({ source: 'rule R-SUNDAY-HAMPARTSI (displaced turn)', type: 'Համբարձի', incipit: prev.incipit, mode, rule: { id: 'R-SUNDAY-HAMPARTSI', basis: `the turn of mode ${mode} eight weeks earlier was displaced by a feast: said with this one (Hador R-RESURRECTION-HAMPARTSI)`, support: prev.votes, of: prev.of, keys: ['N mod 8', 'N // 8'] } }); }
   out.push({ source: 'rule R-SUNDAY-HAMPARTSI', type: 'Համբարձի', incipit: own.incipit, mode, rule: { id: 'R-SUNDAY-HAMPARTSI', basis: `Hador 2: the Sunday ${N} weeks after Easter is the ${Math.floor(N / 8)}th turn of mode ${mode}`, support: own.votes, of: own.of, keys: ['N mod 8', 'N // 8'] } });
   return out;
 }
