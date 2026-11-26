@@ -8,7 +8,7 @@
 import { initEngine, resolveDay as engineResolveDay } from './calgen/engine/day.mjs';
 import * as core from './calgen/engine/core.mjs';
 import { loadRulebook } from './calgen/engine/ctx.mjs';
-import { attachBookPages, displacedRecord } from './bookpages.mjs';   // Jashoo Avedaran (ja / kg) pages of the Jashoo Gospel, from data/calendar/gospel_pages.json
+import { attachBookPages, attachHymnAnchors, displacedRecord } from './bookpages.mjs';   // Jashoo Avedaran (ja / kg) pages of the Jashoo Gospel, from data/calendar/gospel_pages.json
 import { createHymnResolver } from './hymns.mjs';
 import { refineCanonParts, assembleCanon, partsOfType } from './canon.mjs';
 import { ordinaryHymns, regimeClass, featuresOf, sundayHampartsi } from './ordinary.mjs';
@@ -124,6 +124,7 @@ export async function createCalendar(opts = {}) {
   let harts9 = null; let hnIdx = null;
   let canonOfMap = null; const canonOf = (id) => { if (!canonOfMap) { canonOfMap = new Map(); for (const [cid, c] of Object.entries(refinedCanons.canons || {})) for (const h of c.hymns || []) if (!canonOfMap.has(h.id)) canonOfMap.set(h.id, cid); } return canonOfMap.get(id); };
   const sitSets = globalThis.__F10_SITSET || await loadData('situation_sets.json').catch(() => null);   // F10 round 12: situation-consensus table
+  const hymnAnchors = await loadData('hymn_anchors.json').catch(() => null);   // position of each hymn's first line on its Sharagnots page
   const gospelPages = await loadData('gospel_pages.json').catch(() => null);   // ja / kg pages of the Jashoo Gospel (engine/bookpages.mjs)
   const metsFeast = globalThis.__F10_METSFEAST || await loadData('mets_feast.json').catch(() => null);   // F10 round 10: R-METS-FEAST
   const inheritPrint = globalThis.__F10_INHPRINT || await loadData('inherit_print.json').catch(() => null);   // F10 round 19: commemorations whose own Voghormya / Der Hergnits the directories print
@@ -165,7 +166,7 @@ export async function createCalendar(opts = {}) {
         if (new Date(Date.UTC(year, m - 1, dd)).getUTCMonth() !== m - 1) continue;
         const iso = `${year}-${String(m).padStart(2, '0')}-${String(dd).padStart(2, '0')}`, r = resolve(iso);
         if (r.easterOffset == null || (early ? (r.easterOffset >= ptrTable.martyrs.eoMin || r.easterOffset > -49) : r.easterOffset < ptrTable.martyrs.eoMin)) continue;
-        const orh = r.canon.parts.find((x) => x.part === 'orhnutyun'), isM = !!orh && (orh.source === 'orhnutyun_series_martyrs' || (!globalThis.__F10_MRTPEN_OFF && orh.source === 'orhnutyun_series_penitential' && ((r.commemorations || [])[0] || {}).kind === 'saints_group'));   // round 21: a martyrs/common-saints day inside a fast takes the penitential Orhnutyun (rec 33) but its Harts still takes a step of the cycle (2026-09-22): kill switch __F10_MRTPEN_OFF
+        const orh = r.canon.parts.find((x) => x.part === 'orhnutyun'), isM = !!orh && orh.orhOldKind !== undefined ? (orh.orhOldKind === 'martyrs' || (!globalThis.__F10_MRTPEN_OFF && orh.orhOldKind === 'penitential' && ((r.commemorations || [])[0] || {}).kind === 'saints_group')) : !!orh && (orh.source === 'orhnutyun_series_martyrs' || (!globalThis.__F10_MRTPEN_OFF && orh.source === 'orhnutyun_series_penitential' && ((r.commemorations || [])[0] || {}).kind === 'saints_group'));   // round 21: a martyrs/common-saints day inside a fast takes the penitential Orhnutyun (rec 33) but its Harts still takes a step of the cycle (2026-09-22): kill switch __F10_MRTPEN_OFF
         const named = (r.hymns || []).find((h) => !/^rule /.test(h.source || '') && h.resolved && ['linked_exact', 'linked_section'].includes(h.status) && partsOfType(h.type).includes('harts') && (globalThis.__F10_MRTANCH_OFF || h.status === 'linked_exact' || String(h.source).startsWith('hador2')) && (cyc.includes(h.resolved.hymnId) || own.has(h.resolved.hymnId) || ownKeys.has(armKey(h.resolved.incipit || '').slice(0, 8))));   // round 18: an anchor is a Harts whose OPENING is named (linked_exact); the generic cue «Մարտիրոսաց» of Hador 1 resolved to the first item of the cycle and reset the pointer on every martyrs' day (kill switch __F10_MRTANCH_OFF)
         const ovp = ovPick(iso, 'harts'), ovh = ovp && hymnResolver.hymnById.get(ovp.hymnId), ovPlace = ovp && cyc.includes(ovp.hymnId) ? cyc.indexOf(ovp.hymnId) : null, ovOwn = !!(ovp && (own.has(ovp.hymnId) || (ovh && ownKeys.has(armKey(ovh.incipit || '').slice(0, 8)))));   // round 22: a printed Harts that is a member of the cycle re-phases the pointer
         days.push({ iso, isM, place: ovPlace != null ? ovPlace : named && cyc.includes(named.resolved.hymnId) ? cyc.indexOf(named.resolved.hymnId) : null, own: ovOwn || !!(named && (own.has(named.resolved.hymnId) || ownKeys.has(armKey(named.resolved.incipit || '').slice(0, 8)))) || (ownKeys.size > 0 && (r.hymns || []).some((h) => !/^rule /.test(h.source || '') && h.resolved && ['linked_exact', 'linked_section'].includes(h.status) && partsOfType(h.type).includes('harts') && (ownKeys.has(armKey(h.incipit || '').slice(0, 8)) || ownKeys.has(armKey(h.resolved.incipit || '').slice(0, 8))))) });
@@ -391,7 +392,7 @@ export async function createCalendar(opts = {}) {
       if (viaOpening.length) { const hr3 = hymnResolver.resolve(viaOpening.map(([e]) => ({ source: e.source, type: e.type, incipit: e.incipit, mode: e.mode })), { names: nameList, categoryStems: categoriesOfNames(nameList) }); hr3.hymns.forEach((h, i) => { h.ruleLayer = true; if (viaOpening[i][1]) hr.hymns.unshift(h); else hr.hymns.push(h); }); }
     }
     // the day's whole canon first (it picks the generic canon by category, mode, weekday and season), then the named hymns the first pass could not place are tied to its parts
-    const canonObj = assembleCanon(refinedCanons, hr, { weekday: day.weekday, modeArmenian: day.mode && day.mode.armenian, easterOffset: day.easterOffset, fastStatus: day.fast && day.fast.status, orhSeries: orhSeries.series, commKinds: (day.commemorations || []).map((c) => c.kind), orhRegime: globalThis.__F10_OFF || globalThis.__F10_ORH_OFF ? null : regimeClass(featuresOf(day, hymnsRaw), 'orhnutyun'), octaveCanon: octaveCanon((day.commemorations || [])[0], refinedCanons.canons || {}) });
+    const canonObj = assembleCanon(refinedCanons, hr, { recPenit: [...day.records, ...day.overlays].some((o) => armKey((rb.H1.get(o) || {}).rubrics_verbatim || '').includes(armKey('ապաշխարութեան'))), weekday: day.weekday, modeArmenian: day.mode && day.mode.armenian, easterOffset: day.easterOffset, fastStatus: day.fast && day.fast.status, orhSeries: orhSeries.series, commKinds: (day.commemorations || []).map((c) => c.kind), orhRegime: globalThis.__F10_OFF || globalThis.__F10_ORH_OFF ? null : regimeClass(featuresOf(day, hymnsRaw), 'orhnutyun'), octaveCanon: octaveCanon((day.commemorations || [])[0], refinedCanons.canons || {}) });
     if (plainSunday) {   // F10 round 8: Hador 1's generic «Հարց Յարութեան» (no opening) is satisfied when Hador 2 names the Sunday's Harts: it is tied to that hymn instead of staying unlinked
       for (const h of hr.hymns) if (!h.resolved && h.status === 'unlinked' && /յարութեան/.test(String(h.incipit || '').toLowerCase().replace(/\s+/g, '')) && partsOfType(h.type).includes('harts')) {
         const o = hr.hymns.find((x) => x !== h && x.resolved && partsOfType(x.type).includes('harts') && ['linked_exact', 'linked_section'].includes(x.status)); if (!o) continue;
@@ -618,6 +619,7 @@ export async function createCalendar(opts = {}) {
     for (const h of hymns) if (h.status === 'unlinked' || h.status === 'ambiguous') unresolved.push({ field: 'hymn_link', reason: `${h.incipit}: ${h.note}` });
     for (const r of readings) if (r.service.class === 'unknown') unresolved.push({ field: 'reading_service', reason: `${r.verbatimArmenian}: ${r.service.basis}` });
     const needsReview = comms.some((c) => c.ruleStatus === 'needs_human_review');
+    try { attachHymnAnchors(hymnAnchors, canonObj); } catch (e) { /* anchors are extra data */ }
     try { attachBookPages(gospelPages, readings, { easterOffset: day.easterOffset, headings: (day.commemorations || []).filter((c) => c.role === 'main').map((c) => c.armenian),
       ownRecord: () => displacedRecord((dd) => engineResolveDay(rb, t + dd * core.DAY), gospelPages && gospelPages.feastRecords) }); } catch (e) { /* never break a day for the page table */ }
     return {

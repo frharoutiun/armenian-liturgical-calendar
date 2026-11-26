@@ -202,10 +202,14 @@ export function assembleCanon(refined, hr, ctx = {}) {
   const cueKinds = hr.hymns.map((h) => armKey((h.incipit || '') + ' ' + (h.type || '')));
   const reposeCue = cueKinds.some((k) => k.includes(REPOSE) || k.includes(PENIT));
   // the printed directories tie the Orhnutyun to the kind of Harts the Tonatsoyts names (2013-2026): Harts of martyrs -> martyrs' Orhnutyun (204 of 263 days), Harts of repose or penitence -> penitential (434 of 440)
-  const orhKind = globalThis.__F9_OFF || !ctx.orhSeries || !dayMode ? null : (ctx.orhRegime === 'martyrs_day' && !orhNamed) ? 'martyrs' : orhNamed ? 'named'
+  // round 23, R-ORH-SAINT-NOCUE (L1 sweep, orhnutyun_series): a saint / saints_group day (not a Sunday, not in Great Lent, not a feast-status day) whose Hador records and Taregir row name NO Orhnutyun-type hymn and whose rubric does not say «ապաշխարութեան» takes the martyrs' series of the day's own mode, also inside the fasts where the Hador keeps feasts (recs 182, 278, 359); record 33 (Jonah) and Great Lent stay penitential. Kill switch __F10_ORHNOCUE_OFF.
+  const hadorOrh = hr.hymns.some((h) => !h.ruleLayer && /^hador/.test(h.source || '') && (partsOfType(h.type).includes('orhnutyun') || armKey(h.type || '').includes(armKey('առաւօտ'))));
+  const saintNoCue = !globalThis.__F10_ORHNOCUE_OFF && !forced && saintDay && ctx.weekday !== 'Sun' && !lentDay && ctx.fastStatus !== 'feast' && !hadorOrh && !ctx.recPenit;
+  const orhKindOld = globalThis.__F9_OFF || !ctx.orhSeries || !dayMode ? null : (ctx.orhRegime === 'martyrs_day' && !orhNamed) ? 'martyrs' : orhNamed ? 'named'
     : (martyrsSignal && ctx.weekday !== 'Sun' && ctx.fastStatus !== 'feast') ? (lentDay ? 'penitential' : 'martyrs')
     : (reposeCue && ctx.weekday !== 'Sun' && ctx.fastStatus !== 'feast') || ctx.fastStatus === 'fast' ? 'penitential'
     : null;
+  const orhKind = (!globalThis.__F9_OFF && ctx.orhSeries && dayMode && saintNoCue) ? 'martyrs' : orhKindOld;   // the old kind is kept on the entry: the martyrs' Harts pointer counts a step only where the old rules said martyrs (or a penitential saints day)
   const hymnById = (() => { let m = null; return (id) => { if (!m) { m = new Map(); for (const [cid, k] of Object.entries(canons)) for (const h of k.hymns || []) m.set(h.id, [cid, h]); } return m.get(id); }; })();
   const parts = [];
   let lastCanon = null;   // section that supplied the previous part (a generic section also carries the parts that follow)
@@ -230,7 +234,7 @@ export function assembleCanon(refined, hr, ctx = {}) {
       const ser = (ctx.orhSeries[orhKind === 'martyrs' ? 'martyrs' : 'penitential'] || {})[dayMode];
       const hs = ser ? ser.hymns.map(hymnById).filter(Boolean) : [];
       if (hs.length) {
-        entry.status = 'present'; entry.source = orhKind === 'martyrs' ? 'orhnutyun_series_martyrs' : 'orhnutyun_series_penitential'; entry.complete = true; entry.needsReview = false;
+        entry.status = 'present'; entry.orhOldKind = orhKindOld; entry.source = orhKind === 'martyrs' ? 'orhnutyun_series_martyrs' : 'orhnutyun_series_penitential'; entry.complete = true; entry.needsReview = false;
         entry.note = orhKind === 'martyrs' ? `A martyrs' commemoration: the Orhnutyun of the martyrs for the day's mode ${dayMode} (the book's «${clean0(ser.title)}», opening «${ser.headIncipit}»).` : `A fast day: the penitential Orhnutyun of the day's mode ${dayMode} (the book's «ՕՐՀՆՈՒԹԻՒՆ ՊԱՀՈՑ», opening «${ser.headIncipit}»).`;
         entry.hymns = hs.map(([cid, h]) => hymnView(h, cid, { basis: `F9 rule: ${orhKind} Orhnutyun of the day's mode (printed directories 2013-2026 name this opening for this mode)`, confidence: 0.85 }));
         entry.from = [fromOf(ser.canonId)]; parts.push(entry); continue;
