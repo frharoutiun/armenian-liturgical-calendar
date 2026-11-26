@@ -14,7 +14,7 @@ import { refineCanonParts, assembleCanon, partsOfType } from './canon.mjs';
 import { ordinaryHymns, regimeClass, featuresOf, sundayHampartsi } from './ordinary.mjs';
 import { setCategoryWords } from './category.mjs';
 import { octaveCanon, setOctaveConfig } from './octave.mjs';
-import { pointerHarts, fridayHarts, eligible as pointerEligible } from './pointer.mjs';
+import { pointerHarts, fridayHarts, eligible as pointerEligible, eligibleJan } from './pointer.mjs';
 import { applyCueLines } from './cues.mjs';
 import { linkGeneric, categoriesOfNames } from './generic.mjs';
 import { applyOverrides, samePage, primaryCanon } from './hymn_refine.mjs';
@@ -128,6 +128,7 @@ export async function createCalendar(opts = {}) {
   const metsFeast = globalThis.__F10_METSFEAST || await loadData('mets_feast.json').catch(() => null);   // F10 round 10: R-METS-FEAST
   const sundaySeries = globalThis.__F10_SUNDAY || await loadData('sunday_series.json').catch(() => null);   // F10 round 8
   const regimeTable = globalThis.__F10_REGIME || await loadData('hador_regime.json').catch(() => null);   // F10 round 3: Hador weekday regime
+  const janYears = new Map(); const janDaysOf = (year) => { if (!janYears.has(year)) { const out = []; for (let m = 1; m <= 3; m++) for (let dd = 1; dd <= 31; dd++) { if (new Date(Date.UTC(year, m - 1, dd)).getUTCMonth() !== m - 1) continue; const dy = engineResolveDay(rb, core.utc(year, m, dd)); if (eligibleJan(dy)) out.push(dy.date); } janYears.set(year, out); } return janYears.get(year); };
   const mrtYears = new Map();   // F10 round 3: R-MRT-POINTER, per year: the days that consume a step of the martyrs' Harts cycle and the days where Hador 2 / Hador 1 name a hymn of the cycle (anchors)
   const mrtScan = (year) => {
     if (mrtYears.has(year)) return mrtYears.get(year);
@@ -321,7 +322,7 @@ export async function createCalendar(opts = {}) {
     const hymnsRaw = [];
     for (const o of [...day.records, ...day.overlays]) { const rec = rb.H1.get(o); for (const h of (rec && rec.hymns) || []) hymnsRaw.push({ source: `hador1 #${o}`, type: h.canon_type, incipit: h.incipit, mode: h.mode_verbatim }); }
     for (const row of day.hador2Rows) for (const h of row.hymns || []) hymnsRaw.push(typeof h === 'string' ? { source: `hador2 ${row.id}`, type: '', incipit: h, mode: '' } : { source: `hador2 ${row.id}`, type: h.type, incipit: h.incipit, mode: h.mode });
-    const ptr = ptrTable && !globalThis.__F10_OFF ? (mrtPointer(day.date, p.y) || pointerHarts(day, ptrTable, ptrDays(p.y)) || fridayHarts(day, ptrTable, core.iso(core.easter(p.y)), core.iso(core.easter(p.y - 1)))) : null;   // applied to the Harts part AFTER the canon is assembled, so it cannot change which canon the day's other parts come from
+    const ptr = ptrTable && !globalThis.__F10_OFF ? (mrtPointer(day.date, p.y) || pointerHarts(day, ptrTable, ptrDays(p.y), { prevCount: ptrDays(p.y - 1).length, janDays: janDaysOf(p.y) }) || fridayHarts(day, ptrTable, core.iso(core.easter(p.y)), core.iso(core.easter(p.y - 1)))) : null;   // applied to the Harts part AFTER the canon is assembled, so it cannot change which canon the day's other parts come from
     const canons = [];
     for (const o of [...day.records, ...day.overlays]) {
       const rec = rb.H1.get(o);
@@ -391,6 +392,10 @@ export async function createCalendar(opts = {}) {
       if (e2 && ix >= 0) {
         // the named Harts item = its head hymn and the Gordzk that follow it, up to the next Harts head of the section (printed category «հրց»)
         const at = e2.hymns.findIndex((x) => x.hymnId === hp.hymnId);
+        if (at < 0 && !globalThis.__F10_HPFIX_OFF) {   // round 16: the rule's Harts is not among the hymns the canon assembly kept (mode filter): build it from its own canon place instead of showing another hymn under the rule's basis
+          const cid0 = canonOf(hp.hymnId), cl0 = cid0 && refinedCanons.canons[cid0].hymns, k0 = cl0 ? cl0.findIndex((x) => x.id === hp.hymnId) : -1;
+          if (k0 >= 0) { const h = cl0[k0]; e2.hymns = [{ hymnId: h.id, canonId: cid0, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: false, cues: h.cues || null, ode: h.ode || null, odeSet: h.ode_set || null, toneSet: null, basis, confidence: 0.8 }]; e2.from = [{ canonId: cid0, title: refinedCanons.canons[cid0].title, startPage: (refinedCanons.canons[cid0].pages || [])[0] || null }]; }
+        }
         if (at >= 0) { let end = at + 1; while (end < e2.hymns.length && !/^հրց/i.test(String(e2.hymns[end].printedCategory || '').replace(/\s+/g, ''))) end++; e2.hymns = e2.hymns.slice(at, end); }
         if (e2.hymns[0]) { e2.hymns[0].basis = basis; e2.hymns[0].confidence = 0.8; e2.hymns[0].namedByRubric = true; } e2.source = hp.named ? 'rubric' : 'rule'; e2.note = hp.why; e2.needsReview = true; canonObj.parts[ix] = e2;
       }
@@ -415,6 +420,8 @@ export async function createCalendar(opts = {}) {
         const rule = (part === 'harts' && wnKey && RS[wnKey]) || RS[key] || (tiersOn && ((eo != null && !(eo >= -70 && eo <= 56) && RS['ex:' + eo]) || RS['wk:' + day.weekday + '|' + nm.slice(0, 20)] || (fnKey && RS[fnKey])));
         let rule2 = rule;
         if (!rule2 && part === 'harts' && tiersOn && !globalThis.__F10_SITMAJ_OFF) rule2 = RS['mj:' + key] || (eo != null && !(eo >= -70 && eo <= 56) && RS['mj:ex:' + eo]) || RS['mj:wk:' + day.weekday + '|' + nm.slice(0, 20)];   // round 14d: majority hymn (>= 3 years, > half) where no consensus exists, Harts only
+        if (rule2 && rule2.y2026 && p.y >= 2026 && !globalThis.__F10_ED2026_OFF) rule2 = { ...rule2, hymnId: rule2.y2026, support: 1, of: 1, ed: true };   // round 16: for years from 2026 the 2026 edition's print outranks the older years' majority
+        if (globalThis.__F10_NOMJ26 && p.y >= 2026 && rule2 && !rule) rule2 = null;
         if (!rule2) continue;
         const ix = canonObj.parts.findIndex((x) => x.part === part), e = canonObj.parts[ix], hy = hymnResolver.hymnById.get(rule2.hymnId);
         if (!e || !hy || e.status === 'not_applicable' || (e.hymns[0] && e.hymns[0].hymnId === rule2.hymnId)) continue;
@@ -422,7 +429,7 @@ export async function createCalendar(opts = {}) {
         const cid = canonOf(rule2.hymnId), cl = cid && refinedCanons.canons[cid].hymns, at = cl ? cl.findIndex((x) => x.id === rule2.hymnId) : -1;
         if (at < 0) continue;
         const run = [at]; for (let j = at + 1; j < cl.length && cl[j].part === cl[at].part && part === 'orhnutyun'; j++) run.push(j);
-        const basis = `rule R-SITUATION-CONSENSUS (learned from the printed directories): in ${rule2.support} of ${rule2.of} directory years the same ${part} is printed for this situation (${key.split(':')[0]})`;
+        const basis = `rule R-SITUATION-CONSENSUS (learned from the printed directories): ${rule2.ed ? 'the 2026 edition (newest Etchmiadzin directory, the book order and the site agree) prints this ' + part + ' for this situation' : 'in ' + rule2.support + ' of ' + rule2.of + ' directory years the same ' + part + ' is printed for this situation'} (${key.split(':')[0]})`;
         const hs = run.map((j, i) => { const h = cl[j]; return { hymnId: h.id, canonId: cid, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: false, cues: h.cues || null, ode: h.ode || null, odeSet: h.ode_set || null, toneSet: null, basis: i === 0 ? basis : basis + ' (continues the same run)', confidence: 0.9 }; });
         canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: true, note: basis, hymns: hs, from: [{ canonId: cid, title: refinedCanons.canons[cid].title, startPage: (refinedCanons.canons[cid].pages || [])[0] || null }] };
         replaced[part] = true;

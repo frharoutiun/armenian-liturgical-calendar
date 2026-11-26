@@ -1234,7 +1234,8 @@
    "mj:lb:չորրորդկիւրակէյիսնակաց": {
     "hymnId": "SHaa1ba31c48",
     "support": 4,
-    "of": 7
+    "of": 7,
+    "y2026": "SH799c945b20"
    },
    "mj:lb:կիրակիպահոցծննդեանեւյայտնւթեան": {
     "hymnId": "SHee2bce0e6c",
@@ -1294,7 +1295,8 @@
    "mj:ex:75": {
     "hymnId": "SH720e331c55",
     "support": 5,
-    "of": 7
+    "of": 7,
+    "y2026": "SH5c99d638a5"
    },
    "mj:ex:77": {
     "hymnId": "SH0a9aa0acfd",
@@ -1319,7 +1321,8 @@
    "mj:ex:103": {
     "hymnId": "SH5c99d638a5",
     "support": 5,
-    "of": 7
+    "of": 7,
+    "y2026": "SH720e331c55"
    },
    "mj:ex:105": {
     "hymnId": "SHe65e9468fd",
@@ -1374,7 +1377,8 @@
    "mj:ex:131": {
     "hymnId": "SH720e331c55",
     "support": 4,
-    "of": 6
+    "of": 6,
+    "y2026": "SH5c99d638a5"
    },
    "mj:ex:150": {
     "hymnId": "SH8e83eb8fbd",
@@ -1389,7 +1393,8 @@
    "mj:ex:159": {
     "hymnId": "SH5c99d638a5",
     "support": 3,
-    "of": 5
+    "of": 5,
+    "y2026": "SH720e331c55"
    },
    "mj:ex:166": {
     "hymnId": "SH1418fe0c40",
@@ -1404,7 +1409,8 @@
    "mj:ex:187": {
     "hymnId": "SH720e331c55",
     "support": 4,
-    "of": 6
+    "of": 6,
+    "y2026": "SH5c99d638a5"
    },
    "mj:ex:201": {
     "hymnId": "SH9847617e48",
@@ -1434,7 +1440,8 @@
    "mj:ex:215": {
     "hymnId": "SH5c99d638a5",
     "support": 5,
-    "of": 7
+    "of": 7,
+    "y2026": "SH720e331c55"
    },
    "mj:ex:218": {
     "hymnId": "SHaeaa104a5e",
@@ -1474,7 +1481,8 @@
    "mj:ex:243": {
     "hymnId": "SH720e331c55",
     "support": 5,
-    "of": 7
+    "of": 7,
+    "y2026": "SH5c99d638a5"
    },
    "mj:ex:257": {
     "hymnId": "SH9847617e48",
@@ -1524,7 +1532,8 @@
    "mj:wk:Thu|սրբոցիշխանացնսահակայ": {
     "hymnId": "SHa06453786e",
     "support": 8,
-    "of": 14
+    "of": 14,
+    "y2026": "SH7500bcc3fa"
    },
    "mj:wk:Sun|երրորդկիւրակէզկնիհոգ": {
     "hymnId": "SH42bb5a61d7",

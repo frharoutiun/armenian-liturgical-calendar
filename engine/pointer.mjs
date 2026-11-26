@@ -5,7 +5,8 @@
 export const eligible = (d) => !!d && d.fast && d.fast.status === 'fast' && d.weekday !== 'Fri' && ['fast_weekday', 'ferial'].includes((d.commemorations || [])[0] && d.commemorations[0].kind) && d.easterOffset != null && d.easterOffset >= 56;
 
 // day: the engine's resolved day; yearDays: ISO dates of the eligible days of its year, in order; -> {hymnId, why} or null
-export function pointerHarts(day, table, yearDays) {
+export const eligibleJan = (d) => !!d && d.fast && d.fast.status === 'fast' && d.weekday !== 'Fri' && ['fast_weekday', 'ferial'].includes((d.commemorations || [])[0] && d.commemorations[0].kind) && d.easterOffset != null && d.easterOffset < -70 && d.easterOffset > -140;
+export function pointerHarts(day, table, yearDays, carry) {
   if (globalThis.__F10_OFF || globalThis.__F10_PTR_OFF || !table || !table.penitential) return null;
   const eo = day.easterOffset;
   if (eo != null && eo >= -48 && eo <= -9 && day.weekday !== 'Sat' && day.weekday !== 'Sun') {
@@ -14,6 +15,12 @@ export function pointerHarts(day, table, yearDays) {
   }
   // F10 round 11, R-AGHTSMI: Mon..Thu of the Arajavorats week (Easter offset -69..-66) take ԱՁ Դ, ԱԿ Ե, ԲՁ Բ, ԲՁ Գ (Taregir «Հարց աղց.»; directories 2013, 2015, 2020, 2026 and sacredtradition.am 2026-01-26..29; other years run the same chain from another start: unmodelled). Kill switch __F10_AGH_OFF.
   if (!globalThis.__F10_AGH_OFF && table.aghtsmi && eo != null && eo >= -69 && eo <= -66 && table.aghtsmi.days[String(eo)]) return { hymnId: table.aghtsmi.days[String(eo)], id: 'R-AGHTSMI', why: table.aghtsmi.rule + ' (' + table.aghtsmi.evidence + ')', support: 'learned from directories + sacredtradition.am, confidence ' + table.aghtsmi.confidence };
+  // F10 round 16, R-PENIT-JAN (backlog: the January pointer carry-over): the running pointer of the ordinary fast weekdays goes on after the new year until the Arajavorats week: the k-th eligible day of the year before plus the eligible days of January. Kill switch __F10_JAN_OFF.
+  if (!globalThis.__F10_JAN_OFF && carry && eligibleJan(day)) {
+    const pen0 = table.penitential, pl0 = (!globalThis.__F10_PEN38_OFF && pen0.st_places38 ? pen0.st_places38 : pen0.st_places) || pen0.places, k0 = carry.prevCount + carry.janDays.indexOf(day.date);
+    const e0 = carry.janDays.indexOf(day.date) >= 0 && pl0[((globalThis.__F10_STPEN_START ?? pen0.st_start ?? 0) + k0) % pl0.length];
+    if (e0 && e0.hymnId) return { hymnId: e0.hymnId, id: 'R-PENIT-JAN', why: `running pointer carried over the new year: eligible day ${k0 + 1} since the Pentecost of the year before (place ${((pen0.st_start ?? 0) + k0) % pl0.length + 1} of ${pl0.length})`, support: 'learned from the pointer of the year before; confidence 0.6' };
+  }
   const pen = table.penitential;
   if (eligible(day)) {
     const k = yearDays.indexOf(day.date); if (k < 0) return null;
