@@ -1,0 +1,35 @@
+{
+ "schema": "inherit-print/1",
+ "method": "commemorations for which the printed directories (2013-2026, 2019 excluded: Vank edition) print their own Voghormya / Der Hergnits; on these days the feast canon keeps its own hymn instead of following the Harts (round 19; elsewhere Voghormya/Der Hergnits/Metsatsutse follow the Harts series place, which the site prints with the Harts series label)",
+ "keys": {
+  "տօնէսրբոցնդանիէլիմարգարէինեւեր": {
+   "der_hergnits": [
+    2013,
+    2015,
+    2016,
+    2017,
+    2020,
+    2022,
+    2026
+   ]
+  },
+  "սրբոցնախահարցնադամայաբելիսեթայ": {
+   "voghormya": [
+    2013,
+    2015,
+    2016,
+    2017,
+    2022
+   ],
+   "der_hergnits": [
+    2013,
+    2015,
+    2016,
+    2017,
+    2020,
+    2022,
+    2026
+   ]
+  }
+ }
+}

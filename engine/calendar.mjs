@@ -126,6 +126,7 @@ export async function createCalendar(opts = {}) {
   const sitSets = globalThis.__F10_SITSET || await loadData('situation_sets.json').catch(() => null);   // F10 round 12: situation-consensus table
   const gospelPages = await loadData('gospel_pages.json').catch(() => null);   // ja / kg pages of the Jashoo Gospel (engine/bookpages.mjs)
   const metsFeast = globalThis.__F10_METSFEAST || await loadData('mets_feast.json').catch(() => null);   // F10 round 10: R-METS-FEAST
+  const inheritPrint = globalThis.__F10_INHPRINT || await loadData('inherit_print.json').catch(() => null);   // F10 round 19: commemorations whose own Voghormya / Der Hergnits the directories print
   const sundaySeries = globalThis.__F10_SUNDAY || await loadData('sunday_series.json').catch(() => null);   // F10 round 8
   const regimeTable = globalThis.__F10_REGIME || await loadData('hador_regime.json').catch(() => null);   // F10 round 3: Hador weekday regime
   const janYears = new Map(); const janDaysOf = (year) => { if (!janYears.has(year)) { const out = []; for (let m = 1; m <= 3; m++) for (let dd = 1; dd <= 31; dd++) { if (new Date(Date.UTC(year, m - 1, dd)).getUTCMonth() !== m - 1) continue; const dy = engineResolveDay(rb, core.utc(year, m, dd)); if (eligibleJan(dy)) out.push(dy.date); } janYears.set(year, out); } return janYears.get(year); };
@@ -487,7 +488,7 @@ export async function createCalendar(opts = {}) {
         if (series) { const md = cl[at].mode; let a = at; while (a > 0 && !isHead(cl[a]) && cl[a - 1].mode === md && cl[a].part === 'harts') a--; let b = at + 1; while (b < cl.length && !isHead(cl[b]) && !(cl[b].part === 'harts' && cl[b].mode !== md)) b++; nx = cl.slice(a + 1, b).find((x) => x.part === part); }
         else nx = cl.slice(at + 1).find((x) => x.part === part);
         if (!nx || e.hymns[0].hymnId === nx.id) continue;
-        if (series && !globalThis.__F10_INHPRIM_OFF) { const pc = (canonObj.canons || []).find((c) => c.role === 'primary'); if (pc && pc.canonId === e.hymns[0].canonId && !String(pc.kind).startsWith('generic') && pc.canonId !== h0.canonId) continue; }   // the part comes from the day's own feast canon and the Harts from another series: the feast's own hymn stays
+        if (series && !globalThis.__F10_INHPRIM_OFF) { const pc = (canonObj.canons || []).find((c) => c.role === 'primary'); if (pc && pc.canonId === e.hymns[0].canonId && !String(pc.kind).startsWith('generic') && pc.canonId !== h0.canonId && (globalThis.__F10_INHPRINT_OFF || !inheritPrint || Object.keys((inheritPrint.keys || {})[armKey(((day.commemorations || [])[0] || {}).armenian || '').slice(0, 30)] || {}).length)) continue; }   // the part comes from the day's own feast canon and the Harts from another series: the feast's own hymn stays
         const basis = `rule R-INHERIT-HARTS (owner's inheritance model): the first ${part} in the place of the Harts «${String(h0.incipit).slice(0, 24)}» in its canon; was «${String(e.hymns[0].incipit).slice(0, 24)}»`;
         const hit = e.hymns.find((x) => x.hymnId === nx.id);
         if (hit) canonObj.parts[ix] = { ...e, source: 'rule', needsReview: true, note: basis, hymns: [{ ...hit, basis, confidence: 0.75 }, ...e.hymns.filter((x) => x !== hit)] };
