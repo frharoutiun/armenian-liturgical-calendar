@@ -130,6 +130,8 @@ export async function createCalendar(opts = {}) {
   const gospelPages = await loadData('gospel_pages.json').catch(() => null);   // ja / kg pages of the Jashoo Gospel (engine/bookpages.mjs)
   const metsFeast = globalThis.__F10_METSFEAST || await loadData('mets_feast.json').catch(() => null);   // F10 round 10: R-METS-FEAST
   const inheritPrint = globalThis.__F10_INHPRINT || await loadData('inherit_print.json').catch(() => null);   // F10 round 19: commemorations whose own Voghormya / Der Hergnits the directories print
+  const namesStaged = globalThis.__F10_NAMES_ON ? (globalThis.__F10_NAMESTABLE || await loadData('names_table_staged.json').catch(() => null)) : null;   // round 23: staged names table (sourced vs provisional flags kept); display flag __F10_NAMES_ON (default off, for the display-level review)
+  const namesByKey = new Map(); for (const en of (namesStaged && namesStaged.entries) || []) if (en.armenian_verbatim && en.english_selected && !en.ordinal_qualifier_only && !en.label_is_fragment) namesByKey.set(armKey(en.armenian_verbatim).slice(0, 60), en);
   const dataFixes = globalThis.__F10_DATAFIXES || await loadData('data_fixes_r23.json').catch(() => null);   // round 23: L1 sweep data fixes
   const sundaySeries = globalThis.__F10_SUNDAY || await loadData('sunday_series.json').catch(() => null);   // F10 round 8
   const regimeTable = globalThis.__F10_REGIME || await loadData('hador_regime.json').catch(() => null);   // F10 round 3: Hador weekday regime
@@ -719,8 +721,8 @@ export async function createCalendar(opts = {}) {
     const comms = (day.commemorations || []).map((c) => {
       const tt = c.title || {};
       return {
-        armenian: tt.display_armenian || c.armenian, bookHeadingArmenian: c.armenian, english: tt.display_english || tt.english || null,
-        englishStatus: tt.display_english ? tt.display_english_status || null : (tt.english ? tt.english_status || null : null),
+        armenian: tt.display_armenian || c.armenian, bookHeadingArmenian: c.armenian, english: tt.display_english || tt.english || ((namesByKey.get(armKey(c.armenian || '').slice(0, 60)) || {}).english_selected) || null,
+        englishStatus: tt.display_english ? tt.display_english_status || null : (tt.english ? tt.english_status || null : (namesByKey.has(armKey(c.armenian || '').slice(0, 60)) ? (namesByKey.get(armKey(c.armenian || '').slice(0, 60)).provisional ? 'provisional' : 'sourced') : null)),
         englishProvenance: (tt.display_english_status || tt.english_status) === 'sourced' ? 'published English name (Vemkar / ACHR sources)' : ((tt.display_english_status || tt.english_status) ? 'composed from the components, not a published name' : 'none'),
         role: c.role, kind: c.kind, recordOrdinal: c.source && c.source.record, rule: c.rule, ruleStatus: c.status, basis: c.basis, qualifier: c.qualifier || [], series: (tt.day_series || []).map((s) => ({ armenian: s.armenian, english: s.english, englishStatus: s.english_status })),
       };

@@ -38,4 +38,8 @@ const pg = (c, iso, pt) => { const p = c.resolveDay(iso).canon.parts.find((x) =>
 assert.equal(pg(cal, '2026-01-13', 'harts'), 45); globalThis.__F10_DATAFIX_OFF = true; assert.notEqual(pg(cal, '2026-01-13', 'harts'), 45); globalThis.__F10_DATAFIX_OFF = false;
 // reversible catalog split: the Der Hergnits carved out of the Voghormya SH3af991f04c (p158) serves 2026-01-14
 assert.equal(pg(cal, '2026-01-14', 'der_hergnits'), 158); globalThis.__F10_SPLIT_OFF = true; const calS = await createCalendar(); assert.notEqual(pg(calS, '2026-01-14', 'der_hergnits'), 158); globalThis.__F10_SPLIT_OFF = false;
+// names flag: default off changes nothing; on fills an empty name (2026-01-01 New Year)
+const nm = (c, iso) => (c.resolveDay(iso).commemorations || []).map((x) => x.english || '').join('|');
+const nameOff = nm(cal, '2026-01-01'); globalThis.__F10_NAMES_ON = true; const calN = await createCalendar(); const nameOn = nm(calN, '2026-01-01'); globalThis.__F10_NAMES_ON = false;
+assert.notEqual(nameOff, nameOn); assert.ok(nameOn.includes('New Year'));
 console.log('ok round 23: R-ORH-SAINT-NOCUE, ER-J1 opt-in, ER-J2/J4/J5, pointer windows, martyrs E1/E2/E4, E5 Friday cycle');
