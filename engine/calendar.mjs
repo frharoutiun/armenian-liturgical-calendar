@@ -8,6 +8,7 @@
 import { initEngine, resolveDay as engineResolveDay } from './calgen/engine/day.mjs';
 import * as core from './calgen/engine/core.mjs';
 import { loadRulebook } from './calgen/engine/ctx.mjs';
+import { attachBookPages, displacedRecord } from './bookpages.mjs';   // Jashoo Avedaran (ja / kg) pages of the Jashoo Gospel, from data/calendar/gospel_pages.json
 import { createHymnResolver } from './hymns.mjs';
 import { refineCanonParts, assembleCanon, partsOfType } from './canon.mjs';
 import { ordinaryHymns, regimeClass, featuresOf, sundayHampartsi } from './ordinary.mjs';
@@ -123,6 +124,7 @@ export async function createCalendar(opts = {}) {
   let harts9 = null;
   let canonOfMap = null; const canonOf = (id) => { if (!canonOfMap) { canonOfMap = new Map(); for (const [cid, c] of Object.entries(refinedCanons.canons || {})) for (const h of c.hymns || []) if (!canonOfMap.has(h.id)) canonOfMap.set(h.id, cid); } return canonOfMap.get(id); };
   const sitSets = globalThis.__F10_SITSET || await loadData('situation_sets.json').catch(() => null);   // F10 round 12: situation-consensus table
+  const gospelPages = await loadData('gospel_pages.json').catch(() => null);   // ja / kg pages of the Jashoo Gospel (engine/bookpages.mjs)
   const metsFeast = globalThis.__F10_METSFEAST || await loadData('mets_feast.json').catch(() => null);   // F10 round 10: R-METS-FEAST
   const sundaySeries = globalThis.__F10_SUNDAY || await loadData('sunday_series.json').catch(() => null);   // F10 round 8
   const regimeTable = globalThis.__F10_REGIME || await loadData('hador_regime.json').catch(() => null);   // F10 round 3: Hador weekday regime
@@ -393,32 +395,6 @@ export async function createCalendar(opts = {}) {
         if (e2.hymns[0]) { e2.hymns[0].basis = basis; e2.hymns[0].confidence = 0.8; e2.hymns[0].namedByRubric = true; } e2.source = hp.named ? 'rubric' : 'rule'; e2.note = hp.why; e2.needsReview = true; canonObj.parts[ix] = e2;
       }
     }
-    // F10 round 10 (owner's inheritance model, rule 1+2): a Metsatsutse / Voghormya / Der Hergnits that nothing names takes the FIRST hymn of its type AFTER the day's Harts
-    //   in the Harts' own canon (book order), not the first of the type in the canon and not from the Metsatsutse. Kill switches __F10_INH_OFF (all), __F10_INH_<PART>_OFF.
-    if (!globalThis.__F10_OFF && !globalThis.__F10_INH_OFF) {
-      const hx = canonObj.parts.find((x) => x.part === 'harts'), h0 = hx && hx.hymns && hx.hymns[0];
-      const cl = h0 && (refinedCanons.canons || {})[h0.canonId] && refinedCanons.canons[h0.canonId].hymns;
-      const at = cl ? cl.findIndex((x) => x.id === h0.hymnId) : -1;
-      if (at >= 0) for (const part of ['metsatsutse', 'voghormya', 'der_hergnits']) {
-        if (globalThis['__F10_INH_' + part.toUpperCase() + '_OFF']) continue;
-        const ix = canonObj.parts.findIndex((x) => x.part === part), e = canonObj.parts[ix];
-        if (!e || !['canon', 'generic_rule', 'generic_same_canon', 'generic_kind'].includes(e.source) || !e.hymns.length) continue;
-        const nx = cl.slice(at + 1).find((x) => x.part === part); if (!nx || e.hymns[0].hymnId === nx.id) continue;
-        const hit = e.hymns.find((x) => x.hymnId === nx.id); if (!hit) continue;
-        const basis = `rule R-INHERIT-HARTS (owner's inheritance model): the first ${part} after the Harts «${String(h0.incipit).slice(0, 24)}» in its canon; was «${String(e.hymns[0].incipit).slice(0, 24)}» (first of the type in the canon)`;
-        canonObj.parts[ix] = { ...e, source: 'rule', needsReview: true, note: basis, hymns: [{ ...hit, basis, confidence: 0.75 }, ...e.hymns.filter((x) => x !== hit)] };
-      }
-    }
-    // F10 round 10, R-METS-FEAST (learned from the printed directories): the Metsatsutse a feast carries on its fixed date is the one the directories print for it every year
-    //   (key = MM-DD + the Armenian commemoration key; data/calendar/mets_feast.json; held-out: tools/f12_build_mets.py). Explicit print beats inheritance. Kill switch __F10_METSFEAST_OFF.
-    if (!globalThis.__F10_OFF && !globalThis.__F10_METSFEAST_OFF && metsFeast && metsFeast.rules) {
-      const c0 = (day.commemorations || [])[0], rule = c0 && metsFeast.rules[String(day.date).slice(5) + '|' + armKey(c0.armenian || '').slice(0, 30)];
-      const ix = canonObj.parts.findIndex((x) => x.part === 'metsatsutse'), e = canonObj.parts[ix], hy = rule && hymnResolver.hymnById.get(rule.hymnId);
-      if (hy && e && e.source !== 'rubric' && !(e.hymns[0] && e.hymns[0].hymnId === rule.hymnId)) {
-        const v = hymnResolver.view(hy), basis = `rule R-METS-FEAST (learned from the printed directories): the Metsatsutse printed for this feast on this date in ${rule.support} of ${rule.of} directory years`;
-        canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: true, note: basis, hymns: [{ ...v, basis, confidence: 0.9, namedByRubric: false }] };
-      }
-    }
     // F10 round 12, R-SITUATION-CONSENSUS (learned from the printed directories, tools/f18_situation.py): for a situation (Easter offset -70..56; the label of a Sunday or numbered day; fixed date + label)
     //   in which at least 3 directory years print the SAME hymn of a part and none prints another, that hymn is the part's first hymn (the rest of the hymn's own run in its canon follows).
     //   Held-out (leave-one-year-out and splits A/B/C): net +153 Orhnutyun, +80 Hampartsi, +34 Harts, +29 Jashoo tags. A Jashoo, Hampartsi or Mankunk the Tonatsoyts names is never replaced.
@@ -432,7 +408,10 @@ export async function createCalendar(opts = {}) {
       if (day.weekday === 'Sun' && !globalThis.__F10_WINTERSUN_OFF) { const y = p.y, sd = new Date(Date.UTC(y, 9, 30)); while (sd.getUTCDay() !== 0) sd.setUTCDate(sd.getUTCDate() + 1); const ed = new Date(Date.UTC(y, 11, 22)); while (ed.getUTCDay() !== 0) ed.setUTCDate(ed.getUTCDate() + 1); const dd = new Date(Date.UTC(y, p.m - 1, p.d)); if (dd >= sd && dd <= ed) wnKey = 'wn:' + Math.round((ed - dd) / 6048e5) + ':' + (Math.round((ed - sd) / 6048e5) + 1); }
       for (const part of ['orhnutyun', 'harts', 'jashoo', 'hampartsi', 'mankunk']) {
         if (globalThis['__F10_SITSET_' + part.toUpperCase() + '_OFF']) continue;
-        const rule = (part === 'harts' && wnKey && sitSets.rules.harts && sitSets.rules.harts[wnKey]) || (sitSets.rules[part] && sitSets.rules[part][key]); if (!rule) continue;
+        // round 14b: secondary keys for the days the primary key does not cover: 'ex:<Easter offset>' outside the window (movable cycles keep their offset), then 'wk:<weekday>|<label>' (same weekday and feast name)
+        const RS = sitSets.rules[part] || {}, tiersOn = !globalThis.__F10_SITTIER_OFF;
+        const rule = (part === 'harts' && wnKey && RS[wnKey]) || RS[key] || (tiersOn && ((eo != null && !(eo >= -70 && eo <= 56) && RS['ex:' + eo]) || RS['wk:' + day.weekday + '|' + nm.slice(0, 20)]));
+        if (!rule) continue;
         const ix = canonObj.parts.findIndex((x) => x.part === part), e = canonObj.parts[ix], hy = hymnResolver.hymnById.get(rule.hymnId);
         if (!e || !hy || e.status === 'not_applicable' || (e.hymns[0] && e.hymns[0].hymnId === rule.hymnId)) continue;
         if (['jashoo', 'hampartsi', 'mankunk'].includes(part) && e.source === 'rubric') continue;
@@ -475,6 +454,32 @@ export async function createCalendar(opts = {}) {
         }
       }
     }
+    // F10 round 10 (owner's inheritance model, rule 1+2): a Metsatsutse / Voghormya / Der Hergnits that nothing names takes the FIRST hymn of its type AFTER the day's Harts
+    //   in the Harts' own canon (book order), not the first of the type in the canon and not from the Metsatsutse. Kill switches __F10_INH_OFF (all), __F10_INH_<PART>_OFF.
+    if (!globalThis.__F10_OFF && !globalThis.__F10_INH_OFF) {
+      const hx = canonObj.parts.find((x) => x.part === 'harts'), h0 = hx && hx.hymns && hx.hymns[0];
+      const cl = h0 && (refinedCanons.canons || {})[h0.canonId] && refinedCanons.canons[h0.canonId].hymns;
+      const at = cl ? cl.findIndex((x) => x.id === h0.hymnId) : -1;
+      if (at >= 0) for (const part of ['metsatsutse', 'voghormya', 'der_hergnits']) {
+        if (globalThis['__F10_INH_' + part.toUpperCase() + '_OFF']) continue;
+        const ix = canonObj.parts.findIndex((x) => x.part === part), e = canonObj.parts[ix];
+        if (!e || !['canon', 'generic_rule', 'generic_same_canon', 'generic_kind'].includes(e.source) || !e.hymns.length) continue;
+        const nx = cl.slice(at + 1).find((x) => x.part === part); if (!nx || e.hymns[0].hymnId === nx.id) continue;
+        const hit = e.hymns.find((x) => x.hymnId === nx.id); if (!hit) continue;
+        const basis = `rule R-INHERIT-HARTS (owner's inheritance model): the first ${part} after the Harts «${String(h0.incipit).slice(0, 24)}» in its canon; was «${String(e.hymns[0].incipit).slice(0, 24)}» (first of the type in the canon)`;
+        canonObj.parts[ix] = { ...e, source: 'rule', needsReview: true, note: basis, hymns: [{ ...hit, basis, confidence: 0.75 }, ...e.hymns.filter((x) => x !== hit)] };
+      }
+    }
+    // F10 round 10, R-METS-FEAST (learned from the printed directories): the Metsatsutse a feast carries on its fixed date is the one the directories print for it every year
+    //   (key = MM-DD + the Armenian commemoration key; data/calendar/mets_feast.json; held-out: tools/f12_build_mets.py). Explicit print beats inheritance. Kill switch __F10_METSFEAST_OFF.
+    if (!globalThis.__F10_OFF && !globalThis.__F10_METSFEAST_OFF && metsFeast && metsFeast.rules) {
+      const c0 = (day.commemorations || [])[0], rule = c0 && metsFeast.rules[String(day.date).slice(5) + '|' + armKey(c0.armenian || '').slice(0, 30)];
+      const ix = canonObj.parts.findIndex((x) => x.part === 'metsatsutse'), e = canonObj.parts[ix], hy = rule && hymnResolver.hymnById.get(rule.hymnId);
+      if (hy && e && e.source !== 'rubric' && !(e.hymns[0] && e.hymns[0].hymnId === rule.hymnId)) {
+        const v = hymnResolver.view(hy), basis = `rule R-METS-FEAST (learned from the printed directories): the Metsatsutse printed for this feast on this date in ${rule.support} of ${rule.of} directory years`;
+        canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: true, note: basis, hymns: [{ ...v, basis, confidence: 0.9, namedByRubric: false }] };
+      }
+    }
     // F10 round 11, R-MANKUNK-NA (learned from the printed directories, F14_MANKUNK_DAYS.md): the days on which the directories print NO Mankunk. R1 Sunday (not Easter, not the Palm Sunday vigil entry),
     //   R2 Easter offset 1..55, R3 octave day of the Nativity («N օր Ս. Ծննդեան»), R4 octave day of the Dormition, R5 Barekendan, R6 fixed Feb 14, Sep 8, Nov 21, Dec 9 (certain);
     //   R7 Saturday of the Forty Martyrs (offset -22; probable, 2019 prints one), R8 Annunciation on a Lent weekday (provisional, n = 2). Palm Sunday, Easter and the Nativity entries are mixed across directory editions and are left as they are.
@@ -515,6 +520,8 @@ export async function createCalendar(opts = {}) {
     for (const h of hymns) if (h.status === 'unlinked' || h.status === 'ambiguous') unresolved.push({ field: 'hymn_link', reason: `${h.incipit}: ${h.note}` });
     for (const r of readings) if (r.service.class === 'unknown') unresolved.push({ field: 'reading_service', reason: `${r.verbatimArmenian}: ${r.service.basis}` });
     const needsReview = comms.some((c) => c.ruleStatus === 'needs_human_review');
+    try { attachBookPages(gospelPages, readings, { easterOffset: day.easterOffset, headings: (day.commemorations || []).filter((c) => c.role === 'main').map((c) => c.armenian),
+      ownRecord: () => displacedRecord((dd) => engineResolveDay(rb, t + dd * core.DAY), gospelPages && gospelPages.feastRecords) }); } catch (e) { /* never break a day for the page table */ }
     return {
       schema: SCHEMA, generated_by: 'calgen (draft) + readings/hymn links', date: day.date, weekday: day.weekday, year: p.y, civil: { y: p.y, m: p.m, d: p.d },
       easter: core.iso(core.easter(p.y)), easterOffset: day.easterOffset,
