@@ -109,5 +109,19 @@ if __name__ == '__main__' and '--addtiers' in sys.argv:
         for (k, p), h in learn2(S.YEARS, 3, kind, ['jashoo', 'hampartsi'] if kind == 'fn' else parts).items():
             sup = sum(1 for d, v in O.items() if key2(d, kind) == k and v['parts'].get(p) and S.same(v['parts'][p], h)); of = sum(1 for d, v in O.items() if key2(d, kind) == k and v['parts'].get(p))
             d_['rules'][p][k] = {'hymnId': h, 'support': sup, 'of': of}; n[kind] += 1
-    d_['key'] += '; ex:<Easter offset> outside -70..56 and wk:<weekday>|<label> as secondary keys for days the primary key does not cover (round 14b; leave-one-year-out on the whole engine: +2.2 Orhnutyun, +2.6 Harts, +7.6 Mankunk, +4.3 Jashoo, +2.2 Hampartsi points)'
+    # round 14d: Harts only: where no consensus exists, the hymn that more than half of >= 3 prints name ('mj:' + the key); leave-one-year-out +28 tags (+1.35 points of Harts)
+    nmj = 0
+    for kind, kf in (('primary', S.key_of), ('ex', lambda d: key2(d, 'ex')), ('wk', lambda d: key2(d, 'wk'))):
+        grp = collections.defaultdict(list)
+        for d, v in O.items():
+            k = kf(d); t = v['parts'].get('harts')
+            if k and t and t['ids']: grp[k].append(t)
+        for k, lst in grp.items():
+            if len(lst) < 3 or ('mj:' + k) in d_['rules']['harts'] or k in d_['rules']['harts']: continue
+            c = collections.Counter(t['ids'][0] for t in lst if len(t['ids']) == 1)
+            if not c: continue
+            h, nn = c.most_common(1)[0]
+            if nn >= 3 and nn / len(lst) > 0.5: d_['rules']['harts']['mj:' + k] = {'hymnId': h, 'support': nn, 'of': len(lst)}; nmj += 1
+    print(nmj, 'majority rules (Harts) added')
+    d_['key'] += '; mj:<key> = majority hymn (Harts only, round 14d); ex:<Easter offset> outside -70..56 and wk:<weekday>|<label> as secondary keys for days the primary key does not cover (round 14b; leave-one-year-out on the whole engine: +2.2 Orhnutyun, +2.6 Harts, +7.6 Mankunk, +4.3 Jashoo, +2.2 Hampartsi points)'
     json.dump(d_, open(p_, 'w'), ensure_ascii=False, indent=1); print(dict(n), 'tier rules added')

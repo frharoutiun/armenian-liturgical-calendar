@@ -413,14 +413,16 @@ export async function createCalendar(opts = {}) {
         let fnKey = null;   // round 14c: weekday + label of the Sunday that ends the week (Jashoo and Hampartsi only: the tables hold fn: keys for those parts)
         if (tiersOn && (part === 'jashoo' || part === 'hampartsi') && Object.keys(RS).length) { const k7 = (7 - ((new Date(Date.UTC(p.y, p.m - 1, p.d))).getUTCDay())) % 7, ns = k7 === 0 ? c0 : ((engineResolveDay(rb, core.utc(p.y, p.m, p.d) + k7 * 864e5).commemorations || [])[0]); fnKey = ns ? 'fn:' + day.weekday + '|' + armKey(ns.armenian || '').slice(0, 24) : null; }
         const rule = (part === 'harts' && wnKey && RS[wnKey]) || RS[key] || (tiersOn && ((eo != null && !(eo >= -70 && eo <= 56) && RS['ex:' + eo]) || RS['wk:' + day.weekday + '|' + nm.slice(0, 20)] || (fnKey && RS[fnKey])));
-        if (!rule) continue;
-        const ix = canonObj.parts.findIndex((x) => x.part === part), e = canonObj.parts[ix], hy = hymnResolver.hymnById.get(rule.hymnId);
-        if (!e || !hy || e.status === 'not_applicable' || (e.hymns[0] && e.hymns[0].hymnId === rule.hymnId)) continue;
+        let rule2 = rule;
+        if (!rule2 && part === 'harts' && tiersOn && !globalThis.__F10_SITMAJ_OFF) rule2 = RS['mj:' + key] || (eo != null && !(eo >= -70 && eo <= 56) && RS['mj:ex:' + eo]) || RS['mj:wk:' + day.weekday + '|' + nm.slice(0, 20)];   // round 14d: majority hymn (>= 3 years, > half) where no consensus exists, Harts only
+        if (!rule2) continue;
+        const ix = canonObj.parts.findIndex((x) => x.part === part), e = canonObj.parts[ix], hy = hymnResolver.hymnById.get(rule2.hymnId);
+        if (!e || !hy || e.status === 'not_applicable' || (e.hymns[0] && e.hymns[0].hymnId === rule2.hymnId)) continue;
         if (['jashoo', 'hampartsi', 'mankunk'].includes(part) && e.source === 'rubric') continue;
-        const cid = canonOf(rule.hymnId), cl = cid && refinedCanons.canons[cid].hymns, at = cl ? cl.findIndex((x) => x.id === rule.hymnId) : -1;
+        const cid = canonOf(rule2.hymnId), cl = cid && refinedCanons.canons[cid].hymns, at = cl ? cl.findIndex((x) => x.id === rule2.hymnId) : -1;
         if (at < 0) continue;
         const run = [at]; for (let j = at + 1; j < cl.length && cl[j].part === cl[at].part && part === 'orhnutyun'; j++) run.push(j);
-        const basis = `rule R-SITUATION-CONSENSUS (learned from the printed directories): in ${rule.support} of ${rule.of} directory years the same ${part} is printed for this situation (${key.split(':')[0]})`;
+        const basis = `rule R-SITUATION-CONSENSUS (learned from the printed directories): in ${rule2.support} of ${rule2.of} directory years the same ${part} is printed for this situation (${key.split(':')[0]})`;
         const hs = run.map((j, i) => { const h = cl[j]; return { hymnId: h.id, canonId: cid, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: false, cues: h.cues || null, ode: h.ode || null, odeSet: h.ode_set || null, toneSet: null, basis: i === 0 ? basis : basis + ' (continues the same run)', confidence: 0.9 }; });
         canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: true, note: basis, hymns: hs, from: [{ canonId: cid, title: refinedCanons.canons[cid].title, startPage: (refinedCanons.canons[cid].pages || [])[0] || null }] };
         replaced[part] = true;
