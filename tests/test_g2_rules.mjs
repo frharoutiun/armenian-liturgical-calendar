@@ -30,8 +30,9 @@ ok('owner ruling: Holy Saturday Divine Liturgy has 1 Corinthians 15:1-11 and Mat
   }
 });
 ok('supplements carry their basis: source attested vs learned from the reconciled tables', () => {
-  const r = day('2026-11-02');   // Sons of Thunder family record: Ephesians 3:1-10 is attested by a Jashots record that also holds the record's other readings
-  const s = r.readings.find((x) => x.supplement);
+  // 2026-11-02 once held a supplement (Ephesians 3:1-10); record 320's own reading is now the normalised one (READ_CORR), so any supplement day will do
+  let s = null;
+  for (const d of ['2026-11-02', '2027-03-31', '2027-05-30', '2026-12-05', '2026-11-03', '2026-11-04']) { s = day(d).readings.find((x) => x.supplement); if (s) break; }
   assert.ok(s && s.supplement.basis, 'supplement with basis');
   const all = [];
   for (const d of ['2026-11-02', '2027-03-31', '2027-05-30', '2026-12-05']) for (const x of day(d).readings) if (x.supplement) all.push(x.supplement.basis);
