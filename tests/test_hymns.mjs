@@ -137,7 +137,8 @@ ok('H3: the index\'s hymn modes are corrected from the printed margin labels and
   assert.ok(m.length > 150 && idx.schema === 'hymn-index/1.2');
   const h = idx.hymns.find((x) => x.pages[0] === 457 && armKey(x.incipit).startsWith(armKey('Որք ըզտանջանս')));
   assert.equal(h.mode, 'ԳՁ'); assert.equal(h.mode_index, 'ԴՁ'); assert.match(h.mode_basis, /heading|margin/);
-  for (const x of m) assert.ok(x.mode_basis && x.mode && x.mode !== x.mode_index);
+  // round 23 owner decision (each reference list is sufficient on its own): hymns carrying an 'L1-owner-decision' override were moved by the L1 sweep and may now equal the index mode (old expectation: mode != mode_index for every printed/list change)
+  for (const x of m) assert.ok(x.mode_basis && x.mode && (x.mode !== x.mode_index || (x.mode_override && x.mode_override.class === 'L1-owner-decision')));
 });
 ok('H3: every hymn linked by category/mode names category, mode, section and page, is marked for review, and shows exactly one page; a category with no section in that mode stays unresolved', () => {
   let n = 0;

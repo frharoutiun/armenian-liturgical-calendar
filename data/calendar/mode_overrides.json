@@ -736,6 +736,174 @@
     "this hymn: lists {}; old index ԴՁ; Unicode tag None",
     "scan pp.502 and 504 viewed here (v502, v504): left/right margin boxes are two-line genre/day + mode labels; p504 right margin labels read only day/genre words (շող, ննջ, տապ, ուր, աւգ ուր, կիր, շաբ)"
    ]
+  },
+  {
+   "id": "SHbc3328c9c0",
+   "old": "ԴԿ",
+   "new": "ԳՁ",
+   "confidence": "high",
+   "class": "L1-owner-decision",
+   "page": 129,
+   "incipit": "Փառաւորեա՜լ է անուն քո՜ յաւիտեա՛ն",
+   "evidence": [
+    "hymn_index ref_listed = «Հարց Յրթ.» (Resurrection-series Harts) while the hymn stands on p129 in the penitence canon SC704c4a5e25 (ref_listed of its neighbours «Հարց Ապշ.»)",
+    "same opening «Փառաւորեալ է անուն քո յաւիտեան» is also SH9e3d508f25 p265-266 (Resurrection series, E/J/L ԴԿ): E and L ԴԿ belong to that hymn",
+    "old index ԳՁ; neighbours on p129-130 ԳՁ; harts_pointers.json penitential place ԳՁ|Բ already points to this hymn, so the catalog mode ԴԿ contradicts the pointer file"
+   ]
+  },
+  {
+   "id": "SHbb6bd435f5",
+   "old": "ԳՁ",
+   "new": "ԴԿ",
+   "confidence": "medium",
+   "class": "L1-owner-decision",
+   "page": 447,
+   "incipit": "Այսօր ցնծայ զուարճացեալ եկեղեցի",
+   "evidence": [
+    "status reference_single; index ԳՁ; lists {'J': 'ԴԿ'}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԴԿ': 2, 'ԳՁ': 2}; detail {'left': ['SH53d9ccf6a8 p447 ԴԿ (reference_vote; index ԲՁ)', 'SH03d9daeb84 p446 ԴԿ (printed_margin; index ԴԿ)'], 'right': ['SH287e6dda75 p448 ԳՁ (reference_single; index ԳՁ)', 'SH15078a5471 p448 ԳՁ (reference_single; index ԳՁ)']}",
+    "F15 low-confidence tail-of-block fix (not applied in mode_overrides.json); scan p446-448 viewed here (v447, v448): the margin of p447 carries two-line labels beside most hymns (not decidable by glyph); the Կանոն heading with «Հարց. Առաջին ձայն:» opens p448 right column"
+   ]
+  },
+  {
+   "id": "SHecc592f48f",
+   "old": "ԳՁ",
+   "new": "ԴԿ",
+   "confidence": "medium",
+   "class": "L1-owner-decision",
+   "page": 447,
+   "incipit": "Այսօ՜ր երկնայնոցըն վայր իջեալ",
+   "evidence": [
+    "status reference_single; index ԳՁ; lists {'J': 'ԴԿ'}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԴԿ': 2, 'ԳՁ': 2}; detail {'left': ['SH53d9ccf6a8 p447 ԴԿ (reference_vote; index ԲՁ)', 'SH03d9daeb84 p446 ԴԿ (printed_margin; index ԴԿ)'], 'right': ['SH287e6dda75 p448 ԳՁ (reference_single; index ԳՁ)', 'SH15078a5471 p448 ԳՁ (reference_single; index ԳՁ)']}",
+    "F15 low-confidence tail-of-block fix (not applied in mode_overrides.json); scan p446-448 viewed here (v447, v448): the margin of p447 carries two-line labels beside most hymns (not decidable by glyph); the Կանոն heading with «Հարց. Առաջին ձայն:» opens p448 right column"
+   ]
+  },
+  {
+   "id": "SH287e6dda75",
+   "old": "ԳՁ",
+   "new": "ԴԿ",
+   "confidence": "medium",
+   "class": "L1-owner-decision",
+   "page": 448,
+   "incipit": "Որ ՚ի հօրէ առաքեցար",
+   "evidence": [
+    "status reference_single; index ԳՁ; lists {'J': 'ԳԿ', 'L': 'ԴԿ'}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԴԿ': 2, 'ԳՁ': 1}; detail {'left': ['SH53d9ccf6a8 p447 ԴԿ (reference_vote; index ԲՁ)', 'SH03d9daeb84 p446 ԴԿ (printed_margin; index ԴԿ)'], 'right': ['SH15078a5471 p448 ԳՁ (reference_single; index ԳՁ)']}",
+    "F15 low-confidence tail-of-block fix (not applied in mode_overrides.json); scan p446-448 viewed here (v447, v448): the margin of p447 carries two-line labels beside most hymns (not decidable by glyph); the Կանոն heading with «Հարց. Առաջին ձայն:» opens p448 right column"
+   ]
+  },
+  {
+   "id": "SH137b061652",
+   "old": "ԳՁ",
+   "new": "ԴԿ",
+   "confidence": "medium",
+   "class": "L1-owner-decision",
+   "page": 448,
+   "incipit": "Աստուածածի՛ն սուրբ կոյս",
+   "evidence": [
+    "status agreed; index ԳՁ; lists {}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԳՁ': 2, 'ԴԿ': 2}; detail {'left': ['SH287e6dda75 p448 ԳՁ (reference_single; index ԳՁ)', 'SH53d9ccf6a8 p447 ԴԿ (reference_vote; index ԲՁ)'], 'right': ['SH15078a5471 p448 ԳՁ (reference_single; index ԳՁ)']}",
+    "F15 low-confidence tail-of-block fix (not applied in mode_overrides.json); scan p446-448 viewed here (v447, v448): the margin of p447 carries two-line labels beside most hymns (not decidable by glyph); the Կանոն heading with «Հարց. Առաջին ձայն:» opens p448 right column"
+   ]
+  },
+  {
+   "id": "SH15078a5471",
+   "old": "ԳՁ",
+   "new": "ԴԿ",
+   "confidence": "medium",
+   "class": "L1-owner-decision",
+   "page": 448,
+   "incipit": "Խաչի քո քրիստոս երկըրպագեն",
+   "evidence": [
+    "status reference_single; index ԳՁ; lists {'L': 'ԴԿ'}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԳՁ': 1, 'ԴԿ': 1, 'ԱՁ': 4}; detail {'left': ['SH287e6dda75 p448 ԳՁ (reference_single; index ԳՁ)', 'SH53d9ccf6a8 p447 ԴԿ (reference_vote; index ԲՁ)'], 'right': ['SHa06453786e p448 ԱՁ (printed_margin; index ԳՁ)', 'SH26ce25ed81 p448 ԱՁ (printed_heading; index ԳՁ)']}",
+    "F15 low-confidence tail-of-block fix (not applied in mode_overrides.json); scan p446-448 viewed here (v447, v448): the margin of p447 carries two-line labels beside most hymns (not decidable by glyph); the Կանոն heading with «Հարց. Առաջին ձայն:» opens p448 right column"
+   ]
+  },
+  {
+   "id": "SHd3fd208260",
+   "old": "ԳՁ",
+   "new": "ԴԿ",
+   "confidence": "medium",
+   "class": "L1-owner-decision",
+   "page": 448,
+   "incipit": "Սովաւ լուսաւորեցան արարածք",
+   "evidence": [
+    "status agreed; index ԳՁ; lists {}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԳՁ': 2, 'ԱՁ': 5}; detail {'left': ['SH15078a5471 p448 ԳՁ (reference_single; index ԳՁ)', 'SH287e6dda75 p448 ԳՁ (reference_single; index ԳՁ)'], 'right': ['SHa06453786e p448 ԱՁ (printed_margin; index ԳՁ)', 'SH26ce25ed81 p448 ԱՁ (printed_heading; index ԳՁ)']}",
+    "F15 low-confidence tail-of-block fix (not applied in mode_overrides.json); scan p446-448 viewed here (v447, v448): the margin of p447 carries two-line labels beside most hymns (not decidable by glyph); the Կանոն heading with «Հարց. Առաջին ձայն:» opens p448 right column"
+   ]
+  },
+  {
+   "id": "SH2c850d9869",
+   "old": "ԳՁ",
+   "new": "ԴԿ",
+   "confidence": "medium",
+   "class": "L1-owner-decision",
+   "page": 448,
+   "incipit": "Բազում համարձակութիւն է առ",
+   "evidence": [
+    "status agreed; index ԳՁ; lists {}",
+    "neighbours (same canon, printed/list-confirmed, +-5): {'ԳՁ': 2, 'ԱՁ': 6}; detail {'left': ['SH15078a5471 p448 ԳՁ (reference_single; index ԳՁ)', 'SH287e6dda75 p448 ԳՁ (reference_single; index ԳՁ)'], 'right': ['SHa06453786e p448 ԱՁ (printed_margin; index ԳՁ)', 'SH26ce25ed81 p448 ԱՁ (printed_heading; index ԳՁ)']}",
+    "F15 low-confidence tail-of-block fix (not applied in mode_overrides.json); scan p446-448 viewed here (v447, v448): the margin of p447 carries two-line labels beside most hymns (not decidable by glyph); the Կանոն heading with «Հարց. Առաջին ձայն:» opens p448 right column"
+   ]
+  },
+  {
+   "id": "SH91cf3bebe5",
+   "old": "ԴՁ",
+   "new": "ԴԿ",
+   "confidence": "medium",
+   "class": "L1-owner-decision",
+   "page": 504,
+   "incipit": "՚Ի վերինն Երուսաղէմ",
+   "evidence": [
+    "pp.498-505 are the funeral cycle (Երգ ննջեցելոց, Երկուշաբթի..Կիրակի Շաբաթ): E lists 12 hymns of pp.499-502 as ԴԿ and L lists 10 as ԴԿ (all of them, none dissent); J gives ԲՁ for 3 (not a confusable pair: other hymns of the same opening)",
+    "this hymn: lists {'L': 'ԴԿ'}; old index ԴՁ; Unicode tag None",
+    "scan pp.502 and 504 viewed here (v502, v504): left/right margin boxes are two-line genre/day + mode labels; p504 right margin labels read only day/genre words (շող, ննջ, տապ, ուր, աւգ ուր, կիր, շաբ)"
+   ]
+  },
+  {
+   "id": "SHc4d03afefb",
+   "old": "ԴՁ",
+   "new": "ԴԿ",
+   "confidence": "medium",
+   "class": "L1-owner-decision",
+   "page": 504,
+   "incipit": "Թագաւոր փառաց քրիստոս",
+   "evidence": [
+    "pp.498-505 are the funeral cycle (Երգ ննջեցելոց, Երկուշաբթի..Կիրակի Շաբաթ): E lists 12 hymns of pp.499-502 as ԴԿ and L lists 10 as ԴԿ (all of them, none dissent); J gives ԲՁ for 3 (not a confusable pair: other hymns of the same opening)",
+    "this hymn: lists {'J': 'ԲՁ'}; old index ԴՁ; Unicode tag None",
+    "scan pp.502 and 504 viewed here (v502, v504): left/right margin boxes are two-line genre/day + mode labels; p504 right margin labels read only day/genre words (շող, ննջ, տապ, ուր, աւգ ուր, կիր, շաբ)"
+   ]
+  },
+  {
+   "id": "SHfa5333536b",
+   "old": "ԴՁ",
+   "new": "ԴԿ",
+   "confidence": "medium",
+   "class": "L1-owner-decision",
+   "page": 504,
+   "incipit": "Մովսէս աստուածախօս",
+   "evidence": [
+    "pp.498-505 are the funeral cycle (Երգ ննջեցելոց, Երկուշաբթի..Կիրակի Շաբաթ): E lists 12 hymns of pp.499-502 as ԴԿ and L lists 10 as ԴԿ (all of them, none dissent); J gives ԲՁ for 3 (not a confusable pair: other hymns of the same opening)",
+    "this hymn: lists {'L': 'ԴԿ'}; old index ԴՁ; Unicode tag None",
+    "scan pp.502 and 504 viewed here (v502, v504): left/right margin boxes are two-line genre/day + mode labels; p504 right margin labels read only day/genre words (շող, ննջ, տապ, ուր, աւգ ուր, կիր, շաբ)"
+   ]
+  },
+  {
+   "id": "SH0bb1e8ad17",
+   "old": "ԴՁ",
+   "new": "ԴԿ",
+   "confidence": "medium",
+   "class": "L1-owner-decision",
+   "page": 504,
+   "incipit": "Աղաչանօք սըրբոյ խաչին",
+   "evidence": [
+    "pp.498-505 are the funeral cycle (Երգ ննջեցելոց, Երկուշաբթի..Կիրակի Շաբաթ): E lists 12 hymns of pp.499-502 as ԴԿ and L lists 10 as ԴԿ (all of them, none dissent); J gives ԲՁ for 3 (not a confusable pair: other hymns of the same opening)",
+    "this hymn: lists {}; old index ԴՁ; Unicode tag None",
+    "scan pp.502 and 504 viewed here (v502, v504): left/right margin boxes are two-line genre/day + mode labels; p504 right margin labels read only day/genre words (շող, ննջ, տապ, ուր, աւգ ուր, կիր, շաբ)"
+   ]
   }
  ]
 }

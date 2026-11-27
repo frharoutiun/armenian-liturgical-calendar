@@ -42,6 +42,7 @@ class ModeEvidence(unittest.TestCase):
 
     def test_reversible(self):
         for h in H:
+            if OWNER(h): self.assertTrue(h['mode_prev'] and h['mode_override']['evidence']); continue
             if h['mode'] != h.get('mode_index', h['mode']):
                 self.assertIn('mode_basis', h)
             if h['mode_status'] in ('index_only', 'conflict_unresolved', 'agreed') and 'mode_index' in h:
@@ -65,7 +66,7 @@ class ModeEvidence(unittest.TestCase):
 
     def test_reference_vote_needs_a_list_not_just_krapar(self):
         for h in H:
-            if h['mode_status'] == 'reference_vote':
+            if h['mode_status'] == 'reference_vote' and not OWNER(h):
                 self.assertTrue(set(h['mode_refs']) & {'E', 'J', 'L'})
                 self.assertIn(h['mode'], list(h['mode_refs'].values()) + [h['mode']])
 
@@ -158,12 +159,15 @@ class CourseText(unittest.TestCase):
         self.assertGreaterEqual(sum(1 for h in hi.values() if h.get('mode_status') == 'ode_set_order'), 25)
 
 
+OWNER = lambda h: (h.get('mode_override') or {}).get('class') == 'L1-owner-decision'
+# ROUND 23 OWNER DECISION (CLAUDE.md: the owner said each reference list should be sufficient on its own): 12 hymns whose mode follows a single list (or the block evidence of the L1 sweep) carry
+# mode_override.class == 'L1-owner-decision' with mode_prev and the evidence. The OLD expectation below (J or L alone are recorded, not applied; applied changes must differ from the index and come from >= 2 lists) is kept for every other hymn.
 class F7Rule(unittest.TestCase):
     """F7: the Unicode document first; where silent, a reference list decides on its own when the index disagrees (E alone, two lists, or J/L with Krapar);
     J or L alone are recorded (reference_single, needs_review) and not applied; Krapar alone never decides."""
     def test_applied_changes_have_confidence_and_evidence(self):
         for h in H:
-            if h['mode_status'] == 'reference_vote':
+            if h['mode_status'] == 'reference_vote' and not OWNER(h):
                 self.assertIn(h['mode_confidence'], ('high', 'medium'))
                 self.assertIn(h['mode_review'], ('accepted', 'needs_review'))
                 self.assertNotEqual(h['mode'], h['mode_index']); self.assertIn(h['mode'], h['mode_refs'].values())
@@ -172,7 +176,7 @@ class F7Rule(unittest.TestCase):
     def test_weak_single_list_is_recorded_not_applied(self):
         n = 0
         for h in H:
-            if h['mode_status'] == 'reference_single':
+            if h['mode_status'] == 'reference_single' and not OWNER(h):
                 n += 1
                 self.assertEqual(h['mode_review'], 'needs_review'); self.assertEqual(h['mode_confidence'], 'low')
                 self.assertNotIn('mode_index', h)                      # the index mode stands
@@ -194,7 +198,7 @@ class F7Rule(unittest.TestCase):
 
     def test_old_value_is_kept_for_every_change(self):
         for h in H:
-            if h['mode_status'] in ('reference_vote',):
+            if h['mode_status'] in ('reference_vote',) and not OWNER(h):
                 self.assertIn('mode_index', h); self.assertIn('mode_basis', h)
 
 
