@@ -5,10 +5,10 @@ const cal = await createCalendar();
 const orh = (c, iso) => c.resolveDay(iso).canon.parts.find((x) => x.part === 'orhnutyun').hymns[0].page;
 assert.equal(orh(cal, '2026-09-24'), 439, 'hierarchs of 24 Sept: the martyrs\' series of the day\'s mode (ԳՁ, «Զարիական մահ» p439), as the 2015 directory prints');
 globalThis.__F10_ORHNOCUE_OFF = true; assert.notEqual(orh(await createCalendar(), '2026-09-24'), 439); globalThis.__F10_ORHNOCUE_OFF = false;
-// ER-J1 is opt-in (owner decision pending on the ԲԿ member): default off changes nothing, on gives the series of the day's mode
+// ER-J1 (default ON since round 24: the BK member is decided: «Յիշեա զմեզ» p303): changes days of 2027 and has a kill switch
 const jas = (c, iso) => { const p = c.resolveDay(iso).canon.parts.find((x) => x.part === 'jashoo'); return p && p.hymns[0] ? p.hymns[0].page : null; };
-let onDiff = 0; for (let t = Date.UTC(2027, 0, 1); t < Date.UTC(2028, 0, 1); t += 864e5) { const iso = new Date(t).toISOString().slice(0, 10); globalThis.__F10_ERJ1_ON = false; const a = jas(cal, iso); globalThis.__F10_ERJ1_ON = true; const b = jas(cal, iso); globalThis.__F10_ERJ1_ON = false; if (a !== b) onDiff += 1; }
-assert.ok(onDiff >= 10, 'opt-in ER-J1 changes days of 2027 (' + onDiff + ') and does nothing when off');
+let onDiff = 0; for (let t = Date.UTC(2027, 0, 1); t < Date.UTC(2028, 0, 1); t += 864e5) { const iso = new Date(t).toISOString().slice(0, 10); globalThis.__F10_ERJ1_OFF = false; const a = jas(cal, iso); globalThis.__F10_ERJ1_OFF = true; const b = jas(cal, iso); globalThis.__F10_ERJ1_OFF = false; if (a !== b) onDiff += 1; }
+assert.ok(onDiff >= 10, 'ER-J1 changes days of 2027 (' + onDiff + ')');
 // ER-J2 / J4 / J5 differences exist in 2027-2030 (named-opening head, prophets, ascetics); their switches restore the old picks
 const jp = (c, iso) => { const p = c.resolveDay(iso).canon.parts.find((x) => x.part === 'jashoo'); return p && p.hymns[0] ? p.hymns[0].hymnId : null; };
 let found = 0; for (const f of ['__F10_ERJ2_OFF', '__F10_ERJ4_OFF', '__F10_ERJ5_OFF']) { let diff = false; for (let t = Date.UTC(2027, 0, 1); t < Date.UTC(2029, 0, 1) && !diff; t += 864e5) { const iso = new Date(t).toISOString().slice(0, 10); const a = jp(cal, iso); globalThis[f] = true; const b = jp(cal, iso); globalThis[f] = false; if (a !== b) diff = true; } if (diff) found += 1; }
