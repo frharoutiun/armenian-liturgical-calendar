@@ -19,7 +19,7 @@ try:   # round 23: the reversible catalog overlay (data/calendar/catalog_splits.
         for _c in canons.values():
             _i = next((k for k, h in enumerate(_c['hymns']) if h['id'] == _x['hymnId']), -1)
             if _i < 0: continue
-            _h = _c['hymns'][_i]; _tail = _h['stanza_ids'][-_x['take_last']:]; _nh = {**_h, **_x['new'], 'stanza_ids': _tail, 'part_basis': 'printed category'}; _h['stanza_ids'] = _h['stanza_ids'][:-_x['take_last']]; _h['pages'] = [_h['page']]; _c['hymns'].insert(_i + 1, _nh); break
+            _h = _c['hymns'][_i]; _tail = [a for a in _h['stanza_ids'] if a in _x['take_ids']] if _x.get('take_ids') else _h['stanza_ids'][-_x['take_last']:]; _nh = {**_h, **_x['new'], 'stanza_ids': _tail, 'part_basis': 'printed category'}; _h['stanza_ids'] = [a for a in _h['stanza_ids'] if a not in _x['take_ids']] if _x.get('take_ids') else _h['stanza_ids'][:-_x['take_last']]; _h['pages'] = [_h['page']]; _c['hymns'].insert(_i + 1, _nh); break
 except Exception: pass
 POS, HY, CANON_OF = {}, {}, {}
 for cid, c in canons.items():

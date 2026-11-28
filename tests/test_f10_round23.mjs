@@ -47,3 +47,7 @@ assert.ok(!nm(cal, '2026-01-01').includes('New Year'), 'provisional New Year not
 globalThis.__F10_NAMES_PROV_ON = true; const calP = await createCalendar(); globalThis.__F10_NAMES_PROV_ON = false;
 assert.ok(nm(calP, '2026-01-01').includes('New Year'), 'provisional behind __F10_NAMES_PROV_ON');
 console.log('ok round 23: R-ORH-SAINT-NOCUE, ER-J1 opt-in, ER-J2/J4/J5, pointer windows, martyrs E1/E2/E4, E5 Friday cycle');
+// round 24: Easter+11 Hampartsi «Քրիստոս յարեաւ» p200 carved from block SHc82804515f (take_ids split) and used by DF-easter11-hamp
+{ const c = await createCalendar(); const r = c.resolveDay('2026-04-16'); const p = (r.canon && r.canon.parts || r.parts || []).find((x) => x.part === 'hampartsi');
+  assert.equal(p.hymns[0].page, 200); assert.ok(/Քրիստոս յարեաւ/.test(p.hymns[0].incipit)); globalThis.__F10_SPLIT_OFF = true; const c2 = await createCalendar(); const r2 = c2.resolveDay('2026-04-16'); const p2 = (r2.canon && r2.canon.parts || r2.parts || []).find((x) => x.part === 'hampartsi'); globalThis.__F10_SPLIT_OFF = false;
+  assert.ok(!(p2.hymns[0] && p2.hymns[0].page === 200 && /Քրիստոս յարեաւ/.test(p2.hymns[0].incipit)), 'split off: no carved hymn'); }

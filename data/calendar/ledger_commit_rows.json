@@ -142,6 +142,17 @@
    "strength": "majority-of-sources",
    "what_would_change_it": "a Hador/Taregir statement that the feast replaces the weekday readings entirely",
    "source_decision": "readings3/decisions.jsonl RD3-18; this commit"
+  },
+  {
+   "id": "COMMIT-easter11-hamp",
+   "part": "hampartsi",
+   "situation_key": "Easter+11 (Thursday week 2)",
+   "our_pick": "«Քրիստոս յարեաւ ի մեռելոց» ԲԿ p200 (stanza group carved from block SHc82804515f)",
+   "their_pick": "none: printed in 6 of 6 non-Vank years",
+   "justification": "L1 hampartsi DATA_FIX; scan p200 viewed; Krapar corpus holds the stanza group; reversible catalog split with take_ids.",
+   "strength": "majority-of-sources",
+   "what_would_change_it": "a scan reading showing the stanza group belongs elsewhere",
+   "source_decision": "hampartsi/decisions.jsonl HMP-2013-04-11; this commit"
   }
  ]
 }

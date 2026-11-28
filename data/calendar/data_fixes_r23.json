@@ -44,16 +44,20 @@
    "hymnId": "SHe7a3fa073c",
    "evidence": "hampartsi DATA_FIX: fixed 02-14 (not Saturday) «Այսօր ի Տաճարն» ԴԿ p47",
    "source": "hampartsi"
+  },
+  {
+   "id": "DF-easter11-hamp",
+   "eo": 11,
+   "part": "hampartsi",
+   "hymnId": "SHbc6fc58f92",
+   "evidence": "hampartsi DATA_FIX: Easter offset 11 «Քրիստոս յարեաւ ի մեռելոց» ԲԿ p200 (6 of 6 non-Vank years); stanza group carved by catalog_splits.json",
+   "source": "hampartsi"
   }
  ],
  "not_applied": [
   {
    "id": "DF-1031-der",
    "why": "a Hador record names the Der Hergnits (linked to p377 by the resolver): the guard keeps Hador first; the right fix is R-NAMED-IN-OWN-CANON (opt-in __F10_NAMEDOWN_ON)"
-  },
-  {
-   "id": "DF-easter11-hamp",
-   "why": "Easter+11 «Քրիստոս յարեաւ»: the page (p200) is certain but the stanza anchor is not in the catalog"
   }
  ]
 }
