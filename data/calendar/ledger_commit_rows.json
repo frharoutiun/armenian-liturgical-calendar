@@ -186,6 +186,17 @@
    "strength": "stated-in-Hador",
    "what_would_change_it": "a different scan reading of the same page",
    "source_decision": "readings4/decisions.jsonl; this commit"
+  },
+  {
+   "id": "COMMIT-sunday-between-feasts",
+   "part": "readings",
+   "situation_key": "Sundays Dec 23-26 where Hador 1 record 381 applies",
+   "our_pick": "record 381 list only; 372 (Fifth Sunday of Advent) moved to secondary readings",
+   "their_pick": "earlier engine showed both",
+   "justification": "L1 readings3 RD3-14: four sources show one set; readings4: 381 forms a Wed/Fri/Sun Hebrews run, so it supplants the series Sunday. The page does not say instead-of literally.",
+   "strength": "internal-logic",
+   "what_would_change_it": "a Hador statement that both Sunday sets are read",
+   "source_decision": "readings3 RD3-14, readings4 R4-381; this commit"
   }
  ]
 }

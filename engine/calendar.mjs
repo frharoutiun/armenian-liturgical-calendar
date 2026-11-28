@@ -333,6 +333,11 @@ export async function createCalendar(opts = {}) {
         }
       } catch (e) { /* never break a day */ }
     }
+    // round 24, R-SUNDAY-BETWEEN-FEASTS (L1 readings3 RD3-14, readings4 R4-381: 381 forms the Wednesday/Friday/Sunday Hebrews run 5:11-6:8, 6:9-7:10, 7:11-25): when record 381 «Կիրակի ի մէջ աւագ տօնից պատահեալ» is on the day,
+    // the series Sunday record 372 (Fifth Sunday of Advent) is displaced to the secondary readings. Medium-strong (the page does not say «instead of» literally). Kill switch __F10_SUNBETWEEN_OFF.
+    if (!globalThis.__F10_OFF && !globalThis.__F10_SUNBETWEEN_OFF && (day.records || []).includes(381) && (day.records || []).includes(372)) {
+      for (let i = readings.length - 1; i >= 0; i--) if (readings[i].record === 372) { const v = readings.splice(i, 1)[0]; v.flags = [...new Set([...(v.flags || []), 'displaced_by_record_381'])]; secondaryReadings.unshift(v); }
+    }
     // round 24, L1 readings4 (scan-verified): (1) Hador 1 record 175, evening procession Gospel Matthew 24:27-36 is class other (rubric «երեկոյեան թափօրի»), not Jashoo; (2) R-FEB13-PRESENTATION-EVE: record 31 says «Ի փետրուարի 13 աւուր յերեկոյին» and lists
     // Leviticus 12:6-8 ... Luke 2:22-40: on Feb 13 the list is appended with class other (Vespers of the feast). Kill switch __F10_EVELIST_OFF.
     if (!globalThis.__F10_OFF && !globalThis.__F10_EVELIST_OFF) {
