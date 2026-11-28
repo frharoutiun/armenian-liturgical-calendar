@@ -9782,9 +9782,7 @@
    "english_status": "sourced_components",
    "english_components": [
     "St. Mercurius, the Scythian soldier",
-    "St. Themistocles, martyr of Lycia",
-    "St. Gennaro, Bishop of Benevento",
-    "St. Hakoveek, Persian martyr"
+    "St. Gennaro, Bishop of Benevento"
    ],
    "english_variants": [
     {
@@ -9854,7 +9852,14 @@
    },
    "source_review_status": "needs_review",
    "source_match_method": "date_alignment_vemkar",
-   "review_status": "needs_review"
+   "review_status": "needs_review",
+   "english_components_prev": [
+    "St. Mercurius, the Scythian soldier",
+    "St. Themistocles, martyr of Lycia",
+    "St. Gennaro, Bishop of Benevento",
+    "St. Hakoveek, Persian martyr"
+   ],
+   "english_fix_note": "L1 justify: the Armenian heading names only these saints (Hador 1 rec 351 / Oct 25-26 Hipirichians row); the other components belong to separate titles. Previous list kept in english_components_prev."
   },
   {
    "title_id": "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles",
@@ -11413,9 +11418,7 @@
    "english": null,
    "english_status": "sourced_components",
    "english_components": [
-    "St. Babylas of Nicomedia and the 84 children martyrs",
-    "Sts. Hipirichians, martyrs at Samosata",
-    "St. Severian of Sebastia"
+    "Sts. Hipirichians, martyrs at Samosata"
    ],
    "english_variants": [
     {
@@ -11483,7 +11486,13 @@
    },
    "source_review_status": "needs_review",
    "source_match_method": "date_alignment_vemkar",
-   "review_status": "needs_review"
+   "review_status": "needs_review",
+   "english_components_prev": [
+    "St. Babylas of Nicomedia and the 84 children martyrs",
+    "Sts. Hipirichians, martyrs at Samosata",
+    "St. Severian of Sebastia"
+   ],
+   "english_fix_note": "L1 justify: the Armenian heading names only these saints (Hador 1 rec 351 / Oct 25-26 Hipirichians row); the other components belong to separate titles. Previous list kept in english_components_prev."
   },
   {
    "title_id": "holy_cross_fast_day_1",

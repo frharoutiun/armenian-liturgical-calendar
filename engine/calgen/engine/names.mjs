@@ -433,6 +433,16 @@ export function commemorationsFor(ctx, day) {
     if (!lab || hasLabel(lab.armenian) || (lab.kind === 'sunday_ordinal' && sundayHas(lab.armenian))) continue;
     add({ ...lab, role: 'label', source: { claim: c.rule, records: c.records || [], rows: c.rows || [] }, rule, status: c.status === 'needs_human_review' ? 'needs_human_review' : 'rule_derived', basis: 'Label of a block claim ' + c.rule + ', worded as the book words it (quote in the claim).' });
   }
+  // L1 justify (round 24): Holy Week headings the engine dropped. Hador 1 rec 97 «Աւագ Երեքշաբաթի (Յիշատակ տասն կուսանացն)», recs 104 «Կարգ խաչելութեան (...)» and 105 «Կարգ թաղմանն Քրիստոսի Աստուծոյ»:
+  // shown as LABELS (naming only; placement and readings unchanged). Kill switch: globalThis.__F10_HWLABEL_OFF.
+  if (!globalThis.__F10_HWLABEL_OFF) {
+    const HW = { 97: ['Յիշատակ տասն կուսանացն', 'remembrance_label'], 104: ['Կարգ խաչելութեան', 'heading_subtitle'], 105: ['Կարգ թաղմանն Քրիստոսի Աստուծոյ', 'heading_subtitle'] };
+    for (const o of (day.records || [])) {
+      const h = HW[o]; if (!h || out.some((x) => x.armenian === h[0])) continue;
+      add({ armenian: h[0], kind: h[1], role: 'label', source: { record: o }, rule: 'R-LABEL-H1-HEADING', status: 'rule_derived', no_readings: true,
+        basis: 'Hador 1 record ' + o + ' prints this wording in its heading («' + ((recs.get(o) || {}).name_armenian || (recs.get(o) || {}).commemoration_armenian || '') + '»); shown as a label, placement unchanged (L1 justify ORACLE_JUSTIFIED).' });
+    }
+  }
   // WAVE 9 (collisions, docs/notes/collisions_labels.md): when a fixed feast takes the day, the Sunday (of a fast) or the bare weekday / numbered season day that the day's own record carries is the
   // feast's SECONDARY label, not a second main commemoration (claim R-FIX-SECONDARY-LABELS from fixed.mjs). The record stays on the day (readings are unchanged); only the naming changes.
   { const sc = (day.claims || []).find((c) => c.secondary_labels);
