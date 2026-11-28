@@ -36,7 +36,7 @@ ok(all.every((x) => x.bookPages === undefined || x.bookPages === null || typeof 
 globalThis.__GOSPEL_PAGES_OFF = true; r = one('2026-11-29', 'Luke 13:1-9'); ok(r && r.bookPages === undefined, 'kill switch removes bookPages'); delete globalThis.__GOSPEL_PAGES_OFF;
 // 9. every Jashoo Gospel of one full year has the field (a table gap shows up here)
 // normalised citations (READ_CORR: recs 188, 215) key the table under the printed citation; gap recorded in the checkpoint
-let n = 0, miss = 0; for (let m = 1; m <= 12; m++) for (let d = 1; d <= 28; d++) for (const x of jg('2029-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'))) { n++; if (!x.bookPages && !(x.flags || []).includes('citation_normalised_L1_sweep')) miss++; }
+let n = 0, miss = 0; for (let m = 1; m <= 12; m++) for (let d = 1; d <= 28; d++) for (const x of jg('2029-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'))) { n++; if (!x.bookPages && !((x.flags || []).includes('citation_normalised_L1_sweep') || (x.flags || []).includes('added_after_page_break_L1_readings4'))) miss++; }
 ok(miss === 0, miss + ' of ' + n + ' Jashoo Gospels in 2029 have no bookPages: the table has a gap, rerun scripts/gospel_pages');
 if (fails) { console.log(fails + ' failure(s)'); process.exit(1); }
 console.log('gospel pages: all checks passed');

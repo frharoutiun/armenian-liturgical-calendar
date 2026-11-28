@@ -333,6 +333,18 @@ export async function createCalendar(opts = {}) {
         }
       } catch (e) { /* never break a day */ }
     }
+    // round 24, L1 readings4 (scan-verified): (1) Hador 1 record 175, evening procession Gospel Matthew 24:27-36 is class other (rubric «երեկոյեան թափօրի»), not Jashoo; (2) R-FEB13-PRESENTATION-EVE: record 31 says «Ի փետրուարի 13 աւուր յերեկոյին» and lists
+    // Leviticus 12:6-8 ... Luke 2:22-40: on Feb 13 the list is appended with class other (Vespers of the feast). Kill switch __F10_EVELIST_OFF.
+    if (!globalThis.__F10_OFF && !globalThis.__F10_EVELIST_OFF) {
+      for (const v of readings) if (v.record === 175 && v.citationKey === 'Matthew 24:27-36') { v.service = { class: 'other', label: 'Evening procession (rubric «երեկոյեան թափօրի»)', level: 'hador-rubric', confident: true, share: null, basis: 'Hador 1 record 175: «Աւետարան (երեկոյեան թափօրի)»; scan-verified (L1 readings4)' }; v.flags = [...new Set([...(v.flags || []), 'class_other_evening_procession'])]; }
+      if (String(day.date).slice(5) === '02-13') try {
+        for (const r0 of recReadings({ H1: rb.H1 }, [31])) {
+          const v = readingView(repairReading(chapterVerses, bookEn(r0.book), repairBook(chapterVerses, r0)), 'eve');
+          v.record = 31; v.service = { class: 'other', label: 'Vespers of the Presentation (eve, Feb 13)', level: 'hador-rubric', confident: true, share: null, basis: 'Hador 1 record 31 «Ի փետրուարի 13 աւուր յերեկոյին»; scan-verified (L1 readings4)' };
+          v.flags = [...new Set([...(v.flags || []), 'eve_list_feb13'])]; readings.push(v);
+        }
+      } catch (e) { /* never break a day */ }
+    }
     // Readings the lectionary tables appoint under this Hador 1 record signature but the Hador 1 parse does not carry (record-level, year independent):
     // see pipeline/s125_record_supplements.py. Added only when no reading of the same book already overlaps the passage.
     const noSupp = typeof process !== 'undefined' && process.env && process.env.CALGEN_NO_SUPPLEMENTS === '1';

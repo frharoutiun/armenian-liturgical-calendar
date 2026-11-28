@@ -153,6 +153,39 @@
    "strength": "majority-of-sources",
    "what_would_change_it": "a scan reading showing the stanza group belongs elsewhere",
    "source_decision": "hampartsi/decisions.jsonl HMP-2013-04-11; this commit"
+  },
+  {
+   "id": "COMMIT-readings4-corrections",
+   "part": "readings",
+   "situation_key": "recs 91, 137, 261, 270, 351",
+   "our_pick": "Job 21:1-34; 2 Peter 3:10-18; Isaiah 13:2-11; Wisdom 14:1-8; 2 Corinthians 3:18-4:6 (printed citations kept in printed_citation)",
+   "their_pick": "printed record text / earlier transcription",
+   "justification": "Tonatsoyts scan images 18, 40, 75, 79-80, 93 viewed by L1 readings4; first/last printed words match the corrected passages (Jashots Job 21 for rec 91). Job end verse printed 24 (probably a misprint for 34).",
+   "strength": "stated-in-Hador",
+   "what_would_change_it": "a different scan reading of the same page",
+   "source_decision": "readings4/decisions.jsonl; this commit"
+  },
+  {
+   "id": "COMMIT-readings4-226-additions",
+   "part": "readings",
+   "situation_key": "rec 226 Twelve Prophets",
+   "our_pick": "added Nahum 1:7-9, Habakkuk 1:1-3, Zephaniah 1:7-8, Haggai 2:7-10, Zechariah 7:9-13, Malachi 1:4-6, Romans 11:2-5, Luke 13:31-35 (flag added_after_page_break_L1_readings4); Habakkuk and Haggai added to the book table",
+   "their_pick": "printed record text / earlier transcription",
+   "justification": "the printed list runs over the page break onto p.515 (image 67); Jashots p.181 prints only excerpts, kept secondary. Armenian shards for the 4 new keys built locally by pipeline/s126 (no fetching).",
+   "strength": "stated-in-Hador",
+   "what_would_change_it": "a different scan reading of the same page",
+   "source_decision": "readings4/decisions.jsonl; this commit"
+  },
+  {
+   "id": "COMMIT-readings4-class-other",
+   "part": "readings",
+   "situation_key": "rec 175 evening procession Gospel and Feb 13 eve list",
+   "our_pick": "class other: Matthew 24:27-36 (rec 175); rec 31 list appended on Feb 13 with class other",
+   "their_pick": "printed record text / earlier transcription",
+   "justification": "Hador 1 rubric «երեկոյեան թափօրի» and «Ի փետրուարի 13 աւուր յերեկոյին» (scan-verified). Feed parity 2026-2028: main_identical +13, all_different +5 (Feb 13 extra list).",
+   "strength": "stated-in-Hador",
+   "what_would_change_it": "a different scan reading of the same page",
+   "source_decision": "readings4/decisions.jsonl; this commit"
   }
  ]
 }

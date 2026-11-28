@@ -87,6 +87,8 @@ export const BOOKS = [
   B('ZEP', 'Zephaniah', 'Սոփոնիա', 'prophet', 3, ['սոփոնիա']),
   B('ZEC', 'Zechariah', 'Զաքարիա', 'prophet', 14, ['զաք', 'զաքար', 'զաքարիա', 'զաքարիայ']),
   B('MAL', 'Malachi', 'Մաղաքիա', 'prophet', 4, ['մաղաք', 'մաղաքիա']),
+  B('HAB', 'Habakkuk', 'Ամբակում', 'prophet', 3, ['ամբակում', 'ամբակումայ']),   // round 24: printed in Hador 1 rec 226 over the page break
+  B('HAG', 'Haggai', 'Անգէ', 'prophet', 2, ['անգէ', 'անգէայ']),
 ];
 
 // ---------- the words of the printed heads that are NOT book names ----------
@@ -337,12 +339,16 @@ export function parseChant(verbatim, kind) {
 // the normalised one is the effective one (flag citation_normalised_L1_sweep). [record, from book/ch1/v1/ch2/v2, to book/ch1/v1/ch2/v2]. Kill switch __F10_READCORR_OFF. needs-scan-check items are not in this table.
 const READ_CORR = [[60, 'MIC', 3, 1, 3, 7, 'MIC', 4, 1, 4, 7], [71, 'JER', 4, 21, 4, 24, 'BAR', 4, 21, 4, 24], [77, 'ISA', 44, 22, 45, 8, 'ISA', 43, 22, 44, 8], [78, 'ISA', 44, 1, 44, 3, 'ISA', 43, 1, 43, 3], [127, '1PE', 4, 1, 4, 9, '1PE', 3, 1, 3, 9],
   [143, 'LUK', 14, 22, 14, 35, 'LUK', 13, 22, 13, 35], [188, 'JHN', 11, 11, 11, 16, 'JHN', 10, 11, 10, 16], [190, 'WIS', 4, 1, 4, 8, 'WIS', 3, 1, 3, 8], [212, '2KI', 19, 11, 19, 16, '1KI', 19, 11, 19, 16], [215, 'MAT', 12, 2, 12, 9, 'MAT', 18, 2, 18, 9],
-  [285, 'PRO', 14, 1, 14, 7, 'PRO', 13, 1, 13, 7], [304, 'EPH', 3, 7, 3, 13, 'EPH', 4, 7, 4, 13], [320, 'EPH', 4, 1, 4, 10, 'EPH', 3, 1, 3, 10], [366, '1CO', 3, 9, 3, 16, '1CO', 4, 9, 4, 16], [24, '1PE', 2, 9, 2, 15, '2PE', 2, 9, 2, 15]];
+  [285, 'PRO', 14, 1, 14, 7, 'PRO', 13, 1, 13, 7], [304, 'EPH', 3, 7, 3, 13, 'EPH', 4, 7, 4, 13], [320, 'EPH', 4, 1, 4, 10, 'EPH', 3, 1, 3, 10], [366, '1CO', 3, 9, 3, 16, '1CO', 4, 9, 4, 16], [24, '1PE', 2, 9, 2, 15, '2PE', 2, 9, 2, 15],
+  // round 24, L1 readings4 (scan-verified, high): rec 91 Job 21:1-34 (printed Job 41:1-24), 137 2 Peter 3:10-18, 261 Isaiah 13:2-11, 270 Wisdom 14:1-8 (printed Առակ. ԺԳ.), 351 2 Corinthians 3:18-4:6
+  [91, 'JOB', 41, 1, 41, 24, 'JOB', 21, 1, 21, 34], [137, '2PE', 4, 10, 4, 18, '2PE', 3, 10, 3, 18], [261, 'ISA', 14, 1, 14, 11, 'ISA', 13, 2, 13, 11], [270, 'PRO', 13, 1, 13, 8, 'WIS', 14, 1, 14, 8], [351, '2CO', 4, 18, 4, 6, '2CO', 3, 18, 4, 6]];
+// round 24, L1 readings4 R4-226: the printed list of the Twelve Prophets (record 226) runs over the page break onto p.515 (Tonatsoyts image 67); the transcription stopped after Jonah. Printed ranges, added as new items (flag), Jashots p.181 excerpts stay secondary.
+const READ_ADD = { 226: [['NAM', 1, 7, 1, 9], ['HAB', 1, 1, 1, 3], ['ZEP', 1, 7, 1, 8], ['HAG', 2, 7, 2, 10], ['ZEC', 7, 9, 7, 13], ['MAL', 1, 4, 1, 6], ['ROM', 11, 2, 11, 5], ['LUK', 13, 31, 13, 35]] };
 function applyReadCorr(o, p) {
   if (globalThis.__F10_READCORR_OFF) return p;
   const c = READ_CORR.find((r) => r[0] === o && r[1] === p.book_id && r[2] === p.ch1 && r[3] === p.v1 && r[4] === p.ch2 && r[5] === p.v2); if (!c) return p;
   const bk = BOOKS.find((b) => b.id === c[6]);
-  return { ...p, printed_citation: { book_id: p.book_id, book: p.book, ch1: p.ch1, v1: p.v1, ch2: p.ch2, v2: p.v2 }, book_id: c[6], book: bk.en, book_hy: bk.hy, ch1: c[7], v1: c[8], ch2: c[9], v2: c[10], flags: [...(p.flags || []), 'citation_normalised_L1_sweep'] };
+  return { ...p, printed_citation: { book_id: p.book_id, book: p.book, ch1: p.ch1, v1: p.v1, ch2: p.ch2, v2: p.v2 }, book_id: c[6], book: bk.en, book_hy: bk.hy, ch1: c[7], v1: c[8], ch2: c[9], v2: c[10], flags: [...(p.flags || []).filter((f) => !/^chapter_beyond_book|^end_before_start$/.test(f)), 'citation_normalised_L1_sweep'] };
 }
 /** All parsed readings of the given Hador 1 record ordinals. Each item carries `ordinal` (record) and `index` (position in the record). */
 export function readingsForRecords(ctx, ordinals) {
@@ -352,6 +358,8 @@ export function readingsForRecords(ctx, ordinals) {
     (rec.readings || []).forEach((rd, i) => parseReadings(rd.reading_verbatim).forEach((p) => out.push(applyReadCorr(o, { ordinal: o, index: i, name_armenian: rec.name_armenian, ...p }))));
     // Scripture the digitisation left in `readings_unparsed` (e.g. «Մարգարէ Զաք. Գ. 7 - Դ. 9» on the feast of the prophet Zechariah): the same parser
     // reads it; anything that is not a scripture reference (psalm titles, «Մահ Զաքարիայ» rubrics, «տե՛ս ի Ճաշոցն» pointers) is left out, as before.
+    if (!globalThis.__F10_READCORR_OFF) (READ_ADD[o] || []).forEach((c, k) => { const bk = BOOKS.find((b) => b.id === c[0]); if (!bk) return;
+      out.push({ ordinal: o, index: 100 + k, name_armenian: rec.name_armenian, verbatim: '', book: bk.en, book_hy: bk.hy, book_id: bk.id, kind: bk.cat, category: bk.cat, ch1: c[1], v1: c[2], ch2: c[3], v2: c[4], segments: [], status: 'complete', qualifiers: [], flags: ['added_after_page_break_L1_readings4'] }); });
     (rec.readings_unparsed || []).forEach((txt, j) => {
       for (const p of parseReadings(txt)) {
         if (!p.book_id || p.ch1 == null || p.v1 == null || !['complete', 'start_only'].includes(p.status)) continue;

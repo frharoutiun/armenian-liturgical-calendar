@@ -31,9 +31,9 @@ ok('numeral repair: only an impossible reference, one look-alike substitution, r
 ok('book repair: bracketed correction (Mark 26 -> Matthew) and numbered family (2 Peter 4 -> 1 Peter)', () => {
   let m = 0, p = 0;
   for (const d of ['2026-04-02', '2027-03-25']) { const r = day(d); if (r.readings.some((x) => x.citationEn && /^Matthew 26:17-30/.test(x.citationEn))) m++; }
-  for (const d of ['2026-05-02']) { const r = day(d); if (r.readings.some((x) => x.flags.includes('book_repair'))) p++; }
+  for (const d of ['2026-05-02']) { const r = day(d); if (r.readings.some((x) => x.flags.includes('book_repair') || (x.flags.includes('citation_normalised_L1_sweep') && /^2 Peter 3:10-18/.test(x.citationKey || '')))) p++; }   // round 24: rec 137 is now corrected to 2 Peter 3:10-18 from the scan (L1 readings4), which supersedes the old 'repair to 1 Peter 4:12-19'; the numbered-family repair itself stays in validate.mjs
   assert.ok(m >= 1, 'Matthew 26:17-30 on Holy Thursday');
-  assert.ok(p >= 1, '2 Peter 4 repaired to 1 Peter');
+  assert.ok(p >= 1, '2 Peter 4 normalised (scan-verified 3:10-18; formerly repaired to 1 Peter)');
 });
 ok('Hador 1 readings_unparsed scripture is read: Zechariah 3:7-4:9 on the feast of the prophet Zechariah', () => {
   const r = day('2026-06-30');
