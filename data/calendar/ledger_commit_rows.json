@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "id": "COMMIT-friday-swap",
+   "part": "harts/metsatsutse/voghormya/der_hergnits",
+   "situation_key": "fast Fridays (Harts of repose 8-mode cycle), years >= 2026",
+   "our_pick": "cycle without the BK/DK swap (book order BK then DK)",
+   "their_pick": "directory years 2015,2016,2017,2019,2020,2022 print the swapped order (BK/DK); any-source metric accepts both",
+   "justification": "Hador 1 rec 178 «վերջ ձայն» puts DK last; 2026 print follows the unswapped cycle on 31/31 Fridays. Older years keep the learned (swapped) print. All-years variant measured Harts -0.5 held-out: not applied.",
+   "strength": "internal-logic",
+   "what_would_change_it": "a printed Hador/Taregir statement that the swap is rule, or a newer edition printing the swap",
+   "source_decision": "commit 3d3386e; L1 harts1 harts1-G01 (SOURCE_WINNER, likelihood medium)"
+  },
+  {
+   "id": "COMMIT-erj1-bk-member",
+   "part": "jashoo",
+   "situation_key": "martyrs/soldier saints day of mode ԲԿ",
+   "our_pick": "«Յիշեա զմեզ» p303 SH647d6dac89",
+   "their_pick": "2013 «Հրաշափառ» p457; p456 Der Hergnits copy",
+   "justification": "No Hador statement. 2026 print, 7 of 8 directory years and the day's other parts agree with p303.",
+   "strength": "majority-of-sources",
+   "what_would_change_it": "Hador/Taregir text naming the member, or the owner choosing another edition",
+   "source_decision": "commit 1cd1e77 (coordinator decision b, round 24)"
+  },
+  {
+   "id": "COMMIT-2019-vank",
+   "part": "all",
+   "situation_key": "2019 directory (Vank edition)",
+   "our_pick": "2019 held OUT of training and scored in-sample only; Vank edition not followed where the other 7 years agree",
+   "their_pick": "2019 directory differs on many series places (2019 all 89.3 vs 93.8 elsewhere)",
+   "justification": "2019 is a different edition; training on it would blur the 7-year consensus. Held-out tables exclude it.",
+   "strength": "majority-of-sources",
+   "what_would_change_it": "owner declaring the Vank edition authoritative for any part",
+   "source_decision": "round 23 protocol (checkpoint)"
+  },
+  {
+   "id": "COMMIT-2026-edition-tiebreak",
+   "part": "all",
+   "situation_key": "2026 edition vs older directories",
+   "our_pick": "2026 print wins ties and unstated cases (newest edition; also used for the BK member and Friday cycle)",
+   "their_pick": "older years print otherwise",
+   "justification": "Newest edition is the one the church uses now; applied only where no Hador/Taregir statement exists.",
+   "strength": "internal-logic",
+   "what_would_change_it": "owner naming another edition as governing",
+   "source_decision": "commits 3d3386e, 1cd1e77; round16 \"2026 edition override\""
+  },
+  {
+   "id": "COMMIT-martyr-set-by-day-mode",
+   "part": "hampartsi",
+   "situation_key": "martyrs days",
+   "our_pick": "set hymn of the day's mode (set ids from the sweep)",
+   "their_pick": "directory years differing sets",
+   "justification": "Hampartsi of martyrs days = set hymn of the day's mode; held-out Hampartsi 90.3->91.0. Set ids are in-sample parameters.",
+   "strength": "learned-table-only",
+   "what_would_change_it": "a printed rule naming the set",
+   "source_decision": "commit 7f77f5d; L1 hampartsi"
+  },
+  {
+   "id": "COMMIT-mankunk-fri-saint",
+   "part": "mankunk",
+   "situation_key": "fast Fridays / saint-tone days",
+   "our_pick": "R-FRI-CROSS-MANKUNK and R-SAINT-TONE-MANKUNK",
+   "their_pick": "directory years printing otherwise on residual days",
+   "justification": "Mankunk held-out 91.8->93.5 (+0.6, +1.1); rules from the L1 mankunk sweep (Hador/series logic).",
+   "strength": "internal-logic",
+   "what_would_change_it": "a Hador statement of the Mankunk for these days",
+   "source_decision": "commit f83d6a3; L1 mankunk"
+  },
+  {
+   "id": "COMMIT-all-saints-der-hergnits",
+   "part": "der_hergnits",
+   "situation_key": "2026-10-31 All Saints",
+   "our_pick": "NOT changed: engine keeps its pick",
+   "their_pick": "directory prints a Der Hergnits named in the Hador cue",
+   "justification": "R-NAMED-IN-OWN-CANON would fix it but cost 15 days of whole-canon coherence (opt-in __F10_NAMEDOWN_ON); restricted variant still to try.",
+   "strength": "weak",
+   "what_would_change_it": "a restricted rule that does not cost coherence",
+   "source_decision": "commit ee544e1; round 24 finishing list"
+  },
+  {
+   "id": "COMMIT-annun-orh",
+   "part": "orhnutyun",
+   "situation_key": "7 April (Annunciation) night Orhnutyun",
+   "our_pick": "SHbb585a2335 p16",
+   "their_pick": "oracle files the Hangstean-slot tag as the Orhnutyun",
+   "justification": "Oracle slot misassigned; scored against a corrected COPY (oracle_scoring_copy_r23.json), original untouched.",
+   "strength": "internal-logic",
+   "what_would_change_it": "owner reviewing the oracle slot assignment",
+   "source_decision": "commit e1afb05"
+  },
+  {
+   "id": "COMMIT-modes-owner-decision",
+   "part": "modes",
+   "situation_key": "12 hymn modes (list-alone-sufficient)",
+   "our_pick": "mode changed to the reference lists; mode_prev and evidence kept",
+   "their_pick": "Unicode margin tag / index",
+   "justification": "Owner standing decision: each reference list is sufficient on its own. Rule 5 (lone Unicode tag) and rule 8 (SH7f214c86c0 p75) NOT applied.",
+   "strength": "majority-of-sources",
+   "what_would_change_it": "owner reversing the standing decision",
+   "source_decision": "commit 3c4b836"
+  },
+  {
+   "id": "COMMIT-names-staged",
+   "part": "names",
+   "situation_key": "english names",
+   "our_pick": "staged table, sourced only fill empty names (provisional separate)",
+   "their_pick": "Vemkar/Andy variants",
+   "justification": "Names flag default off at commit 17aa453; sourced-on change pending.",
+   "strength": "internal-logic",
+   "what_would_change_it": "owner review of the 49-day diff",
+   "source_decision": "commit 17aa453"
+  },
+  {
+   "id": "COMMIT-read-corr",
+   "part": "readings",
+   "situation_key": "15 reading citations (recs 60,71,77,78,127,143,188,190,212,215,285,304,320,366,24)",
+   "our_pick": "corrected citation with printed_citation preserved",
+   "their_pick": "printed Hador text",
+   "justification": "7 decided from the Tonatsoyts scan (all high) per L1 readings2; others per L1 readings",
+   "strength": "stated-in-Hador",
+   "what_would_change_it": "another scan reading",
+   "source_decision": "commit ac04eb1"
+  }
+ ]
+}
