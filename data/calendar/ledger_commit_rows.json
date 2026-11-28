@@ -241,6 +241,28 @@
    "strength": "majority-of-sources",
    "what_would_change_it": "a Taregir row stating the week start",
    "source_decision": "p2_harts R-AGHTSMI-NEXT-L; this commit"
+  },
+  {
+   "id": "COMMIT-mrt-saint-noharts-step",
+   "part": "harts",
+   "situation_key": "martyrs cycle: saints whose Hador record has no Harts (recs 23, 27, 29)",
+   "our_pick": "count as steps of the martyrs cycle",
+   "their_pick": "not counted (the pointer broke at 2020-01-23)",
+   "justification": "L1 p2_harts: 2020 prints one unbroken +1 chain Jan 21-Feb 17 that needs these days as steps. Held-out Harts 94.2 -> 94.5; 7 tags fixed, none broken; sweeps unchanged.",
+   "strength": "majority-of-sources",
+   "what_would_change_it": "a Hador statement that these saints do not take a step",
+   "source_decision": "p2_harts R-MRT-SAINT-NOHARTS-STEP; this commit"
+  },
+  {
+   "id": "COMMIT-mrt-anchor-prints-place-declined",
+   "part": "harts",
+   "situation_key": "2026-12-15 and 2026-12-17 (printed martyrs place)",
+   "our_pick": "NOT changed: engine p461 / p462",
+   "their_pick": "2026 print p462 / p464",
+   "justification": "L1 p2_harts R-MRT-ANCHOR-PRINTS-PLACE: a first implementation (return the printed place from the pointer on directory years) did not change 2026-12-15 (R-NAMED-HARTS wins first) and was reverted; only directory years are affected, 2027+ already use the pointer path.",
+   "strength": "weak",
+   "what_would_change_it": "moving the printed-place decision ahead of R-NAMED-HARTS for the kind cue of rec 367",
+   "source_decision": "p2_harts R-MRT-ANCHOR-PRINTS-PLACE; this session"
   }
  ]
 }
