@@ -26,6 +26,8 @@ export function regimeClass(ft, part) {
     const wds = part === 'jashoo' ? ['Wed', 'Fri'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
     if (['fast_weekday|fast', 'ferial|fast'].includes(ft.cls) && wds.includes(ft.wd) && !(ft.eo != null && ft.eo >= -48 && ft.eo <= 49)) return 'ordinary_fast';
     // round 24 (L1 hampartsi HMP-2013-01-02 / 2015-01-23): Wed/Fri of the Nativity fast and of January before Lent take the same Hador weekday regime (variant A: any non-Sunday fast class; B: numbered Nativity-fast days and ferial only). Kill switches __F10_REGJAN_OFF; B via __F10_REGJAN_B.
+    // pass 4 R8 (L1 p2_hamp_mank): the numbered Nativity-fast days take the weekday regime on every weekday (Mon-Thu too). Kill switch __F10_R8_OFF.
+    if (part === 'hampartsi' && !globalThis.__F10_R8_OFF && ft.cls === 'numbered_day|fast' && ['Mon', 'Tue', 'Thu'].includes(ft.wd) && !(ft.eo != null && ft.eo >= -48 && ft.eo <= 49)) return 'ordinary_fast';
     if (part === 'hampartsi' && !globalThis.__F10_REGJAN_OFF && ['Wed', 'Fri'].includes(ft.wd) && !(ft.eo != null && ft.eo >= -48 && ft.eo <= 49) && /\|fast$/.test(ft.cls) && !/\|sun\|/.test(ft.cls)) {
       if (!globalThis.__F10_REGJAN_B || /^(numbered_day|ferial|fast_weekday)\|/.test(ft.cls)) return 'ordinary_fast';
     }

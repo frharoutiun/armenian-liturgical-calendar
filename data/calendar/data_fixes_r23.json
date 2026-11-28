@@ -26,7 +26,8 @@
    "part": "hampartsi",
    "hymnId": "SH949cc18ffe",
    "evidence": "hampartsi DATA_FIX: Easter offset -7 «Որ յանէից» ԲՁ p169",
-   "source": "hampartsi"
+   "source": "hampartsi",
+   "over_named": true
   },
   {
    "id": "DF-0213-hamp",
@@ -34,7 +35,8 @@
    "part": "hampartsi",
    "hymnId": "SH380fb914ed",
    "evidence": "hampartsi DATA_FIX: fixed 02-13 «Մարմնացեալդ ի Կուսէն» p47",
-   "source": "hampartsi"
+   "source": "hampartsi",
+   "over_named": true
   },
   {
    "id": "DF-0214-hamp",
@@ -50,8 +52,11 @@
    "eo": 11,
    "part": "hampartsi",
    "hymnId": "SHbc6fc58f92",
-   "evidence": "hampartsi DATA_FIX: Easter offset 11 «Քրիստոս յարեաւ ի մեռելոց» ԲԿ p200 (6 of 6 non-Vank years); stanza group carved by catalog_splits.json",
-   "source": "hampartsi"
+   "evidence": "hampartsi DATA_FIX: Easter offset 11 «Քրիստոս յարեաւ ի մեռելոց» ԲԿ p200 (6 of 6 non-Vank years); stanza group carved by catalog_splits.json | pass 4 R9: a fixed Marian feast (Annunciation Apr 7: p20 «Աստուածածին սուրբ կոյս» ԴԿ in 2016/2019/2022 prints) beats the Easter-offset key",
+   "source": "hampartsi",
+   "not_md": [
+    "04-07"
+   ]
   },
   {
    "id": "DF-cornelius-jashoo",
@@ -103,6 +108,15 @@
    "hymnId": "SHbfec2010e2",
    "evidence": "L1 p2_hamp_mank: Easter+110 Friday Mankunk «Գաւազան» p60 (8 of 8 years print p60 on this pattern; the 2026 print p60 on 2026-09-18); alternative p481 ԴՁ",
    "source": "p2_hamp_mank_eo110"
+  },
+  {
+   "id": "DF-0407-hamp",
+   "part": "hampartsi",
+   "md": "04-07",
+   "hymnId": "SH5ac3741b80",
+   "over_named": false,
+   "evidence": "L1 p2_hamp_mank R9: Annunciation Hampartsi p20 «Աստուածածին սուրբ կոյս» ԴԿ (2016-04-07, 2019-04-04, 2022-04-07 print it)",
+   "source": "p2_hamp_mank_r9"
   }
  ],
  "not_applied": [

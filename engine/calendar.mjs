@@ -438,6 +438,8 @@ export async function createCalendar(opts = {}) {
     if (sundayRaw) {   // the Sunday series hymns are looked for among the Resurrection sections, the ordinary reading only if that finds nothing
       const hS = hymnResolver.resolve(sundayRaw.map(({ rule, ...x }) => x), { names: ['Յարութեան'], categoryStems: [] }), hD = hymnResolver.resolve(sundayRaw.map(({ rule, ...x }) => x), { names: nameList, categoryStems: categoriesOfNames(nameList) });
       const picked = hS.hymns.map((h, i) => (['linked_exact', 'linked_section'].includes(h.status) ? h : hD.hymns[i]));
+      // pass 4, January-Sundays gate: a series opening that is ambiguous in the catalog (several copies of «Զյարութիւն աստուածորդւոյն») takes the copy in the day's mode. Kill switch __F10_SUNAMB_OFF.
+      if (!globalThis.__F10_SUNAMB_OFF) picked.forEach((h) => { if (!h.resolved && h.status === 'ambiguous') { const dmz = String(day.mode && day.mode.armenian || ''); const c = (h.candidates || []).filter((x) => String(x.mode || '') === dmz).sort((a, b) => (b.page || 0) - (a.page || 0)); if (c.length >= 1)   /* the Sunday-series blocks are at the end of the book (pp. 481+): the later page wins */ { h.resolved = { ...c[0], basis: 'series opening ambiguous in the catalog: the copy in the day mode ' + dmz, confidence: 0.6 }; h.status = 'linked_section'; } } });
       picked.forEach((h, i) => { h.ruleLayer = true; h.basis = `rule ${sundayRaw[i].rule.id}: ${sundayRaw[i].rule.basis} (${sundayRaw[i].rule.support} of ${sundayRaw[i].rule.of} Hador 2 rows)`; if (h.resolved) h.resolved.basis = h.basis; });
       hr.hymns.unshift(...picked.filter((h) => h.resolved));
       if (!globalThis.__F10_SUNTYPEONLY_OFF) { const TO = ['', 'յարութեան', 'յարութիւն', 'յարւթեան', 'յարւթիւն', 'քրիստոսյարեաւցվերջն', 'քրիստոսյարեաւցվերջին']; for (let i = hr.hymns.length - 1; i >= 0; i--) { const h = hr.hymns[i]; if (!h.ruleLayer && /^hador/.test(h.source || '') && partsOfType(h.type).includes('hampartsi') && TO.includes(armKey(h.incipit || ''))) hr.hymns.splice(i, 1); } }   // round 24 R1: a type-only Hador Hampartsi must not outrank the Sunday series
@@ -463,7 +465,7 @@ export async function createCalendar(opts = {}) {
     primaryCanon(hr.hymns, canonObj);   // F6: the day's feast canon holds exactly one candidate
     // F10 round 9 (Hador 1, record 50 «Պահոց կիւրակէից կարգն այս է»): on the Sundays of Lent the Jashoo sharagan is the FIRST hymn of that Sunday's Orhnutyun and the evening Hampartsi the LAST one
     //   «Ի պահոցս կիւրակէս՝ Ճաշու շարական զՕրհնութեան առաջինն ասա, իսկ զյետինն՝ յերեկոյին Համբարձի». kill switch __F10_LENTSUN_OFF
-    if (!globalThis.__F10_OFF && !globalThis.__F10_LENTSUN_OFF && day.weekday === 'Sun' && day.easterOffset != null && day.easterOffset >= -42 && day.easterOffset <= -7) {
+    if (!globalThis.__F10_OFF && !globalThis.__F10_LENTSUN_OFF && day.weekday === 'Sun' && day.easterOffset != null && day.easterOffset >= -42 && day.easterOffset <= (globalThis.__F10_R4_OFF ? -7 : -14)) {   // pass 4 R4: Palm Sunday (-7) is not a Sunday of the fast: its Hampartsi «Որ յանէից» is the fix; kill switch __F10_R4_OFF
       const oh = canonObj.parts.find((x) => x.part === 'orhnutyun'), pj = canonObj.parts.findIndex((x) => x.part === 'jashoo'), ph2 = canonObj.parts.findIndex((x) => x.part === 'hampartsi');
       if (oh && oh.hymns.length >= 2 && ['canon', 'canon_via_rubric'].includes(oh.source)) {
         const mkEntry = (old, h, which) => ({ ...old, status: 'present', source: 'rule', complete: true, needsReview: true, note: `Hador 1 record 50: on the Sundays of Lent the Jashoo is the first hymn of the Orhnutyun and the Hampartsi the last (${which}).`, hymns: [{ ...h, basis: `rule R-LENT-SUNDAY (Hador 1 record 50): the ${which} hymn of this Sunday's Orhnutyun`, confidence: 0.85, namedByRubric: true }], from: oh.from });
@@ -528,7 +530,7 @@ export async function createCalendar(opts = {}) {
         }
         const ix = canonObj.parts.findIndex((x) => x.part === part), e = canonObj.parts[ix], hy = hymnResolver.hymnById.get(rule2.hymnId);
         if (!e || !hy || e.status === 'not_applicable' || (e.hymns[0] && e.hymns[0].hymnId === rule2.hymnId)) continue;
-        if (['jashoo', 'hampartsi', 'mankunk'].includes(part) && e.source === 'rubric') continue;
+        if (['jashoo', 'hampartsi', 'mankunk'].includes(part) && e.source === 'rubric' && !(!globalThis.__F10_R2EO7_OFF && part === 'hampartsi' && day.easterOffset === 7)) continue;   // round 24 pass 4, R2: Easter+7 (6 of 6 non-Vank prints) beats a Hampartsi derived only from the Orhnutyun canon
         const cid = canonOf(rule2.hymnId), cl = cid && refinedCanons.canons[cid].hymns, at = cl ? cl.findIndex((x) => x.id === rule2.hymnId) : -1;
         if (at < 0) continue;
         const run = [at]; for (let j = at + 1; j < cl.length && cl[j].part === cl[at].part && part === 'orhnutyun'; j++) run.push(j);
@@ -657,7 +659,7 @@ export async function createCalendar(opts = {}) {
       for (const fx of dataFixes.fixes) {
         if (globalThis.__F10_DFSKIP && String(globalThis.__F10_DFSKIP).includes(fx.id)) continue;   // test/bisect aid
         if (fx.source === 'p2_hamp_mank' && globalThis.__F10_DFP2HM_OFF) continue;   // round 24 data fixes of pass 2 (hampartsi/mankunk): their own kill switch
-        if (fx.md && fx.md !== md) continue; if (fx.eo != null && day.easterOffset !== fx.eo) continue; if (fx.not_weekday && day.weekday === fx.not_weekday) continue; if (fx.weekday && day.weekday !== fx.weekday) continue; if (fx.comm_key && !nk.includes(fx.comm_key)) continue;
+        if (fx.md && fx.md !== md) continue; if (fx.eo != null && day.easterOffset !== fx.eo) continue; if (fx.not_weekday && day.weekday === fx.not_weekday) continue; if (fx.weekday && day.weekday !== fx.weekday) continue; if (fx.not_md && fx.not_md.includes(md) && !globalThis.__F10_R9_OFF) continue; if (fx.comm_key && !nk.includes(fx.comm_key)) continue;
         const ix = canonObj.parts.findIndex((x) => x.part === fx.part), e = canonObj.parts[ix]; if (!e || e.status === 'not_applicable') continue;
         if (!fx.over_named && hr.hymns.some((h) => !h.ruleLayer && /^hador/.test(h.source || '') && h.resolved && partsOfType(h.type).includes(fx.part) && h.status === 'linked_exact')) continue;   // over_named (round 24): the fix states that the Hador cue resolves to another hymn than the printed one
         const id = fx.hymnId, cid = canonOf(id), cl = cid && refinedCanons.canons[cid].hymns, at = cl ? cl.findIndex((x) => x.id === id) : -1;
