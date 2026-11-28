@@ -131,6 +131,17 @@
    "strength": "stated-in-Hador",
    "what_would_change_it": "owner preferring the composite names",
    "source_decision": "this commit; justify/SUMMARY.md"
+  },
+  {
+   "id": "COMMIT-displaced-series",
+   "part": "readings",
+   "situation_key": "Sep 8 / Nov 21 falling Mon-Fri (not Dec 9)",
+   "our_pick": "also read the displaced weekday record (flag displaced_weekday_series)",
+   "their_pick": "printed directories do not list them; Vemkar 11/11 and the reconciled feed do",
+   "justification": "L1 readings3 RD3-18: Hador 1 silent; Vemkar agrees on 11 of 11 days; feed parity 2026-2028: 2028-09-08 and 2026-09-08 now identical, none worse (boundary conventions only).",
+   "strength": "majority-of-sources",
+   "what_would_change_it": "a Hador/Taregir statement that the feast replaces the weekday readings entirely",
+   "source_decision": "readings3/decisions.jsonl RD3-18; this commit"
   }
  ]
 }

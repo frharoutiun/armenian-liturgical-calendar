@@ -20,6 +20,7 @@ import { linkGeneric, categoriesOfNames } from './generic.mjs';
 import { applyOverrides, samePage, primaryCanon } from './hymn_refine.mjs';
 import { interleave } from '../chant-order.mjs';
 import { citationEnglish } from './citations.mjs';
+import { readingsForRecords as recReadings } from './calgen/engine/readings.mjs';
 import { repairReading, repairBook, bookByNormalizedName, passageOverlap, bookKeyEn } from './validate.mjs';
 import { bookEn } from './citations.mjs';
 
@@ -319,6 +320,18 @@ export async function createCalendar(opts = {}) {
       if (secondaryComm.has(it.ordinal)) { for (const v of itemViews) { v.flags = [...new Set([...(v.flags || []), 'collision_secondary_commemoration'])]; secondaryReadings.push(v); } continue; }
       readings.push(...itemViews);
       for (const c of it.chants || []) chants.push({ recordOrdinal: it.ordinal, role: it.role, kind: c.kind, service: c.service, verbatim: c.verbatim, incipit: c.incipit, psalm: c.psalm_number, flags: c.flags || [] });
+    }
+    // round 24, R-FEAST-DISPLACED-SERIES (L1 readings3 RD3-18): on Sep 8 and Nov 21 falling Monday-Friday the weekday record the feast displaces (previous ordinary day + 1) is also read; Vemkar agrees on 11 of 11 days, the reconciled feed lists the series.
+    // Not on Saturday or Sunday, not on Dec 9 (Vemkar never appends). Hador 1 is silent: majority-of-sources. Kill switch __F10_DISPSERIES_OFF.
+    if (!globalThis.__F10_OFF && !globalThis.__F10_DISPSERIES_OFF && (day.records || []).some((o) => o === 262 || o === 336) && !['Sat', 'Sun'].includes(day.weekday)) {
+      try {
+        const ord = displacedRecord((dd) => engineResolveDay(rb, t + dd * core.DAY), [1, 31, 32, 116, 262, 336, 358]);
+        if (ord != null && !(day.records || []).includes(ord)) for (const r0 of recReadings({ H1: rb.H1 }, [ord])) {
+          const v = readingView(repairReading(chapterVerses, bookEn(r0.book), repairBook(chapterVerses, r0)), 'displaced');
+          v.record = ord; v.flags = [...new Set([...(v.flags || []), 'displaced_weekday_series'])]; v.displaced = { record: ord, rule: 'R-FEAST-DISPLACED-SERIES', basis: 'the weekday record the fixed feast displaces; Vemkar and the reconciled feed read it too (Hador 1 silent)' };
+          if (!readings.some((x) => x.verbatimArmenian === v.verbatimArmenian && x.record === ord)) readings.push(v);
+        }
+      } catch (e) { /* never break a day */ }
     }
     // Readings the lectionary tables appoint under this Hador 1 record signature but the Hador 1 parse does not carry (record-level, year independent):
     // see pipeline/s125_record_supplements.py. Added only when no reading of the same book already overlaps the passage.
