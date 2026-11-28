@@ -351,6 +351,39 @@
    "strength": "internal-logic",
    "what_would_change_it": "a Hador/Taregir statement to the contrary",
    "source_decision": "p2_hamp_mank; this commit"
+  },
+  {
+   "id": "COMMIT-eo110-fri-mankunk",
+   "part": "mankunk",
+   "situation_key": "Easter+110 Friday (2026-09-18 pattern)",
+   "our_pick": "«Գաւազան» p60 SHbfec2010e2 (data fix DF-eo110-fri-mank)",
+   "their_pick": "«Զօրութիւն» p481 ԴՁ (the previous engine pick, agent default)",
+   "justification": "Reconciled by measurement: held-out Mankunk 95.4 -> 95.9 with p60 (8 of 8 years print p60 on this pattern; 2026 print p60). Item FAST-0918 in the review page recommends the same.",
+   "strength": "majority-of-sources",
+   "what_would_change_it": "owner choosing p481 (item FAST-0918 option ours)",
+   "source_decision": "p2_hamp_mank; this commit"
+  },
+  {
+   "id": "COMMIT-poon-paregentan-declined",
+   "part": "hampartsi",
+   "situation_key": "hampartsi",
+   "our_pick": "NOT applied",
+   "their_pick": "agent proposal",
+   "justification": "Poon Paregentan Hampartsi «Այսօր յօրինակ նախաստեղծին Ադամայ» (stanzas 3-4 of the Orhnutyun SH59e606014a): carving them out would remove two stanzas from a displayed hymn and the held-out score did not change: not applied.",
+   "strength": "weak",
+   "what_would_change_it": "a catalog id / stanza-to-hymn mapping for the anchors",
+   "source_decision": "p2_hamp_mank, p2_jash_orh; this session"
+  },
+  {
+   "id": "COMMIT-p2hm-not-wired",
+   "part": "hampartsi/mankunk",
+   "situation_key": "hampartsi/mankunk",
+   "our_pick": "NOT applied",
+   "their_pick": "agent proposal",
+   "justification": "Pentecost day 7, Peter and Paul, Kirakos Hampartsi stanza 19, Apr 24 p238, hierarchs own Mankunk: the agent gave master_sharagnots stanza anchors, not catalog ids (p238 «Այսօր բերկրեալ» has no catalog hymn); not wired. Forefathers Voghormya (p2_jash_orh R5) fix did not take effect and was removed.",
+   "strength": "weak",
+   "what_would_change_it": "a catalog id / stanza-to-hymn mapping for the anchors",
+   "source_decision": "p2_hamp_mank, p2_jash_orh; this session"
   }
  ]
 }
