@@ -1,0 +1,546 @@
+{
+ "schema": "owner-item-ops/1",
+ "note": "Maps a review item id + option id (ours, A1, A2 ...) to engine ops of schema owner-decisions/2. Items MOD-* are generated from the option text by tools/owner_review_to_decisions.py. 'advisory' = no engine mechanism: the choice is listed, never applied.",
+ "items": {
+  "HYM-MARTYR-HAMP-SET": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "switch",
+     "scope": {
+      "area": "engine"
+     },
+     "choice": {
+      "flag": "__F10_MARTSET_OFF",
+      "value": true
+     }
+    }
+   ]
+  },
+  "HYM-BK-JASHOO-MEMBER": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "series_member",
+     "scope": {
+      "part": "jashoo",
+      "mode": "ԲԿ"
+     },
+     "choice": {
+      "hymnId": "SH3aafac72a7"
+     }
+    }
+   ],
+   "A2": {
+    "advisory": "the p456 Der Hergnits copy has no catalog id distinct from p303/p457; needs a hymn id"
+   }
+  },
+  "HYM-AGHTSMI-WEEK": {
+   "ours": [
+    {
+     "kind": "switch",
+     "scope": {
+      "area": "engine"
+     },
+     "choice": {
+      "flag": "__F10_AGHNEXT_OFF",
+      "value": true
+     }
+    }
+   ],
+   "A1": {
+    "advisory": "current engine (R-AGHTSMI-NEXT-L) already starts from the last Wednesday place; a fixed start needs a table entry"
+   },
+   "A2": {
+    "advisory": "same"
+   }
+  },
+  "HYM-NAMEDOWN": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "switch",
+     "scope": {
+      "area": "engine"
+     },
+     "choice": {
+      "flag": "__F10_NAMEDOWN_ON",
+      "value": true
+     }
+    }
+   ]
+  },
+  "HYM-HAMP-GURIAS-MODE": {
+   "ours": [],
+   "A1": {
+    "advisory": "mode/page of single hymns: use MOD-SH1966761862 for p459; no group-level mode override exists"
+   }
+  },
+  "HYM-SAHAK-HOVSEP": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "hymn",
+     "scope": {
+      "part": "jashoo",
+      "comm_text": "Սահակայ եւ Յովսեփայ"
+     },
+     "choice": {
+      "hymnId": "SH3aafac72a7"
+     },
+     "overrides_hador": false
+    }
+   ]
+  },
+  "HYM-ANNUNCIATION-ORH": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "hymn",
+     "scope": {
+      "part": "orhnutyun",
+      "md": "04-07"
+     },
+     "choice": {
+      "hymnId": "SHdddfc754b0"
+     },
+     "overrides_hador": false
+    }
+   ],
+   "A2": {
+    "advisory": "other years' prints differ per year; needs a per-year overlay"
+   }
+  },
+  "HYM-BAPTIST-JOB": {
+   "ours": [],
+   "A1": {
+    "advisory": "«Ճառագայթ» hymn id not resolved to a catalog entry"
+   },
+   "A2": {
+    "advisory": "«Ճգնութիւնք» hymn id not resolved"
+   }
+  },
+  "HYM-DEC15-17": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "hymn",
+     "scope": {
+      "part": "harts",
+      "date": "2026-12-15"
+     },
+     "choice": {
+      "hymnId": "SH11fd322877"
+     }
+    },
+    {
+     "kind": "hymn",
+     "scope": {
+      "part": "harts",
+      "date": "2026-12-17"
+     },
+     "choice": {
+      "hymnId": "SH9e53940b8d"
+     }
+    }
+   ]
+  },
+  "HYM-GURIAS-ABGAR": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "hymn",
+     "scope": {
+      "part": "hampartsi",
+      "comm_key": "սրբոցնգւրիասայսա"
+     },
+     "choice": {
+      "hymnId": "SHc33bbab254"
+     }
+    }
+   ],
+   "A2": [
+    {
+     "kind": "hymn",
+     "scope": {
+      "part": "hampartsi",
+      "comm_key": "սրբոյնաբգարւնախա"
+     },
+     "choice": {
+      "hymnId": "SHbc20b9f94e"
+     }
+    }
+   ]
+  },
+  "HYM-FRIDAY-SWAP": {
+   "ours": [
+    {
+     "kind": "switch",
+     "scope": {
+      "area": "engine"
+     },
+     "choice": {
+      "flag": "__F10_PYFRI_OFF",
+      "value": true
+     }
+    }
+   ],
+   "A1": []
+  },
+  "HYM-PASTQUIRKS": {
+   "ours": [],
+   "A1": {
+    "advisory": "per-year overlay: year_overlays/R-PRINTED-OVERLAY already carries printed picks for directory years; a hard-coded offset table is not implemented"
+   }
+  },
+  "HYM-VANK-2019": {
+   "ours": [],
+   "A1": {
+    "advisory": "2019 print adoption: the printed overlay for 2019 exists in year_overlays; no switch"
+   }
+  },
+  "RD-CLS": {
+   "ours": [],
+   "A1": {
+    "advisory": "class table (readings3 class_split_table.json) is not loaded by the engine"
+   }
+  },
+  "RD-RESIDUAL": {
+   "ours": [],
+   "A1": {
+    "advisory": "oracle reading adoption is a per-group data change, not implemented"
+   }
+  },
+  "RD-UNREAD": {
+   "ours": [],
+   "A1": {
+    "advisory": "service-class change for unread readings: no mechanism"
+   },
+   "A2": {
+    "advisory": "dropping printed readings: no mechanism"
+   }
+  },
+  "RD-HOSEA": {
+   "ours": [],
+   "A1": {
+    "advisory": "versification.json entries are data, edited by hand (3 entries)"
+   }
+  },
+  "RD-DISPLACED": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "switch",
+     "scope": {
+      "area": "engine"
+     },
+     "choice": {
+      "flag": "__F10_DISPSERIES_OFF",
+      "value": true
+     }
+    }
+   ],
+   "A2": {
+    "advisory": "Dec 9 extension: not implemented (Vemkar never appends)"
+   }
+  },
+  "RD-ADDED-SLOTS": {
+   "ours": [],
+   "A1": {
+    "advisory": "slot labels are flags slot:*; dropping them is a display choice, no switch"
+   }
+  },
+  "RD-FEB13": {
+   "ours": [],
+   "A1": {
+    "advisory": "partial list as Jashoo: not implemented"
+   },
+   "A2": [
+    {
+     "kind": "switch",
+     "scope": {
+      "area": "engine"
+     },
+     "choice": {
+      "flag": "__F10_EVELIST_OFF",
+      "value": true
+     }
+    }
+   ]
+  },
+  "RD-SCAN-NUMERALS": {
+   "ours": {
+    "advisory": "the Sept 2 link is already applied (commit 'Sept 2 Saturday row linked'); declining it needs removing the row_links entries"
+   },
+   "A1": [],
+   "A2": {
+    "advisory": "rubric-only reading: no mechanism"
+   }
+  },
+  "RD-COLL": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "switch",
+     "scope": {
+      "area": "engine"
+     },
+     "choice": {
+      "flag": "__F10_COLL_SECOND_ON",
+      "value": true
+     }
+    }
+   ],
+   "A2": {
+    "advisory": "moving the second list to main: placement change, no mechanism"
+   }
+  },
+  "FAST-EASTER-45-47": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "fast",
+     "scope": {
+      "eo": 45,
+      "weekday": "Wed"
+     },
+     "choice": {
+      "status": "not_fast"
+     }
+    },
+    {
+     "kind": "fast",
+     "scope": {
+      "eo": 47,
+      "weekday": "Fri"
+     },
+     "choice": {
+      "status": "not_fast"
+     }
+    }
+   ]
+  },
+  "FAST-BAREKENDAN-CROSS": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "label_role",
+     "scope": {
+      "kind": "barekendan_cross"
+     },
+     "choice": {
+      "role": "label"
+     }
+    }
+   ]
+  },
+  "FAST-HOLY-THURSDAY": {
+   "ours": [],
+   "A1": {
+    "advisory": "adding the label «Remembrance of the Last Supper» needs a label entry (not implemented)"
+   },
+   "A2": [
+    {
+     "kind": "fast",
+     "scope": {
+      "eo": -3
+     },
+     "choice": {
+      "status": "not_fast"
+     }
+    }
+   ]
+  },
+  "FAST-PALM-VIGIL": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "hymn",
+     "scope": {
+      "part": "mankunk",
+      "eo": -7
+     },
+     "choice": {
+      "hymnId": "SH829464cfb4"
+     }
+    }
+   ],
+   "A2": [
+    {
+     "kind": "hymn",
+     "scope": {
+      "part": "mankunk",
+      "eo": -7
+     },
+     "choice": {
+      "not_applicable": true
+     }
+    }
+   ]
+  },
+  "FAST-ERJ-SCANS": {
+   "ours": [],
+   "A1": {
+    "advisory": "two scan-only hymn picks without catalog ids"
+   }
+  },
+  "FAST-0918": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "hymn",
+     "scope": {
+      "part": "mankunk",
+      "date": "2026-09-18"
+     },
+     "choice": {
+      "hymnId": "SHbfec2010e2"
+     }
+    }
+   ]
+  },
+  "FAST-HIERARCHS-2016": {
+   "ours": [],
+   "A1": {
+    "advisory": "preface counsel 3 for the pair ԷԶ: needs a derived leap counsel in hador2 rules; not implemented"
+   }
+  },
+  "NAME-label_pre_feast": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "name",
+     "scope": {
+      "armenian": "Նախատօնակ"
+     },
+     "choice": {
+      "english": null
+     }
+    }
+   ],
+   "A2": {
+    "advisory": "owner types the English wording in the note: copy it into a name decision by hand"
+   }
+  },
+  "NAME-label_new_year_kaghand": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "name",
+     "scope": {
+      "armenian": "Կաղանդ, Տարեմուտ"
+     },
+     "choice": {
+      "english": null
+     }
+    }
+   ],
+   "A2": {
+    "advisory": "owner types the English wording in the note: copy it into a name decision by hand"
+   }
+  },
+  "NAME-label_beginning_resurrection_sundays": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "name",
+     "scope": {
+      "armenian": "Սկիզբն Յարութեան կիւրակէից"
+     },
+     "choice": {
+      "english": null
+     }
+    }
+   ],
+   "A2": {
+    "advisory": "owner types the English wording in the note: copy it into a name decision by hand"
+   }
+  },
+  "NAME-sunday_between_feasts": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "name",
+     "scope": {
+      "armenian": "Կիրակի ի մէջ աւագ տօնից պատահեալ"
+     },
+     "choice": {
+      "english": null
+     }
+    }
+   ],
+   "A2": {
+    "advisory": "owner types the English wording in the note: copy it into a name decision by hand"
+   }
+  },
+  "NAME-NOT-WIRED": {
+   "ours": [],
+   "A1": {
+    "advisory": "Holy Week titles replace existing names: no mechanism (titles.json edit)"
+   }
+  },
+  "NAME-PROVISIONAL-ON": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "switch",
+     "scope": {
+      "area": "engine"
+     },
+     "choice": {
+      "flag": "__F10_NAMES_PROV_ON",
+      "value": true
+     }
+    }
+   ]
+  },
+  "NAME-COMPOSITE": {
+   "ours": [],
+   "A1": {
+    "advisory": "show only the first sourced component: not implemented"
+   },
+   "A2": [
+    {
+     "kind": "switch",
+     "scope": {
+      "area": "engine"
+     },
+     "choice": {
+      "flag": "__F10_COMPOSED_OFF",
+      "value": true
+     }
+    }
+   ]
+  },
+  "MOD-F16-SERIES": {
+   "ours": [],
+   "A1": {
+    "advisory": "pointer list places for ԳՁ Գ/Ե/Զ are already filled with ids from the scan; no mechanism needed"
+   }
+  },
+  "MOD-MISLINKS": {
+   "ours": [],
+   "A1": {
+    "advisory": "review task, not a decision"
+   }
+  },
+  "DATA-GEMINI-KEY": {
+   "ours": [],
+   "A1": {
+    "advisory": "process item: not an engine decision"
+   }
+  },
+  "DATA-KRAPAR-ALIGN": {
+   "ours": [],
+   "A1": {
+    "advisory": "process item: not an engine decision"
+   }
+  },
+  "DATA-SWITCHES": {
+   "ours": [],
+   "A1": {
+    "advisory": "process item: not an engine decision"
+   }
+  }
+ }
+}

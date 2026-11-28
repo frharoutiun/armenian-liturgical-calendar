@@ -131,10 +131,12 @@ export async function createCalendar(opts = {}) {
   const gospelPages = await loadData('gospel_pages.json').catch(() => null);   // ja / kg pages of the Jashoo Gospel (engine/bookpages.mjs)
   const metsFeast = globalThis.__F10_METSFEAST || await loadData('mets_feast.json').catch(() => null);   // F10 round 10: R-METS-FEAST
   const inheritPrint = globalThis.__F10_INHPRINT || await loadData('inherit_print.json').catch(() => null);   // F10 round 19: commemorations whose own Voghormya / Der Hergnits the directories print
-  const namesStaged = !globalThis.__F10_NAMES_OFF ? (globalThis.__F10_NAMESTABLE || await loadData('names_table_staged.json').catch(() => null)) : null;   // round 23: staged names table (sourced vs provisional flags kept); display flag __F10_NAMES_ON (default off, for the display-level review)
-  const namesByKey = new Map(); for (const en of (namesStaged && namesStaged.entries) || []) if (en.armenian_verbatim && en.english_selected && (!en.provisional || globalThis.__F10_NAMES_PROV_ON || globalThis.__F10_NAMES_ON) && !en.ordinal_qualifier_only && !en.label_is_fragment) namesByKey.set(armKey(en.armenian_verbatim).slice(0, 60), en);
-  const dataFixes = globalThis.__F10_DATAFIXES || await loadData('data_fixes_r23.json').catch(() => null);
   const ownerDecisions = globalThis.__F10_OWNERDEC || (!globalThis.__F10_OWNER_OFF ? await loadData('owner_decisions.json').catch(() => null) : null);   // round 24: optional owner overlay (docs: output/site_build/L1_sweep/OWNER_DECISIONS_SCHEMA.md)   // round 23: L1 sweep data fixes
+  const ownerOps = (ownerDecisions && ['owner-decisions/1', 'owner-decisions/2'].includes(ownerDecisions.schema) && Array.isArray(ownerDecisions.decisions) && !globalThis.__F10_OWNER_OFF) ? ownerDecisions.decisions.filter((d) => d && d.source === 'owner') : [];
+  const opsOf = (kind) => ownerOps.filter((d) => d.kind === kind);
+  // owner-decisions/2 kind 'switch': a whitelisted engine switch set at load (explicit globalThis settings win). Flags in OWNER_SWITCHES only.
+  { const OWNER_SWITCHES = new Set(['__F10_MARTSET_OFF', '__F10_NAMEDOWN_ON', '__F10_PYFRI_OFF', '__F10_AGHNEXT_OFF', '__F10_NAMES_PROV_ON', '__F10_NAMES_OFF', '__F10_DISPSERIES_OFF', '__F10_EVELIST_OFF', '__F10_COLL_SECOND_ON', '__F10_COMPOSED_OFF', '__F10_ERJ6_ON', '__F10_PENCUE_ON', '__F10_ERJ1_EXC_ON', '__F10_MKCROSS_OFF', '__F10_SUNBETWEEN_OFF', '__F10_FRIE5C_OFF', '__F10_ED2026_OFF', '__F10_JNAMED_OFF', '__F10_READCORR_OFF']);
+    for (const d of opsOf('switch')) { const fl = d.choice && d.choice.flag; if (OWNER_SWITCHES.has(fl) && globalThis[fl] === undefined) globalThis[fl] = d.choice.value !== false; } }
   const sundaySeries = globalThis.__F10_SUNDAY || await loadData('sunday_series.json').catch(() => null);   // F10 round 8
   const regimeTable = globalThis.__F10_REGIME || await loadData('hador_regime.json').catch(() => null);   // F10 round 3: Hador weekday regime
   const janYears = new Map(); const janDaysOf = (year) => { if (!janYears.has(year)) { const out = []; for (let m = 1; m <= 3; m++) for (let dd = 1; dd <= 31; dd++) { if (new Date(Date.UTC(year, m - 1, dd)).getUTCMonth() !== m - 1) continue; const dy = engineResolveDay(rb, core.utc(year, m, dd)); dy.penitCue = penCueOf(dy); if (eligibleJan(dy)) out.push(dy.date); } janYears.set(year, out); } return janYears.get(year); };
@@ -206,6 +208,10 @@ export async function createCalendar(opts = {}) {
   if (!globalThis.__F10_SPLIT_OFF) { const sp = await loadData('catalog_splits.json').catch(() => null); for (const x of (sp && sp.splits) || []) for (const c of Object.values(canonParts.canons || {})) { const i = (c.hymns || []).findIndex((h) => h.id === x.hymnId); if (i < 0) continue; const h = c.hymns[i]; if (!h.stanza_ids || (x.take_last ? h.stanza_ids.length <= x.take_last : !x.take_ids.every((a) => h.stanza_ids.includes(a)))) break;
     const tail = x.take_ids ? h.stanza_ids.filter((a) => x.take_ids.includes(a)) : h.stanza_ids.slice(-x.take_last), nh = { ...h, ...x.new, stanza_ids: tail, part_basis: 'printed category', uni_part: x.new.part, mode: h.mode }; h.stanza_ids = x.take_ids ? h.stanza_ids.filter((a) => !x.take_ids.includes(a)) : h.stanza_ids.slice(0, -x.take_last); h.pages = [h.page]; c.hymns.splice(i + 1, 0, nh);
     const hi = (hymnIdx.hymns || []).find((y) => y.id === x.hymnId); if (hi && !(hymnIdx.hymns || []).some((y) => y.id === x.new.id)) { hymnIdx.hymns.push({ ...hi, id: x.new.id, incipit: x.new.incipit, category: x.new.cat, pages: x.new.pages, n_stanzas: tail.length, key: armKey(x.new.incipit) }); hi.n_stanzas = h.stanza_ids.length; hi.pages = [h.page]; } break; } }
+  // owner-decisions/2 kind 'mode': the owner's mode for a catalog hymn (the mode_overrides mechanism: mode_prev, evidence and source 'owner' are kept on the hymn)
+  for (const d of opsOf('mode')) { const id = d.scope && d.scope.hymnId, md = d.choice && d.choice.mode; if (!id || !md) continue;
+    for (const c of Object.values(canonParts.canons || {})) for (const h of c.hymns || []) if (h.id === id && h.mode !== md) { h.mode_prev = h.mode_prev || h.mode; h.mode = md; h.mode_source = 'owner'; h.mode_evidence = 'owner decision ' + d.id; }
+    const hi = (hymnIdx.hymns || []).find((y) => y.id === id); if (hi && hi.mode !== md) { hi.mode_prev = hi.mode_prev || hi.mode; hi.mode = md; hi.mode_source = 'owner'; } }
   const refinedCanons = refineCanonParts(canonParts, canonMarks.marks);
   refinedCanons.canons = applyCueLines(refinedCanons.canons, cueLines);
   const idxByBook = new Map(), idxNorm = new Map();
@@ -219,6 +225,11 @@ export async function createCalendar(opts = {}) {
     idxByBook.get(b).push({ key: k, e, iv: intervals(cit) });
     idxNorm.set(b + ' ' + m[2], e);   // 'I Corinthians' (index) and '1 Corinthians' (calgen) are the same book
   }
+  const namesStaged = !globalThis.__F10_NAMES_OFF ? (globalThis.__F10_NAMESTABLE || await loadData('names_table_staged.json').catch(() => null)) : null;   // round 23: staged names table (sourced vs provisional flags kept); display flag __F10_NAMES_ON (default off, for the display-level review)
+  const namesByKey = new Map(); for (const en of (namesStaged && namesStaged.entries) || []) if (en.armenian_verbatim && en.english_selected && (!en.provisional || globalThis.__F10_NAMES_PROV_ON || globalThis.__F10_NAMES_ON) && !en.ordinal_qualifier_only && !en.label_is_fragment) namesByKey.set(armKey(en.armenian_verbatim).slice(0, 60), en);
+  const dataFixes = globalThis.__F10_DATAFIXES || await loadData('data_fixes_r23.json').catch(() => null);
+  // owner-decisions/2 kind 'name': the displayed English of a staged-table name (scope.armenian = the Armenian label/heading; choice.english null = Armenian only, or the owner's own wording)
+  for (const d of opsOf('name')) { const k = armKey((d.scope && d.scope.armenian) || '').slice(0, 60); if (!k) continue; if (d.choice && d.choice.english === null) namesByKey.delete(k); else if (d.choice && d.choice.english) namesByKey.set(k, { english_selected: d.choice.english, provisional: false, owner: true }); }
   function indexEntry(r) {
     const k = citeKey(r);
     if (k && readingsIdx.keys[k]) return { exact: true, entries: [readingsIdx.keys[k]] };
@@ -303,7 +314,7 @@ export async function createCalendar(opts = {}) {
     // ordinal = the principal saint of the Taregir date); the others are commemorated but their readings are not read. Evidence: 530 multi-record days of
     // 2001-2040: the first commemoration's readings are in the lectionary tables on 96% of days, a later commemoration's on 0-13% (G2_REPORT.md).
     const dayComm = items.filter((x) => x.role === 'day' && (x.readings || []).length > 0 && rb.H1.get(x.ordinal) && rb.H1.get(x.ordinal).kind === 'commemoration').map((x) => x.ordinal).sort((a, b) => a - b);
-    const secondaryComm = new Set(typeof process !== 'undefined' && process.env && process.env.CALGEN_NO_COLLISION === '1' ? [] : dayComm.slice(1));
+    const secondaryComm = new Set(typeof process !== 'undefined' && process.env && process.env.CALGEN_NO_COLLISION === '1' ? [] : (globalThis.__F10_COLL_SECOND_ON ? dayComm.slice(0, -1) : dayComm.slice(1)));
     for (const it of items) {
       const itemViews = (it.readings || []).map((r0) => readingView(((r1) => repairReading(chapterVerses, bookEn(r1.book), r1))(repairBook(chapterVerses, r0)), it.role));
       // An Old Testament reading the Jashots index does not know (the opening Wisdom / Song of Songs reading printed with the 'Առակ' head) belongs to the
@@ -566,6 +577,7 @@ export async function createCalendar(opts = {}) {
         if (!namedJ && ['martyr', 'soldier', ''].includes(cat || '')) {
           const SER = { 'ԱՁ': 'SH28ca43522e', 'ԱԿ': 'SH7a2e2f9f46', 'ԲԿ': 'SH647d6dac89', ...(!globalThis.__F10_ERJ1_3MODES ? { 'ԲՁ': 'SH0b8c3e46dc', 'ԳՁ': 'SH962168767e', 'ԳԿ': 'SH3b1ac1eaf6', 'ԴՁ': 'SHe6d0e7c550', 'ԴԿ': 'SH8595571133' } : {}) };   // round 24: ԲԿ member decided by internal logic (no Hador statement; the 2026 print, 7 of the 8 years and the other parts of those days all print «Յիշեա զմեզ» p303, the martyrs' copy; the 2013 «Հրաշափառ» and the p456 Der Hergnits copy are alternatives); re-measured after the ԲԿ decision and ER-J2/J4/J5: all eight modes net +0.1 over the three-mode variant (Jashoo 95.8 -> 95.9); __F10_ERJ1_3MODES restricts to ԱՁ/ԱԿ/ԲԿ; the Sahak/Hovsep and Ghunkianos/Cornelius exceptions are off (no gain) unless __F10_ERJ1_EXC_ON; kill switch __F10_ERJ1_OFF   // OPT-IN (__F10_ERJ1_ON): with all modes held-out Jashoo 94.0 -> 94.6 but ALL of the gain is the ԲԿ member (Յիշեա զմեզ p303: +13 net), which is the owner's decision; without ԲԿ the series nets -3. Default OFF until the owner decides the ԲԿ member.   // measured leave-one-year-out per day mode: ԱՁ +2, ԱԿ +2 net; ԲՁ -3, ԳԿ -1, ԳՁ -1, ԴՁ -2 net (not applied); ԲԿ is the owner's decision (Յիշեա զմեզ p303 vs p456 vs 2013 Հրաշափառ): not applied
           const dm = String(day.mode && day.mode.armenian || '').replace(/[^Ա-Ֆա-և]/g, '').toUpperCase();
+          for (const od of opsOf('series_member')) if (od.scope && od.scope.mode === dm && od.choice && od.choice.hymnId) SER[dm] = od.choice.hymnId;   // owner-decisions/2: the series member of a mode
           let id = SER[dm], why = `the common series of the day's mode ${dm}`;
           if (globalThis.__F10_ERJ1_EXC_ON && nk.includes(armKey('Սահակայ եւ Յովսեփայ'))) { id = 'SH3aafac72a7'; why = 'the princes Sahak and Hovsep (exception found in the printed directories)'; }
           else if (globalThis.__F10_ERJ1_EXC_ON && (nk.includes(armKey('Ղունկիանոս')) || nk.includes(armKey('Կոռնելիոս')) || nk.includes(armKey('Կորնելիոս')))) { id = 'SH808bbaf980'; why = 'Ghunkianos / Cornelius (exception found in the printed directories)'; }
@@ -783,11 +795,11 @@ export async function createCalendar(opts = {}) {
       }
     }
     // round 24, R-OWNER-DECISION (schema owner-decisions/1): the owner's explicit choice for a part and a scope outranks every rule; stated Hador text still wins unless the decision says overrides_hador. Kill switch __F10_OWNER_OFF.
-    if (!globalThis.__F10_OFF && !globalThis.__F10_OWNER_OFF && ownerDecisions && Array.isArray(ownerDecisions.decisions) && ownerDecisions.schema === 'owner-decisions/1') {
+    if (!globalThis.__F10_OFF && !globalThis.__F10_OWNER_OFF && ownerOps.length) {
       const md = String(day.date).slice(5), nk = armKey((day.commemorations || []).map((c) => c.armenian).join(' ')), spec = (sc) => (sc.date ? 5 : 0) + (sc.eo != null && sc.weekday ? 4 : sc.eo != null ? 3 : 0) + (sc.md ? 2 : 0) + (sc.comm_key ? 1 : 0);
-      const match = (d) => { const sc = d.scope || {}; return d.source === 'owner' && sc.part && (sc.date || sc.md || sc.eo != null || sc.comm_key) && (!sc.date || sc.date === day.date) && (!sc.md || sc.md === md) && (sc.eo == null || sc.eo === day.easterOffset) && (!sc.weekday || sc.weekday === day.weekday) && (!sc.comm_key || nk.includes(sc.comm_key)); };
+      const match = (d) => { const sc = d.scope || {}; return d.source === 'owner' && sc.part && (sc.date || sc.md || sc.eo != null || sc.comm_key || sc.comm_text) && (!sc.date || sc.date === day.date) && (!sc.md || sc.md === md) && (sc.eo == null || sc.eo === day.easterOffset) && (!sc.weekday || sc.weekday === day.weekday) && (!sc.comm_key || nk.includes(sc.comm_key)) && (!sc.comm_text || nk.includes(armKey(sc.comm_text))); };
       const byPart = new Map();
-      for (const d of ownerDecisions.decisions) if (match(d)) { const cur = byPart.get(d.scope.part); if (!cur || spec(d.scope) > spec(cur.scope) || (spec(d.scope) === spec(cur.scope) && String(d.timestamp) > String(cur.timestamp))) byPart.set(d.scope.part, d); }
+      for (const d of ownerOps) if ((!d.kind || d.kind === 'hymn') && match(d)) { const cur = byPart.get(d.scope.part); if (!cur || spec(d.scope) > spec(cur.scope) || (spec(d.scope) === spec(cur.scope) && String(d.timestamp) > String(cur.timestamp))) byPart.set(d.scope.part, d); }
       for (const [part, d] of byPart) {
         const ix = canonObj.parts.findIndex((x) => x.part === part), e = canonObj.parts[ix]; if (!e) continue;
         const hadorNamed = hr.hymns.some((h) => !h.ruleLayer && /^hador/.test(h.source || '') && h.resolved && partsOfType(h.type).includes(part) && h.status === 'linked_exact');
@@ -804,6 +816,7 @@ export async function createCalendar(opts = {}) {
     const hymns = hymnsFromResolution(hr.hymns);
     const comms = (day.commemorations || []).map((c) => {
       const tt = c.title || {};
+      if (globalThis.__F10_COMPOSED_OFF && (tt.display_english_status || tt.english_status) === 'composed_from_reviewed_components') tt.display_english = tt.english = null;   // owner-decisions/2 switch: composed (joined) names are not shown
       return {
         armenian: tt.display_armenian || c.armenian, bookHeadingArmenian: c.armenian, english: tt.display_english || tt.english || ((namesByKey.get(armKey(c.armenian || '').slice(0, 60)) || {}).english_selected) || null,
         englishStatus: tt.display_english ? tt.display_english_status || null : (tt.english ? tt.english_status || null : (namesByKey.has(armKey(c.armenian || '').slice(0, 60)) ? (namesByKey.get(armKey(c.armenian || '').slice(0, 60)).provisional ? 'provisional' : 'sourced') : null)),
@@ -815,6 +828,11 @@ export async function createCalendar(opts = {}) {
     const OPEN = [];
     // K2 (2026-10-25): no open fasting questions remain here. Lenten Saturdays and Sundays are not fast days (owner ruling); the Elijah and St Gregory fasts (Monday-Friday) are confirmed by Hador 1 records 161/182 and the printed directories.
     const fasting = f ? { status: f.status, label: ({ fast: 'Fast day', feast: 'Feast day', not_fast: 'Not a fast day' })[f.status] || f.status, name: f.name || null, extent: f.extent || null, feastKept: !!f.feast_kept, rule: f.rule, ruleStatus: f.rule_status, basis: f.basis, provisional: ['interpretation', 'needs_human_review'].includes(f.rule_status) || !f.rule_status || OPEN.length > 0, openQuestions: OPEN } : { status: 'unknown', label: 'Not determined', provisional: true, basis: 'no rule in the rulebook decides this day', openQuestions: [] };
+    // owner-decisions/2 kind 'label_role': Barekendan of the Cross shown as a label when another main is on the day
+    for (const d of opsOf('label_role')) if (d.choice && d.choice.role === 'label' && d.scope && d.scope.kind === 'barekendan_cross' && comms.filter((x) => x.role === 'main').length > 1) for (const c of comms) if (c.role === 'main' && /Բարեկենդան\s+Ս\.?\s*Խաչի/.test(c.armenian || '')) c.role = 'label';
+    // owner-decisions/2 kind 'fast': the owner's fasting ruling for an Easter offset / weekday / date
+    for (const d of opsOf('fast')) { const sc = d.scope || {}; if (!((sc.date && sc.date === day.date) || (sc.eo != null && sc.eo === day.easterOffset && (!sc.weekday || sc.weekday === day.weekday)))) continue; const st = d.choice && d.choice.status; if (!['fast', 'not_fast', 'feast'].includes(st) || !fasting) continue;
+      fasting.status = st; fasting.label = ({ fast: 'Fast day', feast: 'Feast day', not_fast: 'Not a fast day' })[st]; fasting.rule = 'R-OWNER-FAST'; fasting.ruleStatus = 'owner_ruling'; fasting.basis = 'owner decision ' + d.id; fasting.provisional = false; }
     if (!comms.length) unresolved.push({ field: 'commemorations', reason: day.unresolved_reason || 'no commemoration name could be derived' });
     if (!readings.length) unresolved.push({ field: 'readings', reason: day.noReadings ? day.noReadings.basis : 'no readings are appointed or none could be resolved' });
     if (!hymns.length && !canons.length) unresolved.push({ field: 'hymns', reason: 'the book names no hymns for this day, and no canon is linked' });
