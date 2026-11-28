@@ -130,8 +130,8 @@ export async function createCalendar(opts = {}) {
   const gospelPages = await loadData('gospel_pages.json').catch(() => null);   // ja / kg pages of the Jashoo Gospel (engine/bookpages.mjs)
   const metsFeast = globalThis.__F10_METSFEAST || await loadData('mets_feast.json').catch(() => null);   // F10 round 10: R-METS-FEAST
   const inheritPrint = globalThis.__F10_INHPRINT || await loadData('inherit_print.json').catch(() => null);   // F10 round 19: commemorations whose own Voghormya / Der Hergnits the directories print
-  const namesStaged = globalThis.__F10_NAMES_ON ? (globalThis.__F10_NAMESTABLE || await loadData('names_table_staged.json').catch(() => null)) : null;   // round 23: staged names table (sourced vs provisional flags kept); display flag __F10_NAMES_ON (default off, for the display-level review)
-  const namesByKey = new Map(); for (const en of (namesStaged && namesStaged.entries) || []) if (en.armenian_verbatim && en.english_selected && !en.ordinal_qualifier_only && !en.label_is_fragment) namesByKey.set(armKey(en.armenian_verbatim).slice(0, 60), en);
+  const namesStaged = !globalThis.__F10_NAMES_OFF ? (globalThis.__F10_NAMESTABLE || await loadData('names_table_staged.json').catch(() => null)) : null;   // round 23: staged names table (sourced vs provisional flags kept); display flag __F10_NAMES_ON (default off, for the display-level review)
+  const namesByKey = new Map(); for (const en of (namesStaged && namesStaged.entries) || []) if (en.armenian_verbatim && en.english_selected && (!en.provisional || globalThis.__F10_NAMES_PROV_ON || globalThis.__F10_NAMES_ON) && !en.ordinal_qualifier_only && !en.label_is_fragment) namesByKey.set(armKey(en.armenian_verbatim).slice(0, 60), en);
   const dataFixes = globalThis.__F10_DATAFIXES || await loadData('data_fixes_r23.json').catch(() => null);   // round 23: L1 sweep data fixes
   const sundaySeries = globalThis.__F10_SUNDAY || await loadData('sunday_series.json').catch(() => null);   // F10 round 8
   const regimeTable = globalThis.__F10_REGIME || await loadData('hador_regime.json').catch(() => null);   // F10 round 3: Hador weekday regime

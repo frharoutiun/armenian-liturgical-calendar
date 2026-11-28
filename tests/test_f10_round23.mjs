@@ -40,6 +40,10 @@ assert.equal(pg(cal, '2026-01-13', 'harts'), 45); globalThis.__F10_DATAFIX_OFF =
 assert.equal(pg(cal, '2026-01-14', 'der_hergnits'), 158); globalThis.__F10_SPLIT_OFF = true; const calS = await createCalendar(); assert.notEqual(pg(calS, '2026-01-14', 'der_hergnits'), 158); globalThis.__F10_SPLIT_OFF = false;
 // names flag: default off changes nothing; on fills an empty name (2026-01-01 New Year)
 const nm = (c, iso) => (c.resolveDay(iso).commemorations || []).map((x) => x.english || '').join('|');
-const nameOff = nm(cal, '2026-01-01'); globalThis.__F10_NAMES_ON = true; const calN = await createCalendar(); const nameOn = nm(calN, '2026-01-01'); globalThis.__F10_NAMES_ON = false;
-assert.notEqual(nameOff, nameOn); assert.ok(nameOn.includes('New Year'));
+globalThis.__F10_NAMES_OFF = true; const calOff = await createCalendar(); globalThis.__F10_NAMES_OFF = false;
+assert.equal(nm(calOff, '2027-07-20').includes('Prophets'), false, 'names off: empty');
+assert.ok(nm(cal, '2027-07-20').includes('Prophets'), 'sourced name on by default (Twelve Prophets)');
+assert.ok(!nm(cal, '2026-01-01').includes('New Year'), 'provisional New Year not shown by default');
+globalThis.__F10_NAMES_PROV_ON = true; const calP = await createCalendar(); globalThis.__F10_NAMES_PROV_ON = false;
+assert.ok(nm(calP, '2026-01-01').includes('New Year'), 'provisional behind __F10_NAMES_PROV_ON');
 console.log('ok round 23: R-ORH-SAINT-NOCUE, ER-J1 opt-in, ER-J2/J4/J5, pointer windows, martyrs E1/E2/E4, E5 Friday cycle');
