@@ -318,6 +318,39 @@
    "strength": "weak",
    "what_would_change_it": "owner choosing the older editions for Gurias",
    "source_decision": "p2_hamp_mank; this session"
+  },
+  {
+   "id": "COMMIT-mankunk-cross-table",
+   "part": "mankunk",
+   "situation_key": "Cross-week Monday (all years), Tue-Thu (2026 edition only), Fridays of the Nativity fast (numbered days)",
+   "our_pick": "Cross table Mankunk by the day tone (ԱԿ p343, ԲՁ p181, ԲԿ p201, ԳՁ p346, ԳԿ p362, ԴՁ p481, ԴԿ p483); not suppressed",
+   "their_pick": "earlier engine behaviour",
+   "justification": "L1 p2_hamp_mank: Monday 8 of 8 directories, Nativity-fast Fridays 8 of 8 (9 tags fixed none broken); Tue-Thu only the 2026 edition prints the table: applying it to older years broke 19 tags, so restricted to years >= 2026 (2026 edition wins ties). Friday of Cross week: not applied (2026-09-18 broken). ԱՁ (p369) has no catalog id: left to the engine.",
+   "strength": "majority-of-sources",
+   "what_would_change_it": "a Hador/Taregir statement to the contrary",
+   "source_decision": "p2_hamp_mank; this commit"
+  },
+  {
+   "id": "COMMIT-mankunk-na-octave-5-7",
+   "part": "mankunk",
+   "situation_key": "Nativity octave days 5-7 («Հինգերորդ աւուր Ծննդեան ութօրէից»)",
+   "our_pick": "Mankunk not applicable",
+   "their_pick": "earlier engine behaviour",
+   "justification": "L1 p2_hamp_mank R11: the NA rule R3 did not match the ordinal day labels (it compared «Ե օր Ս. Ծննդեան»); all directories print none on 11 non-2019 days; also fixes 2027-01-12 etc.",
+   "strength": "stated-in-Hador",
+   "what_would_change_it": "a Hador/Taregir statement to the contrary",
+   "source_decision": "p2_hamp_mank; this commit"
+  },
+  {
+   "id": "COMMIT-sunday-hampartsi-typeonly",
+   "part": "hampartsi",
+   "situation_key": "plain Sundays where Hador names only the type «Յարութեան»",
+   "our_pick": "Sunday series list[mode][N//8] (e.g. 2017-08-06 p194)",
+   "their_pick": "earlier engine behaviour",
+   "justification": "L1 p2_hamp_mank R1: a type-only Hador name must not block the series; held-out unchanged (learned tables already agreed), one future day improves. Also: a Hador-named Mankunk (linked_exact, weekday) is no longer suppressed by hasLiturgy (R5; not measurable by the scorer).",
+   "strength": "internal-logic",
+   "what_would_change_it": "a Hador/Taregir statement to the contrary",
+   "source_decision": "p2_hamp_mank; this commit"
   }
  ]
 }

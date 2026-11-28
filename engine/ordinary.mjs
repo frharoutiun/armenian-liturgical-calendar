@@ -75,7 +75,9 @@ export function sundayHampartsi(day, hymnsRaw, series, prevTurnPlain) {
   // round 23 (L1 sweep hampartsi): before this year's Easter the Sunday is counted from the PREVIOUS Easter (N = whole weeks since it, day.prevN), up to the Sundays of Barekendan; turn = N // 8, turn 5 from the Hador 2 Jan-Feb rows. Kill switch __F10_SUNPREV_OFF.
   let N = eo / 7; if (eo < 0 && !globalThis.__F10_SUNPREV_OFF && day.prevN != null && day.prevN >= 33 && day.prevN <= 47) N = day.prevN; if (N < 1 || N > (eo < 0 && !globalThis.__F10_SUNPREV_OFF ? 47 : 44)) return null;
   if (classOf(day) !== 'sunday|sun|not_fast') return null;
-  for (const h of hymnsRaw) if (partsOfType(h.type).includes('hampartsi')) return null;   // a hymn the Tonatsoyts names is the hymn
+  // round 24, R1 (L1 p2_hamp_mank): a Hador-named Hampartsi that is only the TYPE («Յարութեան», «Քրիստոս յարեաւ ցվերջն») does not block the Sunday series. Kill switch __F10_SUNTYPEONLY_OFF.
+  const typeOnly = (h) => !globalThis.__F10_SUNTYPEONLY_OFF && ['', 'յարութեան', 'յարութիւն', 'յարւթեան', 'յարւթիւն', 'քրիստոսյարեաւցվերջն', 'քրիստոսյարեաւցվերջին'].includes(armKey(h.incipit || ''));
+  for (const h of hymnsRaw) if (partsOfType(h.type).includes('hampartsi') && !typeOnly(h)) return null;   // a hymn the Tonatsoyts names is the hymn
   const mode = day.mode && day.mode.armenian, list = series.hampartsi[mode]; if (!list) return null;
   const own = list[String(Math.floor(N / 8))]; if (!own) return null;
   const out = [];

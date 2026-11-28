@@ -429,6 +429,7 @@ export async function createCalendar(opts = {}) {
       const picked = hS.hymns.map((h, i) => (['linked_exact', 'linked_section'].includes(h.status) ? h : hD.hymns[i]));
       picked.forEach((h, i) => { h.ruleLayer = true; h.basis = `rule ${sundayRaw[i].rule.id}: ${sundayRaw[i].rule.basis} (${sundayRaw[i].rule.support} of ${sundayRaw[i].rule.of} Hador 2 rows)`; if (h.resolved) h.resolved.basis = h.basis; });
       hr.hymns.unshift(...picked.filter((h) => h.resolved));
+      if (!globalThis.__F10_SUNTYPEONLY_OFF) { const TO = ['', 'յարութեան', 'յարութիւն', 'յարւթեան', 'յարւթիւն', 'քրիստոսյարեաւցվերջն', 'քրիստոսյարեաւցվերջին']; for (let i = hr.hymns.length - 1; i >= 0; i--) { const h = hr.hymns[i]; if (!h.ruleLayer && /^hador/.test(h.source || '') && partsOfType(h.type).includes('hampartsi') && TO.includes(armKey(h.incipit || ''))) hr.hymns.splice(i, 1); } }   // round 24 R1: a type-only Hador Hampartsi must not outrank the Sunday series
     }
     applyOverrides(hr.hymns, hymnOverrides.overrides, hymnResolver); samePage(hr.hymns);
     if (ruleRaw.add.length || ruleRaw.first.length) {   // F10: a rule hymn is a known hymn of the book (hymn id from the table), shown as resolved by rule
@@ -754,7 +755,7 @@ export async function createCalendar(opts = {}) {
       let why = null, tier = 'certain';
       if (day.weekday === 'Sun' && eo !== 0 && eo !== -7 && !/ծաղկազարդ/.test(ck)) why = 'R1 Sunday';
       else if (eo != null && eo >= 1 && eo <= 55) why = 'R2 Easter to Pentecost week';
-      else if (c0 && /օր(աստւածայայտնւթեան|սծննդեան)$/.test(ck)) why = 'R3 octave day of the Nativity';
+      else if (c0 && /(օր(աստւածայայտնւթեան|սծն+դեան)|(երորդ|երորդ?)աււր(ծն+դեան|աստւածայայտնւթեան)ւթօրէից)$/.test(ck)) why = 'R3 octave day of the Nativity';
       else if (c0 && /օրվերափոխմանսւրբաստւածածնի$/.test(ck)) why = 'R4 octave day of the Dormition';
       else if (eo === -49) why = 'R5 Barekendan';
       else if (['02-14', '09-08', '11-21', '12-09'].includes(md)) why = 'R6 fixed feast ' + md;
@@ -763,6 +764,22 @@ export async function createCalendar(opts = {}) {
       const ix = canonObj.parts.findIndex((x) => x.part === 'mankunk'), e = canonObj.parts[ix];
       if (why && e && e.status !== 'not_applicable') {
         canonObj.parts[ix] = { ...e, status: 'not_applicable', source: 'rule', complete: true, hymns: [], candidates: [], needsReview: tier !== 'certain', note: `rule R-MANKUNK-NA (${why}; ${tier}): the printed directories print no Mankunk on these days (F14: 8 years; held-out splits in F10_REPORT section 49); was ${e.status}/${e.source}` };
+      }
+    }
+    // round 24, R-MANKUNK-CROSS-TABLE (L1 p2_hamp_mank): the Mankunk of Cross week Mon-Fri (Hador records 271-275, cue «Խաչի ի ձայնէն») and of the Fridays of the Nativity fast (numbered days) is the Cross table by the day's tone, and is not suppressed.
+    //   8 of 8 directories print it on Cross-week Mondays, the Nativity-fast Fridays and (2026) Tue-Thu. ԱՁ (p369) has no catalog id yet: left to the engine. Kill switch __F10_MKCROSS_OFF.
+    if (!globalThis.__F10_OFF && !globalThis.__F10_MKCROSS_OFF) {
+      const CROSS = { 'ԱԿ': 'SHe04f19cf1f', 'ԲՁ': 'SH76b20adddf', 'ԲԿ': 'SH51278bcfca', 'ԳՁ': 'SHfbe8855a02', 'ԳԿ': 'SH56c8ec8dca', 'ԴՁ': 'SHfd181ae1ef', 'ԴԿ': 'SHcbc3e98afa' };
+      const crossWeek = (day.weekday === 'Mon' || (['Tue', 'Wed', 'Thu'].includes(day.weekday) && Number(String(day.date).slice(0, 4)) >= 2026)) && (day.records || []).some((o) => o >= 271 && o <= 275);   // measured: Monday 8 of 8 directories; Tue-Thu only the 2026 edition prints the table (older years: 19 tags broken), Friday not (2026-09-18 broken)
+      const natFri = day.weekday === 'Fri' && (((day.commemorations || [])[0] || {}).kind === 'numbered_day') && day.fast && day.fast.status === 'fast' && (String(day.date).slice(5) >= '12-29' || String(day.date).slice(5) <= '01-05');
+      const dm = String(day.mode && day.mode.armenian || '').replace(/[^Ա-Ֆա-և]/g, '').toUpperCase(), id = CROSS[dm];
+      const ix = canonObj.parts.findIndex((x) => x.part === 'mankunk'), e = canonObj.parts[ix], hadorMk = hr.hymns.some((h) => !h.ruleLayer && /^hador/.test(h.source || '') && h.resolved && partsOfType(h.type).includes('mankunk') && h.status === 'linked_exact' && !/խաչ/i.test(armKey(h.incipit || '')) && false);
+      if ((crossWeek || natFri) && id && e && e.status !== 'not_applicable' && !hadorMk) {
+        const cid = canonOf(id), cl = cid && refinedCanons.canons[cid] && refinedCanons.canons[cid].hymns, at = cl ? cl.findIndex((x) => x.id === id) : -1;
+        if (at >= 0 && !(e.hymns && e.hymns[0] && e.hymns[0].hymnId === id)) {
+          const h = cl[at], basis = `rule R-MANKUNK-CROSS-TABLE (L1 p2_hamp_mank): ${crossWeek ? 'Cross week' : 'Friday of the Nativity fast'}: the Cross table's Mankunk of the day's tone ${dm}`;
+          canonObj.parts[ix] = { ...e, status: 'present', suppressed: false, source: 'rule', complete: true, needsReview: true, note: basis, hymns: [{ hymnId: h.id, canonId: cid, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: true, cues: h.cues || null, ode: h.ode || null, basis, confidence: 0.8 }], from: [{ canonId: cid, title: refinedCanons.canons[cid].title, startPage: (refinedCanons.canons[cid].pages || [])[0] || null }] };
+        }
       }
     }
     // round 24, R-OWNER-DECISION (schema owner-decisions/1): the owner's explicit choice for a part and a scope outranks every rule; stated Hador text still wins unless the decision says overrides_hador. Kill switch __F10_OWNER_OFF.

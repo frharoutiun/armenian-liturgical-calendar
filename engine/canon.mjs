@@ -298,7 +298,9 @@ export function assembleCanon(refined, hr, ctx = {}) {
         }
       }
     }
-    if (part === 'mankunk' && hasLiturgy) {
+    // round 24, R5 (L1 p2_hamp_mank): a Mankunk the Tonatsoyts NAMES (linked_exact, Hador source) is shown even on a day with the Liturgy (Vardavar day 2 p322, Cross week, Lazarus Saturday); kill switch __F10_MKNAMED_OFF
+    const mkNamedShown = !globalThis.__F10_MKNAMED_OFF && !globalThis.__F10_OFF && part === 'mankunk' && namedForPart && namedForPart.status === 'linked_exact' && !namedForPart.ruleLayer && /^hador/.test(namedForPart.source || '') && ctx.weekday !== 'Sun';
+    if (part === 'mankunk' && hasLiturgy && !mkNamedShown) {
       // dominical day: Mankunk is not sung (a procession and Gospel come at this point)
       entry.suppressed = !!entry.hymns.length; entry.needsReview = false;
       if (!entry.hymns.length) { entry.status = 'not_applicable'; entry.note = ''; entry.candidates = []; }
