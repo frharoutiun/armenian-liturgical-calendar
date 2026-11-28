@@ -2,6 +2,9 @@
 """year_scrub: a combined «Մնկ. եւ Հմբ.» tag shows the printed hymn once and sets BOTH parts to it (source printed_directory_YYYY), for 2022 and 2026."""
 import json, subprocess, sys, os, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+D6 = os.path.join(ROOT, '..', '06 - Donatsooyts Digitization', 'output', 'directories_v4')
+if not os.path.isdir(D6) and not os.environ.get('ALLOW_MISSING_SIBLING'):
+    print('SKIPPED (required sibling data missing, nothing was tested): ' + D6 + ' (set ALLOW_MISSING_SIBLING=1 to accept)'); sys.exit(2)
 for year in (2022, 2026):
     out = tempfile.mktemp(suffix='.json')
     r = subprocess.run([sys.executable, ROOT + '/tools/year_scrub.py', '--year', str(year), '--from-oracle', '--out', out], capture_output=True, text=True)

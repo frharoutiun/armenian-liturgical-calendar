@@ -28,7 +28,7 @@ export function regimeClass(ft, part) {
     // round 24 (L1 hampartsi HMP-2013-01-02 / 2015-01-23): Wed/Fri of the Nativity fast and of January before Lent take the same Hador weekday regime (variant A: any non-Sunday fast class; B: numbered Nativity-fast days and ferial only). Kill switches __F10_REGJAN_OFF; B via __F10_REGJAN_B.
     // pass 4 R8 (L1 p2_hamp_mank): the numbered Nativity-fast days take the weekday regime on every weekday (Mon-Thu too). Kill switch __F10_R8_OFF.
     if (part === 'hampartsi' && !globalThis.__F10_R8_OFF && ft.cls === 'numbered_day|fast' && ['Mon', 'Tue', 'Thu'].includes(ft.wd) && !(ft.eo != null && ft.eo >= -48 && ft.eo <= 49)) return 'ordinary_fast';
-    if (part === 'hampartsi' && !globalThis.__F10_REGJAN_OFF && ['Wed', 'Fri'].includes(ft.wd) && !(ft.eo != null && ft.eo >= -48 && ft.eo <= 49) && /\|fast$/.test(ft.cls) && !/\|sun\|/.test(ft.cls)) {
+    if (part === 'hampartsi' && globalThis.__F10_REGJAN_ON && ['Wed', 'Fri'].includes(ft.wd) && !(ft.eo != null && ft.eo >= -48 && ft.eo <= 49) && /\|fast$/.test(ft.cls) && !/\|sun\|/.test(ft.cls)) {
       if (!globalThis.__F10_REGJAN_B || /^(numbered_day|ferial|fast_weekday)\|/.test(ft.cls)) return 'ordinary_fast';
     }
   }
@@ -78,7 +78,7 @@ export function sundayHampartsi(day, hymnsRaw, series, prevTurnPlain) {
   let N = eo / 7; if (eo < 0 && !globalThis.__F10_SUNPREV_OFF && day.prevN != null && day.prevN >= 33 && day.prevN <= 47) N = day.prevN; if (N < 1 || N > (eo < 0 && !globalThis.__F10_SUNPREV_OFF ? 47 : 44)) return null;
   if (classOf(day) !== 'sunday|sun|not_fast') return null;
   // round 24, R1 (L1 p2_hamp_mank): a Hador-named Hampartsi that is only the TYPE («Յարութեան», «Քրիստոս յարեաւ ցվերջն») does not block the Sunday series. Kill switch __F10_SUNTYPEONLY_OFF.
-  const typeOnly = (h) => !globalThis.__F10_SUNTYPEONLY_OFF && ['', 'յարութեան', 'յարութիւն', 'յարւթեան', 'յարւթիւն', 'քրիստոսյարեաւցվերջն', 'քրիստոսյարեաւցվերջին'].includes(armKey(h.incipit || ''));
+  const typeOnly = (h) => globalThis.__F10_SUNTYPEONLY_ON && ['', 'յարութեան', 'յարութիւն', 'յարւթեան', 'յարւթիւն', 'քրիստոսյարեաւցվերջն', 'քրիստոսյարեաւցվերջին'].includes(armKey(h.incipit || ''));
   for (const h of hymnsRaw) if (partsOfType(h.type).includes('hampartsi') && !typeOnly(h)) return null;   // a hymn the Tonatsoyts names is the hymn
   const mode = day.mode && day.mode.armenian, list = series.hampartsi[mode]; if (!list) return null;
   const own = list[String(Math.floor(N / 8))]; if (!own) return null;

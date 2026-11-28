@@ -33,7 +33,14 @@ class ModeEvidence(unittest.TestCase):
         h = BY['SH7f214c86c0']
         self.assertEqual((h['mode'], h['mode_status']), ('ԴԿ', 'scan_family_corrected'))
 
+    def _need_ev(self):
+        ev = os.path.join(SITE, '..', '06 - Donatsooyts Digitization', 'output/site_build/m1/margin_label_evidence.json')
+        if not os.path.exists(ev) and not os.environ.get('ALLOW_MISSING_SIBLING'):
+            self.fail('SKIPPED (a required sibling file is missing, so this test proves nothing): ' + ev + ' (set ALLOW_MISSING_SIBLING=1 to accept)')
+        return ev
+
     def test_scan_gd_label_never_decides_the_letter(self):
+        self._need_ev()
         # the readers' Գ/Դ letter is NOT evidence (the glyphs differ only in the top-left stroke): hymns with only a Գ/Դ scan label keep their earlier decision
         ev = json.load(open(os.path.join(SITE, '..', '06 - Donatsooyts Digitization', 'output/site_build/m1/margin_label_evidence.json'), encoding='utf-8'))['hymns'] if os.path.exists(os.path.join(SITE, '..', '06 - Donatsooyts Digitization', 'output/site_build/m1/margin_label_evidence.json')) else {}
         for hid, e in ev.items():
@@ -71,6 +78,7 @@ class ModeEvidence(unittest.TestCase):
                 self.assertIn(h['mode'], list(h['mode_refs'].values()) + [h['mode']])
 
     def test_scan_half_outranks_lists(self):
+        self._need_ev()
         ev = os.path.join(SITE, '..', '06 - Donatsooyts Digitization', 'output/site_build/m1/margin_label_evidence.json')
         if os.path.exists(ev):
             for hid, e in json.load(open(ev, encoding='utf-8'))['hymns'].items():

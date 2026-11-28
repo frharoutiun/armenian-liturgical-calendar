@@ -11,7 +11,7 @@ try: d = json.load(open(path))
 except Exception as e: print('cannot read', path, e); sys.exit(1)
 SCHEMA = d.get('schema')
 if SCHEMA not in ('owner-decisions/1', 'owner-decisions/2'): errs.append("schema must be 'owner-decisions/1' or 'owner-decisions/2'")
-SWITCHES = {'__F10_MARTSET_OFF', '__F10_NAMEDOWN_ON', '__F10_PYFRI_OFF', '__F10_AGHNEXT_OFF', '__F10_NAMES_PROV_ON', '__F10_NAMES_OFF', '__F10_DISPSERIES_OFF', '__F10_EVELIST_OFF', '__F10_COLL_SECOND_ON', '__F10_COMPOSED_OFF', '__F10_ERJ6_ON', '__F10_PENCUE_ON', '__F10_ERJ1_EXC_ON', '__F10_MKCROSS_OFF', '__F10_SUNBETWEEN_OFF', '__F10_FRIE5C_OFF', '__F10_ED2026_OFF', '__F10_JNAMED_OFF', '__F10_READCORR_OFF'}
+SWITCHES = {'__F10_MARTSET_OFF', '__F10_NAMEDOWN_ON', '__F10_PYFRI_OFF', '__F10_AGHNEXT_OFF', '__F10_NAMES_PROV_ON', '__F10_NAMES_OFF', '__F10_DISPSERIES_OFF', '__F10_EVELIST_OFF', '__F10_COLL_SECOND_ON', '__F10_COMPOSED_OFF', '__F10_ERJ6_ON', '__F10_PENCUE_ON', '__F10_ERJ1_EXC_ON', '__F10_MKCROSS_OFF', '__F10_SUNBETWEEN_OFF', '__F10_FRIE5C_OFF', '__F10_ED2026_OFF', '__F10_JNAMED_OFF', '__F10_READCORR_OFF', '__F10_ANNUNSUN_ON', '__F10_ERJ5_ON', '__F10_REGJAN_ON', '__F10_SUNJASH_ON', '__F10_SUNTYPEONLY_ON', '__F10_DF_ENABLE_DISABLED'}
 KINDS = {'hymn', 'mode', 'switch', 'fast', 'name', 'label_role', 'series_member'}
 MODES = {a + b for a in 'ԱԲԳԴ' for b in 'ՁԿ'}
 CP = json.load(open(ROOT + '/data/calendar/canon_parts.json'))['canons']
@@ -59,8 +59,8 @@ for i, x in enumerate(d.get('decisions') or []):
     elif ch.get('hymnId'):
         h = HY.get(ch['hymnId'])
         if not h: errs.append(w + ': unknown hymnId ' + ch['hymnId'])
-        elif sc.get('part') in PARTS and h.get('part') != sc['part'] and not (sc['part'] in ('metsatsutse', 'voghormya', 'der_hergnits', 'harts', 'mankunk', 'jashoo', 'hampartsi', 'orhnutyun') and h.get('part') in ('orhnutyun', sc['part'])):
-            errs.append(w + f": hymn {ch['hymnId']} is a {h.get('part')} hymn, not {sc['part']}")
+        elif sc.get('part') in PARTS and h.get('part') != sc['part'] and sc['part'] not in (h.get('also') or []) and not ch.get('cross_part'):
+            errs.append(w + f": hymn {ch['hymnId']} is catalogued as a {h.get('part')} hymn, not {sc['part']}: add choice.cross_part=true (with a note) only if the directories print it under the {sc['part']} tag")
     else: errs.append(w + ': choice needs hymnId or not_applicable')
 print(('INVALID: ' + str(len(errs)) + ' problem(s)') if errs else f'valid: {len(d.get("decisions") or [])} decision(s)')
 for e in errs: print(' -', e)

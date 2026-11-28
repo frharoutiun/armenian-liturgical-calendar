@@ -135,7 +135,7 @@ export async function createCalendar(opts = {}) {
   const ownerOps = (ownerDecisions && ['owner-decisions/1', 'owner-decisions/2'].includes(ownerDecisions.schema) && Array.isArray(ownerDecisions.decisions) && !globalThis.__F10_OWNER_OFF) ? ownerDecisions.decisions.filter((d) => d && d.source === 'owner') : [];
   const opsOf = (kind) => ownerOps.filter((d) => d.kind === kind);
   // owner-decisions/2 kind 'switch': a whitelisted engine switch set at load (explicit globalThis settings win). Flags in OWNER_SWITCHES only.
-  { const OWNER_SWITCHES = new Set(['__F10_MARTSET_OFF', '__F10_NAMEDOWN_ON', '__F10_PYFRI_OFF', '__F10_AGHNEXT_OFF', '__F10_NAMES_PROV_ON', '__F10_NAMES_OFF', '__F10_DISPSERIES_OFF', '__F10_EVELIST_OFF', '__F10_COLL_SECOND_ON', '__F10_COMPOSED_OFF', '__F10_ERJ6_ON', '__F10_PENCUE_ON', '__F10_ERJ1_EXC_ON', '__F10_MKCROSS_OFF', '__F10_SUNBETWEEN_OFF', '__F10_FRIE5C_OFF', '__F10_ED2026_OFF', '__F10_JNAMED_OFF', '__F10_READCORR_OFF']);
+  { const OWNER_SWITCHES = new Set(['__F10_MARTSET_OFF', '__F10_NAMEDOWN_ON', '__F10_PYFRI_OFF', '__F10_AGHNEXT_OFF', '__F10_NAMES_PROV_ON', '__F10_NAMES_OFF', '__F10_DISPSERIES_OFF', '__F10_EVELIST_OFF', '__F10_COLL_SECOND_ON', '__F10_COMPOSED_OFF', '__F10_ERJ6_ON', '__F10_PENCUE_ON', '__F10_ERJ1_EXC_ON', '__F10_MKCROSS_OFF', '__F10_SUNBETWEEN_OFF', '__F10_FRIE5C_OFF', '__F10_ED2026_OFF', '__F10_JNAMED_OFF', '__F10_READCORR_OFF', '__F10_ANNUNSUN_ON', '__F10_ERJ5_ON', '__F10_REGJAN_ON', '__F10_SUNJASH_ON', '__F10_SUNTYPEONLY_ON', '__F10_DF_ENABLE_DISABLED']);
     for (const d of opsOf('switch')) { const fl = d.choice && d.choice.flag; if (OWNER_SWITCHES.has(fl) && globalThis[fl] === undefined) globalThis[fl] = d.choice.value !== false; } }
   const sundaySeries = globalThis.__F10_SUNDAY || await loadData('sunday_series.json').catch(() => null);   // F10 round 8
   const regimeTable = globalThis.__F10_REGIME || await loadData('hador_regime.json').catch(() => null);   // F10 round 3: Hador weekday regime
@@ -207,7 +207,7 @@ export async function createCalendar(opts = {}) {
   ]);
   // pass 5: x.copy = the new hymn is an ADDITIONAL pickable unit (the parent keeps all its stanzas).
   // round 23 (L1 sweep sitedays DHSPLIT): reversible catalog overlay data/calendar/catalog_splits.json: the last stanzas of a hymn become a new hymn of another part (the raw extraction is not edited). Kill switch __F10_SPLIT_OFF.
-  if (!globalThis.__F10_SPLIT_OFF) { const sp = await loadData('catalog_splits.json').catch(() => null); for (const x of (sp && sp.splits) || []) for (const c of Object.values(canonParts.canons || {})) { const i = (c.hymns || []).findIndex((h) => h.id === x.hymnId); if (i < 0) continue; const h = c.hymns[i]; if (!h.stanza_ids || (x.take_last ? h.stanza_ids.length <= x.take_last : !x.take_ids.every((a) => h.stanza_ids.includes(a)))) break;
+  if (!globalThis.__F10_SPLIT_OFF) { const sp = await loadData('catalog_splits.json').catch(() => null); for (const x of (sp && sp.splits) || []) for (const c of Object.values(canonParts.canons || {})) { if (globalThis.__F10_SPLITSKIP && String(globalThis.__F10_SPLITSKIP).includes(x.new.id)) break; const i = (c.hymns || []).findIndex((h) => h.id === x.hymnId); if (i < 0) continue; const h = c.hymns[i]; if (!h.stanza_ids || (x.take_last ? h.stanza_ids.length <= x.take_last : !x.take_ids.every((a) => h.stanza_ids.includes(a)))) break;
     const tail = x.take_ids ? h.stanza_ids.filter((a) => x.take_ids.includes(a)) : h.stanza_ids.slice(-x.take_last), nh = { ...h, ...x.new, stanza_ids: tail, part_basis: 'printed category', uni_part: x.new.part, mode: x.new.mode || h.mode }; if (!x.copy) { h.stanza_ids = x.take_ids ? h.stanza_ids.filter((a) => !x.take_ids.includes(a)) : h.stanza_ids.slice(0, -x.take_last); h.pages = [h.page]; } c.hymns.splice(i + 1, 0, nh);
     const hi = (hymnIdx.hymns || []).find((y) => y.id === x.hymnId); if (hi && !(hymnIdx.hymns || []).some((y) => y.id === x.new.id)) { hymnIdx.hymns.push({ ...hi, id: x.new.id, incipit: x.new.incipit, category: x.new.cat, pages: x.new.pages, n_stanzas: tail.length, key: armKey(x.new.incipit) }); if (!x.copy) { hi.n_stanzas = h.stanza_ids.length; hi.pages = [h.page]; } } break; } }
   // owner-decisions/2 kind 'mode': the owner's mode for a catalog hymn (the mode_overrides mechanism: mode_prev, evidence and source 'owner' are kept on the hymn)
@@ -444,7 +444,7 @@ export async function createCalendar(opts = {}) {
       if (!globalThis.__F10_SUNAMB_OFF) picked.forEach((h) => { if (!h.resolved && h.status === 'ambiguous') { const dmz = String(day.mode && day.mode.armenian || ''); const c = (h.candidates || []).filter((x) => String(x.mode || '') === dmz).sort((a, b) => (b.page || 0) - (a.page || 0)); if (c.length >= 1)   /* the Sunday-series blocks are at the end of the book (pp. 481+): the later page wins */ { h.resolved = { ...c[0], basis: 'series opening ambiguous in the catalog: the copy in the day mode ' + dmz, confidence: 0.6 }; h.status = 'linked_section'; } } });
       picked.forEach((h, i) => { h.ruleLayer = true; h.basis = `rule ${sundayRaw[i].rule.id}: ${sundayRaw[i].rule.basis} (${sundayRaw[i].rule.support} of ${sundayRaw[i].rule.of} Hador 2 rows)`; if (h.resolved) h.resolved.basis = h.basis; });
       hr.hymns.unshift(...picked.filter((h) => h.resolved));
-      if (!globalThis.__F10_SUNTYPEONLY_OFF) { const TO = ['', 'յարութեան', 'յարութիւն', 'յարւթեան', 'յարւթիւն', 'քրիստոսյարեաւցվերջն', 'քրիստոսյարեաւցվերջին']; for (let i = hr.hymns.length - 1; i >= 0; i--) { const h = hr.hymns[i]; if (!h.ruleLayer && /^hador/.test(h.source || '') && partsOfType(h.type).includes('hampartsi') && TO.includes(armKey(h.incipit || ''))) hr.hymns.splice(i, 1); } }   // round 24 R1: a type-only Hador Hampartsi must not outrank the Sunday series
+      if (globalThis.__F10_SUNTYPEONLY_ON) { const TO = ['', 'յարութեան', 'յարութիւն', 'յարւթեան', 'յարւթիւն', 'քրիստոսյարեաւցվերջն', 'քրիստոսյարեաւցվերջին']; for (let i = hr.hymns.length - 1; i >= 0; i--) { const h = hr.hymns[i]; if (!h.ruleLayer && /^hador/.test(h.source || '') && partsOfType(h.type).includes('hampartsi') && TO.includes(armKey(h.incipit || ''))) hr.hymns.splice(i, 1); } }   // round 24 R1: a type-only Hador Hampartsi must not outrank the Sunday series
     }
     applyOverrides(hr.hymns, hymnOverrides.overrides, hymnResolver); samePage(hr.hymns);
     if (ruleRaw.add.length || ruleRaw.first.length) {   // F10: a rule hymn is a known hymn of the book (hymn id from the table), shown as resolved by rule
@@ -599,7 +599,7 @@ export async function createCalendar(opts = {}) {
       if (e && e.status !== 'not_applicable' && c0 && ['saints_group', 'saint'].includes(c0.kind) && day.weekday !== 'Sat' && day.weekday !== 'Sun' && !(eo != null && eo >= -48 && eo <= 6)) {
         const cat = featuresOf(day, hymnsRaw).cat, namedJ = hr.hymns.some((h) => !h.ruleLayer && /^hador/.test(h.source || '') && h.resolved && partsOfType(h.type).includes('jashoo') && (h.status === 'linked_exact' || (!globalThis.__F10_JNAMED_OFF && h.status === 'linked_section' && (h.candidates || []).length <= 1)));
         const MAP = { prophet: ['SH8b75ad1d35', '__F10_ERJ4_OFF', 'ER-J4 prophets'], ascetic: ['SH3bfa271c64', '__F10_ERJ5_OFF', 'ER-J5 ascetics'], apostle: ['SH808bbaf980', globalThis.__F10_ERJ6_ON ? '__none' : '__F10_ERJ6_OPTIN', 'ER-J6 apostles'] }[cat];   // ER-J6 measured -0.1 held-out: opt-in only (__F10_ERJ6_ON)
-        if (!namedJ && MAP && !globalThis[MAP[1]] && !(cat === 'apostle' && !globalThis.__F10_ERJ6_ON)) {
+        if (!namedJ && MAP && !globalThis[MAP[1]] && !(cat === 'apostle' && !globalThis.__F10_ERJ6_ON) && !(cat === 'ascetic' && !globalThis.__F10_ERJ5_ON)) {   // pass 6: ER-J5 rests on one year (2016): opt-in __F10_ERJ5_ON
           const id = MAP[0], cid = canonOf(id), cl = cid && refinedCanons.canons[cid].hymns, at = cl ? cl.findIndex((x) => x.id === id) : -1;
           if (at >= 0 && !(e.hymns && e.hymns[0] && e.hymns[0].hymnId === id)) {
             const h = cl[at], basis = `rule ${MAP[2]} (L1 sweep): the Jashoo of a ${cat}s' day with no Hador-named opening`;
@@ -648,7 +648,7 @@ export async function createCalendar(opts = {}) {
       }
     }
     // F10 round 23, R-ANNUN-ORH (L1 sweep orhnutyun_series): on 7 April (Annunciation; canon pp. 16-17) the night Orhnutyun is «Խորհուրդն անճառ ծածկեալն» (p16, SHbb585a2335) in every year in which the day is not a Sunday of the Easter cycle (6 of 6 prints); the Orhnutyun the day would otherwise take is sung in the Repose slot. Scored against a copy of the oracle in which orhnutyun#2 (the night Orhnutyun) replaces the first tag (the Repose-slot substitute). Kill switch __F10_ANNUN_OFF.
-    if (!globalThis.__F10_OFF && !globalThis.__F10_ANNUN_OFF && String(day.date).slice(5) === '04-07' && (day.weekday !== 'Sun' || !globalThis.__F10_ANNUNSUN_OFF)) {   // pass 4, jashoo R9: also when 7 April is a Sunday (kill switch __F10_ANNUNSUN_OFF)
+    if (!globalThis.__F10_OFF && !globalThis.__F10_ANNUN_OFF && String(day.date).slice(5) === '04-07' && (day.weekday !== 'Sun' || globalThis.__F10_ANNUNSUN_ON)) {   // pass 4, jashoo R9: also when 7 April is a Sunday (kill switch __F10_ANNUNSUN_OFF)
       const ix = canonObj.parts.findIndex((x) => x.part === 'orhnutyun'), e = canonObj.parts[ix], id = 'SHbb585a2335', cid = canonOf(id), cl = cid && refinedCanons.canons[cid].hymns, at = cl ? cl.findIndex((x) => x.id === id) : -1;
       if (e && e.status !== 'not_applicable' && at >= 0 && !(e.hymns && e.hymns[0] && e.hymns[0].hymnId === id)) {
         const h = cl[at], basis = 'rule R-ANNUN-ORH (L1 sweep): the night Orhnutyun of the Annunciation (7 April) is «Խորհուրդն անճառ ծածկեալն» p16';
@@ -659,6 +659,7 @@ export async function createCalendar(opts = {}) {
     if (!globalThis.__F10_OFF && !globalThis.__F10_DATAFIX_OFF && dataFixes && dataFixes.fixes) {
       const nk = armKey((day.commemorations || []).map((c) => c.armenian).join(' ')), md = String(day.date).slice(5);
       for (const fx of dataFixes.fixes) {
+        if (fx.disabled && !globalThis.__F10_DF_ENABLE_DISABLED) continue;   // pass 6: fixes resting on one year or a single edition are shipped disabled (owner review list)
         if (globalThis.__F10_DFSKIP && String(globalThis.__F10_DFSKIP).includes(fx.id)) continue;   // test/bisect aid
         if (fx.source === 'p2_hamp_mank' && globalThis.__F10_DFP2HM_OFF) continue;   // round 24 data fixes of pass 2 (hampartsi/mankunk): their own kill switch
         if (fx.md && fx.md !== md) continue; if (fx.eo != null && day.easterOffset !== fx.eo) continue; if (fx.not_weekday && day.weekday === fx.not_weekday) continue; if (fx.weekday && day.weekday !== fx.weekday) continue; if (fx.min_year && Number(String(day.date).slice(0, 4)) < fx.min_year) continue; if (fx.not_md && fx.not_md.includes(md) && !globalThis.__F10_R9_OFF) continue; if (fx.comm_key && !nk.includes(fx.comm_key)) continue;
@@ -802,7 +803,7 @@ export async function createCalendar(opts = {}) {
       }
     }
     // pass 5, jashoo R6 (L1 p2_jash_orh): a plain Sunday outside Lent and Eastertide whose Jashoo came from the day's canon takes the Sunday series member of the day mode (pp.230-269) unless a Hador record names an opening. Kill switch __F10_SUNJASH_OFF.
-    if (!globalThis.__F10_OFF && !globalThis.__F10_SUNJASH_OFF && day.weekday === 'Sun' && day.easterOffset != null && !(day.easterOffset >= -48 && day.easterOffset <= 55) && ((day.commemorations || [])[0] || {}).kind === 'sunday') {
+    if (!globalThis.__F10_OFF && globalThis.__F10_SUNJASH_ON && day.weekday === 'Sun' && day.easterOffset != null && !(day.easterOffset >= -48 && day.easterOffset <= 55) && ((day.commemorations || [])[0] || {}).kind === 'sunday') {
       const SUNJ = { 'ԱՁ': 'SH0ac2665662', 'ԲՁ': 'SH626a529eb7', 'ԲԿ': 'SHdd7768cefd', 'ԳՁ': 'SHc7dd913aa6', 'ԳԿ': 'SH94bc476eee', 'ԴՁ': 'SH4e46837848', 'ԴԿ': 'SHe7ba21e2e0', 'ԱԿ': 'SHbb31987ac1' };
       const dm = String(day.mode && day.mode.armenian || '').replace(/[^Ա-Ֆա-և]/g, '').toUpperCase(), id = SUNJ[dm], ix = canonObj.parts.findIndex((x) => x.part === 'jashoo'), e = canonObj.parts[ix];
       const named = hr.hymns.some((h) => !h.ruleLayer && /^hador/.test(h.source || '') && h.resolved && partsOfType(h.type).includes('jashoo') && ['linked_exact', 'linked_section'].includes(h.status));

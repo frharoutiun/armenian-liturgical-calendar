@@ -11,8 +11,10 @@ let onDiff = 0; for (let t = Date.UTC(2027, 0, 1); t < Date.UTC(2028, 0, 1); t +
 assert.ok(onDiff >= 8, 'ER-J1 changes days of 2027 (' + onDiff + ')');
 // ER-J2 / J4 / J5 differences exist in 2027-2030 (named-opening head, prophets, ascetics); their switches restore the old picks
 const jp = (c, iso) => { const p = c.resolveDay(iso).canon.parts.find((x) => x.part === 'jashoo'); return p && p.hymns[0] ? p.hymns[0].hymnId : null; };
-let found = 0; for (const f of ['__F10_ERJ2_OFF', '__F10_ERJ4_OFF', '__F10_ERJ5_OFF']) { let diff = false; for (let t = Date.UTC(2027, 0, 1); t < Date.UTC(2029, 0, 1) && !diff; t += 864e5) { const iso = new Date(t).toISOString().slice(0, 10); const a = jp(cal, iso); globalThis[f] = true; const b = jp(cal, iso); globalThis[f] = false; if (a !== b) diff = true; } if (diff) found += 1; }
-assert.equal(found, 3, 'ER-J2, J4 and J5 each change at least one day of 2027-2028 and have a working kill switch');
+let found = 0; for (const f of ['__F10_ERJ2_OFF', '__F10_ERJ4_OFF']) { let diff = false; for (let t = Date.UTC(2027, 0, 1); t < Date.UTC(2029, 0, 1) && !diff; t += 864e5) { const iso = new Date(t).toISOString().slice(0, 10); const a = jp(cal, iso); globalThis[f] = true; const b = jp(cal, iso); globalThis[f] = false; if (a !== b) diff = true; } if (diff) found += 1; }
+assert.equal(found, 2, 'ER-J2 and J4 each change at least one day of 2027-2028 and have a working kill switch');
+// pass 6: ER-J5 (ascetics) rests on one year (2016) and is OPT-IN: switching it ON changes at least one day of 2027-2029
+{ let d5 = false; for (let t = Date.UTC(2027, 0, 1); t < Date.UTC(2030, 0, 1) && !d5; t += 864e5) { const iso = new Date(t).toISOString().slice(0, 10); delete globalThis.__F10_ERJ5_ON; const a = jp(cal, iso); globalThis.__F10_ERJ5_ON = true; const b = jp(cal, iso); delete globalThis.__F10_ERJ5_ON; if (a !== b) d5 = true; } assert.ok(d5, 'ER-J5 opt-in changes at least one day'); }
 // pointer over the learned label table in its windows (penitence offset 100..240, martyrs 165..200)
 const hh = (c, iso) => { const p = c.resolveDay(iso).canon.parts.find((x) => x.part === 'harts'); return p && p.hymns[0] ? p.hymns[0].hymnId : null; };
 let wdiff = 0; for (let t = Date.UTC(2027, 0, 1); t < Date.UTC(2028, 0, 1); t += 864e5) { const iso = new Date(t).toISOString().slice(0, 10); globalThis.__F10_PTRWIN_OFF = false; const a = hh(cal, iso); globalThis.__F10_PTRWIN_OFF = true; const b = hh(cal, iso); globalThis.__F10_PTRWIN_OFF = false; if (a !== b) wdiff += 1; }

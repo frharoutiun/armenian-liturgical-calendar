@@ -99,7 +99,9 @@
    "comm_key": "սրբոցնթէոդոսիթագ",
    "hymnId": "SHbc20b9f94e",
    "evidence": "L1 p2_hamp_mank DATA_FIX: Theodosius/Tigran group Mankunk p57 «Ով երանելիդ ամենեցուն» ԲԿ",
-   "source": "p2_hamp_mank"
+   "source": "p2_hamp_mank",
+   "disabled": true,
+   "disabled_why": "pass 6 hardening (independent verification): rests on one year/two editions only (DF-0424: 2026 only; DF-theodosius-mank: 2013 and 2019 only; DF-0407-hamp: net -1 held-out). Enable with __F10_DF_ENABLE_DISABLED. Listed for the owner review."
   },
   {
    "id": "DF-eo110-fri-mank",
@@ -117,7 +119,9 @@
    "hymnId": "SH5ac3741b80",
    "over_named": false,
    "evidence": "L1 p2_hamp_mank R9: Annunciation Hampartsi p20 «Աստուածածին սուրբ կոյս» ԴԿ (2016-04-07, 2019-04-04, 2022-04-07 print it)",
-   "source": "p2_hamp_mank_r9"
+   "source": "p2_hamp_mank_r9",
+   "disabled": true,
+   "disabled_why": "pass 6 hardening (independent verification): rests on one year/two editions only (DF-0424: 2026 only; DF-theodosius-mank: 2013 and 2019 only; DF-0407-hamp: net -1 held-out). Enable with __F10_DF_ENABLE_DISABLED. Listed for the owner review."
   },
   {
    "id": "DF-peter-paul-mank",
@@ -172,7 +176,9 @@
    "hymnId": "SHd6193d8f47",
    "over_named": false,
    "evidence": "pass 5 (Apr 24 search): the hymn «Այսօր բերկրեալ» ԴՁ p238 of the 2017, 2020 and 2026 directories is the catalog hymn SHd6193d8f47 (p238, catalog incipit «Այսօր բեւեռեալ քո ՚ի խաչին», ԲՁ; the oracle resolver maps the printed word to it); older editions print other hymns on this date (Easter-offset dependent): the 2026 edition wins, so the fix applies from 2026",
-   "source": "p5_0424"
+   "source": "p5_0424",
+   "disabled": true,
+   "disabled_why": "pass 6 hardening (independent verification): rests on one year/two editions only (DF-0424: 2026 only; DF-theodosius-mank: 2013 and 2019 only; DF-0407-hamp: net -1 held-out). Enable with __F10_DF_ENABLE_DISABLED. Listed for the owner review."
   },
   {
    "id": "DF-hierarchs-1103-mank",

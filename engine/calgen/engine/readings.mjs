@@ -354,7 +354,7 @@ const READ_ADD = { 226: [['NAM', 1, 7, 1, 9], ['HAB', 1, 1, 1, 3], ['ZEP', 1, 7,
   163: [['ROM', 1, 18, 1, 25, 'Jashoo apostle'], ['MAT', 8, 5, 8, 13, 'Jashoo gospel'], ['MAT', 3, 16, 4, 2, 'Evening-first gospel'], ['JHN', 1, 29, 1, 34, 'Dismissal gospel']],
   292: [['ISA', 43, 16, 43, 21, 'Reading'], ['2CO', 11, 21, 11, 29, 'Apostle'], ['MRK', 6, 45, 6, 56, 'Gospel']],
   307: [['LAM', 3, 22, 3, 56, 'Reading'], ['1TI', 5, 17, 5, 21, 'Apostle'], ['MAT', 10, 26, 10, 33, 'Gospel']],
-  350: [['1TH', 3, 1, 3, 11, 'Apostle'], ['LUK', 13, 1, 13, 9, 'Gospel']],
+  350: [['1TH', 4, 1, 4, 11, 'Apostle'], ['LUK', 13, 1, 13, 9, 'Gospel']],   // pass 6: the printed chapter glyph Գ (3) is a Գ/Դ misread: the printed words «Այսուհետեւ եղբարք ... իցէք» are Arak29 1 Thessalonians 4:1-11 (the supplement and Andy read 4:1-11)
   378: [['ACT', 12, 1, 12, 11, 'Reading'], ['JAS', 1, 1, 1, 10, 'Catholic epistle'], ['1JN', 1, 1, 1, 7, 'Catholic epistle'], ['JHN', 21, 20, 21, 25, 'Gospel']] };
 function applyReadCorr(o, p) {
   if (globalThis.__F10_READCORR_OFF) return p;
@@ -371,6 +371,8 @@ export function readingsForRecords(ctx, ordinals) {
     // Scripture the digitisation left in `readings_unparsed` (e.g. «Մարգարէ Զաք. Գ. 7 - Դ. 9» on the feast of the prophet Zechariah): the same parser
     // reads it; anything that is not a scripture reference (psalm titles, «Մահ Զաքարիայ» rubrics, «տե՛ս ի Ճաշոցն» pointers) is left out, as before.
     if (!globalThis.__F10_READCORR_OFF) (READ_ADD[o] || []).forEach((c, k) => { const bk = BOOKS.find((b) => b.id === c[0]); if (!bk) return;
+      const same = out.find((x) => x.ordinal === o && x.book_id === bk.id && x.ch1 === c[1] && x.v1 === c[2] && (x.ch2 ?? c[3]) === c[3] && (x.v2 ?? c[4]) === c[4]);   // pass 6: a page-break addition identical to a stored reading of the record is a further SLOT of that reading, not a second reading
+      if (same) { same.flags = [...(same.flags || []), 'also_read_at:' + (c[5] || 'another service'), 'needs_display_check']; return; }
       out.push({ ordinal: o, index: 100 + k, name_armenian: rec.name_armenian, verbatim: '', book: bk.en, book_hy: bk.hy, book_id: bk.id, kind: bk.cat, category: bk.cat, ch1: c[1], v1: c[2], ch2: c[3], v2: c[4], segments: [], status: 'complete', qualifiers: [], flags: [o === 226 ? 'added_after_page_break_L1_readings4' : 'added_after_page_break_L1_readings5', ...(c[5] ? ['needs_display_check', 'slot:' + c[5]] : [])] }); });
     (rec.readings_unparsed || []).forEach((txt, j) => {
       for (const p of parseReadings(txt)) {

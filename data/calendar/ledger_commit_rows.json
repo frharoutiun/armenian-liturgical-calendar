@@ -582,6 +582,39 @@
    "strength": "stated-in-Hador",
    "what_would_change_it": "n/a (scoring artefact)",
    "source_decision": "pass 5"
+  },
+  {
+   "id": "COMMIT-p6-readings-350-glyph",
+   "part": "readings",
+   "situation_key": "2nd Sunday of Heesnag (record 350): 1 Thessalonians",
+   "our_pick": "1 Thessalonians 4:1-11 once (the page-break addition read as 4:1-11)",
+   "their_pick": "3:1-11 (printed chapter glyph Գ) shown together with the supplement 4:1-11",
+   "justification": "The printed words «Այսուհետեւ եղբարք ... իցէք» are Arak29 1 Thess 4:1 ... 4:11; the glyph Գ/Դ is not evidence. Andy and the supplement read 4:1-11. Page-break additions identical to a stored reading of the record are now further slots of that reading (flag also_read_at), not second readings; audit of 2026-2030: no day has a duplicate caused by a page-break addition (130 other same-slot repeats are printed repetitions of Holy Week / Pentecost records). Numbering convention: citationKey uses Arabic (1 Thessalonians), citationEn the Jashots style (I Thessalonians): documented, unchanged.",
+   "strength": "stated-in-Hador",
+   "what_would_change_it": "a scan reading showing 3:1-11",
+   "source_decision": "independent verification; pass 6"
+  },
+  {
+   "id": "COMMIT-p6-defaults-off",
+   "part": "various",
+   "situation_key": "rules resting on one year or only 2019",
+   "our_pick": "default OFF (opt-in switches __F10_ANNUNSUN_ON, __F10_ERJ5_ON, __F10_REGJAN_ON, __F10_SUNJASH_ON, __F10_SUNTYPEONLY_ON; data fixes DF-0424-hamp, DF-theodosius-mank, DF-0407-hamp shipped with disabled:true, enable with __F10_DF_ENABLE_DISABLED)",
+   "their_pick": "ON in passes 4-5",
+   "justification": "Independent verification (verify/overfit_rule_toggles_loyo.csv): each gains in one year only or nets <= 0 (ANNUNSUN 2019; ERJ5 2016; REGJAN 2013; SUNJASH 2016; SUNTYPEONLY 2017; DF-0424 2026; DF-theodosius 2013+2019; DF-0407 -1). SUNCHAIN is kept ON (Hador 1 ord. 168 states the displaced-turn chain). Held-out effect of switching them off: ALL 95.2/95.5/97.1 -> 95.1/95.4/97.0 (Jashoo 97.1 -> 96.9, Hampartsi 93.4 -> 93.2, Mankunk 96.1 -> 96.0). They are candidates for the owner review list (evidence here).",
+   "strength": "weak",
+   "what_would_change_it": "a second independent year or a stated Hador text",
+   "source_decision": "independent verification; pass 6"
+  },
+  {
+   "id": "COMMIT-p6-catalog-split-kept",
+   "part": "der_hergnits",
+   "situation_key": "catalog split SH3af991f04c -> SHf84f4abf84 (Der Hergnits p158)",
+   "our_pick": "kept ON",
+   "their_pick": "SPLIT_OFF: +1 tag in 2015",
+   "justification": "Toggling this split alone is neutral held-out; it costs one directory tag (2015) and gives one site day (Der Hergnits 56/62); the Easter+11 split is worth +0.4 Hampartsi opening. Reversible: __F10_SPLIT_OFF / __F10_SPLITSKIP=<new id>.",
+   "strength": "weak",
+   "what_would_change_it": "owner preference",
+   "source_decision": "independent verification; pass 6"
   }
  ]
 }
