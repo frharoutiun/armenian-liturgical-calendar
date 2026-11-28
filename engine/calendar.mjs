@@ -133,7 +133,8 @@ export async function createCalendar(opts = {}) {
   const inheritPrint = globalThis.__F10_INHPRINT || await loadData('inherit_print.json').catch(() => null);   // F10 round 19: commemorations whose own Voghormya / Der Hergnits the directories print
   const namesStaged = !globalThis.__F10_NAMES_OFF ? (globalThis.__F10_NAMESTABLE || await loadData('names_table_staged.json').catch(() => null)) : null;   // round 23: staged names table (sourced vs provisional flags kept); display flag __F10_NAMES_ON (default off, for the display-level review)
   const namesByKey = new Map(); for (const en of (namesStaged && namesStaged.entries) || []) if (en.armenian_verbatim && en.english_selected && (!en.provisional || globalThis.__F10_NAMES_PROV_ON || globalThis.__F10_NAMES_ON) && !en.ordinal_qualifier_only && !en.label_is_fragment) namesByKey.set(armKey(en.armenian_verbatim).slice(0, 60), en);
-  const dataFixes = globalThis.__F10_DATAFIXES || await loadData('data_fixes_r23.json').catch(() => null);   // round 23: L1 sweep data fixes
+  const dataFixes = globalThis.__F10_DATAFIXES || await loadData('data_fixes_r23.json').catch(() => null);
+  const ownerDecisions = globalThis.__F10_OWNERDEC || (!globalThis.__F10_OWNER_OFF ? await loadData('owner_decisions.json').catch(() => null) : null);   // round 24: optional owner overlay (docs: output/site_build/L1_sweep/OWNER_DECISIONS_SCHEMA.md)   // round 23: L1 sweep data fixes
   const sundaySeries = globalThis.__F10_SUNDAY || await loadData('sunday_series.json').catch(() => null);   // F10 round 8
   const regimeTable = globalThis.__F10_REGIME || await loadData('hador_regime.json').catch(() => null);   // F10 round 3: Hador weekday regime
   const janYears = new Map(); const janDaysOf = (year) => { if (!janYears.has(year)) { const out = []; for (let m = 1; m <= 3; m++) for (let dd = 1; dd <= 31; dd++) { if (new Date(Date.UTC(year, m - 1, dd)).getUTCMonth() !== m - 1) continue; const dy = engineResolveDay(rb, core.utc(year, m, dd)); dy.penitCue = penCueOf(dy); if (eligibleJan(dy)) out.push(dy.date); } janYears.set(year, out); } return janYears.get(year); };
@@ -762,6 +763,25 @@ export async function createCalendar(opts = {}) {
       const ix = canonObj.parts.findIndex((x) => x.part === 'mankunk'), e = canonObj.parts[ix];
       if (why && e && e.status !== 'not_applicable') {
         canonObj.parts[ix] = { ...e, status: 'not_applicable', source: 'rule', complete: true, hymns: [], candidates: [], needsReview: tier !== 'certain', note: `rule R-MANKUNK-NA (${why}; ${tier}): the printed directories print no Mankunk on these days (F14: 8 years; held-out splits in F10_REPORT section 49); was ${e.status}/${e.source}` };
+      }
+    }
+    // round 24, R-OWNER-DECISION (schema owner-decisions/1): the owner's explicit choice for a part and a scope outranks every rule; stated Hador text still wins unless the decision says overrides_hador. Kill switch __F10_OWNER_OFF.
+    if (!globalThis.__F10_OFF && !globalThis.__F10_OWNER_OFF && ownerDecisions && Array.isArray(ownerDecisions.decisions) && ownerDecisions.schema === 'owner-decisions/1') {
+      const md = String(day.date).slice(5), nk = armKey((day.commemorations || []).map((c) => c.armenian).join(' ')), spec = (sc) => (sc.date ? 5 : 0) + (sc.eo != null && sc.weekday ? 4 : sc.eo != null ? 3 : 0) + (sc.md ? 2 : 0) + (sc.comm_key ? 1 : 0);
+      const match = (d) => { const sc = d.scope || {}; return d.source === 'owner' && sc.part && (sc.date || sc.md || sc.eo != null || sc.comm_key) && (!sc.date || sc.date === day.date) && (!sc.md || sc.md === md) && (sc.eo == null || sc.eo === day.easterOffset) && (!sc.weekday || sc.weekday === day.weekday) && (!sc.comm_key || nk.includes(sc.comm_key)); };
+      const byPart = new Map();
+      for (const d of ownerDecisions.decisions) if (match(d)) { const cur = byPart.get(d.scope.part); if (!cur || spec(d.scope) > spec(cur.scope) || (spec(d.scope) === spec(cur.scope) && String(d.timestamp) > String(cur.timestamp))) byPart.set(d.scope.part, d); }
+      for (const [part, d] of byPart) {
+        const ix = canonObj.parts.findIndex((x) => x.part === part), e = canonObj.parts[ix]; if (!e) continue;
+        const hadorNamed = hr.hymns.some((h) => !h.ruleLayer && /^hador/.test(h.source || '') && h.resolved && partsOfType(h.type).includes(part) && h.status === 'linked_exact');
+        if (hadorNamed && !d.overrides_hador) continue;
+        const flag = hadorNamed ? ' (the owner overrides a Hador-named opening)' : '';
+        if (d.choice && d.choice.not_applicable) { canonObj.parts[ix] = { ...e, status: 'not_applicable', source: 'owner', complete: true, hymns: [], candidates: [], needsReview: false, note: `owner decision ${d.id}: this part is not sung${flag}` }; continue; }
+        const id = d.choice && d.choice.hymnId, cid = id && canonOf(id), cl = cid && refinedCanons.canons[cid] && refinedCanons.canons[cid].hymns, at = cl ? cl.findIndex((x) => x.id === id) : -1;
+        if (at < 0) continue;
+        if (e.hymns && e.hymns[0] && e.hymns[0].hymnId === id && e.source === 'owner') continue;
+        const h = cl[at], basis = `owner decision ${d.id}${d.ledger_id ? ' (' + d.ledger_id + ')' : ''}${flag}`;
+        canonObj.parts[ix] = { ...e, status: 'present', source: 'owner', complete: true, needsReview: false, note: basis, hymns: [{ hymnId: h.id, canonId: cid, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: true, cues: h.cues || null, ode: h.ode || null, basis, confidence: 1 }], from: [{ canonId: cid, title: refinedCanons.canons[cid].title, startPage: (refinedCanons.canons[cid].pages || [])[0] || null }] };
       }
     }
     const hymns = hymnsFromResolution(hr.hymns);
