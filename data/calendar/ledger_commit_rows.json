@@ -461,6 +461,50 @@
    "strength": "internal-logic",
    "what_would_change_it": "owner choosing «Այսօր կանգնեցաք» p179 (item option A1)",
    "source_decision": "p2_hamp_mank; pass 4"
+  },
+  {
+   "id": "COMMIT-p4-jashoo-r2-r9",
+   "part": "jashoo/orhnutyun",
+   "situation_key": "winter Maccabees group; 7 April on a Sunday",
+   "our_pick": "Maccabees follow the martyrs series of the day mode (ER-J1 key); Annunciation night Orhnutyun also on Sundays",
+   "their_pick": "canon/series picks",
+   "justification": "L1 p2_jash_orh R2, R9: held-out Jashoo 96.9 -> 97.0, Orhnutyun page +0.1.",
+   "strength": "majority-of-sources",
+   "what_would_change_it": "printed evidence for another Jashoo",
+   "source_decision": "p2_jash_orh; pass 4"
+  },
+  {
+   "id": "COMMIT-p4-peter-paul",
+   "part": "mankunk/hampartsi",
+   "situation_key": "Sts. Apostles Peter and Paul (Dec 26-29)",
+   "our_pick": "canon hymns «Որ արփիահրաշ» SH97c8bd43e3 (Mankunk) and «Որ անպարագիրն» SHd8aa252806 (Hampartsi)",
+   "their_pick": "learned saints-group rule (p464 on a Tuesday 2028)",
+   "justification": "Directories 2015 (Mon), 2017 (Tue), 2019 (Thu) print the canon hymns on any weekday; held-out unchanged (tables already agreed), future Tue/Wed days change.",
+   "strength": "majority-of-sources",
+   "what_would_change_it": "another print",
+   "source_decision": "p2_hamp_mank; pass 4"
+  },
+  {
+   "id": "COMMIT-p4-stanza-fixes-declined",
+   "part": "hampartsi",
+   "situation_key": "Pentecost day 7 (Easter+55 Sat) «Հոգին սուրբ էր»; Kirakos and Ioughi «Վարդագոյն»",
+   "our_pick": "NOT applied",
+   "their_pick": "printed on 8 of 8 (Pentecost day 7) and 6 of 7 (Kirakos) directory dates",
+   "justification": "both are single stanzas inside larger catalog hymns (SH8103c282ec p269-270 stanza 7; SHe0f8f60ca7 p419 stanza 3). A runtime copy-split hymn did not take effect and lowered Hampartsi opening 95.7 -> 95.4; reverted. Needs hymn-level extraction in the catalog (an owner/extraction task). Apr 24 p238: the catalog has no hymn «Այսօր բերկրեալ» on pp.238-239 (p238 holds ԲՁ «Այսօր բեւեռեալ քո ՚ի խաչին» harts and other ԲՁ hymns; the agent read ԴՁ): unresolved, possibly an extraction gap.",
+   "strength": "weak",
+   "what_would_change_it": "catalog hymns for those stanzas",
+   "source_decision": "p2_hamp_mank; pass 4"
+  },
+  {
+   "id": "COMMIT-p4-jashoo-r6-r8-not-wired",
+   "part": "jashoo",
+   "situation_key": "Sunday Jashoo series by day mode (R6, 3 tags); David/James extension (R8, 2 tags)",
+   "our_pick": "NOT applied",
+   "their_pick": "agent proposals",
+   "justification": "R6 needs the catalog ids of the eight Sunday series hymns (pp.230-269) which are identified only by page; R8 needs the day set. 5 tags in total.",
+   "strength": "weak",
+   "what_would_change_it": "ids of the series hymns",
+   "source_decision": "p2_jash_orh; pass 4"
   }
  ]
 }

@@ -49,7 +49,7 @@ def build_overlay(recs, year, keep_fraction=1.0, source=''):
             r = rec['resolution']
             for part in targets:
                 if part not in PARTS: continue
-                row = {'tag': rec['tag_verbatim'][:80], 'incipit': rec.get('incipit_text'), 'mode': rec.get('mode'), 'kind': rec.get('kind'), 'series': rec.get('series_no')}
+                row = {'source': f'printed_directory_{year}', 'combined': base in ('mankunk+hampartsi', 'mankunk+jashoo') or None, 'tag': rec['tag_verbatim'][:80], 'incipit': rec.get('incipit_text'), 'mode': rec.get('mode'), 'kind': rec.get('kind'), 'series': rec.get('series_no')}
                 ok = r['status'] == 'resolved' and r.get('confidence') in ('high', 'medium') and r.get('hymn_id') and r.get('mode_agrees') is not False
                 if ok and part not in days.setdefault(iso, {}): days[iso][part] = dict(row, hymnId=r['hymn_id'], page=r.get('page'), confidence=r['confidence'], match=r.get('match'))
                 elif not ok: review.append(dict(row, date=iso, part=part, status=r['status'], confidence=r.get('confidence'), candidates=[c.get('hymn_id') for c in (r.get('candidates') or [])][:4], why='ambiguous / low / unresolved read: the engine keeps its own pick'))
