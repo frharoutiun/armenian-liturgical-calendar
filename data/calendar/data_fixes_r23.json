@@ -60,12 +60,54 @@
    "hymnId": "SH808bbaf980",
    "evidence": "L1 p2_jash_orh R4: Jashoo «Որ սիրողդ էք» p75 for the Cornelius group (Cornelius, Shmavon ... Polycarp), 8 of 8 printed editions, independent of mode (the agent text gave SH7a2e2f9f46, which is the page-55 hymn; the p75 hymn is SH808bbaf980)",
    "source": "p2_jash_orh"
+  },
+  {
+   "id": "DF-stephen-rome-hamp",
+   "part": "hampartsi",
+   "comm_key": "սրբոցնստեփանոսիհռոմայ",
+   "hymnId": "SH39f7e76723",
+   "evidence": "L1 p2_hamp_mank DATA_FIX: Stephen of Rome group Hampartsi p416 «Մարտիրոս եւ վկայ Քրիստոսի» ԴԿ",
+   "source": "p2_hamp_mank",
+   "over_named": true
+  },
+  {
+   "id": "DF-stephen-rome-mank",
+   "part": "mankunk",
+   "comm_key": "սրբոցնստեփանոսիհռոմայ",
+   "hymnId": "SH2a8484484d",
+   "evidence": "L1 p2_hamp_mank DATA_FIX: Stephen of Rome group Mankunk p257 «Ցնծայ այսօր փառօք միածնին» ԴՁ",
+   "source": "p2_hamp_mank",
+   "over_named": true
+  },
+  {
+   "id": "DF-kirakos-mank",
+   "part": "mankunk",
+   "comm_key": "սրբոցնկիրակոսիեւմօրնյւղի",
+   "hymnId": "SHe0f8f60ca7",
+   "evidence": "L1 p2_hamp_mank DATA_FIX: Kirakos and Ioughi Mankunk p419 «Յարմատոյ բարեաց քաղցր շառաւիղ» ԲԿ",
+   "source": "p2_hamp_mank"
+  },
+  {
+   "id": "DF-theodosius-mank",
+   "part": "mankunk",
+   "comm_key": "սրբոցնթէոդոսիթագ",
+   "hymnId": "SHbc20b9f94e",
+   "evidence": "L1 p2_hamp_mank DATA_FIX: Theodosius/Tigran group Mankunk p57 «Ով երանելիդ ամենեցուն» ԲԿ",
+   "source": "p2_hamp_mank"
   }
  ],
  "not_applied": [
   {
    "id": "DF-1031-der",
    "why": "a Hador record names the Der Hergnits (linked to p377 by the resolver): the guard keeps Hador first; the right fix is R-NAMED-IN-OWN-CANON (opt-in __F10_NAMEDOWN_ON)"
+  },
+  {
+   "id": "DF-gurias-hamp",
+   "why": "measured: fixes 7 older-year tags, breaks 2026-11-12 (the 2026 edition prints another hymn); the 2026 edition wins ties (owner default) -> not applied, in the ledger as weak"
+  },
+  {
+   "id": "DF-abgar-hamp",
+   "why": "measured: fixes 3 tags, breaks 5 (2013-12-21, 2015-12-19, 2019-12-21, 2020-12-19, 2026-12-19: unexplained overreach of the key) -> not applied"
   }
  ]
 }

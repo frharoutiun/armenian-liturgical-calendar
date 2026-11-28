@@ -603,7 +603,7 @@ export async function createCalendar(opts = {}) {
       const c0 = (day.commemorations || [])[0], eo = day.easterOffset, ix = canonObj.parts.findIndex((x) => x.part === 'hampartsi'), e = canonObj.parts[ix];
       if (e && e.status !== 'not_applicable' && c0 && ['saints_group', 'saint'].includes(c0.kind) && ['Mon', 'Tue', 'Thu'].includes(day.weekday) && !(eo != null && eo >= -48 && eo <= 6)) {
         const cat = featuresOf(day, hymnsRaw).cat, namedH = hr.hymns.some((h) => !h.ruleLayer && /^hador/.test(h.source || '') && h.resolved && partsOfType(h.type).includes('hampartsi') && h.status === 'linked_exact');
-        if (!namedH && ['martyr', 'soldier', ''].includes(cat || '')) {
+        if (!namedH && !(e.hymns && e.hymns[0] && /^rule DF-/.test(e.hymns[0].basis || '')) && ['martyr', 'soldier', ''].includes(cat || '')) {   // round 24: a data fix keyed to the group stands
           const SET = { 'ԱՁ': 'SHd6559a1827', 'ԱԿ': 'SHa50c50ce72', 'ԲՁ': 'SH97d10eb8b2', 'ԲԿ': 'SH6c1e365bf5', 'ԳՁ': 'SH1966761862', 'ԳԿ': 'SH730cbc0a47', 'ԴՁ': 'SHc3da4aa663', 'ԴԿ': 'SHe0fd13e6ed' };
           const dm = String(day.mode && day.mode.armenian || '').replace(/[^Ա-Ֆա-և]/g, '').toUpperCase(), id = SET[dm], cid = id && canonOf(id), cl = cid && refinedCanons.canons[cid].hymns, at = cl ? cl.findIndex((x) => x.id === id) : -1;
           if (at >= 0 && !(e.hymns && e.hymns[0] && e.hymns[0].hymnId === id)) {
@@ -641,9 +641,11 @@ export async function createCalendar(opts = {}) {
     if (!globalThis.__F10_OFF && !globalThis.__F10_DATAFIX_OFF && dataFixes && dataFixes.fixes) {
       const nk = armKey((day.commemorations || []).map((c) => c.armenian).join(' ')), md = String(day.date).slice(5);
       for (const fx of dataFixes.fixes) {
+        if (globalThis.__F10_DFSKIP && String(globalThis.__F10_DFSKIP).includes(fx.id)) continue;   // test/bisect aid
+        if (fx.source === 'p2_hamp_mank' && globalThis.__F10_DFP2HM_OFF) continue;   // round 24 data fixes of pass 2 (hampartsi/mankunk): their own kill switch
         if (fx.md && fx.md !== md) continue; if (fx.eo != null && day.easterOffset !== fx.eo) continue; if (fx.not_weekday && day.weekday === fx.not_weekday) continue; if (fx.comm_key && !nk.includes(fx.comm_key)) continue;
         const ix = canonObj.parts.findIndex((x) => x.part === fx.part), e = canonObj.parts[ix]; if (!e || e.status === 'not_applicable') continue;
-        if (hr.hymns.some((h) => !h.ruleLayer && /^hador/.test(h.source || '') && h.resolved && partsOfType(h.type).includes(fx.part) && h.status === 'linked_exact')) continue;
+        if (!fx.over_named && hr.hymns.some((h) => !h.ruleLayer && /^hador/.test(h.source || '') && h.resolved && partsOfType(h.type).includes(fx.part) && h.status === 'linked_exact')) continue;   // over_named (round 24): the fix states that the Hador cue resolves to another hymn than the printed one
         const id = fx.hymnId, cid = canonOf(id), cl = cid && refinedCanons.canons[cid].hymns, at = cl ? cl.findIndex((x) => x.id === id) : -1;
         if (at < 0 || (e.hymns && e.hymns[0] && e.hymns[0].hymnId === id)) continue;
         const h = cl[at], basis = `rule ${fx.id} (L1 sweep data fix): ${String(fx.evidence).slice(0, 110)}`;

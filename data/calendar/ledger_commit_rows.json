@@ -296,6 +296,28 @@
    "strength": "majority-of-sources",
    "what_would_change_it": "a Hador statement of another Jashoo for the group",
    "source_decision": "p2_jash_orh R4; this commit"
+  },
+  {
+   "id": "COMMIT-p2hm-datafixes",
+   "part": "hampartsi/mankunk",
+   "situation_key": "label keys: Stephen of Rome group (Hampartsi p416 + Mankunk p257), Kirakos (Mankunk p419), Theodosius/Tigran (Mankunk p57)",
+   "our_pick": "per-group printed hymns (data fixes DF-stephen-rome-*, DF-kirakos-mank, DF-theodosius-mank; kill switch __F10_DFP2HM_OFF; a data fix keyed to a group now stands against R-MARTYR-SET)",
+   "their_pick": "learned set hymns / day-mode rules",
+   "justification": "L1 p2_hamp_mank DATA_FIX rows. Keys re-derived with the engine armKey (the agent keys used another normaliser). Stephen group: 18 directory tags fixed, none broken; held-out Hampartsi 92.1 -> 92.4, Mankunk 93.6 -> 94.3 (keys are fitted on all years: in-sample).",
+   "strength": "majority-of-sources",
+   "what_would_change_it": "a Hador statement of another pair for the group",
+   "source_decision": "p2_hamp_mank DATA_FIX; this commit"
+  },
+  {
+   "id": "COMMIT-p2hm-declined-gurias-abgar",
+   "part": "hampartsi",
+   "situation_key": "Gurias/Samonas group (key սրբոցնգւրիասայսա) Hampartsi p450; Abgar (սրբոյնաբգարւնախա) Hampartsi p57",
+   "our_pick": "NOT applied: engine keeps its pick",
+   "their_pick": "older directories print p450 (7 of 8 years) / p57",
+   "justification": "Gurias: the fix gains 7 older-year tags but breaks 2026-11-12 (the newest edition prints another hymn); the 2026 edition wins ties. Abgar: gains 3, breaks 5 (Dec 19-21 days, key overreach unexplained). Owner may choose to apply Gurias.",
+   "strength": "weak",
+   "what_would_change_it": "owner choosing the older editions for Gurias",
+   "source_decision": "p2_hamp_mank; this session"
   }
  ]
 }
