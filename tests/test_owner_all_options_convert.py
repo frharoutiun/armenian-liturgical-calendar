@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ITEMS = os.environ.get('REVIEW_ITEMS') or '/Users/frharoutiun/Documents/Church/Coding/06 - Donatsooyts Digitization/output/site_build/REVIEW/items.json'
 if not os.path.exists(ITEMS): print('FAIL: review items.json not found at', ITEMS); sys.exit(1)
 it = json.load(open(ITEMS)); it = it['items'] if isinstance(it, dict) else it
-assert len(it) >= 75, len(it)
+assert len(it) >= 82, len(it)
 bad = []
 for x in it:
     opts = ['ours'] + [a['id'] for a in x['alternatives']]

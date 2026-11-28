@@ -543,6 +543,96 @@
    "A1": {
     "advisory": "process item: not an engine decision"
    }
+  },
+  "RULE-ANNUNSUN": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "switch",
+     "scope": {
+      "area": "engine"
+     },
+     "choice": {
+      "flag": "__F10_ANNUNSUN_ON",
+      "value": true
+     }
+    }
+   ]
+  },
+  "RULE-ERJ5": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "switch",
+     "scope": {
+      "area": "engine"
+     },
+     "choice": {
+      "flag": "__F10_ERJ5_ON",
+      "value": true
+     }
+    }
+   ]
+  },
+  "RULE-REGJAN": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "switch",
+     "scope": {
+      "area": "engine"
+     },
+     "choice": {
+      "flag": "__F10_REGJAN_ON",
+      "value": true
+     }
+    }
+   ]
+  },
+  "RULE-SUNJASH": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "switch",
+     "scope": {
+      "area": "engine"
+     },
+     "choice": {
+      "flag": "__F10_SUNJASH_ON",
+      "value": true
+     }
+    }
+   ]
+  },
+  "RULE-SUNTYPEONLY": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "switch",
+     "scope": {
+      "area": "engine"
+     },
+     "choice": {
+      "flag": "__F10_SUNTYPEONLY_ON",
+      "value": true
+     }
+    }
+   ]
+  },
+  "RULE-DF-DISABLED": {
+   "ours": [],
+   "A1": [
+    {
+     "kind": "switch",
+     "scope": {
+      "area": "engine"
+     },
+     "choice": {
+      "flag": "__F10_DF_ENABLE_DISABLED",
+      "value": true
+     }
+    }
+   ]
   }
  }
 }

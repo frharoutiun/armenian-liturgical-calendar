@@ -5,7 +5,7 @@ import fs from 'node:fs'; import assert from 'node:assert/strict';
 const ITEMS = process.env.REVIEW_ITEMS || '/Users/frharoutiun/Documents/Church/Coding/06 - Donatsooyts Digitization/output/site_build/REVIEW/items.json';
 if (!fs.existsSync(ITEMS)) { console.error('FAIL: review items.json not found at ' + ITEMS + ' (set REVIEW_ITEMS)'); process.exit(1); }
 const items = JSON.parse(fs.readFileSync(ITEMS, 'utf8')); const list = Array.isArray(items) ? items : items.items;
-assert.ok(list.length >= 75, 'expected the 75-item review page, found ' + list.length);
+assert.ok(list.length >= 82, 'expected the 82-item review page, found ' + list.length);
 const MAP = JSON.parse(fs.readFileSync(new URL('../data/calendar/owner_item_ops.json', import.meta.url), 'utf8')).items;
 const FLAGS = ['__F10_NAMES_PROV_ON', '__F10_COLL_SECOND_ON', '__F10_COMPOSED_OFF', '__F10_DISPSERIES_OFF', '__F10_PYFRI_OFF', '__F10_AGHNEXT_OFF', '__F10_MARTSET_OFF', '__F10_NAMEDOWN_ON', '__F10_EVELIST_OFF', '__F10_ANNUNSUN_ON', '__F10_ERJ5_ON', '__F10_REGJAN_ON', '__F10_SUNJASH_ON', '__F10_SUNTYPEONLY_ON', '__F10_DF_ENABLE_DISABLED'];
 const clear = () => { for (const f of FLAGS) delete globalThis[f]; delete globalThis.__F10_OWNERDEC; };
