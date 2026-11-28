@@ -274,6 +274,17 @@
    "strength": "stated-in-Hador",
    "what_would_change_it": "the broken 2016-08-29 case shown to be a different named hymn",
    "source_decision": "p2_jash_orh R1; this commit"
+  },
+  {
+   "id": "COMMIT-sept2-james-simon-link",
+   "part": "readings/hymns/names",
+   "situation_key": "Sept 2 Saturday row «Առաքելոցն Յակոբայ եւ Շմաւոնի» (TT-05, 12, 19, 26, 33)",
+   "our_pick": "linked to Hador record 246 (readings Wisdom 9:13-10:3, Micah 7:18-20, 1 Cor 12:28-13:3, John 20:24-31; Jashoo p75/Orhnutyun p72 through the record), named by the row (Holy Apostles James and Simon)",
+   "their_pick": "no record linked (engine used the day tone series); oracles (Andy, Vemkar, feed) read the four readings",
+   "justification": "Record 253 small print (p.522): James and Simon are celebrated on another Saturday than Thomas; the Taregir Sept 2 Saturday rows are that Saturday; record 246 carries their readings (scan-verified image 73). Replaces my earlier note that the link was unverified: the five row texts exist in the Taregir. Held-out Orhnutyun opening +0.1, Mankunk +0.1.",
+   "strength": "stated-in-Hador",
+   "what_would_change_it": "a Taregir row or Hador note placing James and Simon on another date",
+   "source_decision": "p2_jash_orh R7, readings3 RD3-20, readings4 R4-SEPT2; this commit"
   }
  ]
 }

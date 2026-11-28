@@ -136,6 +136,7 @@ function mapItem(ctx, day, item, cands, all = []) {
     if (ok.length === 1) return { id: ok[0].title_id, mode: 'series', basis: 'constant_offset_from_engine_anchor+label_wording', status: 'derived_single_evidence', via: ok[0].via };
     return { id: null, mode: 'label_uncorroborated', basis: eves.length ? 'the day has an eve title but the label wording does not corroborate it' : 'no eve title on this day', status: 'needs_human_review' };
   }
+  if (rec === 246 && item.rule === 'R-NAME-H2-ROW' && titleById('apostles_james_and_simon')) return { id: 'apostles_james_and_simon', mode: 'row', basis: 'Sept 2 Taregir row «Յակոբայ եւ Շմաւոնի» linked to record 246 for the readings (round 24, R7); the day keeps the row\'s own reviewed title', status: 'rule' };
   if (r && r.mode === 'fixed') return { id: r.title_id, mode: 'record', basis: r.match_basis, status: r.status, rec: r };
   if (r && (r.mode === 'ambiguous' || r.mode === 'unmapped')) return { id: null, mode: r.mode, basis: r.match_basis || r.reason || '', status: 'needs_human_review', alternatives: r.alternatives };
   if (src.row && !r && item.rule === 'R-NAME-H2-ROW') {
