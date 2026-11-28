@@ -733,7 +733,271 @@
    }
   ],
   "jan_start": 35,
-  "jan_start_note": "L1 sweep harts1: with the Hador cue day set (R-PENIT-CUE-DAYSET) printed place minus eligible-day index = 35 in 2013, 2015, 2017, 2019, 2020, 2022 and 2026 (used only with the cue day set)"
+  "jan_start_note": "L1 sweep harts1: with the Hador cue day set (R-PENIT-CUE-DAYSET) printed place minus eligible-day index = 35 in 2013, 2015, 2017, 2019, 2020, 2022 and 2026 (used only with the cue day set)",
+  "st_places41": [
+   {
+    "mode": "ԱՁ",
+    "series": "Ա",
+    "hymnId": "SH87e940ef45",
+    "p": 0
+   },
+   {
+    "mode": "ԱՁ",
+    "series": "Բ",
+    "hymnId": "SH8082c518a1",
+    "p": 1
+   },
+   {
+    "mode": "ԱՁ",
+    "series": "Գ",
+    "hymnId": "SH723614a0f6",
+    "p": 2
+   },
+   {
+    "mode": "ԱՁ",
+    "series": "Դ",
+    "hymnId": "SH154b8e208d",
+    "p": null,
+    "learned_from": "sacredtradition.am 2026-01-26 and 2026-06-24 (Հրց. ապաշխարութեան աձ. Դ., «Երգէին մանկունքն ի հնոցին»)"
+   },
+   {
+    "mode": "ԱՁ",
+    "series": "Ե",
+    "hymnId": "SH2a2498ec30",
+    "p": 4
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Ա",
+    "hymnId": "SHb788344dff",
+    "p": 6
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Բ",
+    "hymnId": "SH7f5fe37021",
+    "p": 7
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Գ",
+    "hymnId": "SH4cf5476dab",
+    "p": 8
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Դ",
+    "hymnId": "SH083744f455",
+    "p": 9
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Ե",
+    "hymnId": "SHaacef9a799",
+    "p": 10
+   },
+   {
+    "mode": "ԱԿ",
+    "series": "Զ",
+    "hymnId": "SHb282993f89",
+    "p": 11
+   },
+   {
+    "mode": "ԲՁ",
+    "series": "Ա",
+    "hymnId": "SH5f61680696",
+    "p": 12
+   },
+   {
+    "mode": "ԲՁ",
+    "series": "Բ",
+    "hymnId": "SH060f19733d",
+    "p": 13
+   },
+   {
+    "mode": "ԲՁ",
+    "series": "Գ",
+    "hymnId": "SHff4308d431",
+    "p": 14
+   },
+   {
+    "mode": "ԲՁ",
+    "series": "Դ",
+    "hymnId": "SHc7d3ba79e4",
+    "p": 15
+   },
+   {
+    "mode": "ԲԿ",
+    "series": "Ա",
+    "hymnId": "SHcf0e432d36",
+    "p": 18
+   },
+   {
+    "mode": "ԲԿ",
+    "series": "Բ",
+    "hymnId": "SH470c9d4a7f",
+    "p": 19
+   },
+   {
+    "mode": "ԲԿ",
+    "series": "Գ",
+    "hymnId": "SH8e83eb8fbd",
+    "p": 20
+   },
+   {
+    "mode": "ԲԿ",
+    "series": "Դ",
+    "hymnId": "SH91443bb05e",
+    "p": 21
+   },
+   {
+    "mode": "ԲԿ",
+    "series": "Ե",
+    "hymnId": "SH0619c68b99",
+    "p": 22
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Ա",
+    "hymnId": "SH8abcdbe93d",
+    "p": 24
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Բ",
+    "hymnId": "SHbc3328c9c0",
+    "p": 25
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Գ",
+    "hymnId": "SH8f54c4874e",
+    "p": 26,
+    "learned_from": "L1 sweep harts1/harts2: place id from the scan (p130/p131/p132/p142 margin «հրց աղց մի») and page order",
+    "candidate_hymnId": "SH8f54c4874e",
+    "hymnId_prev_r23": null
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Դ",
+    "hymnId": "SHb9275fc04e",
+    "p": 27
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Ե",
+    "hymnId": "SHfe32d809cc",
+    "p": 28,
+    "learned_from": "L1 sweep harts1/harts2: place id from the scan (p130/p131/p132/p142 margin «հրց աղց մի») and page order",
+    "candidate_hymnId": "SHfe32d809cc",
+    "hymnId_prev_r23": null
+   },
+   {
+    "mode": "ԳՁ",
+    "series": "Զ",
+    "hymnId": "SH774f2e4e7b",
+    "p": 29,
+    "learned_from": "L1 sweep harts1/harts2: place id from the scan (p130/p131/p132/p142 margin «հրց աղց մի») and page order",
+    "candidate_hymnId": "SH774f2e4e7b",
+    "hymnId_prev_r23": null
+   },
+   {
+    "mode": "ԳԿ",
+    "series": "Ա",
+    "hymnId": "SH86c39b46ec",
+    "p": 30
+   },
+   {
+    "mode": "ԳԿ",
+    "series": "Բ",
+    "hymnId": "SH9aa541239e",
+    "p": 31
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Ա",
+    "hymnId": "SH1eefd32cb2",
+    "p": 36
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Բ",
+    "hymnId": "SHf648b7008f",
+    "p": 37,
+    "hymnId_prev_r23": "SH1eefd32cb2",
+    "learned_from": "L1 sweep harts1/harts2: place id from the scan (p130/p131/p132/p142 margin «հրց աղց մի») and page order"
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Գ",
+    "hymnId": "SH26bb5acda5",
+    "p": 38,
+    "hymnId_prev_r23": null,
+    "learned_from": "L1 sweep harts1/harts2: place id from the scan (p130/p131/p132/p142 margin «հրց աղց մի») and page order"
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Դ",
+    "hymnId": "SH862726f424",
+    "p": 39
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Ե",
+    "hymnId": "SH5f068b9a8d",
+    "p": 40
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Զ",
+    "hymnId": "SH89e4e07f72",
+    "p": 41
+   },
+   {
+    "mode": "ԴՁ",
+    "series": "Է",
+    "hymnId": "SH8d7ada145f",
+    "learned_from": "L1 p2_harts P41: Wednesday chains 2013/2016/2017/2020 run Ե, Զ, Է, Ա, Բ, Գ, Դ, Ե, Զ; scan p145 «Որ զերիս մանկունսն»"
+   },
+   {
+    "mode": "ԴԿ",
+    "series": "Ա",
+    "hymnId": "SH4c9ed87430",
+    "learned_from": "L1 p2_harts P41: scan p155 «Աստուած հարցն մերոց», heading «Հարց ապաշխարութեան վեցերորդ շաբաթու աղուհացիցն. Վերջ ձայն», margin հրց դկ"
+   },
+   {
+    "mode": "ԴԿ",
+    "series": "Բ",
+    "hymnId": "SH6e41dd037c",
+    "learned_from": "L1 p2_harts P41: scan p155 «Օրհնեալ տէր Աստուած հարցն մերոց», margin հրց աղց մի դկ"
+   },
+   {
+    "mode": "ԴԿ",
+    "series": "Գ",
+    "hymnId": "SH5f56ee241f",
+    "p": 44
+   },
+   {
+    "mode": "ԴԿ",
+    "series": "Դ",
+    "hymnId": "SHa4fd18f53d",
+    "p": 45
+   },
+   {
+    "mode": "ԴԿ",
+    "series": "Ե",
+    "hymnId": "SHc66af36764",
+    "p": null,
+    "learned_from": "sacredtradition.am 2026-01-14 «Օրհնեալ ես Տէր Աստուած հարցն մերոց» + directories 2015-01-21/2016-01-18 (ԴԿ Զ)"
+   },
+   {
+    "mode": "ԴԿ",
+    "series": "Զ",
+    "hymnId": "SH8fa1fb0b55",
+    "p": null,
+    "learned_from": "sacredtradition.am 2026-01-21 «Աստուա՛ծ հարցն մերոց»"
+   }
+  ]
  },
  "lent": {
   "-48": {

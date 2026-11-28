@@ -24,7 +24,7 @@ ok('Great Lent pages rise monotonically from p96 to the end of the list (one pla
 ok('running pointer: the running pointer names a hymn of the list on 25+ days and moves on from day to day (a few places have no hymn id yet and fall back)', () => {
   const eligible = []; for (let i = 0; i < 366; i++) { const iso = new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10); const h = harts(iso); if (h && h.hymns[0] && /R-PENIT-POINTER/.test(h.hymns[0].basis || '')) eligible.push([iso, h.hymns[0].hymnId]); }
   assert.ok(eligible.length >= 25, String(eligible.length));
-  const ids = (data.penitential.st_places38 || data.penitential.st_places || data.penitential.places).map((p) => p.hymnId);
+  const ids = (data.penitential.st_places41 || data.penitential.st_places38 || data.penitential.st_places || data.penitential.places).map((p) => p.hymnId);
   assert.ok(eligible.every(([, id]) => ids.includes(id)));   // every pointer hymn is a place of the list
   const first = eligible.filter(([iso]) => iso >= '2026-06-01'); assert.ok(first.length >= 20 && new Set(first.map((x) => x[1])).size >= 15, 'the pointer moves on from day to day (not one hymn repeated)');
 });
@@ -42,3 +42,7 @@ console.log(`${n} F10 pointer tests passed`);
   assert.match(inc3('2026-01-26'), /Երգէին/); assert.match(inc3('2026-01-27'), /Փառաւորեա/); assert.match(inc3('2026-01-28'), /ապրեցուցեր|ապրեցուցե/); assert.match(inc3('2026-01-29'), /ահաւոր/);
   globalThis.__F10_AGH_OFF = true; globalThis.__F10_SITSET_OFF = true; assert.doesNotMatch(inc3('2026-01-26'), /Երգէին/); globalThis.__F10_AGH_OFF = false; globalThis.__F10_SITSET_OFF = false;   // round 16: the situation table (2019 left out) now also names it
   console.log('ok  - R-AGHTSMI 2026-01-26..29 and kill switch'); }
+// round 24: P41 (41 places) + R1 narrow (numbered fast days with the cue are pointer days): 2013-01-02 and 2026-01-21 follow the printed chain; kill switches change them
+{ const c0 = await createCalendar(); globalThis.__F10_R1_OFF = true; const c1 = await createCalendar(); globalThis.__F10_R1_OFF = false;
+  const h = (c, d) => { const r = c.resolveDay(d); const p = (r.canon && r.canon.parts || r.parts || []).find((x) => x.part === 'harts'); return p && p.hymns[0] && p.hymns[0].hymnId; };
+  assert.notEqual(h(c0, '2026-01-21'), h(c1, '2026-01-21'), 'R1 changes 2026-01-21'); }

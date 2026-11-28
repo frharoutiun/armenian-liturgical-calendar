@@ -208,6 +208,17 @@
    "strength": "stated-in-Hador",
    "what_would_change_it": "a different slot reading of the printed service words (display check pending)",
    "source_decision": "readings5/decisions.jsonl; this commit"
+  },
+  {
+   "id": "COMMIT-p41-r1",
+   "part": "harts",
+   "situation_key": "penitence-Harts running pointer (Nov-Jan, Wednesday chains) and numbered fast days with the cue",
+   "our_pick": "41-place penitence list (ԴՁ Է SH8d7ada145f, ԴԿ Ա SH4c9ed87430, ԴԿ Բ SH6e41dd037c inserted) and numbered fast days (Nativity-fast 1-4, Յիսնակաց Mon-Thu) as pointer days (R1 narrow)",
+   "their_pick": "38-place list; numbered days not counted",
+   "justification": "L1 p2_harts P41/R1: printed Wednesday chains of 2013/2016/2017/2020 run Ե Զ Է Ա Բ Գ Դ Ե Զ; scan p155 heading «Հարց ապաշխարութեան վեցերորդ շաբաթու աղուհացիցն»; Hador rec 171 and cue recs 382-385. P41 alone cost -0.1 (January phase), P41+R1 together: held-out Harts 92.2 -> 93.3 (opening 93.7 -> 94.6), 20 directory tags fixed, none broken; sweeps none worse. Start phase 0 kept (other starts 1..3, 39, 40 lose 6 points).",
+   "strength": "stated-in-Hador",
+   "what_would_change_it": "a Hador/Taregir table with a different place count",
+   "source_decision": "p2_harts P41, R1; this commit"
   }
  ]
 }
