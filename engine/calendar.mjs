@@ -146,7 +146,7 @@ export async function createCalendar(opts = {}) {
     if (!ptrTable || !overlayOf(y)) return ptrTable;
     if (phased.has(y)) return phased.get(y);
     const major = (arr, min) => { const c = new Map(); for (const v of arr) c.set(v, (c.get(v) || 0) + 1); let best = null, n = 0; for (const [v, k] of c) if (k > n) { best = v; n = k; } return n >= min ? best : null; };
-    const pen = ptrTable.penitential, pl = (pen.st_places38 || pen.st_places || pen.places), N = pl.length, idxOf = new Map(); pl.forEach((e, i) => { if (e.hymnId && !idxOf.has(e.hymnId)) idxOf.set(e.hymnId, i); });
+    const pen = ptrTable.penitential, pl = ((!globalThis.__F10_PEN41_OFF && pen.st_places41) || pen.st_places38 || pen.st_places || pen.places), N = pl.length, idxOf = new Map(); pl.forEach((e, i) => { if (e.hymnId && !idxOf.has(e.hymnId)) idxOf.set(e.hymnId, i); });
     const keyIdx = new Map(); pl.forEach((e, i) => { const hh = e.hymnId && hymnResolver.hymnById.get(e.hymnId); if (hh) { const k = armKey(hh.incipit).slice(0, 8) + '|' + normMode(hh.mode); if (!keyIdx.has(k)) keyIdx.set(k, i); } });
     const place = (pk) => { if (idxOf.has(pk.hymnId)) return idxOf.get(pk.hymnId); const hh = hymnResolver.hymnById.get(pk.hymnId); return hh ? (keyIdx.get(armKey(hh.incipit).slice(0, 8) + '|' + normMode(hh.mode)) ?? null) : null; };
     const st = [], jan = [];
