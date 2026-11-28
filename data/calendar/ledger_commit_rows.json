@@ -197,6 +197,17 @@
    "strength": "internal-logic",
    "what_would_change_it": "a Hador statement that both Sunday sets are read",
    "source_decision": "readings3 RD3-14, readings4 R4-381; this commit"
+  },
+  {
+   "id": "COMMIT-readings5-pagebreak",
+   "part": "readings",
+   "situation_key": "Hador 1 records 19,102,110,131,153,163,277,292,307,350,378 (lists cut at a page break), 36, 232, 138, 101, 226 Jonah",
+   "our_pick": "missing readings added (flag added_after_page_break_L1_readings5, needs_display_check, slot label from the printed service words); end verses and numeral slips corrected; rec 101 bracketed Matthew via an explicit row; page-table lookup of added readings uses the generic key",
+   "their_pick": "stored transcription stopped at the page break",
+   "justification": "L1 readings5 aligned 1561 page references against 1510 stored readings; each addition read from the next page of the Tonatsoyts scan (images 8-97), words match Arak29. Rec 138 Matthew 13:53-58 is medium (image not rendered). Feed parity 2026-2028: all_identical 845->853, all_different 232->220, main_different 168->159. Not changed: stored citations[] fields (the engine ignores them); rec 270 John 14:1-13 unresolvable (inside a rubric passage).",
+   "strength": "stated-in-Hador",
+   "what_would_change_it": "a different slot reading of the printed service words (display check pending)",
+   "source_decision": "readings5/decisions.jsonl; this commit"
   }
  ]
 }

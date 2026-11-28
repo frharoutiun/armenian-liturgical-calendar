@@ -45,8 +45,9 @@ ok('record supplements: the Sons of Thunder record gets its Acts / Catholic epis
     if (!r.commemorations.some((c) => /Որոտման/.test(c.armenian || ''))) continue;
     const c = cites(r).join(' | ');
     assert.ok(/Acts 12:1-11/.test(c) && /John 21:20-25/.test(c), d + ': ' + c);
-    const s = r.readings.find((x) => x.flags.includes('lectionary_table_supplement'));
-    assert.ok(s && s.supplement && s.supplement.daysTotal >= 2, 'supplement provenance');
+    // round 24 (L1 readings5): record 378's Acts / James / 1 John / John now come from the printed list (lost at a page break, scan-verified) and no longer need the supplement table; either provenance is accepted
+    const s = r.readings.find((x) => x.flags.includes('lectionary_table_supplement')), pb = r.readings.find((x) => x.flags.includes('added_after_page_break_L1_readings5'));
+    assert.ok((s && s.supplement && s.supplement.daysTotal >= 2) || pb, 'supplement provenance or printed page-break addition');
   }
 });
 console.log(n + ' tests ok');

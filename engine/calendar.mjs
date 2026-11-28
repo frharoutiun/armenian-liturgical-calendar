@@ -317,6 +317,8 @@ export async function createCalendar(opts = {}) {
         v.service = { class: known[0], label: sib.label, basis: 'passage unknown to the Jashots index; every other reading of the same Hador 1 record is ' + sib.label, share: null, confident: false, level: 'record-block-inferred' };
       }
       for (const v of itemViews) v.record = it.ordinal;   // the Hador 1 record this reading was parsed from (collision-day analysis)
+      // readings added after a page break (L1 readings4/5) are looked up in the Gospel page table like supplements (generic key), not under the record: the table was built before they were known
+      for (const v of itemViews) if ((v.flags || []).some((f) => /^added_after_page_break/.test(f))) v.recordOrdinal = null;
       if (secondaryComm.has(it.ordinal)) { for (const v of itemViews) { v.flags = [...new Set([...(v.flags || []), 'collision_secondary_commemoration'])]; secondaryReadings.push(v); } continue; }
       readings.push(...itemViews);
       for (const c of it.chants || []) chants.push({ recordOrdinal: it.ordinal, role: it.role, kind: c.kind, service: c.service, verbatim: c.verbatim, incipit: c.incipit, psalm: c.psalm_number, flags: c.flags || [] });

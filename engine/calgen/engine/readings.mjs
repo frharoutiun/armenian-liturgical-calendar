@@ -341,14 +341,26 @@ const READ_CORR = [[60, 'MIC', 3, 1, 3, 7, 'MIC', 4, 1, 4, 7], [71, 'JER', 4, 21
   [143, 'LUK', 14, 22, 14, 35, 'LUK', 13, 22, 13, 35], [188, 'JHN', 11, 11, 11, 16, 'JHN', 10, 11, 10, 16], [190, 'WIS', 4, 1, 4, 8, 'WIS', 3, 1, 3, 8], [212, '2KI', 19, 11, 19, 16, '1KI', 19, 11, 19, 16], [215, 'MAT', 12, 2, 12, 9, 'MAT', 18, 2, 18, 9],
   [285, 'PRO', 14, 1, 14, 7, 'PRO', 13, 1, 13, 7], [304, 'EPH', 3, 7, 3, 13, 'EPH', 4, 7, 4, 13], [320, 'EPH', 4, 1, 4, 10, 'EPH', 3, 1, 3, 10], [366, '1CO', 3, 9, 3, 16, '1CO', 4, 9, 4, 16], [24, '1PE', 2, 9, 2, 15, '2PE', 2, 9, 2, 15],
   // round 24, L1 readings4 (scan-verified, high): rec 91 Job 21:1-34 (printed Job 41:1-24), 137 2 Peter 3:10-18, 261 Isaiah 13:2-11, 270 Wisdom 14:1-8 (printed Առակ. ԺԳ.), 351 2 Corinthians 3:18-4:6
-  [91, 'JOB', 41, 1, 41, 24, 'JOB', 21, 1, 21, 34], [137, '2PE', 4, 10, 4, 18, '2PE', 3, 10, 3, 18], [261, 'ISA', 14, 1, 14, 11, 'ISA', 13, 2, 13, 11], [270, 'PRO', 13, 1, 13, 8, 'WIS', 14, 1, 14, 8], [351, '2CO', 4, 18, 4, 6, '2CO', 3, 18, 4, 6]];
+  [91, 'JOB', 41, 1, 41, 24, 'JOB', 21, 1, 21, 34], [137, '2PE', 4, 10, 4, 18, '2PE', 3, 10, 3, 18], [261, 'ISA', 14, 1, 14, 11, 'ISA', 13, 2, 13, 11], [270, 'PRO', 13, 1, 13, 8, 'WIS', 14, 1, 14, 8], [351, '2CO', 4, 18, 4, 6, '2CO', 3, 18, 4, 6],
+  // round 24, L1 readings5 (Tonatsoyts scan, high unless noted): end verses lost at a page break, numeral slips, the bracketed alternative book of rec 101
+  [102, 'JHN', 13, 12, null, null, 'JHN', 13, 12, 13, 15], [277, 'MRK', 10, 1, null, null, 'MRK', 10, 1, 10, 12], [350, 'ISA', 36, 22, null, null, 'ISA', 36, 22, 37, 11], [378, 'JER', 16, 16, null, null, 'JER', 16, 16, 16, 21],
+  [36, 'ISA', 19, 7, null, null, 'ISA', 18, 7, 19, 7], [232, '1CO', 13, 18, 13, 25, '1CO', 14, 18, 14, 25], [138, 'MAT', 14, 53, 14, 58, 'MAT', 13, 53, 13, 58], [226, 'JON', 4, 2, null, null, 'JON', 4, 2, 4, 2],
+  [101, 'MRK', 26, 17, 26, 30, 'MAT', 26, 17, 26, 30], [292, 'PRO', 27, 1, null, null, 'PRO', 27, 1, 27, 6]];
 // round 24, L1 readings4 R4-226: the printed list of the Twelve Prophets (record 226) runs over the page break onto p.515 (Tonatsoyts image 67); the transcription stopped after Jonah. Printed ranges, added as new items (flag), Jashots p.181 excerpts stay secondary.
-const READ_ADD = { 226: [['NAM', 1, 7, 1, 9], ['HAB', 1, 1, 1, 3], ['ZEP', 1, 7, 1, 8], ['HAG', 2, 7, 2, 10], ['ZEC', 7, 9, 7, 13], ['MAL', 1, 4, 1, 6], ['ROM', 11, 2, 11, 5], ['LUK', 13, 31, 13, 35]] };
+const READ_ADD = { 226: [['NAM', 1, 7, 1, 9], ['HAB', 1, 1, 1, 3], ['ZEP', 1, 7, 1, 8], ['HAG', 2, 7, 2, 10], ['ZEC', 7, 9, 7, 13], ['MAL', 1, 4, 1, 6], ['ROM', 11, 2, 11, 5], ['LUK', 13, 31, 13, 35]],
+  // L1 readings5: lists cut off at a page break; slot labels (6th item) come from the printed service words and need a display check
+  19: [['JHN', 10, 11, 10, 16, 'Gospel']], 110: [['ACT', 2, 22, 2, 41, 'Jashoo apostle'], ['LUK', 24, 1, 24, 12, 'Jashoo gospel'], ['MRK', 16, 2, 16, 8, 'Evening-first gospel'], ['LUK', 24, 1, 24, 12, 'Dismissal gospel']],
+  131: [['LUK', 23, 32, 23, 46, 'Cross-procession gospel'], ['MRK', 4, 26, 4, 34, 'Dismissal gospel']], 153: [['MRK', 10, 46, 11, 11, 'Dismissal gospel']],
+  163: [['ROM', 1, 18, 1, 25, 'Jashoo apostle'], ['MAT', 8, 5, 8, 13, 'Jashoo gospel'], ['MAT', 3, 16, 4, 2, 'Evening-first gospel'], ['JHN', 1, 29, 1, 34, 'Dismissal gospel']],
+  292: [['ISA', 43, 16, 43, 21, 'Reading'], ['2CO', 11, 21, 11, 29, 'Apostle'], ['MRK', 6, 45, 6, 56, 'Gospel']],
+  307: [['LAM', 3, 22, 3, 56, 'Reading'], ['1TI', 5, 17, 5, 21, 'Apostle'], ['MAT', 10, 26, 10, 33, 'Gospel']],
+  350: [['1TH', 3, 1, 3, 11, 'Apostle'], ['LUK', 13, 1, 13, 9, 'Gospel']],
+  378: [['ACT', 12, 1, 12, 11, 'Reading'], ['JAS', 1, 1, 1, 10, 'Catholic epistle'], ['1JN', 1, 1, 1, 7, 'Catholic epistle'], ['JHN', 21, 20, 21, 25, 'Gospel']] };
 function applyReadCorr(o, p) {
   if (globalThis.__F10_READCORR_OFF) return p;
   const c = READ_CORR.find((r) => r[0] === o && r[1] === p.book_id && r[2] === p.ch1 && r[3] === p.v1 && r[4] === p.ch2 && r[5] === p.v2); if (!c) return p;
   const bk = BOOKS.find((b) => b.id === c[6]);
-  return { ...p, printed_citation: { book_id: p.book_id, book: p.book, ch1: p.ch1, v1: p.v1, ch2: p.ch2, v2: p.v2 }, book_id: c[6], book: bk.en, book_hy: bk.hy, ch1: c[7], v1: c[8], ch2: c[9], v2: c[10], flags: [...(p.flags || []).filter((f) => !/^chapter_beyond_book|^end_before_start$/.test(f)), 'citation_normalised_L1_sweep'] };
+  return { ...p, printed_citation: { book_id: p.book_id, book: p.book, ch1: p.ch1, v1: p.v1, ch2: p.ch2, v2: p.v2 }, book_id: c[6], book: bk.en, book_hy: bk.hy, ch1: c[7], v1: c[8], ch2: c[9], v2: c[10], status: p.status === 'start_only' && c[10] != null ? 'complete' : p.status, flags: [...(p.flags || []).filter((f) => !/^chapter_beyond_book|^end_before_start$/.test(f) && !(p.status === 'start_only' && c[10] != null && /^(single_verse_or_start_only|ellipsis_after_start)$/.test(f))), 'citation_normalised_L1_sweep'] };
 }
 /** All parsed readings of the given Hador 1 record ordinals. Each item carries `ordinal` (record) and `index` (position in the record). */
 export function readingsForRecords(ctx, ordinals) {
@@ -359,7 +371,7 @@ export function readingsForRecords(ctx, ordinals) {
     // Scripture the digitisation left in `readings_unparsed` (e.g. «Մարգարէ Զաք. Գ. 7 - Դ. 9» on the feast of the prophet Zechariah): the same parser
     // reads it; anything that is not a scripture reference (psalm titles, «Մահ Զաքարիայ» rubrics, «տե՛ս ի Ճաշոցն» pointers) is left out, as before.
     if (!globalThis.__F10_READCORR_OFF) (READ_ADD[o] || []).forEach((c, k) => { const bk = BOOKS.find((b) => b.id === c[0]); if (!bk) return;
-      out.push({ ordinal: o, index: 100 + k, name_armenian: rec.name_armenian, verbatim: '', book: bk.en, book_hy: bk.hy, book_id: bk.id, kind: bk.cat, category: bk.cat, ch1: c[1], v1: c[2], ch2: c[3], v2: c[4], segments: [], status: 'complete', qualifiers: [], flags: ['added_after_page_break_L1_readings4'] }); });
+      out.push({ ordinal: o, index: 100 + k, name_armenian: rec.name_armenian, verbatim: '', book: bk.en, book_hy: bk.hy, book_id: bk.id, kind: bk.cat, category: bk.cat, ch1: c[1], v1: c[2], ch2: c[3], v2: c[4], segments: [], status: 'complete', qualifiers: [], flags: [o === 226 ? 'added_after_page_break_L1_readings4' : 'added_after_page_break_L1_readings5', ...(c[5] ? ['needs_display_check', 'slot:' + c[5]] : [])] }); });
     (rec.readings_unparsed || []).forEach((txt, j) => {
       for (const p of parseReadings(txt)) {
         if (!p.book_id || p.ch1 == null || p.v1 == null || !['complete', 'start_only'].includes(p.status)) continue;
