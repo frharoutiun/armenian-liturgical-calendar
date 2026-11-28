@@ -263,6 +263,17 @@
    "strength": "weak",
    "what_would_change_it": "moving the printed-place decision ahead of R-NAMED-HARTS for the kind cue of rec 367",
    "source_decision": "p2_harts R-MRT-ANCHOR-PRINTS-PLACE; this session"
+  },
+  {
+   "id": "COMMIT-jash-named-section",
+   "part": "jashoo",
+   "situation_key": "Hador recs 327 (Melitos group) and 366 (Ignatius/Addai/Maruta) «Զառաջնորդս եւ զվարդապետս»",
+   "our_pick": "p440 SH857f282061 (Hador-named, linked_section counts as named when the opening resolves to one hymn)",
+   "their_pick": "ER-J1 martyrs series by day mode",
+   "justification": "L1 p2_jash_orh R1: 15 of 15 non-Vank prints are p440; held-out Jashoo 95.9 -> 96.5; 16 tags fixed, 1 broken (2016-08-29); sweeps none worse. The Hador mode (ԳԿ/ԴՅ) differs from the hymn (ԳՁ), not a reason to drop the link.",
+   "strength": "stated-in-Hador",
+   "what_would_change_it": "the broken 2016-08-29 case shown to be a different named hymn",
+   "source_decision": "p2_jash_orh R1; this commit"
   }
  ]
 }
