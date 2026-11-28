@@ -52,6 +52,14 @@
    "hymnId": "SHbc6fc58f92",
    "evidence": "hampartsi DATA_FIX: Easter offset 11 «Քրիստոս յարեաւ ի մեռելոց» ԲԿ p200 (6 of 6 non-Vank years); stanza group carved by catalog_splits.json",
    "source": "hampartsi"
+  },
+  {
+   "id": "DF-cornelius-jashoo",
+   "part": "jashoo",
+   "comm_key": "սրբոցնկւռնելիոսիհարիւրապետին",
+   "hymnId": "SH808bbaf980",
+   "evidence": "L1 p2_jash_orh R4: Jashoo «Որ սիրողդ էք» p75 for the Cornelius group (Cornelius, Shmavon ... Polycarp), 8 of 8 printed editions, independent of mode (the agent text gave SH7a2e2f9f46, which is the page-55 hymn; the p75 hymn is SH808bbaf980)",
+   "source": "p2_jash_orh"
   }
  ],
  "not_applied": [

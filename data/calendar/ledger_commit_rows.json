@@ -285,6 +285,17 @@
    "strength": "stated-in-Hador",
    "what_would_change_it": "a Taregir row or Hador note placing James and Simon on another date",
    "source_decision": "p2_jash_orh R7, readings3 RD3-20, readings4 R4-SEPT2; this commit"
+  },
+  {
+   "id": "COMMIT-cornelius-jashoo",
+   "part": "jashoo",
+   "situation_key": "label key «Սրբոցն Կուռնէլիոսի հարիւրապետին, Շմաւոնի ... Պողիկարպոսի»",
+   "our_pick": "p75 «Որ սիրողդ էք արարչին» SH808bbaf980",
+   "their_pick": "ER-J1 series member of the day mode",
+   "justification": "L1 p2_jash_orh R4: 8 of 8 printed editions, one hymn, independent of mode. NOTE: the agent text gave id SH7a2e2f9f46 for p75; that id is the page-55 hymn, the p75 hymn is SH808bbaf980 (checked in canon_parts.json). Data-fix keys are fitted on all directory years, so the held-out gain (Jashoo 96.5 -> 96.9) is in-sample for this key.",
+   "strength": "majority-of-sources",
+   "what_would_change_it": "a Hador statement of another Jashoo for the group",
+   "source_decision": "p2_jash_orh R4; this commit"
   }
  ]
 }
