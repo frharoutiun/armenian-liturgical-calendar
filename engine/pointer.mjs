@@ -46,7 +46,7 @@ export function fridayHarts(day, table, easterIso, prevEasterIso) {
   if (!after && !before) return null;
   const base = Date.parse((after ? easterIso : prevEasterIso) + 'T00:00:00Z') + (49 + 5) * 864e5;
   const k = Math.floor((Date.parse(day.date + 'T00:00:00Z') - base) / (7 * 864e5)); if (k < 0) return null;
-  let i = (((k + (f.phase || 0)) % 8) + 8) % 8; if (f.swap_BK_DK && (i === 3 || i === 7)) i = i === 3 ? 7 : 3;
+  let i = (((k + (f.phase || 0)) % 8) + 8) % 8; if ((f.swap_BK_DK || (!globalThis.__F10_PYFRI_OFF && Number(day.date.slice(0, 4)) < 2026)) && (i === 3 || i === 7)) i = i === 3 ? 7 : 3;
   const e = f.list[i]; if (!e || !e.hymnId) return null;
   return { hymnId: e.hymnId, id: 'R-FRIDAY-HNK-CYCLE', why: `fast Friday, ${k} weeks after the Friday of Pentecost week: place ${i + 1} of the 8-mode cycle (${e.mode}); Hador 1 ord.178 «ի վերջանալն վերստին սկսիր»`, support: 'directories 2015, 2016, 2017, 2019, 2020, 2022, 2026: swap of ԲԿ and ԴԿ in six of them (owner question)' };
 }

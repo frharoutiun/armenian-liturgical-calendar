@@ -219,6 +219,17 @@
    "strength": "stated-in-Hador",
    "what_would_change_it": "a Hador/Taregir table with a different place count",
    "source_decision": "p2_harts P41, R1; this commit"
+  },
+  {
+   "id": "COMMIT-py-fri",
+   "part": "harts/metsatsutse/voghormya/der_hergnits",
+   "situation_key": "fast Fridays of years before 2026",
+   "our_pick": "older editions: BK/DK swap and the Friday cycle outranks the learned table (years < 2026 only; 2026+ keep the plain cycle)",
+   "their_pick": "plain cycle / learned table (151 of 176 Fridays right before)",
+   "justification": "L1 p2_harts PY-FRI: the swapped cycle equals the print on 176 of 176 Fridays of 2015-2022. Held-out Harts 93.3 -> 94.0, in-sample strict 92.8 -> 94.2, any-source 98.7 -> 99.2; no date >= 2026 changes. Earlier all-years version measured -0.5 (it broke 2026): this pre-2026-only variant does not. Cost: 2013 edition drifts (loses 3 of its Fridays). Against: book order and rec 178 «վերջ ձայն» contradict the swap; only the directories print it.",
+   "strength": "majority-of-sources",
+   "what_would_change_it": "owner ruling that past years must show the book order",
+   "source_decision": "p2_harts O1/PY-FRI; this commit"
   }
  ]
 }
