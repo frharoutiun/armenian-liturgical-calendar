@@ -13,7 +13,7 @@ r = subprocess.run([sys.executable, ROOT + '/tools/owner_review_to_decisions.py'
 assert r.returncode == 0, r.stdout + r.stderr
 d = json.load(open(out)); assert d['schema'] == 'owner-decisions/2'
 kinds = [x['kind'] for x in d['decisions']]
-assert kinds.count('fast') == 2 and kinds.count('hymn') == 3 and kinds.count('mode') == 1 and kinds.count('label_role') == 1 and kinds.count('switch') == 2, kinds   # Dec15, Dec17, Palm NA | PROV_ON, PYFRI_OFF
+assert kinds.count('fast') == 2 and kinds.count('hymn') == 3 and kinds.count('mode') == 1 and kinds.count('label_role') == 1 and kinds.count('switch') == 1, kinds   # Dec15, Dec17, Palm NA | PROV_ON (Friday swap 'ours' is now a no-op)
 assert 'advisory' in r.stdout and 'HYM-BK-JASHOO-MEMBER' in r.stdout
 v = subprocess.run([sys.executable, ROOT + '/tools/validate_owner_decisions.py', out], capture_output=True, text=True); assert v.returncode == 0, v.stdout
 # an invalid file is rejected

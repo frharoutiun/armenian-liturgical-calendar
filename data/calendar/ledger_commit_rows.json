@@ -439,6 +439,28 @@
    "strength": "majority-of-sources",
    "what_would_change_it": "a Hador/Taregir statement to the contrary",
    "source_decision": "p2_hamp_mank; pass 4"
+  },
+  {
+   "id": "COMMIT-p4-mrt-cue-step",
+   "part": "harts",
+   "situation_key": "martyrs cycle: days whose Hador Harts is the bare martyrs cue (e.g. 2026-12-15)",
+   "our_pick": "such a day takes one step of the cycle even when its Orhnutyun source is not a martyrs/penitential series (a precedence slip in the day-set test); 2026-12-15 -> p462, 12-17 -> p464 as printed",
+   "their_pick": "kind cue resolved to the first hymn of the tone (p461)",
+   "justification": "L1 p2_harts R-MRT-ANCHOR-PRINTS-PLACE, solved by fixing the cause (isM precedence), not by a printed-year overlay. Held-out Harts 94.5 -> 94.8; 7 directory tags fixed, 2 broken (2013-01-31, 02-04: the odd 2013 edition). Review item HYM-DEC15-17 recommends the 2026 print: now the engine default.",
+   "strength": "majority-of-sources",
+   "what_would_change_it": "owner choosing the p461/p462 reading (item HYM-DEC15-17 ours)",
+   "source_decision": "p2_harts; pass 4"
+  },
+  {
+   "id": "COMMIT-p4-palm-sunday-mankunk-na",
+   "part": "mankunk",
+   "situation_key": "Palm Sunday",
+   "our_pick": "Mankunk not applicable",
+   "their_pick": "engine p172 (unsupported)",
+   "justification": "L1 p2_hamp_mank M-PALM and review item FAST-PALM-VIGIL recommendation A2; held-out neutral.",
+   "strength": "internal-logic",
+   "what_would_change_it": "owner choosing «Այսօր կանգնեցաք» p179 (item option A1)",
+   "source_decision": "p2_hamp_mank; pass 4"
   }
  ]
 }

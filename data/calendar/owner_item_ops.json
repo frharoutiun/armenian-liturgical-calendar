@@ -36,7 +36,8 @@
    }
   },
   "HYM-AGHTSMI-WEEK": {
-   "ours": [
+   "ours": [],
+   "A1": [
     {
      "kind": "switch",
      "scope": {
@@ -48,11 +49,8 @@
      }
     }
    ],
-   "A1": {
-    "advisory": "current engine (R-AGHTSMI-NEXT-L) already starts from the last Wednesday place; a fixed start needs a table entry"
-   },
    "A2": {
-    "advisory": "same"
+    "advisory": "another fixed start needs a table entry (not implemented)"
    }
   },
   "HYM-NAMEDOWN": {
@@ -173,7 +171,8 @@
    ]
   },
   "HYM-FRIDAY-SWAP": {
-   "ours": [
+   "ours": [],
+   "A1": [
     {
      "kind": "switch",
      "scope": {
@@ -184,8 +183,7 @@
       "value": true
      }
     }
-   ],
-   "A1": []
+   ]
   },
   "HYM-PASTQUIRKS": {
    "ours": [],
@@ -269,11 +267,8 @@
    ]
   },
   "RD-SCAN-NUMERALS": {
-   "ours": {
-    "advisory": "the Sept 2 link is already applied (commit 'Sept 2 Saturday row linked'); declining it needs removing the row_links entries"
-   },
-   "A1": [],
-   "A2": {
+   "ours": [],
+   "A1": {
     "advisory": "rubric-only reading: no mechanism"
    }
   },
@@ -391,10 +386,11 @@
      "kind": "hymn",
      "scope": {
       "part": "mankunk",
-      "date": "2026-09-18"
+      "eo": 110,
+      "weekday": "Fri"
      },
      "choice": {
-      "hymnId": "SHbfec2010e2"
+      "hymnId": "SHfd181ae1ef"
      }
     }
    ]
