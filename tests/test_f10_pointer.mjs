@@ -46,3 +46,6 @@ console.log(`${n} F10 pointer tests passed`);
 { const c0 = await createCalendar(); const h = (d) => { const r = c0.resolveDay(d); const p = (r.canon && r.canon.parts || r.parts || []).find((x) => x.part === 'harts'); return p && p.hymns[0] && p.hymns[0].hymnId; };
   const on = h('2026-01-21'); globalThis.__F10_R1_OFF = true; const c1 = await createCalendar(); const r1 = c1.resolveDay('2026-01-21'); const p1 = (r1.canon && r1.canon.parts || r1.parts || []).find((x) => x.part === 'harts'); const off = p1.hymns[0].hymnId; globalThis.__F10_R1_OFF = false;
   assert.notEqual(on, off, 'R1 changes 2026-01-21'); }
+// round 24 R-AGHTSMI-NEXT-L: 2017-02-07 (Arajavorats Tuesday) follows the chain after the last Wednesday place; kill switch restores the fixed table
+{ const g = async (off) => { if (off) globalThis.__F10_AGHNEXT_OFF = true; const c = await createCalendar(); const r = c.resolveDay('2017-02-07'); const p = (r.canon && r.canon.parts || r.parts || []).find((x) => x.part === 'harts'); globalThis.__F10_AGHNEXT_OFF = false; return p.hymns[0].hymnId + '|' + p.hymns[0].basis; };
+  const on = await g(false), off = await g(true); assert.ok(/R-AGHTSMI-NEXT-L/.test(on) && !/R-AGHTSMI-NEXT-L/.test(off)); }

@@ -230,6 +230,17 @@
    "strength": "majority-of-sources",
    "what_would_change_it": "owner ruling that past years must show the book order",
    "source_decision": "p2_harts O1/PY-FRI; this commit"
+  },
+  {
+   "id": "COMMIT-aghtsmi-next-l",
+   "part": "harts",
+   "situation_key": "Arajavorats week Mon-Thu (Easter-69..-66)",
+   "our_pick": "next four elements of chain L after the Wednesday pointer last place",
+   "their_pick": "fixed table ԱՁ Դ, ԱԿ Ե, ԲՁ Բ, ԲՁ Գ (matches 4 of 8 directories); 2019 Vank and 2022 are off by one element",
+   "justification": "L1 p2_harts: the rule explains 6 of 8 directories (2013, 2015, 2016, 2017, 2020, 2026); held-out Harts 94.0 -> 94.2; fixes 6 directory tags, breaks 2019-02-12 (Vank). Hador 2 has hymn rows for the week in only 2 of 36 tables, so no Taregir source.",
+   "strength": "majority-of-sources",
+   "what_would_change_it": "a Taregir row stating the week start",
+   "source_decision": "p2_harts R-AGHTSMI-NEXT-L; this commit"
   }
  ]
 }

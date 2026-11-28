@@ -18,6 +18,18 @@ export function pointerHarts(day, table, yearDays, carry) {
     return { hymnId: e.hymnId, id: 'R-LENT-HARTS-LIST', why: `Great Lent, day ${eo + 49} (Easter offset ${eo}): the ${e.series}. Harts of the first-side/second-side list in the mode ${e.mode} (Hador 1, ordinals 51-69: «Հարց Ապաշխարութեան ասա կարգաւ»)`, support: `${e.n} of ${e.of} directories` };
   }
   // F10 round 11, R-AGHTSMI: Mon..Thu of the Arajavorats week (Easter offset -69..-66) take ԱՁ Դ, ԱԿ Ե, ԲՁ Բ, ԲՁ Գ (Taregir «Հարց աղց.»; directories 2013, 2015, 2020, 2026 and sacredtradition.am 2026-01-26..29; other years run the same chain from another start: unmodelled). Kill switch __F10_AGH_OFF.
+  // round 24, R-AGHTSMI-NEXT-L (L1 p2_harts): the Arajavorats week Mon-Thu takes the next four elements of the chain L (the places carrying the margin mark «աղց մի») AFTER the place the Wednesday pointer used last, in list order (cyclic).
+  // Explains 2013, 2015, 2016, 2017, 2020, 2026 (6 of 8 directories) against 4 for the fixed table. Kill switch __F10_AGHNEXT_OFF.
+  if (!globalThis.__F10_AGHNEXT_OFF && !globalThis.__F10_AGH_OFF && carry && carry.janDays && eo != null && eo >= -69 && eo <= -66) {
+    const pen1 = table.penitential, pl1 = stList(pen1), N1 = pl1.length, LK = ['ԴԿ Զ', 'ԱՁ Դ', 'ԱԿ Ե', 'ԲՁ Բ', 'ԲՁ Գ', 'ԲԿ Ա', 'ԲԿ Դ', 'ԲԿ Ե', 'ԳՁ Գ', 'ԳԿ Ա'];
+    const Lidx = LK.map((k) => pl1.findIndex((x) => x.mode + ' ' + x.series === k)).filter((i) => i >= 0).sort((x, y) => x - y);
+    if (Lidx.length === LK.length && carry.janDays.length) {
+      const last = ((globalThis.__F10_STPEN_START ?? pen1.st_start ?? 0) + carry.prevCount + carry.janDays.length - 1) % N1;
+      let j = Lidx.findIndex((i) => i > last); if (j < 0) j = 0;
+      const e1 = pl1[Lidx[(j + (eo + 69)) % Lidx.length]];
+      if (e1 && e1.hymnId) return { hymnId: e1.hymnId, id: 'R-AGHTSMI-NEXT-L', why: `Arajavorats week day ${eo + 70}: the ${eo + 70}th element of the chain L after the Wednesday pointer's last place (${pl1[last].mode} ${pl1[last].series}): ${e1.mode} ${e1.series}`, support: 'directories 2013, 2015, 2016, 2017, 2020, 2026 (6 of 8); 2019/2022 off by one element' };
+    }
+  }
   if (!globalThis.__F10_AGH_OFF && table.aghtsmi && eo != null && eo >= -69 && eo <= -66 && table.aghtsmi.days[String(eo)]) return { hymnId: table.aghtsmi.days[String(eo)], id: 'R-AGHTSMI', why: table.aghtsmi.rule + ' (' + table.aghtsmi.evidence + ')', support: 'learned from directories + sacredtradition.am, confidence ' + table.aghtsmi.confidence };
   // F10 round 16, R-PENIT-JAN (backlog: the January pointer carry-over): the running pointer of the ordinary fast weekdays goes on after the new year until the Arajavorats week: the k-th eligible day of the year before plus the eligible days of January. Kill switch __F10_JAN_OFF.
   if (!globalThis.__F10_JAN_OFF && carry && eligibleJan(day)) {
