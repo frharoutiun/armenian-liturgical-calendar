@@ -120,6 +120,17 @@
    "strength": "stated-in-Hador",
    "what_would_change_it": "another scan reading",
    "source_decision": "commit ac04eb1"
+  },
+  {
+   "id": "COMMIT-hw-labels-english-trim",
+   "part": "commemoration names",
+   "situation_key": "Great Tuesday/Friday headings; Oct 25-26 Hipirichians; Nov 30 Gennaro/Mercurius",
+   "our_pick": "labels added from Hador 1 recs 97/104/105; English components trimmed to the saints the Armenian heading names",
+   "their_pick": "oracle (Vemkar/Andy) headings; Andy composite names",
+   "justification": "L1 justify ORACLE_JUSTIFIED (naming only, placement unchanged) and English composite defects: the engine folded saints of other records into one name.",
+   "strength": "stated-in-Hador",
+   "what_would_change_it": "owner preferring the composite names",
+   "source_decision": "this commit; justify/SUMMARY.md"
   }
  ]
 }
