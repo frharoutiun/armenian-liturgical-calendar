@@ -42,7 +42,7 @@ console.log(`${n} F10 pointer tests passed`);
   assert.match(inc3('2026-01-26'), /Երգէին/); assert.match(inc3('2026-01-27'), /Փառաւորեա/); assert.match(inc3('2026-01-28'), /ապրեցուցեր|ապրեցուցե/); assert.match(inc3('2026-01-29'), /ահաւոր/);
   globalThis.__F10_AGH_OFF = true; globalThis.__F10_SITSET_OFF = true; assert.doesNotMatch(inc3('2026-01-26'), /Երգէին/); globalThis.__F10_AGH_OFF = false; globalThis.__F10_SITSET_OFF = false;   // round 16: the situation table (2019 left out) now also names it
   console.log('ok  - R-AGHTSMI 2026-01-26..29 and kill switch'); }
-// round 24: P41 (41 places) + R1 narrow (numbered fast days with the cue are pointer days): 2013-01-02 and 2026-01-21 follow the printed chain; kill switches change them
-{ const c0 = await createCalendar(); globalThis.__F10_R1_OFF = true; const c1 = await createCalendar(); globalThis.__F10_R1_OFF = false;
-  const h = (c, d) => { const r = c.resolveDay(d); const p = (r.canon && r.canon.parts || r.parts || []).find((x) => x.part === 'harts'); return p && p.hymns[0] && p.hymns[0].hymnId; };
-  assert.notEqual(h(c0, '2026-01-21'), h(c1, '2026-01-21'), 'R1 changes 2026-01-21'); }
+// round 24: P41 (41 places) + R1 narrow (numbered fast days with the cue are pointer days): R1 changes 2026-01-21 (kill switch read at resolve time)
+{ const c0 = await createCalendar(); const h = (d) => { const r = c0.resolveDay(d); const p = (r.canon && r.canon.parts || r.parts || []).find((x) => x.part === 'harts'); return p && p.hymns[0] && p.hymns[0].hymnId; };
+  const on = h('2026-01-21'); globalThis.__F10_R1_OFF = true; const c1 = await createCalendar(); const r1 = c1.resolveDay('2026-01-21'); const p1 = (r1.canon && r1.canon.parts || r1.parts || []).find((x) => x.part === 'harts'); const off = p1.hymns[0].hymnId; globalThis.__F10_R1_OFF = false;
+  assert.notEqual(on, off, 'R1 changes 2026-01-21'); }
