@@ -505,6 +505,83 @@
    "strength": "weak",
    "what_would_change_it": "ids of the series hymns",
    "source_decision": "p2_jash_orh; pass 4"
+  },
+  {
+   "id": "COMMIT-p5-stanza-copies",
+   "part": "hampartsi",
+   "situation_key": "Pentecost day 7 (Easter+55 Sat), Kirakos and Ioughi, Poon Paregentan",
+   "our_pick": "additional pickable hymns carved as COPIES of single stanzas (catalog_splits copy:true; parents keep all stanzas): «Հոգին սուրբ էր» SH26042e6b26 p270 ԴՁ, «Վարդագոյն» SH032dab4d2d p419 ԲԿ, «Այսօր յօրինակ» SH354cabdc71 p84 ԴԿ; fixes DF-pentecost7-hamp, DF-kirakos-hamp, DF-poon-hamp",
+   "their_pick": "engine picks from the day canon / tables",
+   "justification": "Directories print these on 8/8, 6/7 and the Poon Paregentan dates. Earlier negative result (pass 4) was an invalid experiment: my edit put a // comment in the middle of the split loader line, which swallowed the splice, so no new hymn was inserted. Measured now: no change in held-out or in the wrong-tag count (the tags were already matched through other routes); kept because they are additive, consistent with the directories and cost nothing.",
+   "strength": "majority-of-sources",
+   "what_would_change_it": "owner/scan showing the stanza is not a separate Hampartsi",
+   "source_decision": "p2_hamp_mank; pass 5"
+  },
+  {
+   "id": "COMMIT-p5-apr24",
+   "part": "hampartsi",
+   "situation_key": "April 24 (from 2026)",
+   "our_pick": "SHd6193d8f47 p238 (catalog incipit «Այսօր բեւեռեալ քո ՚ի խաչին» ԲՁ; the printed «Այսօր բերկրեալ» ԴՁ resolves to it in the oracle)",
+   "their_pick": "older editions print other hymns on this date (Easter-offset dependent)",
+   "justification": "Search result: no hymn with the incipit «Այսօր բերկրեալ» exists in the catalog or the Krapar corpus; the closest are «Այսօր բեւեռեալ» (p238, ԲՁ harts), and the stanza «Այսօր բերկրեցան կանայքն իւղաբերք» (stanza 3 of the Der Hergnits SH46e006f858 pp238-239). The directories 2017, 2020, 2026 print it; the 2026 edition wins ties: fix from min_year 2026. Mode ԴՁ (print) vs ԲՁ (catalog) is a Բ/Դ mismatch: owner check.",
+   "strength": "majority-of-sources",
+   "what_would_change_it": "a scan check of p238 (mode and opening)",
+   "source_decision": "pass 5"
+  },
+  {
+   "id": "COMMIT-p5-jashoo-r6",
+   "part": "jashoo",
+   "situation_key": "plain Sundays outside Lent/Eastertide",
+   "our_pick": "series member of the day mode (pp.230-269: ԱՁ SH0ac2665662, ԲՁ SH626a529eb7, ԲԿ SHdd7768cefd, ԳՁ SHc7dd913aa6, ԳԿ SH94bc476eee, ԴՁ SH4e46837848, ԴԿ SHe7ba21e2e0, ԱԿ SHbb31987ac1)",
+   "their_pick": "the day canon's hymn",
+   "justification": "p2_jash_orh R6; held-out Jashoo 97.0 -> 97.1.",
+   "strength": "majority-of-sources",
+   "what_would_change_it": "a Hador record naming an opening",
+   "source_decision": "p2_jash_orh; pass 5"
+  },
+  {
+   "id": "COMMIT-p5-regime-fri-leaves",
+   "part": "hampartsi/mankunk",
+   "situation_key": "weekday regime leaves for Friday in ԴՁ (Hampartsi) and ԴՁ, ԲՁ (Mankunk)",
+   "our_pick": "the Friday leaf equals the other weekdays' leaf, as in every other mode",
+   "their_pick": "no leaf: the learned table decided",
+   "justification": "hador_regime.json had no (Fri, ԴՁ) leaf for Hampartsi and no (Fri, ԴՁ/ԲՁ) for Mankunk; the Jan Fridays 2015/2020/2026 print p146 «Ըզքեզ կարդամք». Held-out Hampartsi 93.2 -> 93.4.",
+   "strength": "majority-of-sources",
+   "what_would_change_it": "a Friday-specific print",
+   "source_decision": "p2_hamp_mank; pass 5"
+  },
+  {
+   "id": "COMMIT-p5-hierarchs-mank",
+   "part": "mankunk",
+   "situation_key": "11-03 hierarchs («Սրբոց հայրապետացն»)",
+   "our_pick": "«Ով հրաշալի նախահարք» p393 SHe092860a61",
+   "their_pick": "tone set",
+   "justification": "p2_hamp_mank MK row 2022-11-03; held-out Mankunk opening +0.1.",
+   "strength": "weak",
+   "what_would_change_it": "more years",
+   "source_decision": "p2_hamp_mank; pass 5"
+  },
+  {
+   "id": "COMMIT-p5-kirakos-protected",
+   "part": "mankunk",
+   "situation_key": "Kirakos and Ioughi Mankunk",
+   "our_pick": "«Յարմատոյ» p419 even when the Hador names «Զարմանալի» p418",
+   "their_pick": "R-HADOR-NAMED",
+   "justification": "an over_named data fix is no longer replaced by R-HADOR-NAMED (two derivable tags 2015-01-22 and 2026-01-22 fixed; held-out Mankunk 96.0 -> 96.1).",
+   "strength": "majority-of-sources",
+   "what_would_change_it": "the Hador cue shown to be the printed opening",
+   "source_decision": "pass 5"
+  },
+  {
+   "id": "COMMIT-p5-annunciation-oracle",
+   "part": "orhnutyun",
+   "situation_key": "Annunciation 2017-04-07, 2022-04-07, 2026-04-07 (the 4 \"derivable\" tags of pass 4 were 3 oracle artefacts)",
+   "our_pick": "p16 «Խորհուրդն անճառ» (unchanged)",
+   "their_pick": "original oracle files the Hangstean-slot tag as the Orhnutyun",
+   "justification": "Verified: oracle_scoring_copy_r23.json (= /tmp/oracle_fixed.json) lists orhnutyun = «Օրհ. ակ. Խորհուրդն անճառ» and the Hangstean slot as orhnutyun_hangstean_slot for 2017, 2022 and 2026; the original oracle.json has them swapped. tools/f17_classify.py now honours F10_ORACLE, so the recount uses the corrected copy: 254 wrong of 11,125.",
+   "strength": "stated-in-Hador",
+   "what_would_change_it": "n/a (scoring artefact)",
+   "source_decision": "pass 5"
   }
  ]
 }

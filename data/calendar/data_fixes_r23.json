@@ -134,6 +134,54 @@
    "hymnId": "SHd8aa252806",
    "evidence": "L1 p2_hamp_mank: Peter and Paul canon (p65-68) own Mankunk «Որ արփիահրաշ» and Hampartsi «Որ անպարագիրն է յէութեան» (canons[56].hymns[5,6])",
    "source": "p2_hamp_mank_pp"
+  },
+  {
+   "id": "DF-pentecost7-hamp",
+   "part": "hampartsi",
+   "hymnId": "SH26042e6b26",
+   "over_named": true,
+   "evidence": "L1 p2_hamp_mank (pass 5): day 7 of Pentecost (Easter+55 Saturday) «Հոգին սուրբ էր» ԴՁ, printed on 8 of 8 directory dates",
+   "source": "p5_stanza_DF-pentecost7-hamp",
+   "eo": 55,
+   "weekday": "Sat"
+  },
+  {
+   "id": "DF-kirakos-hamp",
+   "part": "hampartsi",
+   "hymnId": "SH032dab4d2d",
+   "over_named": true,
+   "evidence": "L1 p2_hamp_mank (pass 5): Kirakos and Ioughi «Վարդագոյն» ԲԿ (2013, 2016, 2017, 2019, 2022, 2026)",
+   "source": "p5_stanza_DF-kirakos-hamp",
+   "comm_key": "սրբոցնկիրակոսիեւմօրնյւղի"
+  },
+  {
+   "id": "DF-poon-hamp",
+   "part": "hampartsi",
+   "hymnId": "SH354cabdc71",
+   "over_named": true,
+   "evidence": "L1 p2_hamp_mank (pass 5): Poon Paregentan «Այսօր յօրինակ» = stanzas 3-4 of the Orhnutyun «Բանն որ ընդ հօր յէութեան» (pp.84-85)",
+   "source": "p5_stanza_DF-poon-hamp",
+   "eo": -49,
+   "weekday": "Sun"
+  },
+  {
+   "id": "DF-0424-hamp",
+   "part": "hampartsi",
+   "md": "04-24",
+   "min_year": 2026,
+   "hymnId": "SHd6193d8f47",
+   "over_named": false,
+   "evidence": "pass 5 (Apr 24 search): the hymn «Այսօր բերկրեալ» ԴՁ p238 of the 2017, 2020 and 2026 directories is the catalog hymn SHd6193d8f47 (p238, catalog incipit «Այսօր բեւեռեալ քո ՚ի խաչին», ԲՁ; the oracle resolver maps the printed word to it); older editions print other hymns on this date (Easter-offset dependent): the 2026 edition wins, so the fix applies from 2026",
+   "source": "p5_0424"
+  },
+  {
+   "id": "DF-hierarchs-1103-mank",
+   "part": "mankunk",
+   "md": "11-03",
+   "comm_key": "սրբոցհայրապետացն",
+   "hymnId": "SHe092860a61",
+   "evidence": "L1 p2_hamp_mank MK (2022-11-03): the hierarchs' own Mankunk p393 «Ով հրաշալի նախահարք» ԳՁ before the tone set",
+   "source": "p2_hamp_mank_hier"
   }
  ],
  "not_applied": [

@@ -37,6 +37,67 @@
     ]
    },
    "evidence": "hampartsi HMP-2013-04-11 DATA_FIX: Easter+11 prints «Քրիստոս յարեաւ» ԲԿ in 6 of 6 non-Vank years; scan p200 viewed by the agent; Krapar corpus holds the ՏԷՐ stanza group AS-328921a57acb, AS-e8667cd15596, AS-47f39b3cab5a (section 50 Ashkharhamatran canon neighbours) inside the p200 ԲԿ Sunday block SHc82804515f. Carved reversibly; source text unchanged."
+  },
+  {
+   "hymnId": "SH8103c282ec",
+   "take_ids": [
+    "AS-fdd9b7c45332"
+   ],
+   "copy": true,
+   "new": {
+    "id": "SH26042e6b26",
+    "part": "hampartsi",
+    "cat": "Համբարձի",
+    "cat_printed": "հմբ",
+    "incipit": "Հոգին սուրբ էր միշտ եւ է եւ եղիցի",
+    "page": 270,
+    "pages": [
+     270
+    ],
+    "mode": "ԴՁ"
+   },
+   "evidence": "L1 p2_hamp_mank (pass 5): day 7 of Pentecost (Easter+55 Saturday) «Հոգին սուրբ էր» ԴՁ, printed on 8 of 8 directory dates; additional pickable unit, the parent keeps all its stanzas"
+  },
+  {
+   "hymnId": "SHe0f8f60ca7",
+   "take_ids": [
+    "AS-b15284f35863"
+   ],
+   "copy": true,
+   "new": {
+    "id": "SH032dab4d2d",
+    "part": "hampartsi",
+    "cat": "Համբարձի",
+    "cat_printed": "հմբ",
+    "incipit": "Վարդագոյն վառեալ ծաղիկ ի նորատունկ բուրաստանի",
+    "page": 419,
+    "pages": [
+     419
+    ],
+    "mode": "ԲԿ"
+   },
+   "evidence": "L1 p2_hamp_mank (pass 5): Kirakos and Ioughi «Վարդագոյն» ԲԿ (2013, 2016, 2017, 2019, 2022, 2026); additional pickable unit, the parent keeps all its stanzas"
+  },
+  {
+   "hymnId": "SH59e606014a",
+   "take_ids": [
+    "AS-3c716f9de623",
+    "AS-f5c739c65392"
+   ],
+   "copy": true,
+   "new": {
+    "id": "SH354cabdc71",
+    "part": "hampartsi",
+    "cat": "Համբարձի",
+    "cat_printed": "հմբ",
+    "incipit": "Այսօր յօրինակ նախաստեղծին Ադամայ",
+    "page": 84,
+    "pages": [
+     84
+    ],
+    "mode": "ԴԿ"
+   },
+   "evidence": "L1 p2_hamp_mank (pass 5): Poon Paregentan «Այսօր յօրինակ» = stanzas 3-4 of the Orhnutyun «Բանն որ ընդ հօր յէութեան» (pp.84-85); additional pickable unit, the parent keeps all its stanzas"
   }
  ]
 }

@@ -63,7 +63,10 @@ def UND(x):
            'SINGLETON': 'no other directory year has this situation: one print only, nothing to derive a rule from',
            'WEAK-ONE-YEAR': 'one other year agrees and none disagree: one corroboration only, below the threshold for a rule',
            'SELF-DISAGREE': 'the directory years print different hymns for this situation (the printed editions disagree among themselves): only an edition choice (2026 edition wins ties) can settle it'}.get(cl, 'unclassified')
-    return {'status': 'truly undecidable from the sources', 'class': cl, 'reason': why, 'agree_years': ag, 'disagree_years': dis, 'edition_rule': 'the 2026 edition wins ties; 2019 (Vank) is never adopted'}
+    e = x.get('engine') or {}
+    winner = f"stated winner: the engine pick (p{e.get('page')} {e.get('mode')}) by rule {str(e.get('basis') or e.get('source'))[:90]}; the printed year {x.get('year')} differs (p{(x.get('printed') or {}).get('pages')}); where the editions disagree the 2026 edition wins ties and 2019 (Vank) is never adopted"
+    anysrc = bool(ag) or (x.get('year') == 2026)
+    return {'status': 'truly undecidable from the sources', 'class': cl, 'reason': why, 'agree_years': ag, 'disagree_years': dis, 'edition_rule': 'the 2026 edition wins ties; 2019 (Vank) is never adopted', 'stated_winner': winner, 'any_source_counted': {'engine_matches_some_directory_year': bool(ag), 'years': ag, 'metric': 'tools/f27_anysource.py counts the pick right if ANY source (directory year, site, Andy, Vemkar) prints it: see FINAL_STATE.md'}}
 if len(sys.argv) > 1:
     d = json.load(open(sys.argv[1]))
     for x in d['rows']:
