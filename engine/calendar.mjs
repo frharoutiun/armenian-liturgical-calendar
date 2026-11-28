@@ -617,6 +617,18 @@ export async function createCalendar(opts = {}) {
         canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: true, note: basis, hymns: [{ hymnId: h.id, canonId: cid, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: false, cues: h.cues || null, ode: h.ode || null, odeSet: h.ode_set || null, toneSet: null, basis, confidence: 0.85 }], from: [{ canonId: cid, title: refinedCanons.canons[cid].title, startPage: (refinedCanons.canons[cid].pages || [])[0] || null }] };
       }
     }
+    // round 24, R-SET-FOLLOWS-CANON (L1 sitedays SD-028): a Hador 1 rubric ending «իւր սարօքն» ('with its set') means the Harts, Mets., Vogh. and Der Hergnits of the day are those of the Orhnutyun's own canon.
+    // Applied only to parts the engine filled by a learned/series rule (source 'rule'/'generic_rule'), never to a part a Hador/Taregir text names; exactly one hymn of that part in the canon. Kill switch __F10_SETCANON_OFF.
+    if (!globalThis.__F10_OFF && !globalThis.__F10_SETCANON_OFF && (day.records || []).some((o) => { const rec = rb.H1.get(o); return !!rec && armKey(rec.rubrics_verbatim || '').includes(armKey('իւր սարօքն')); })) {
+      const oh = canonObj.parts.find((x) => x.part === 'orhnutyun' && x.hymns && x.hymns[0]), ocid = oh && canonOf(oh.hymns[0].hymnId), ocl = ocid && refinedCanons.canons[ocid] && refinedCanons.canons[ocid].hymns;
+      if (ocl) for (const part of ['harts', 'metsatsutse', 'voghormya', 'der_hergnits']) {
+        const ix = canonObj.parts.findIndex((x) => x.part === part), e = canonObj.parts[ix]; if (!e || e.status === 'not_applicable' || !['rule', 'generic_rule'].includes(e.source)) continue;
+        const cands = ocl.filter((x) => x.part === part); if (cands.length !== 1) continue;
+        const h = cands[0]; if (e.hymns && e.hymns[0] && e.hymns[0].hymnId === h.id) continue;
+        const basis = `rule R-SET-FOLLOWS-CANON (Hador 1 rubric «իւր սարօքն»): the ${part} is that of the Orhnutyun's own canon ${ocid}`;
+        canonObj.parts[ix] = { ...e, status: 'present', source: 'rule', complete: true, needsReview: true, note: basis, hymns: [{ hymnId: h.id, canonId: ocid, sectionId: h.block, incipit: h.incipit, mode: h.mode || null, page: h.page, pagesAll: h.pages || [h.page], stanzaIds: h.stanza_ids || [], heading: h.heading || null, printedCategory: h.cat_printed || null, subpart: h.subpart || null, partBasis: h.part_basis, namedByRubric: true, cues: h.cues || null, ode: h.ode || null, basis, confidence: 0.8 }], from: [{ canonId: ocid, title: refinedCanons.canons[ocid].title, startPage: (refinedCanons.canons[ocid].pages || [])[0] || null }] };
+      }
+    }
     // F10 round 22, R-PRINTED-OVERLAY (year scrub): a confident printed pick of the year's directory replaces the engine's hymn for that date and part; it comes BEFORE R-HADOR-NAMED, so a stated Hador opening still wins (and the conflict is flagged) and BEFORE the inheritance, so the unprinted parts follow the printed Harts.
     { const dov = overlayOf(p.y) && overlayOf(p.y).days && overlayOf(p.y).days[day.date];
       if (dov) for (const [part, pk] of Object.entries(dov)) {
