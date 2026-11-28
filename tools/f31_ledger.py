@@ -55,6 +55,15 @@ CHANGE = {'stated-in-Hador': 'a Hador/Taregir correction (the printed statement 
           'majority-of-sources': 'a newer or authoritative edition printing the other pick',
           'learned-table-only': 'a stated rule in Hador/Taregir for this situation (the learned table is only a consensus of the directory years)',
           'weak': 'any independent source: the pick is not backed by a stated rule and the other years disagree or are single-year'}
+def UND(x):
+    cl = x.get('class'); ev = x.get('evidence_overlay') or {}
+    ag, dis = ev.get('agree', []), ev.get('disagree', [])
+    if cl == 'CONSENSUS-FIXABLE': return {'status': 'derivable', 'reason': 'a majority of the other directory years print one hymn: a rule or data fix can follow it', 'agree_years': ag, 'disagree_years': dis}
+    why = {'KEY-AMBIGUOUS': 'the engine pick and the print differ only by a confusable mode glyph pair (Գ/Դ, Ձ/Կ, Ա/Բ) or the printed opening resolves to several catalog copies: no source tells which copy/mode is meant (owner modes decision)',
+           'SINGLETON': 'no other directory year has this situation: one print only, nothing to derive a rule from',
+           'WEAK-ONE-YEAR': 'one other year agrees and none disagree: one corroboration only, below the threshold for a rule',
+           'SELF-DISAGREE': 'the directory years print different hymns for this situation (the printed editions disagree among themselves): only an edition choice (2026 edition wins ties) can settle it'}.get(cl, 'unclassified')
+    return {'status': 'truly undecidable from the sources', 'class': cl, 'reason': why, 'agree_years': ag, 'disagree_years': dis, 'edition_rule': 'the 2026 edition wins ties; 2019 (Vank) is never adopted'}
 if len(sys.argv) > 1:
     d = json.load(open(sys.argv[1]))
     for x in d['rows']:
@@ -65,7 +74,7 @@ if len(sys.argv) > 1:
             'their_pick': {'directory_year_%s' % x['year']: x['printed'], 'other_years_agree_with_us': (x.get('evidence_overlay') or {}).get('agree'), 'other_years_print_other': (x.get('evidence_overlay') or {}).get('disagree')},
             'justification': 'engine basis (verbatim): ' + (e.get('basis') or '(none)') + ' | class: ' + str(x.get('class')) + ' (' + str(x.get('class_via')) + ')',
             'strength': s, 'strength_method': 'heuristic from rule basis + other-year agreement', 'what_would_change_it': CHANGE[s],
-            'source_decision': 'engine rule in the basis (see commit log); classification tools/f17_classify.py', 'checked_against': 'eight directory years only (site, Andy, Vemkar and the reference lists are not hymn-level sources for this row)'})
+            'decidability': UND(x), 'source_decision': 'engine rule in the basis (see commit log); classification tools/f17_classify.py', 'checked_against': 'eight directory years only (site, Andy, Vemkar and the reference lists are not hymn-level sources for this row)'})
 tmp = OUT + '.tmp'
 with open(tmp, 'w') as fh:
     for r in rows: fh.write(json.dumps(r, ensure_ascii=False) + '\n')

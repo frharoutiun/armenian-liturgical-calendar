@@ -89,8 +89,9 @@
    "part": "mankunk",
    "comm_key": "սրբոցնկիրակոսիեւմօրնյւղի",
    "hymnId": "SHe0f8f60ca7",
-   "evidence": "L1 p2_hamp_mank DATA_FIX: Kirakos and Ioughi Mankunk p419 «Յարմատոյ բարեաց քաղցր շառաւիղ» ԲԿ",
-   "source": "p2_hamp_mank"
+   "evidence": "L1 p2_hamp_mank DATA_FIX: Kirakos and Ioughi Mankunk p419 «Յարմատոյ բարեաց քաղցր շառաւիղ» ԲԿ | pass 4: over_named (the Hador record 23 names «Զարմանալի» p418 for the Mankunk, the directories print «Յարմատոյ» p419 in 7 of 8 years)",
+   "source": "p2_hamp_mank",
+   "over_named": true
   },
   {
    "id": "DF-theodosius-mank",
