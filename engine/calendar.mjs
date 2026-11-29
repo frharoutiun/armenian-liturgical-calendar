@@ -339,7 +339,8 @@ export async function createCalendar(opts = {}) {
       for (const v of itemViews) if ((v.flags || []).some((f) => /^added_after_page_break/.test(f))) v.recordOrdinal = null;
       if (secondaryComm.has(it.ordinal)) { for (const v of itemViews) { v.flags = [...new Set([...(v.flags || []), 'collision_secondary_commemoration'])]; secondaryReadings.push(v); } continue; }
       readings.push(...itemViews);
-      for (const c of it.chants || []) chants.push({ recordOrdinal: it.ordinal, role: it.role, kind: c.kind, service: c.service, verbatim: c.verbatim, incipit: c.incipit, psalm: c.psalm_number, flags: c.flags || [] });
+      // round 3: a record the Tonatsoyts leaves silent may carry a chant its linked Jashots call prints (chants_layer.json record_supplement; machine-proposed link, flagged)
+      for (const c of [...(it.chants || []), ...(((chantsLayer.record_supplement || {})[String(it.ordinal)]) || [])]) chants.push({ recordOrdinal: it.ordinal, role: it.role, kind: c.kind, service: c.service, verbatim: c.verbatim, incipit: c.incipit, psalm: c.psalm_number, flags: c.flags || [] });
     }
     // round 24, R-FEAST-DISPLACED-SERIES (L1 readings3 RD3-18): on Sep 8 and Nov 21 falling Monday-Friday the weekday record the feast displaces (previous ordinary day + 1) is also read; Vemkar agrees on 11 of 11 days, the reconciled feed lists the series.
     // Not on Saturday or Sunday, not on Dec 9 (Vemkar never appends). Hador 1 is silent: majority-of-sources. Kill switch __F10_DISPSERIES_OFF.
@@ -403,10 +404,11 @@ export async function createCalendar(opts = {}) {
       if (it.type !== 'chant' || !it.chant) continue;
       const c = it.chant, lay = it.layerKey && chantsLayer.chants[it.layerKey];
       const segs = (lay && lay.segments) || [];
-      const seg = segs.find((x) => x.status === 'matched') || segs.find((x) => x.status === 'ambiguous') || null;
+      // round 3 (leak fix): rubric words / headings / hymn lines flagged `rubric` in the layer (pipeline/s121 + s174) are never the chant; otherwise the older first-matched / first-ambiguous rule
+      const seg = segs.find((x) => x.status === 'matched' && !x.rubric) || segs.find((x) => x.status === 'ambiguous' && !x.rubric) || null;
       Object.assign(c, {
         precedes_reading: it.precedes_reading_index, precedes_reading_key: it.precedes_reading, service_order: it.service_order, group: g.id, opening: it.opening || null, order_basis: it.order_basis, order_rule: it.order_rule,
-        layerKey: it.layerKey || null, segments: segs,
+        layerKey: it.layerKey || null, segments: segs, chosen: seg, also: ((lay && lay.also_segment_indexes) || []).map((i) => segs[i]).filter((x) => x && x.armenian_ref && !x.rubric),
         armenian_full: seg ? seg.armenian_full : null, english_full: seg ? seg.english_full : null, english_source: seg ? seg.english_source : null,
         refs: seg ? [seg.armenian_ref, seg.english_ref_kjv && 'English numbering: ' + seg.english_ref_kjv].filter(Boolean) : [],
         review_status: it.review_status === 'needs_review' || (seg && seg.review_status === 'needs_review') || (seg && seg.status === 'ambiguous') ? 'needs_review' : (seg ? 'auto_accepted' : 'no_full_verse'),

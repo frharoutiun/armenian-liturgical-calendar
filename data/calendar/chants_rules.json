@@ -1,5 +1,212 @@
 {
  "schema": "chants-rules/1.0",
+ "holy_week": {
+  "-7": {
+   "items": [
+    {
+     "slot": "alleluia",
+     "rule": "AWAG-PS-JASHOO-ALLELUIA",
+     "status": "book_verified",
+     "basis": "Printed in Awag Shabat' (Nor Jugha 1895) pdf p.164: printed in full before the Gospel Matthew 20:29",
+     "service": "jashoo",
+     "pdf_page": 164,
+     "source_book": "Awag Shabat' (Nor Jugha 1895)",
+     "verses": [
+      {
+       "text": "894fd89b7d01",
+       "role": "kc",
+       "ref_arm": "Ps 117:27",
+       "ref_en": "Psalm 118:27"
+      }
+     ]
+    }
+   ],
+   "suppress": [
+    "mesedi"
+   ]
+  },
+  "-6": {
+   "items": [
+    {
+     "slot": "mesedi",
+     "rule": "AWAG-MO-EVENING-MESEDI",
+     "status": "book_verified",
+     "basis": "Printed in Awag Shabat' (Nor Jugha 1895) pdf p.234: printed «Մեսեդի:» then the two verses, then «Ընթերցուածս ի Ծննդոց»",
+     "service": "evening",
+     "pdf_page": 234,
+     "source_book": "Awag Shabat' (Nor Jugha 1895)",
+     "verses": [
+      {
+       "text": "e19f6046e16e",
+       "role": "kc",
+       "ref_arm": "Ps 36:30",
+       "ref_en": "Psalm 37:30"
+      },
+      {
+       "text": "af03cbfc403d",
+       "role": "pokh",
+       "ref_arm": "Ps 36:1",
+       "ref_en": "Psalm 37:1"
+      }
+     ],
+     "in_place_of_psalm": true,
+     "precedes": "first_reading"
+    }
+   ],
+   "suppress": []
+  },
+  "-5": {
+   "items": [
+    {
+     "slot": "mesedi",
+     "rule": "AWAG-TU-EVENING-MESEDI",
+     "status": "book_verified",
+     "basis": "Printed in Awag Shabat' (Nor Jugha 1895) pdf p.276: printed «Մեսեդի:» (heading read visually) then the two verses, then the Genesis 6:9 reading",
+     "service": "evening",
+     "pdf_page": 276,
+     "source_book": "Awag Shabat' (Nor Jugha 1895)",
+     "verses": [
+      {
+       "text": "86b1c06526b6",
+       "role": "kc",
+       "ref_arm": "Ps 118:65",
+       "ref_en": "Psalm 119:65"
+      },
+      {
+       "text": "43e4e02e4744",
+       "role": "pokh",
+       "ref_arm": "Ps 118:68",
+       "ref_en": "Psalm 119:68"
+      }
+     ],
+     "in_place_of_psalm": true,
+     "precedes": "first_reading"
+    }
+   ],
+   "suppress": []
+  },
+  "-4": {
+   "items": [
+    {
+     "slot": "mesedi",
+     "rule": "AWAG-WE-EVENING-MESEDI",
+     "status": "book_verified",
+     "basis": "Printed in Awag Shabat' (Nor Jugha 1895) pdf p.310: printed «Մեսեդի:» then the two verses, then «Ընթերցուածս ի Ծննդոց» (Genesis 18:1)",
+     "service": "evening",
+     "pdf_page": 310,
+     "source_book": "Awag Shabat' (Nor Jugha 1895)",
+     "verses": [
+      {
+       "text": "0ce67c174338",
+       "role": "kc",
+       "ref_arm": "Ps 12:4",
+       "ref_en": "Psalm 13:3"
+      },
+      {
+       "text": "d8d77f5040b4",
+       "role": "pokh",
+       "ref_arm": "Ps 12:1",
+       "ref_en": "Psalm 13:1"
+      }
+     ],
+     "in_place_of_psalm": true,
+     "precedes": "first_reading"
+    }
+   ],
+   "suppress": []
+  },
+  "-3": {
+   "items": [
+    {
+     "slot": "mesedi",
+     "rule": "AWAG-TH-EVENING-MESEDI",
+     "status": "book_verified",
+     "basis": "Printed in Awag Shabat' (Nor Jugha 1895) pdf p.403: printed «Մեսեդի:» after «Մաղթանք», then the verses, then Genesis 22:1 (p403)",
+     "service": "evening",
+     "pdf_page": 403,
+     "source_book": "Awag Shabat' (Nor Jugha 1895)",
+     "verses": [
+      {
+       "text": "332b2b1efb3c",
+       "role": "kc",
+       "ref_arm": "Ps 25:6",
+       "ref_en": "Psalm 26:6"
+      },
+      {
+       "text": "60439ea9fb74",
+       "role": "pokh",
+       "ref_arm": "Ps 25:8",
+       "ref_en": "Psalm 26:8"
+      }
+     ],
+     "in_place_of_psalm": true,
+     "precedes": "first_reading"
+    }
+   ],
+   "suppress": [
+    "psalm"
+   ]
+  },
+  "-2": {
+   "items": [
+    {
+     "slot": "mesedi",
+     "rule": "AWAG-FR-EVENING-MESEDI",
+     "status": "book_verified_position_inferred",
+     "basis": "Printed in Awag Shabat' (Nor Jugha 1895) pdf p.561: printed «Մեսեդի:» on p561, in the burial section (Kerp Taghman) of the evening service, not at its start",
+     "service": "evening",
+     "pdf_page": 561,
+     "source_book": "Awag Shabat' (Nor Jugha 1895)",
+     "verses": [
+      {
+       "text": "b54d3f0f9182",
+       "role": "kc",
+       "ref_arm": "Ps 68:22",
+       "ref_en": "Psalm 69:21"
+      },
+      {
+       "text": "1065bc5a3be6",
+       "role": "pokh",
+       "ref_arm": "Ps 68:23",
+       "ref_en": "Psalm 69:22"
+      }
+     ],
+     "in_place_of_psalm": true,
+     "precedes": "second_reading",
+     "precedes_note": "printed in the burial section (p.561) before the Jeremiah reading: the second reading of the day"
+    }
+   ],
+   "suppress": []
+  },
+  "-1": {
+   "items": [
+    {
+     "slot": "alleluia",
+     "rule": "AWAG-SA-EVENING-ALLELUIA",
+     "status": "book_verified",
+     "basis": "Printed in Awag Shabat' (Nor Jugha 1895) pdf p.620: printed without the word Alleluia on the crop; verse sits directly before the Gospel Matthew 28:1",
+     "service": "evening",
+     "pdf_page": 620,
+     "source_book": "Awag Shabat' (Nor Jugha 1895)",
+     "verses": [
+      {
+       "text": "900f7e3f39f8",
+       "role": "kc",
+       "ref_arm": "Ps 67:2",
+       "ref_en": "Psalm 68:1"
+      }
+     ]
+    }
+   ],
+   "suppress": []
+  },
+  "-8": {
+   "items": [],
+   "suppress": [
+    "mesedi"
+   ]
+  }
+ },
  "psalm_map": {
   "5": {
    "nrsv_last": 12,
@@ -1600,8 +1807,9 @@
     {
      "text": "17b01e9d1320",
      "role": "kc",
-     "ref_arm": "Ps 6:2 or Ps 37:2 (identical wording; the book gives no psalm number)",
-     "ref_en": "Psalm 6:1 or Ps 38:1"
+     "ref_arm": "Ps 6:2",
+     "ref_en": "Psalm 6:1",
+     "ref_note": "or Ps 37:2 (identical wording; the book gives no psalm number; or Ps 38:1"
     },
     {
      "text": "7b23f1edae9c",
@@ -1863,14 +2071,16 @@
      {
       "text": "bbda7c4ae5eb",
       "role": "kc",
-      "ref_arm": "Ps 147:1a (LXX; Arak29 prints continued no. 147:12)",
-      "ref_en": "Psalm 147:12a"
+      "ref_arm": "Ps 147:1a",
+      "ref_en": "Psalm 147:12a",
+      "ref_note": "LXX; Arak29 prints continued no. 147:12"
      },
      {
       "text": "1a0da383ed13",
       "role": "kc_second",
-      "ref_arm": "Ps 147:1b (LXX; Arak29 147:12b); «եւ այլն» = continue Ps 147 (Arm 147 = ESV 147:12-20)",
-      "ref_en": "Psalm 147:12b (psalm continues to 147:20)"
+      "ref_arm": "Ps 147:1b",
+      "ref_en": "Psalm 147:12b",
+      "ref_note": "LXX; Arak29 147:12b); «եւ այլն» = continue Ps 147 (Arm 147 = ESV 147:12-20; psalm continues to 147:20"
      }
     ],
     "Thu": [
@@ -1883,22 +2093,25 @@
      {
       "text": "3d648757a665",
       "role": "kc_second",
-      "ref_arm": "Ps 98:1; «եւ այլն» = continue Ps 98",
-      "ref_en": "Psalm 99:1 (psalm continues)"
+      "ref_arm": "Ps 98:1",
+      "ref_en": "Psalm 99:1",
+      "ref_note": "«եւ այլն» = continue Ps 98; psalm continues"
      }
     ],
     "Fri": [
      {
       "text": "09a32de11c54",
       "role": "kc",
-      "ref_arm": "Ps 97:3 (typed prints only «զփր.», Echmiadzin the full line)",
-      "ref_en": "Psalm 98:3"
+      "ref_arm": "Ps 97:3",
+      "ref_en": "Psalm 98:3",
+      "ref_note": "typed prints only «զփր.», Echmiadzin the full line"
      },
      {
       "text": "55df09abe447",
       "role": "kc_second",
-      "ref_arm": "Ps 97:1; «եւ այլն» = continue Ps 97",
-      "ref_en": "Psalm 98:1 (psalm continues)"
+      "ref_arm": "Ps 97:1",
+      "ref_en": "Psalm 98:1",
+      "ref_note": "«եւ այլն» = continue Ps 97; psalm continues"
      }
     ],
     "Sat": [
@@ -1911,36 +2124,41 @@
      {
       "text": "3796a1c52b94",
       "role": "kc_second",
-      "ref_arm": "Ps 66:3; «եւ այլն» = continue Ps 66",
-      "ref_en": "Psalm 67:2 (psalm continues)"
+      "ref_arm": "Ps 66:3",
+      "ref_en": "Psalm 67:2",
+      "ref_note": "«եւ այլն» = continue Ps 66; psalm continues"
      }
     ],
     "Sun": [
      {
       "text": "f21be43be5d1",
       "role": "kc",
-      "ref_arm": "Ps 64:2 (typed prints one line + «եւ այլն»; Echmiadzin two lines)",
-      "ref_en": "Psalm 65:1"
+      "ref_arm": "Ps 64:2",
+      "ref_en": "Psalm 65:1",
+      "ref_note": "typed prints one line + «եւ այլն»; Echmiadzin two lines"
      },
      {
       "text": "e244d8a41b1e",
       "role": "kc_second",
-      "ref_arm": "Ps 64:3; «եւ այլն» = continue Ps 64",
-      "ref_en": "Psalm 65:2 (psalm continues)"
+      "ref_arm": "Ps 64:3",
+      "ref_en": "Psalm 65:2",
+      "ref_note": "«եւ այլն» = continue Ps 64; psalm continues"
      }
     ],
     "Mon": [
      {
       "text": "f21be43be5d1",
       "role": "kc",
-      "ref_arm": "Ps 64:2 (typed prints one line + «եւ այլն»; Echmiadzin two lines)",
-      "ref_en": "Psalm 65:1"
+      "ref_arm": "Ps 64:2",
+      "ref_en": "Psalm 65:1",
+      "ref_note": "typed prints one line + «եւ այլն»; Echmiadzin two lines"
      },
      {
       "text": "e244d8a41b1e",
       "role": "kc_second",
-      "ref_arm": "Ps 64:3; «եւ այլն» = continue Ps 64",
-      "ref_en": "Psalm 65:2 (psalm continues)"
+      "ref_arm": "Ps 64:3",
+      "ref_en": "Psalm 65:2",
+      "ref_note": "«եւ այլն» = continue Ps 64; psalm continues"
      }
     ],
     "Tue": [
@@ -1953,8 +2171,9 @@
      {
       "text": "d0d1d3b2aecf",
       "role": "kc_second",
-      "ref_arm": "Ps 5:2; «եւ այլն» = continue Ps 5 (typed line breaks off «եւ ի:»)",
-      "ref_en": "Psalm 5:1 (psalm continues)"
+      "ref_arm": "Ps 5:2",
+      "ref_en": "Psalm 5:1",
+      "ref_note": "«եւ այլն» = continue Ps 5 (typed line breaks off «եւ ի:»; psalm continues"
      }
     ]
    }
@@ -1975,8 +2194,9 @@
      {
       "text": "666ab26ff06a",
       "role": "pokh",
-      "ref_arm": "Ps 144:13b (Arak29 prints 13b in the same row; LXX/DSS plus; cf. 144:17 «Արդար է Տէր յամենայն ճանապարհս իւր...»)",
-      "ref_en": "Psalm 145:13b (footnoted line in ESV; closest main-text verse 145:17)"
+      "ref_arm": "Ps 144:13b",
+      "ref_en": "Psalm 145:13b",
+      "ref_note": "Arak29 prints 13b in the same row; LXX/DSS plus; cf. 144:17 «Արդար է Տէր յամենայն ճանապարհս իւր...»; footnoted line in ESV; closest main-text verse 145:17"
      }
     ],
     "Tue": [
@@ -2047,14 +2267,16 @@
      {
       "text": "4be023a71c48",
       "role": "kc",
-      "ref_arm": "Ps 50:11 (Arak29 KJV column says 51:10: shifted; text = ESV 51:9)",
-      "ref_en": "Psalm 51:9"
+      "ref_arm": "Ps 50:11",
+      "ref_en": "Psalm 51:9",
+      "ref_note": "Arak29 KJV column says 51:10: shifted; text = ESV 51:9"
      },
      {
       "text": "b085c07fed08",
       "role": "pokh",
-      "ref_arm": "Ps 50:3 (Arak29 KJV column 51:2: shifted)",
-      "ref_en": "Psalm 51:1"
+      "ref_arm": "Ps 50:3",
+      "ref_en": "Psalm 51:1",
+      "ref_note": "Arak29 KJV column 51:2: shifted"
      }
     ],
     "Tue": [
@@ -2075,8 +2297,9 @@
      {
       "text": "a5240c68e6f4",
       "role": "kc",
-      "ref_arm": "Ps 37:22-23 (Arak29 merges as one row carrying KJV 38:21+22)",
-      "ref_en": "Psalm 38:21-22"
+      "ref_arm": "Ps 37:22-23",
+      "ref_en": "Psalm 38:21-22",
+      "ref_note": "Arak29 merges as one row carrying KJV 38:21+22"
      },
      {
       "text": "5ea241e2aa05",
@@ -2125,8 +2348,9 @@
      {
       "text": "7108ed520d3e",
       "role": "kc",
-      "ref_arm": "Ps 75:12 (first half)",
-      "ref_en": "Psalm 76:11"
+      "ref_arm": "Ps 75:12",
+      "ref_en": "Psalm 76:11",
+      "ref_note": "first half"
      },
      {
       "text": "efcfc2f14dbc",
@@ -2153,8 +2377,9 @@
      {
       "text": "16173c0489db",
       "role": "pokh",
-      "ref_arm": "Ps 65:2 (Arak29 row carries KJV 66:1+2)",
-      "ref_en": "Psalm 66:1-2"
+      "ref_arm": "Ps 65:2",
+      "ref_en": "Psalm 66:1-2",
+      "ref_note": "Arak29 row carries KJV 66:1+2"
      }
     ],
     "ԱԿ": [
@@ -2181,22 +2406,25 @@
      {
       "text": "7b70eb0a0156",
       "role": "pokh",
-      "ref_arm": "Ps 95:1b-2a (recombined)",
-      "ref_en": "Psalm 96:1b-2a"
+      "ref_arm": "Ps 95:1b-2a",
+      "ref_en": "Psalm 96:1b-2a",
+      "ref_note": "recombined"
      }
     ],
     "ԲԿ": [
      {
       "text": "79a49d6637c3",
       "role": "kc",
-      "ref_arm": "Ps 67:33 (probable; printed wording differs, begins «Օրհնեցէք զԱստուած մեր»); alternative Ps 65:8 «Օրհնեցէք, հեթանոսք, զԱստուած մեր»",
-      "ref_en": "Psalm 68:32 (alt. 66:8)"
+      "ref_arm": "Ps 67:33",
+      "ref_en": "Psalm 68:32",
+      "ref_note": "probable; printed wording differs, begins «Օրհնեցէք զԱստուած մեր»); alternative Ps 65:8 «Օրհնեցէք, հեթանոսք, զԱստուած մեր»; alt. 66:8"
      },
      {
       "text": "28678391461d",
       "role": "pokh",
-      "ref_arm": "Ps 67:20 (second clause only; text «օրհնեալ Տէր զօրհանապազ»)",
-      "ref_en": "Psalm 68:19"
+      "ref_arm": "Ps 67:20",
+      "ref_en": "Psalm 68:19",
+      "ref_note": "second clause only; text «օրհնեալ Տէր զօրհանապազ»"
      }
     ],
     "ԳՁ": [
@@ -2231,8 +2459,9 @@
      {
       "text": "e77aae35a001",
       "role": "kc",
-      "ref_arm": "Ps 64:5b-6a (clause «սուրբ է տաճար քո» + «սքանչելի արդարութեամբ»)",
-      "ref_en": "Psalm 65:4b-5a"
+      "ref_arm": "Ps 64:5b-6a",
+      "ref_en": "Psalm 65:4b-5a",
+      "ref_note": "clause «սուրբ է տաճար քո» + «սքանչելի արդարութեամբ»"
      },
      {
       "text": "a41f3e8a8b13",
@@ -2251,8 +2480,9 @@
      {
       "text": "1112d9dca699",
       "role": "pokh",
-      "ref_arm": "Ps 117:1 (identical wording also at 117:29)",
-      "ref_en": "Psalm 118:1 (or 118:29)"
+      "ref_arm": "Ps 117:1",
+      "ref_en": "Psalm 118:1",
+      "ref_note": "identical wording also at 117:29; or 118:29"
      }
     ]
    }
@@ -2329,8 +2559,9 @@
      {
       "text": "8a4b043aae11",
       "role": "verse_2",
-      "ref_arm": "Ps 30:2 (second sentence = 30:2b)",
-      "ref_en": "Psalm 31:1 (1c)"
+      "ref_arm": "Ps 30:2",
+      "ref_en": "Psalm 31:1",
+      "ref_note": "second sentence = 30:2b; 1c"
      }
     ],
     "unit6": [

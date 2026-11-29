@@ -5,7 +5,7 @@
    "key": "bbda7c4ae5eb",
    "class": "plain",
    "armenian": "Գովեա՛, Երուսաղէ՛մ զՏէր:",
-   "ref_arm": "Ps 147:1a (LXX; Arak29 prints continued no. 147:12)",
+   "ref_arm": "Ps 147:1a",
    "ref_en": "Psalm 147:12a",
    "english": null,
    "english_label": "NRSVCE",
@@ -14,14 +14,15 @@
    "sources": [
     "S1:hinants_weekdays"
    ],
-   "footnote": null
+   "footnote": null,
+   "ref_note": "LXX; Arak29 prints continued no. 147:12"
   },
   "1a0da383ed13": {
    "key": "1a0da383ed13",
    "class": "plain",
    "armenian": "Եւ օրհնեա՛ զԱստուած քո Սիոն.",
-   "ref_arm": "Ps 147:1b (LXX; Arak29 147:12b); «եւ այլն» = continue Ps 147 (Arm 147 = ESV 147:12-20)",
-   "ref_en": "Psalm 147:12b (psalm continues to 147:20)",
+   "ref_arm": "Ps 147:1b",
+   "ref_en": "Psalm 147:12b",
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 147:12b (psalm continues to 147:20)",
@@ -29,7 +30,8 @@
    "sources": [
     "S1:hinants_weekdays"
    ],
-   "footnote": null
+   "footnote": null,
+   "ref_note": "LXX; Arak29 147:12b); «եւ այլն» = continue Ps 147 (Arm 147 = ESV 147:12-20; psalm continues to 147:20"
   },
   "0c20173b7556": {
    "key": "0c20173b7556",
@@ -50,8 +52,8 @@
    "key": "3d648757a665",
    "class": "plain",
    "armenian": "Տէր թագաւորեաց, բարկացան ժողովուրդք, որ նստիս ի քրովբէս, սասանեցաւ երկիր.",
-   "ref_arm": "Ps 98:1; «եւ այլն» = continue Ps 98",
-   "ref_en": "Psalm 99:1 (psalm continues)",
+   "ref_arm": "Ps 98:1",
+   "ref_en": "Psalm 99:1",
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 99:1 (psalm continues)",
@@ -59,13 +61,14 @@
    "sources": [
     "S1:hinants_weekdays"
    ],
-   "footnote": "Altered to match the original liturgical text."
+   "footnote": "Altered to match the original liturgical text.",
+   "ref_note": "«եւ այլն» = continue Ps 98; psalm continues"
   },
   "09a32de11c54": {
    "key": "09a32de11c54",
    "class": "plain",
    "armenian": "Տեսին ամենայն ծագք երկրի զփրկութիւն Աստուծոյ մերոյ:",
-   "ref_arm": "Ps 97:3 (typed prints only «զփր.», Echmiadzin the full line)",
+   "ref_arm": "Ps 97:3",
    "ref_en": "Psalm 98:3",
    "english": null,
    "english_label": "NRSVCE",
@@ -75,14 +78,15 @@
     "S1:hinants_weekdays",
     "S1:fast_weekdays"
    ],
-   "footnote": null
+   "footnote": null,
+   "ref_note": "typed prints only «զփր.», Echmiadzin the full line"
   },
   "55df09abe447": {
    "key": "55df09abe447",
    "class": "plain",
    "armenian": "Օրհնեցէք զՏէր յօրհնութիւն նոր, զի սքանչելիս արար.",
-   "ref_arm": "Ps 97:1; «եւ այլն» = continue Ps 97",
-   "ref_en": "Psalm 98:1 (psalm continues)",
+   "ref_arm": "Ps 97:1",
+   "ref_en": "Psalm 98:1",
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 98:1 (psalm continues)",
@@ -90,7 +94,8 @@
    "sources": [
     "S1:hinants_weekdays"
    ],
-   "footnote": null
+   "footnote": null,
+   "ref_note": "«եւ այլն» = continue Ps 97; psalm continues"
   },
   "a2bb3f737dfa": {
    "key": "a2bb3f737dfa",
@@ -111,8 +116,8 @@
    "key": "3796a1c52b94",
    "class": "plain",
    "armenian": "Ճանաչել յերկրի զճանապարհս քո, յազինս ամենայն զփրկութիւնս քո.",
-   "ref_arm": "Ps 66:3; «եւ այլն» = continue Ps 66",
-   "ref_en": "Psalm 67:2 (psalm continues)",
+   "ref_arm": "Ps 66:3",
+   "ref_en": "Psalm 67:2",
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 67:2 (psalm continues)",
@@ -120,13 +125,14 @@
    "sources": [
     "S1:hinants_weekdays"
    ],
-   "footnote": null
+   "footnote": null,
+   "ref_note": "«եւ այլն» = continue Ps 66; psalm continues"
   },
   "f21be43be5d1": {
    "key": "f21be43be5d1",
    "class": "plain",
    "armenian": "Քեզ վայել է օրհնութիւն Աստուած ի Սիոն. եւ քեզ տացին աղօթք յԵրուսաղէմ:",
-   "ref_arm": "Ps 64:2 (typed prints one line + «եւ այլն»; Echmiadzin two lines)",
+   "ref_arm": "Ps 64:2",
    "ref_en": "Psalm 65:1",
    "english": null,
    "english_label": "NRSVCE",
@@ -135,14 +141,15 @@
    "sources": [
     "S1:hinants_weekdays"
    ],
-   "footnote": "Altered to match the original liturgical text."
+   "footnote": "Altered to match the original liturgical text.",
+   "ref_note": "typed prints one line + «եւ այլն»; Echmiadzin two lines"
   },
   "e244d8a41b1e": {
    "key": "e244d8a41b1e",
    "class": "plain",
    "armenian": "Լո՛ւր աղօթից իմոց, զի առ քեզ ամենայն մարմին եկեսցէ.",
-   "ref_arm": "Ps 64:3; «եւ այլն» = continue Ps 64",
-   "ref_en": "Psalm 65:2 (psalm continues)",
+   "ref_arm": "Ps 64:3",
+   "ref_en": "Psalm 65:2",
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 65:2 (psalm continues)",
@@ -150,7 +157,8 @@
    "sources": [
     "S1:hinants_weekdays"
    ],
-   "footnote": "Altered to match the original liturgical text."
+   "footnote": "Altered to match the original liturgical text.",
+   "ref_note": "«եւ այլն» = continue Ps 64; psalm continues"
   },
   "3bee2a008c31": {
    "key": "3bee2a008c31",
@@ -161,18 +169,18 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 5:12",
-   "audio_id": "AU-2955e93e684c",
+   "audio_id": "AU-569eb724f15c",
    "sources": [
     "S1:hinants_weekdays"
    ],
-   "footnote": null
+   "footnote": "Altered to match the original liturgical text."
   },
   "d0d1d3b2aecf": {
    "key": "d0d1d3b2aecf",
    "class": "plain",
    "armenian": "Բանից իմոց ունկն դիր, Տէ՛ր, եւ ի մի՛տ առ զաղաղակ իմ.",
-   "ref_arm": "Ps 5:2; «եւ այլն» = continue Ps 5 (typed line breaks off «եւ ի:»)",
-   "ref_en": "Psalm 5:1 (psalm continues)",
+   "ref_arm": "Ps 5:2",
+   "ref_en": "Psalm 5:1",
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 5:1 (psalm continues)",
@@ -180,7 +188,8 @@
    "sources": [
     "S1:hinants_weekdays"
    ],
-   "footnote": null
+   "footnote": null,
+   "ref_note": "«եւ այլն» = continue Ps 5 (typed line breaks off «եւ ի:»; psalm continues"
   },
   "f1836d77d6a8": {
    "key": "f1836d77d6a8",
@@ -201,8 +210,8 @@
    "key": "666ab26ff06a",
    "class": "plain",
    "armenian": "Հաւատարիմ է Տէր յամենայն բանս իւր եւ արդար է յամենայն գործս իւր:",
-   "ref_arm": "Ps 144:13b (Arak29 prints 13b in the same row; LXX/DSS plus; cf. 144:17 «Արդար է Տէր յամենայն ճանապարհս իւր...»)",
-   "ref_en": "Psalm 145:13b (footnoted line in ESV; closest main-text verse 145:17)",
+   "ref_arm": "Ps 144:13b",
+   "ref_en": "Psalm 145:13b",
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 145:13b (footnoted line in ESV; closest main-text verse 145:17)",
@@ -210,7 +219,8 @@
    "sources": [
     "S1:fast_weekdays"
    ],
-   "footnote": null
+   "footnote": null,
+   "ref_note": "Arak29 prints 13b in the same row; LXX/DSS plus; cf. 144:17 «Արդար է Տէր յամենայն ճանապարհս իւր...»; footnoted line in ESV; closest main-text verse 145:17"
   },
   "1d6f747cc258": {
    "key": "1d6f747cc258",
@@ -321,7 +331,7 @@
    "key": "4be023a71c48",
    "class": "plain",
    "armenian": "Դարձո՛ զիս, Տէ՛ր, ի մեղաց իմոց, եւ զամենայն անօրէնութիւնս իմ քաւեա՛ յինէն:",
-   "ref_arm": "Ps 50:11 (Arak29 KJV column says 51:10: shifted; text = ESV 51:9)",
+   "ref_arm": "Ps 50:11",
    "ref_en": "Psalm 51:9",
    "english": null,
    "english_label": "NRSVCE",
@@ -330,13 +340,14 @@
    "sources": [
     "S1:lent_weekdays"
    ],
-   "footnote": "Altered to match the original liturgical text."
+   "footnote": "Altered to match the original liturgical text.",
+   "ref_note": "Arak29 KJV column says 51:10: shifted; text = ESV 51:9"
   },
   "b085c07fed08": {
    "key": "b085c07fed08",
    "class": "plain",
    "armenian": "Ողորմեա՛ ինձ, Աստուա՛ծ, ըստ մեծի ողորմութեան քում, ըստ բազում գթութեան քում քաւեա՛ զանօրէնութիւնս իմ:",
-   "ref_arm": "Ps 50:3 (Arak29 KJV column 51:2: shifted)",
+   "ref_arm": "Ps 50:3",
    "ref_en": "Psalm 51:1",
    "english": null,
    "english_label": "NRSVCE",
@@ -345,7 +356,8 @@
    "sources": [
     "S1:lent_weekdays"
    ],
-   "footnote": null
+   "footnote": null,
+   "ref_note": "Arak29 KJV column 51:2: shifted"
   },
   "3508c6bbb7c3": {
    "key": "3508c6bbb7c3",
@@ -381,7 +393,7 @@
    "key": "a5240c68e6f4",
    "class": "plain",
    "armenian": "Մի՛ թողուր զիս, Տէ՛ր Աստուած իմ, եւ մի՛ ի բացեայ առներ յինէն. հայեա՛ց յօգնել ինձ, Տէ՛ր փրկութեան իմոյ:",
-   "ref_arm": "Ps 37:22-23 (Arak29 merges as one row carrying KJV 38:21+22)",
+   "ref_arm": "Ps 37:22-23",
    "ref_en": "Psalm 38:21-22",
    "english": null,
    "english_label": "NRSVCE",
@@ -390,7 +402,8 @@
    "sources": [
     "S1:lent_weekdays"
    ],
-   "footnote": null
+   "footnote": null,
+   "ref_note": "Arak29 merges as one row carrying KJV 38:21+22"
   },
   "5ea241e2aa05": {
    "key": "5ea241e2aa05",
@@ -472,7 +485,7 @@
    "key": "7108ed520d3e",
    "class": "plain",
    "armenian": "Ո՛ւխտս դիք եւ կատարեցէ՛ք Տեառն Աստուծոյ մերոյ:",
-   "ref_arm": "Ps 75:12 (first half)",
+   "ref_arm": "Ps 75:12",
    "ref_en": "Psalm 76:11",
    "english": null,
    "english_label": "NRSVCE",
@@ -481,7 +494,8 @@
    "sources": [
     "S1:lent_sundays"
    ],
-   "footnote": null
+   "footnote": null,
+   "ref_note": "first half"
   },
   "efcfc2f14dbc": {
    "key": "efcfc2f14dbc",
@@ -518,7 +532,7 @@
    "key": "16173c0489db",
    "class": "plain",
    "armenian": "Աղաղակեցէ՛ք առ Աստուած, ամենայն երկիր, սաղմո՛ս ասացէք անուան նորա, եւ տո՛ւք զփառս օրհնութեան նորա:",
-   "ref_arm": "Ps 65:2 (Arak29 row carries KJV 66:1+2)",
+   "ref_arm": "Ps 65:2",
    "ref_en": "Psalm 66:1-2",
    "english": null,
    "english_label": "NRSVCE",
@@ -527,7 +541,8 @@
    "sources": [
     "S1:resurrection_by_mode"
    ],
-   "footnote": null
+   "footnote": null,
+   "ref_note": "Arak29 row carries KJV 66:1+2"
   },
   "96a8a913c7c2": {
    "key": "96a8a913c7c2",
@@ -579,7 +594,7 @@
    "key": "7b70eb0a0156",
    "class": "plain",
    "armenian": "Օրհնեցէք զՏէր ամենայն երկիր, օրհնեցէք զՏէր եւ օրհնեցէք զանուն նորա:",
-   "ref_arm": "Ps 95:1b-2a (recombined)",
+   "ref_arm": "Ps 95:1b-2a",
    "ref_en": "Psalm 96:1b-2a",
    "english": null,
    "english_label": "NRSVCE",
@@ -588,14 +603,15 @@
    "sources": [
     "S1:resurrection_by_mode"
    ],
-   "footnote": null
+   "footnote": null,
+   "ref_note": "recombined"
   },
   "79a49d6637c3": {
    "key": "79a49d6637c3",
    "class": "plain",
    "armenian": "Օրհնեցէ՛ք զԱստուած մեր, օրհնեցէ՛ք եւ սաղմո՛ս ասացէք Տեառն Աստուծոյ:",
-   "ref_arm": "Ps 67:33 (probable; printed wording differs, begins «Օրհնեցէք զԱստուած մեր»); alternative Ps 65:8 «Օրհնեցէք, հեթանոսք, զԱստուած մեր»",
-   "ref_en": "Psalm 68:32 (alt. 66:8)",
+   "ref_arm": "Ps 67:33",
+   "ref_en": "Psalm 68:32",
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 68:32 (alt. 66:8)",
@@ -603,13 +619,14 @@
    "sources": [
     "S1:resurrection_by_mode"
    ],
-   "footnote": "Altered to match the original liturgical text."
+   "footnote": "Altered to match the original liturgical text.",
+   "ref_note": "probable; printed wording differs, begins «Օրհնեցէք զԱստուած մեր»); alternative Ps 65:8 «Օրհնեցէք, հեթանոսք, զԱստուած մեր»; alt. 66:8"
   },
   "28678391461d": {
    "key": "28678391461d",
    "class": "plain",
    "armenian": "Տէր Աստուած օրհնեալ, օրհնեալ է Տէր զօրհանապազ:",
-   "ref_arm": "Ps 67:20 (second clause only; text «օրհնեալ Տէր զօրհանապազ»)",
+   "ref_arm": "Ps 67:20",
    "ref_en": "Psalm 68:19",
    "english": null,
    "english_label": "NRSVCE",
@@ -618,7 +635,8 @@
    "sources": [
     "S1:resurrection_by_mode"
    ],
-   "footnote": "Altered to match the original liturgical text."
+   "footnote": "Altered to match the original liturgical text.",
+   "ref_note": "second clause only; text «օրհնեալ Տէր զօրհանապազ»"
   },
   "433b0bf80a38": {
    "key": "433b0bf80a38",
@@ -684,7 +702,7 @@
    "key": "e77aae35a001",
    "class": "plain",
    "armenian": "Սուրբ է տաճար քո սքանչելի արդարութեամբ:",
-   "ref_arm": "Ps 64:5b-6a (clause «սուրբ է տաճար քո» + «սքանչելի արդարութեամբ»)",
+   "ref_arm": "Ps 64:5b-6a",
    "ref_en": "Psalm 65:4b-5a",
    "english": null,
    "english_label": "NRSVCE",
@@ -693,7 +711,8 @@
    "sources": [
     "S1:resurrection_by_mode"
    ],
-   "footnote": "Altered to match the original liturgical text."
+   "footnote": "Altered to match the original liturgical text.",
+   "ref_note": "clause «սուրբ է տաճար քո» + «սքանչելի արդարութեամբ»"
   },
   "a41f3e8a8b13": {
    "key": "a41f3e8a8b13",
@@ -729,8 +748,8 @@
    "key": "1112d9dca699",
    "class": "plain",
    "armenian": "Խոստովա՛ն եղերուք Տեառն, զի բարի է. զի յաւիտեան է ողորմութիւն նորա:",
-   "ref_arm": "Ps 117:1 (identical wording also at 117:29)",
-   "ref_en": "Psalm 118:1 (or 118:29)",
+   "ref_arm": "Ps 117:1",
+   "ref_en": "Psalm 118:1",
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 118:1 (or 118:29)",
@@ -738,7 +757,8 @@
    "sources": [
     "S1:resurrection_by_mode"
    ],
-   "footnote": null
+   "footnote": null,
+   "ref_note": "identical wording also at 117:29; or 118:29"
   },
   "c889ba7b7e5a": {
    "key": "c889ba7b7e5a",
@@ -2325,11 +2345,11 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 95:1",
-   "audio_id": "AU-ef6acda2f85b",
+   "audio_id": "AU-3b0c1a4eac9b",
    "sources": [
     "S2:HIN-PS-01"
    ],
-   "footnote": null
+   "footnote": "Altered to match the original liturgical text."
   },
   "19af3c48b0ff": {
    "key": "19af3c48b0ff",
@@ -2520,11 +2540,11 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 108:1",
-   "audio_id": "AU-00702dd9781b",
+   "audio_id": "AU-f9299cf860bd",
    "sources": [
     "S2:HIN-PS-01"
    ],
-   "footnote": null
+   "footnote": "Altered to match the original liturgical text."
   },
   "ab8c170f50d4": {
    "key": "ab8c170f50d4",
@@ -3356,8 +3376,8 @@
    "key": "17b01e9d1320",
    "class": "alleluia",
    "armenian": "Տէր, մի սրտմտութեամբ քով յանդիմաներ զիս եւ մի բարկութեամբ քո խրատեր զիս",
-   "ref_arm": "Ps 6:2 or Ps 37:2 (identical wording; the book gives no psalm number)",
-   "ref_en": "Psalm 6:1 or Ps 38:1",
+   "ref_arm": "Ps 6:2",
+   "ref_en": "Psalm 6:1",
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 6:1 or Ps 38:1",
@@ -3365,7 +3385,8 @@
    "sources": [
     "S2:ALL-AL-02"
    ],
-   "footnote": null
+   "footnote": null,
+   "ref_note": "or Ps 37:2 (identical wording; the book gives no psalm number; or Ps 38:1"
   },
   "7b23f1edae9c": {
    "key": "7b23f1edae9c",
@@ -3632,12 +3653,12 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 95:1",
-   "audio_id": "AU-eb09fc531f0e",
+   "audio_id": "AU-1cf7fa99b593",
    "sources": [
     "S2:HIN-AL-03",
     "S2:ALL-AL-03"
    ],
-   "footnote": null
+   "footnote": "Altered to match the original liturgical text."
   },
   "f0aac93e3825": {
    "key": "f0aac93e3825",
@@ -3741,6 +3762,186 @@
    "audio_id": "AU-6587271365d7",
    "sources": [
     "S2:review-RC:Zatkin"
+   ],
+   "footnote": null
+  },
+  "894fd89b7d01": {
+   "key": "894fd89b7d01",
+   "class": "alleluia",
+   "armenian": "Տէր Աստուած մեր երեւեցաւ մեզ. արարէք տօնս ուրախութեան կանխաւ մինչեւ յանկիւնս սեղանոյ:",
+   "ref_arm": "Ps 117:27",
+   "ref_en": "Psalm 118:27",
+   "english": null,
+   "english_label": "NRSVCE",
+   "rsv_ref": "Psalm 118:27",
+   "audio_id": "AU-ba221f59de03",
+   "sources": [
+    "AWAG:HW-PS-JASHOO-ALLELUIA"
+   ],
+   "footnote": null
+  },
+  "e19f6046e16e": {
+   "key": "e19f6046e16e",
+   "class": "plain",
+   "armenian": "Բերան արդարոյ պատմէ զիմաստութիւն. եւ լեզու նորա խօսեսցի զիրաւունս:",
+   "ref_arm": "Ps 36:30",
+   "ref_en": "Psalm 37:30",
+   "english": null,
+   "english_label": "NRSVCE",
+   "rsv_ref": "Psalm 37:30",
+   "audio_id": "AU-b2db2e2d8523",
+   "sources": [
+    "AWAG:HW-MO-EVENING-MESEDI"
+   ],
+   "footnote": null
+  },
+  "af03cbfc403d": {
+   "key": "af03cbfc403d",
+   "class": "plain",
+   "armenian": "Մի՛ նախանձիր ընդ չարս. եւ մի՛ ընդ այնոսիկ որք գործեն զանօրէնութիւն:",
+   "ref_arm": "Ps 36:1",
+   "ref_en": "Psalm 37:1",
+   "english": null,
+   "english_label": "NRSVCE",
+   "rsv_ref": "Psalm 37:1",
+   "audio_id": "AU-48dfe8869d53",
+   "sources": [
+    "AWAG:HW-MO-EVENING-MESEDI"
+   ],
+   "footnote": null
+  },
+  "86b1c06526b6": {
+   "key": "86b1c06526b6",
+   "class": "plain",
+   "armenian": "Քաղցրութիւն արարեր ընդ ծառայի քում Տէր, ըստ բանի քում:",
+   "ref_arm": "Ps 118:65",
+   "ref_en": "Psalm 119:65",
+   "english": null,
+   "english_label": "NRSVCE",
+   "rsv_ref": "Psalm 119:65",
+   "audio_id": "AU-4436a7bf69f8",
+   "sources": [
+    "AWAG:HW-TU-EVENING-MESEDI"
+   ],
+   "footnote": null
+  },
+  "43e4e02e4744": {
+   "key": "43e4e02e4744",
+   "class": "plain",
+   "armenian": "Քաղցր ես դու Տէր, եւ քաղցրութեամբ քով խրատեա զիս:",
+   "ref_arm": "Ps 118:68",
+   "ref_en": "Psalm 119:68",
+   "english": null,
+   "english_label": "NRSVCE",
+   "rsv_ref": "Psalm 119:68",
+   "audio_id": "AU-463b80301aa9",
+   "sources": [
+    "AWAG:HW-TU-EVENING-MESEDI"
+   ],
+   "footnote": null
+  },
+  "0ce67c174338": {
+   "key": "0ce67c174338",
+   "class": "plain",
+   "armenian": "Նայեա եւ լուր ինձ Տէր Աստուած իմ:",
+   "ref_arm": "Ps 12:4",
+   "ref_en": "Psalm 13:3",
+   "english": null,
+   "english_label": "NRSVCE",
+   "rsv_ref": "Psalm 13:3",
+   "audio_id": "AU-7a8201de32c7",
+   "sources": [
+    "AWAG:HW-WE-EVENING-MESEDI"
+   ],
+   "footnote": null
+  },
+  "d8d77f5040b4": {
+   "key": "d8d77f5040b4",
+   "class": "plain",
+   "armenian": "Մինչեւ յե՞րբ Տէր՝ մոռանաս զիս ի սպառ. մինչեւ յե՞րբ դարձուցանես զերեսս քո յինէն:",
+   "ref_arm": "Ps 12:1",
+   "ref_en": "Psalm 13:1",
+   "english": null,
+   "english_label": "NRSVCE",
+   "rsv_ref": "Psalm 13:1",
+   "audio_id": "AU-ac385965ade4",
+   "sources": [
+    "AWAG:HW-WE-EVENING-MESEDI"
+   ],
+   "footnote": null
+  },
+  "332b2b1efb3c": {
+   "key": "332b2b1efb3c",
+   "class": "plain",
+   "armenian": "Լուացից սրբութեամբ զձեռս իմ. եւ շուրջ եղէց զսեղանով քո Տէր:",
+   "ref_arm": "Ps 25:6",
+   "ref_en": "Psalm 26:6",
+   "english": null,
+   "english_label": "NRSVCE",
+   "rsv_ref": "Psalm 26:6",
+   "audio_id": "AU-08ce14783eed",
+   "sources": [
+    "AWAG:HW-TH-EVENING-MESEDI"
+   ],
+   "footnote": null
+  },
+  "60439ea9fb74": {
+   "key": "60439ea9fb74",
+   "class": "plain",
+   "armenian": "Տէր սիրեցի զվայելչութիւն տան քո. եւ զտեղի յարկի փառաց քո:",
+   "ref_arm": "Ps 25:8",
+   "ref_en": "Psalm 26:8",
+   "english": null,
+   "english_label": "NRSVCE",
+   "rsv_ref": "Psalm 26:8",
+   "audio_id": "AU-ec466981fef4",
+   "sources": [
+    "AWAG:HW-TH-EVENING-MESEDI"
+   ],
+   "footnote": null
+  },
+  "b54d3f0f9182": {
+   "key": "b54d3f0f9182",
+   "class": "plain",
+   "armenian": "Եդուն ի կերակուր ինձ լեղի. եւ ի ծարաւ իմ արբուցին ինձ քացախ:",
+   "ref_arm": "Ps 68:22",
+   "ref_en": "Psalm 69:21",
+   "english": null,
+   "english_label": "NRSVCE",
+   "rsv_ref": "Psalm 69:21",
+   "audio_id": "AU-197be5a3e565",
+   "sources": [
+    "AWAG:HW-FR-EVENING-MESEDI"
+   ],
+   "footnote": "Altered to match the original liturgical text."
+  },
+  "1065bc5a3be6": {
+   "key": "1065bc5a3be6",
+   "class": "plain",
+   "armenian": "Եղիցին սեղանք նոցա առաջի նոցա յորոգայթ, ի հատուցումն եւ ի գայթակղութիւն:",
+   "ref_arm": "Ps 68:23",
+   "ref_en": "Psalm 69:22",
+   "english": null,
+   "english_label": "NRSVCE",
+   "rsv_ref": "Psalm 69:22",
+   "audio_id": "AU-fdd601d1dc7a",
+   "sources": [
+    "AWAG:HW-FR-EVENING-MESEDI"
+   ],
+   "footnote": "Altered to match the original liturgical text."
+  },
+  "900f7e3f39f8": {
+   "key": "900f7e3f39f8",
+   "class": "alleluia",
+   "armenian": "Յարեաւ Աստուած, եւ ցրուեցան ամենայն թշնամիք նորա. փախեան ատելիք նորա յերեսաց նորա:",
+   "ref_arm": "Ps 67:2",
+   "ref_en": "Psalm 68:1",
+   "english": null,
+   "english_label": "NRSVCE",
+   "rsv_ref": "Psalm 68:1",
+   "audio_id": "AU-0fdd9757f5e1",
+   "sources": [
+    "AWAG:HW-SA-EVENING-ALLELUIA"
    ],
    "footnote": null
   }

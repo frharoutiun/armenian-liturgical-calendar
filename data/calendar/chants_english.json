@@ -92,14 +92,10 @@
    "incipit": "Տէր տէր մեր"
   },
   "CH-067421366d|0": {
-   "scope": "whole_bible",
-   "pairing": {
-    "coverage": 0.21,
-    "precision": 0.02
-   },
-   "ai_translation": "Priests and people, we beseech you, O benevolent Lord: receive us, with faith, together with the departed, in the same hope, into the heavenly Jerusalem, the city above, where the righteous are gathered, to sing glory always with them to you, the Trinity, the Three-fold Person.",
-   "ai_note": "AI translation of the sung wording",
-   "segment_status": "ambiguous",
+   "esv_lookup": "Psalm 132:9",
+   "basis": "round 3 resolution UNC-CH-067421366d (one_word_incipit+first_alternative+same_days_carry_Ps_131_9)",
+   "sung_differs": false,
+   "segment_status": "matched",
    "incipit": "Քահանայք"
   },
   "CH-07136896f8|0": {
@@ -262,23 +258,10 @@
   },
   "CH-0b07f3c40a|0": {
    "esv_lookup": "Psalm 86:2",
-   "basis": "incipit found by the wider search (psalms_near_printed_number)",
-   "scope": "psalms_near_printed_number",
-   "pairing": {
-    "coverage": 0.67,
-    "method": "token_coverage"
-   },
-   "armenian_bridge_full": "Պահեա զանձն իմ զի սուրբ եմ ես. փրկեա զծառայս քո, Աստուած իմ, որ ի քեզ յուսացայ:",
-   "armenian_ref": "Ps 85:2 (Arak29 / Armenian-LXX numbering)",
-   "kjv_ref": "Ps 86:2",
-   "kjv_text": "Preserve my soul; for I am holy: O thou my God, save thy servant that trusteth in thee:",
-   "armenian_bible_full": "Պահեա զանձն իմ զի սուրբ եմ ես. փրկեա զծառայս քո, Աստուած իմ, որ ի քեզ յուսացայ:",
+   "basis": "round 3 resolution GAP-CH-0b07f3c40a (round3_weekday_gap:k1_precedent+zhamagirk_exact_incipit)",
    "sung_differs": false,
-   "confidence": 0.75,
-   "review_status": "needs_review",
-   "note": "the printed psalm number does not give the verse's numbering; the incipit names exactly this verse",
-   "segment_status": "unmatched",
-   "incipit": "Կեցո զծառայս քո"
+   "segment_status": "matched",
+   "incipit": "Կեցո՛ զծառայս քո Աստուած իմ որ"
   },
   "CH-0c826ad273|0": {
    "esv_lookup": "Psalm 5:7",
@@ -688,23 +671,10 @@
   },
   "CH-18107ce690|0": {
    "esv_lookup": "Psalm 124:8",
-   "basis": "incipit found by the wider search (whole_psalter)",
-   "scope": "whole_psalter",
-   "pairing": {
-    "coverage": 1.0,
-    "method": "exact_prefix"
-   },
-   "armenian_bridge_full": "Օգնութիւն է մեզ յանուանէ Տեառն, որ արար զերկինս եւ զերկիր:",
-   "armenian_ref": "Ps 123:8 (Arak29 / Armenian-LXX numbering)",
-   "kjv_ref": "Ps 124:8",
-   "kjv_text": "Our help is in the name of the LORD, who made heaven and earth:",
-   "armenian_bible_full": "Օգնութիւն է մեզ յանուանէ Տեառն, որ արար զերկինս եւ զերկիր:",
+   "basis": "round 3 resolution GAP-CH-18107ce690 (round3_weekday_gap:named_psalm+exact_prefix)",
    "sung_differs": false,
-   "confidence": 0.65,
-   "review_status": "needs_review",
-   "note": "the printed psalm number does not give the verse's numbering; the incipit names exactly this verse",
-   "segment_status": "unmatched",
-   "incipit": "Օգնութիւն է մեզ"
+   "segment_status": "matched",
+   "incipit": "Օգնութիւն է մեզ յանուանէ Տեառն"
   },
   "CH-18375ddc3e|0": {
    "esv_lookup": "Psalm 50:1",
@@ -1783,14 +1753,10 @@
    "incipit": "Զողորմութիւնս"
   },
   "CH-370cb4240e|0": {
-   "scope": "whole_bible",
-   "pairing": {
-    "coverage": 0.21,
-    "precision": 0.02
-   },
-   "ai_translation": "Priests and people, we beseech you, O benevolent Lord: receive us, with faith, together with the departed, in the same hope, into the heavenly Jerusalem, the city above, where the righteous are gathered, to sing glory always with them to you, the Trinity, the Three-fold Person.",
-   "ai_note": "AI translation of the sung wording",
-   "segment_status": "ambiguous",
+   "esv_lookup": "Psalm 132:9",
+   "basis": "round 3 resolution LF-001 (tonatsoyts_printed_psalm_number+zhamagirk_alternative+arak29)",
+   "sung_differs": false,
+   "segment_status": "matched",
    "incipit": "Քահանայք"
   },
   "CH-371c5b8a8e|0": {
@@ -3481,23 +3447,10 @@
   },
   "CH-6f6fb947f2|0": {
    "esv_lookup": "Psalm 5:12",
-   "basis": "incipit found by the wider search (psalms_near_printed_number)",
-   "scope": "psalms_near_printed_number",
-   "pairing": {
-    "coverage": 0.67,
-    "method": "token_coverage"
-   },
-   "armenian_bridge_full": "Զի օրհնեսցես դու զարդարն. Տէր, որպէս զինու հաճութեամբ քով պսակեցեր զնոսա:",
-   "armenian_ref": "Ps 5:13 (Arak29 / Armenian-LXX numbering)",
-   "kjv_ref": "Ps 5:12",
-   "kjv_text": "For thou, LORD, wilt bless the righteous; with favour wilt thou compass him as with a shield:",
-   "armenian_bible_full": "Զի օրհնեսցես դու զարդարն. Տէր, որպէս զինու հաճութեամբ քով պսակեցեր զնոսա:",
+   "basis": "round 3 resolution GAP-CH-6f6fb947f2 (round3_weekday_gap:named_psalm+exact_inside_verse)",
    "sung_differs": false,
-   "confidence": 0.75,
-   "review_status": "needs_review",
-   "note": "the printed psalm number does not give the verse's numbering; the incipit names exactly this verse",
-   "segment_status": "unmatched",
-   "incipit": "Տէր որպէս զէնու"
+   "segment_status": "matched",
+   "incipit": "Տէր որպէս զինու հաճութեամբ քով պսակեցեր"
   },
   "CH-6ff24ecbf9|0": {
    "esv_lookup": "Psalm 119:169",
@@ -3908,26 +3861,16 @@
    "incipit": "Կացուսցես զնոսա"
   },
   "CH-7e7cecf5e0|0": {
-   "scope": "whole_bible",
-   "pairing": {
-    "coverage": 0.09,
-    "precision": 0.75
-   },
-   "ai_translation": "(A list of hymn headings and openings printed in the book, not a verse; no translation.)",
-   "ai_note": "rubric/cue or list, not a verse",
-   "segment_status": "matched",
-   "incipit": "ժամամուտ"
+   "noise": true,
+   "incipit": "ժամամուտ",
+   "basis": "round 3: rubric word / heading / hymn line, not a chant (LF-002)",
+   "segment_status": "rubric"
   },
   "CH-7e7cecf5e0|1": {
-   "scope": "whole_bible",
-   "pairing": {
-    "coverage": 0.17,
-    "precision": 0.33
-   },
-   "ai_translation": "As after the God-loving king of Israel Hezekiah God raised up Josiah, who cast away all the idolatry of the ancient people, so also in our time he raised up the firstborn of kings, the pious Abgar, who from afar knew the heavenly King, Christ, and became a herald of his divinity to the ends of the world.",
-   "ai_note": "AI translation of the sung wording",
-   "segment_status": "matched",
-   "incipit": "Որպէս յետ աստուածասէր: Սաղ"
+   "noise": true,
+   "incipit": "Որպէս յետ աստուածասէր: Սաղ",
+   "basis": "round 3: rubric word / heading / hymn line, not a chant (LF-002)",
+   "segment_status": "matched"
   },
   "CH-7e7cecf5e0|2": {
    "esv_lookup": "Psalm 21:1",
@@ -4696,16 +4639,10 @@
    "incipit": "Տէր թագաւորեաց"
   },
   "CH-8fafc90ad2|0": {
-   "scope": "whole_bible",
-   "pairing": {
-    "coverage": 0.14,
-    "precision": 0.12
-   },
-   "apocrypha": true,
-   "ai_translation": "[Rubric] After the psalms the Gospel according to the mode is read.",
-   "ai_note": "rubric/cue or list, not a verse",
-   "segment_status": "matched",
-   "incipit": "Զկնի սաղ"
+   "noise": true,
+   "incipit": "Զկնի սաղ",
+   "basis": "round 3: rubric word / heading / hymn line, not a chant (LF-003)",
+   "segment_status": "rubric"
   },
   "CH-8fafc90ad2|1": {
    "esv_lookup": "Psalm 68:11",
@@ -7921,23 +7858,11 @@
    "incipit": "Կեցո զծառայս"
   },
   "CH-bf03a388e6|0": {
-   "segment_status": "unmatched",
    "esv_lookup": "Psalm 86:2",
-   "armenian_ref": "Ps 85:2 (Arak29 / Armenian-LXX numbering)",
-   "kjv_ref": "Ps 86:2",
-   "kjv_text": "Preserve my soul; for I am holy: O thou my God, save thy servant that trusteth in thee:",
-   "armenian_bible_full": "Պահեա զանձն իմ զի սուրբ եմ ես. փրկեա զծառայս քո, Աստուած իմ, որ ի քեզ յուսացայ:",
-   "scope": "k1_resolved",
-   "confidence": 0.85,
-   "review_status": "needs_review",
-   "note": "Printed psalm ՁԵ (85) is right. The Zhamagirk sings «Կեցո զծառայս քո, Աստուած իմ, որ ի քեզ յուսացայ» (line 9036); the 1895 Bible has «փրկեա» for «կեցո».",
-   "armenian_bridge_full": "Կեցո զծառայս քո, Աստուած իմ, որ ի քեզ յուսացայ:",
-   "armenian_source": "zhamagirk",
-   "sung_differs": true,
-   "ai_translation": "Save your servant, my God, who has put his trust in you.",
-   "ai_note": "AI translation of the sung wording",
-   "basis": "K1: Bible verse (the Zhamagirk's sung wording differs): zham.txt line 9036",
-   "incipit": "Կեցո զծառայս"
+   "basis": "round 3 resolution GAP-CH-bf03a388e6 (round3_weekday_gap:k1_precedent+zhamagirk_exact_incipit)",
+   "sung_differs": false,
+   "segment_status": "matched",
+   "incipit": "Կեցո զծառայս քո Աստուած իմ որ"
   },
   "CH-1a7bb31133|0": {
    "segment_status": "unmatched",
@@ -8302,6 +8227,27 @@
    "basis": "K1: reviewed; no source reproduces this opening",
    "review_status": "needs_review",
    "incipit": "Աստուած ուսուսցոց"
+  },
+  "CH-a36c600e27|0": {
+   "esv_lookup": "Psalm 29:3",
+   "basis": "round 3 resolution GAP-CH-a36c600e27 (round3_weekday_gap:tonatsoyts_unresolved_chant+linked_jashots_call(incipit match))",
+   "sung_differs": false,
+   "segment_status": "matched",
+   "incipit": "Ձայն Տեառն ՚ի վերայ ջուրց՝ և"
+  },
+  "CH-a36c600e27|1": {
+   "esv_lookup": "Psalm 29:1",
+   "basis": "round 3 resolution GAP-CH-a36c600e27 (round3_weekday_gap:tonatsoyts_unresolved_chant+linked_jashots_call(incipit match))",
+   "sung_differs": false,
+   "segment_status": "matched",
+   "incipit": "Մատուցէք տեառն"
+  },
+  "CH-R3-R321-psalm|0": {
+   "esv_lookup": "Psalm 132:9",
+   "basis": "round 3 resolution GAP-R321 (jashots_linked_call_names_same_saints)",
+   "sung_differs": false,
+   "segment_status": "matched",
+   "incipit": "Քահանայք քո զգեցցին զարդարութիւն"
   }
  },
  "generic": {
