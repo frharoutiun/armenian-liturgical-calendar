@@ -375,3 +375,13 @@ details.sources > summary { cursor: pointer; padding: 8px 2px; opacity: .8; }
 .ode-head .ode-n { font-weight: 700; text-transform: uppercase; font-size: .72rem; letter-spacing: .08em; }
 .ode-head .ode-ref { opacity: .75; }
 .ode-head .ode-inf { opacity: .6; font-style: italic; }
+/* Chants sit at the top of the reading they precede; the Armenian of a chant is secondary here (the church-facing site shows English only). */
+.rd-chants { margin-bottom: 10px; }
+.rd-chants .cal-chant { margin-left: 0; }
+.rd-text { min-height: 1em; }
+.rd-chant-tag { font-size: .78rem; opacity: .8; }
+.cal-chant .chant-hy { font-size: .92rem; line-height: 1.55; opacity: .72; }
+.cal-chant .en-col .chant-en { font-size: 1rem; opacity: 1; }
+
+/* Meseti Response / Verse labels: subtle, never read aloud */
+.chant-role{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin:.35rem 0 .1rem;font-weight:400}

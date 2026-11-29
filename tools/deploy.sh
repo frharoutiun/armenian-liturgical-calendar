@@ -28,6 +28,7 @@ node tests/test_listen.mjs >/dev/null || { echo "listen (reading audio) tests FA
 node tests/test_cues.mjs >/dev/null || { echo "cue-line tests FAILED"; exit 1; }
 node tests/test_chants_english.mjs >/dev/null || { echo "chants english tests FAILED"; exit 1; }
 node tests/test_chants_day.mjs >/dev/null || { echo "chants-by-rule tests FAILED"; exit 1; }
+node tests/test_chant_placement.mjs >/dev/null || { echo "chant placement tests FAILED"; exit 1; }
 node tests/test_chant_opening.mjs >/dev/null || { echo "chant opening tests FAILED"; exit 1; }
 node tests/test_k1.mjs >/dev/null || { echo "K1 tests FAILED"; exit 1; }
 node tests/test_gospel_pages.mjs >/dev/null || { echo "gospel pages (ja / kg) tests FAILED"; exit 1; }

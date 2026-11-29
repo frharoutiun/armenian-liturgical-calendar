@@ -1,5 +1,115 @@
 {
  "schema": "chants-rules/1.0",
+ "psalm_map": {
+  "5": {
+   "nrsv_chapter": 5,
+   "from": 1,
+   "to": null,
+   "ref_display": "Psalm 5"
+  },
+  "33": {
+   "nrsv_chapter": 34,
+   "from": 1,
+   "to": null,
+   "ref_display": "Psalm 33 [34]"
+  },
+  "37": {
+   "nrsv_chapter": 38,
+   "from": 1,
+   "to": null,
+   "ref_display": "Psalm 37 [38]"
+  },
+  "46": {
+   "nrsv_chapter": 47,
+   "from": 1,
+   "to": null,
+   "ref_display": "Psalm 46 [47]"
+  },
+  "50": {
+   "nrsv_chapter": 51,
+   "from": 1,
+   "to": null,
+   "ref_display": "Psalm 50 [51]"
+  },
+  "64": {
+   "nrsv_chapter": 65,
+   "from": 1,
+   "to": null,
+   "ref_display": "Psalm 64 [65]"
+  },
+  "65": {
+   "nrsv_chapter": 66,
+   "from": 1,
+   "to": null,
+   "ref_display": "Psalm 65 [66]"
+  },
+  "67": {
+   "nrsv_chapter": 68,
+   "from": 1,
+   "to": null,
+   "ref_display": "Psalm 67 [68]"
+  },
+  "70": {
+   "nrsv_chapter": 71,
+   "from": 1,
+   "to": null,
+   "ref_display": "Psalm 70 [71]"
+  },
+  "85": {
+   "nrsv_chapter": 86,
+   "from": 1,
+   "to": null,
+   "ref_display": "Psalm 85 [86]"
+  },
+  "95": {
+   "nrsv_chapter": 96,
+   "from": 1,
+   "to": null,
+   "ref_display": "Psalm 95 [96]"
+  },
+  "97": {
+   "nrsv_chapter": 98,
+   "from": 1,
+   "to": null,
+   "ref_display": "Psalm 97 [98]"
+  },
+  "98": {
+   "nrsv_chapter": 99,
+   "from": 1,
+   "to": null,
+   "ref_display": "Psalm 98 [99]"
+  },
+  "117": {
+   "nrsv_chapter": 118,
+   "from": 1,
+   "to": null,
+   "ref_display": "Psalm 117 [118]"
+  },
+  "118": {
+   "nrsv_chapter": 119,
+   "from": 1,
+   "to": null,
+   "ref_display": "Psalm 118 [119]"
+  },
+  "127": {
+   "nrsv_chapter": 128,
+   "from": 1,
+   "to": null,
+   "ref_display": "Psalm 127 [128]"
+  },
+  "144": {
+   "nrsv_chapter": 145,
+   "from": 1,
+   "to": null,
+   "ref_display": "Psalm 144 [145]"
+  },
+  "146": {
+   "nrsv_chapter": 147,
+   "from": 1,
+   "to": 11,
+   "ref_display": "Psalm 146 [147:1-11]"
+  }
+ },
  "flags": {
   "hinants_verse_alleluias": true,
   "hinants_mesedi": true
@@ -630,9 +740,9 @@
    "weekday": "Tue",
    "psalms": [
     {
-     "text": "e0abd1ec9ace",
+     "text": "2182448cf17d",
      "role": "kc",
-     "ref_arm": "Ps 70:1",
+     "ref_arm": "Ps 70:2",
      "ref_en": "Psalm 71:1",
      "psalm_arm": 70
     },
@@ -657,7 +767,7 @@
    "weekday": "Wed",
    "psalms": [
     {
-     "text": "5aefb69c655e",
+     "text": "7738c3702352",
      "role": "kc",
      "ref_arm": "Ps 73:1",
      "ref_en": "Psalm 74:1",
@@ -1363,13 +1473,13 @@
      "text": "0e50cec5b6b0",
      "role": "kc",
      "ref_arm": "Ps 101:14",
-     "ref_en": "Ps 102:13"
+     "ref_en": "Psalm 102:13"
     },
     {
      "text": "f54fefa81737",
      "role": "kc",
      "ref_arm": "Ps 46:8",
-     "ref_en": "Ps 47:7"
+     "ref_en": "Psalm 47:7"
     }
    ],
    "ԱԿ": [
@@ -1377,7 +1487,7 @@
      "text": "d33b71b8d324",
      "role": "kc",
      "ref_arm": "Ps 149:1",
-     "ref_en": "Ps 149:1"
+     "ref_en": "Psalm 149:1"
     }
    ],
    "ԲՁ": [
@@ -1385,13 +1495,13 @@
      "text": "794ad92ff14f",
      "role": "kc",
      "ref_arm": "Ps 46:2",
-     "ref_en": "Ps 47:1"
+     "ref_en": "Psalm 47:1"
     },
     {
      "text": "f8a44654065e",
      "role": "kc",
      "ref_arm": "Ps 84:7",
-     "ref_en": "Ps 85:6"
+     "ref_en": "Psalm 85:6"
     }
    ],
    "ԲԿ": [
@@ -1399,7 +1509,7 @@
      "text": "2471798a9dae",
      "role": "kc",
      "ref_arm": "Ps 7:7-8",
-     "ref_en": "Ps 7:6-7"
+     "ref_en": "Psalm 7:6-7"
     }
    ],
    "ԳՁ": [
@@ -1407,7 +1517,7 @@
      "text": "b2d2c1d7a9f5",
      "role": "kc",
      "ref_arm": "Ps 149:2",
-     "ref_en": "Ps 149:2"
+     "ref_en": "Psalm 149:2"
     }
    ],
    "ԳԿ": [
@@ -1415,7 +1525,7 @@
      "text": "69090a1c9f46",
      "role": "kc",
      "ref_arm": "Ps 65:5",
-     "ref_en": "Ps 66:5"
+     "ref_en": "Psalm 66:5"
     }
    ],
    "ԴՁ": [
@@ -1423,7 +1533,7 @@
      "text": "cca356e9230d",
      "role": "kc",
      "ref_arm": "Ps 84:2",
-     "ref_en": "Ps 85:1"
+     "ref_en": "Psalm 85:1"
     }
    ],
    "ԴԿ": [
@@ -1431,7 +1541,7 @@
      "text": "04d469dfc9c7",
      "role": "kc",
      "ref_arm": "Ps 67:2",
-     "ref_en": "Ps 68:1"
+     "ref_en": "Psalm 68:1"
     }
    ]
   },
@@ -1441,13 +1551,13 @@
      "text": "6a29505b7b75",
      "role": "kc",
      "ref_arm": "Ps 142:10",
-     "ref_en": "Ps 143:10"
+     "ref_en": "Psalm 143:10"
     },
     {
      "text": "1bb76eb352f7",
      "role": "kc",
      "ref_arm": "Ps 142:11",
-     "ref_en": "Ps 143:11"
+     "ref_en": "Psalm 143:11"
     }
    ],
    "ԱԿ": [
@@ -1455,13 +1565,13 @@
      "text": "17b01e9d1320",
      "role": "kc",
      "ref_arm": "Ps 6:2 or Ps 37:2 (identical wording; the book gives no psalm number)",
-     "ref_en": "Ps 6:1 or Ps 38:1"
+     "ref_en": "Psalm 6:1 or Ps 38:1"
     },
     {
      "text": "7b23f1edae9c",
      "role": "kc",
      "ref_arm": "Ps 118:133",
-     "ref_en": "Ps 119:133"
+     "ref_en": "Psalm 119:133"
     }
    ],
    "ԲՁ": [
@@ -1469,7 +1579,7 @@
      "text": "139a05619532",
      "role": "kc",
      "ref_arm": "Ps 54:5",
-     "ref_en": "Ps 55:4"
+     "ref_en": "Psalm 55:4"
     }
    ],
    "ԲԿ": [
@@ -1477,7 +1587,7 @@
      "text": "166c728c2790",
      "role": "kc",
      "ref_arm": "Ps 6:5",
-     "ref_en": "Ps 6:4"
+     "ref_en": "Psalm 6:4"
     }
    ],
    "ԳՁ": [
@@ -1485,7 +1595,7 @@
      "text": "ef66f4b7b071",
      "role": "kc",
      "ref_arm": "Ps 24:11",
-     "ref_en": "Ps 25:11"
+     "ref_en": "Psalm 25:11"
     }
    ],
    "ԳԿ": [
@@ -1493,7 +1603,7 @@
      "text": "bf9f6068f241",
      "role": "kc",
      "ref_arm": "Ps 6:3",
-     "ref_en": "Ps 6:2"
+     "ref_en": "Psalm 6:2"
     }
    ],
    "ԴՁ": [
@@ -1501,13 +1611,13 @@
      "text": "4b2611cac91d",
      "role": "kc",
      "ref_arm": "Ps 24:6",
-     "ref_en": "Ps 25:6"
+     "ref_en": "Psalm 25:6"
     },
     {
      "text": "d9e54965d169",
      "role": "kc",
      "ref_arm": "Ps 24:7",
-     "ref_en": "Ps 25:7"
+     "ref_en": "Psalm 25:7"
     }
    ],
    "ԴԿ": [
@@ -1515,19 +1625,19 @@
      "text": "dd155da1dc68",
      "role": "kc",
      "ref_arm": "Ps 137:8",
-     "ref_en": "Ps 138:8"
+     "ref_en": "Psalm 138:8"
     },
     {
      "text": "d9e54965d169",
      "role": "kc",
      "ref_arm": "Ps 24:7",
-     "ref_en": "Ps 25:7"
+     "ref_en": "Psalm 25:7"
     },
     {
      "text": "d58b9a771187",
      "role": "kc",
      "ref_arm": "Ps 141:6",
-     "ref_en": "Ps 142:5"
+     "ref_en": "Psalm 142:5"
     }
    ]
   },
@@ -1536,16 +1646,16 @@
     {
      "text": "345b47a56de2",
      "role": "kc",
-     "ref_arm": "Ps 147:12-20",
-     "ref_en": "Psalm 147:12-20"
+     "ref_arm": "Ps 147:12",
+     "ref_en": "Psalm 147:12"
     }
    ],
    "Mon": [
     {
      "text": "345b47a56de2",
      "role": "kc",
-     "ref_arm": "Ps 147:12-20",
-     "ref_en": "Psalm 147:12-20"
+     "ref_arm": "Ps 147:12",
+     "ref_en": "Psalm 147:12"
     }
    ],
    "Tue": [
@@ -1699,7 +1809,7 @@
   ],
   "sunday_psalm": [
    {
-    "text": "b0519b94c4a2",
+    "text": "9123e19a97a2",
     "role": "kc",
     "ref_arm": "Ps 64:2",
     "ref_en": "Psalm 65:1"

@@ -187,7 +187,31 @@ export function splitCompound(verbatim) {
 /** Like parseReading but returns an ARRAY (one element per reading inside a compound string). */
 export function parseReadings(verbatim) {
   const parts = splitCompound(verbatim);
-  return parts.map((x, i) => { const p = parseReading(x); if (parts.length > 1) { p.compound = { index: i, of: parts.length, whole_verbatim: verbatim }; p.flags.push('compound_string_split'); } return p; });
+  const out = parts.map((x, i) => { const p = parseReading(x); if (parts.length > 1) { p.compound = { index: i, of: parts.length, whole_verbatim: verbatim }; p.flags.push('compound_string_split'); } return p; });
+  return out.flatMap(splitGapSegments);
+}
+/** One printed string with SEVERAL separated segments of the same book ("Երգ երգոց Դ. 9–15, Ը. 14" = Song 4:9-15 and 8:14) is NOT the span 4:9-8:14
+ *  (the old first-start..last-end collapse produced 4:9-8:14 on the Assumption).  Split it into one reading per segment (the Jashots index prints them as
+ *  separate readings, 4:9-15 and 8:14).  Segments that touch or overlap (e.g. "3:9-15, 16-20", "4:1-6, 7") stay one reading. */
+function splitGapSegments(p) {
+  const sg = p.segments;
+  if (!p.flags.includes('multi_segment') || !sg || sg.length < 2 || sg.some((x) => x.start_words || x.end_words)) return [p];
+  const end = (x) => (x.v2 != null ? { ch: x.ch2, v: x.v2 } : { ch: x.ch1, v: x.v1 });
+  const groups = [[sg[0]]];
+  for (let i = 1; i < sg.length; i++) {
+    const e = end(sg[i - 1]); const cur = sg[i];
+    const adjacent = cur.ch1 === e.ch && cur.v1 <= e.v + 1;
+    if (adjacent) groups[groups.length - 1].push(cur); else groups.push([cur]);
+  }
+  if (groups.length === 1) return [p];
+  return groups.map((g, gi) => {
+    const f = g[0], l = g[g.length - 1], le = end(l);
+    const q = { ...p, flags: [...p.flags.filter((x) => x !== 'multi_segment'), 'split_gap_segments'], segments: g, ch1: f.ch1, v1: f.v1, ch2: le.ch, v2: le.v, qualifiers: [...p.qualifiers] };
+    if (g.length > 1) q.flags.push('multi_segment');
+    q.gap_split = { index: gi, of: groups.length, whole_verbatim: p.verbatim };
+    q.end = { ch: q.ch2, v: q.v2 }; q.end_source = 'printed'; q.status = 'complete';
+    return q;
+  });
 }
 /** Parse one printed reading string. Never throws; returns {status:'unparsed', reason} when it cannot. */
 export function parseReading(verbatim, opts = {}) {

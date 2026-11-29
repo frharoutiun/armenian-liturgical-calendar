@@ -7,7 +7,7 @@ URL: `?tab=calendar&date=YYYY-MM-DD&view=readings|sharagnots|notes` (the day pag
 
 Optional hooks (set before or after load; all async-safe):
 * `window.LCalendarHooks.readingBody(reading, day)` -> `Promise<string|HTMLElement|null>`: fills the slot under each reading (English scripture
-  ESV loaded live from the ACHR endpoint (RSVCE cached for Apocrypha), the Armenian Bible text from Arak29 with its numbering badge, the Jashots printed-page transcription as a collapsed second layer, the Listen control that works like achrct.org). `reading.citationKey` / `reading.citationEn` identify the passage.
+  ESV loaded live from the ACHR endpoint (NRSVCE cached for Apocrypha), the Armenian Bible text from Arak29 with its numbering badge, the Jashots printed-page transcription as a collapsed second layer, the Listen control that works like achrct.org). `reading.citationKey` / `reading.citationEn` identify the passage.
 * `window.LCalendarHooks.afterRender(day, rootElement)`: post-processing.
 Hymnal API: `window.LCS.openHymn(section, stanzaIdx, verseIdx)`, `openByAnchor("AS-...")`, `openByHymnId("SH...")`, `ready` (promise), `anchorMap`.
 Scan viewer: `window.ScanViewer.show(page, [col,line,col,line]?)`; deep link `?scan=168`.

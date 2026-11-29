@@ -58,13 +58,15 @@ const TYPOS = [
   { book: 'Song of', from: { ch1: 8, v1: 14, ch2: 8, v2: 24 }, to: { v2: 14 }, why: 'printed «Ը. 14 ... վ. 24 (14)»: Song of Songs 8 ends at 14; incipit «Փախիր եղբօրորդի» is the last verse (8:14)' },
   { book: 'Song of', from: { ch1: 4, v1: 14, ch2: 4, v2: 24 }, to: { ch1: 8, ch2: 8, v2: 14 }, why: 'the digitised «Դ. 14 ... վ. 24» is «Ը. 14 ... վ. 14» (Ը = 8 read as Դ = 4; the end verse 24 is a printer\'s slip for 14): incipit «Փախիր եղբօրորդի» is Song of Songs 8:14' },
   { book: 'Numbers', from: { ch1: 20, v1: 23, ch2: 20, v2: 30 }, to: { v2: 29 }, why: 'printed «Ի. 23 ... վ. 30»: in the 1895 Armenian numbering Numbers 20 ends at 29 and the end words «տունն իսրայելի» close verse 29' },
+  // D1 (live-vs-rules day diff, 2026-11-29): Great Friday Gospel printed «ԻԲ. 66 - ԻԴ. 49» (Hador 1 record 104); the Jashots index and the reconciled feed read Luke 22:66-23:49 (Luke 24:49 cannot end the Passion reading)
+  { book: 'Luke', force: true, from: { ch1: 22, v1: 66, ch2: 24, v2: 49 }, to: { ch2: 23 }, why: 'printed «ԻԲ. 66 - ԻԴ. 49»: the Great Friday trial/crucifixion Gospel ends at Luke 23:49 (Jashots index Luke 22:66-23:49; reconciled feed same); ԻԴ is a misprint/misread of ԻԳ' },
   // K1: three more printed numerals that cannot exist; each is confirmed by the reconciled lectionary tables (feed v2) reading the corrected passage on the same day
   { book: 'Isaiah', from: { ch1: 24, v1: 24, ch2: 24, v2: 26 }, to: { ch1: 44, ch2: 44 }, why: 'printed «ԻԴ. 24-26»: Isaiah 24 has 23 verses; the lectionary tables read Isaiah 44:24-26 on the same day (2026-08-31): «ԻԴ» for «ԽԴ»' },
   { book: 'Isaiah', from: { ch1: 12, v1: 7, ch2: 12, v2: 7 }, to: { ch1: 18, ch2: 18 }, why: 'printed «ԺԲ. 7»: Isaiah 12 has 6 verses; the lectionary tables read Isaiah 18:7 on the same day (2026-10-12): «ԺԲ» for «ԺԸ»' },
   { book: 'Song of Songs', from: { ch1: 4, v1: 14, ch2: 4, v2: 24 }, to: { ch1: 8, ch2: 8, v2: 14 }, why: 'printed «Դ. 14. Փախիր եղբօրորդի … վ. 24. անսխեղծ»: the start words «Փախիր, եղբօրորդի իմ» are Song 8:14 in the 1895 text; Song 4 has 16 verses; the lectionary tables read Song of Solomon 8:14 on the same day (2026-11-23)' },
 ];
-function typoFix(bookName, top) {
-  const t = TYPOS.find((x) => String(bookName).startsWith(x.book) && FIELDS.every((f) => x.from[f] === top[f]));
+function typoFix(bookName, top, invalid = true) {
+  const t = TYPOS.find((x) => (invalid || x.force) && String(bookName).startsWith(x.book) && FIELDS.every((f) => x.from[f] === top[f]));   // force: the printed range is a valid reference but demonstrably a misprint
   return t ? { seg: { ...top, ...t.to }, change: { from: t.from, to: t.to, why: t.why } } : null;
 }
 // r: engine parse record. Returns a clone with repaired numerals (flags + repair note) or r itself when nothing changed.
@@ -80,7 +82,7 @@ export function repairReading(CV, bookName, r) {
     return s;
   };
   let top = fix({ ch1: r.ch1, v1: r.v1, ch2: r.ch2, v2: r.v2 });
-  const ty = !valid(CV, bookName, top) ? typoFix(bookName, top) : null;
+  const ty = typoFix(bookName, top, !valid(CV, bookName, top));
   if (ty && valid(CV, bookName, ty.seg)) { top = ty.seg; changed = true; notes.push(ty.change); flags.push('printed_typo_corrected'); const ix = flags.indexOf('invalid_reference'); if (ix >= 0) flags.splice(ix, 1); const j = flags.indexOf('end_before_start'); if (j >= 0) flags.splice(j, 1); }
   const out = { ...r, ch1: top.ch1, v1: top.v1, ch2: top.ch2, v2: top.v2 };
   if (segs) out.segments = segs.map((s) => ({ ...s, ...fix({ ch1: s.ch1, v1: s.v1, ch2: s.ch2, v2: s.v2 }) }));

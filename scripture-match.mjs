@@ -34,5 +34,5 @@ export function bibleGatewayUrl(passage) {
   const segs = segmentsOf(passage);
   if (!segs.length) return null;
   const q = segs.map((s) => `${s.book} ${s.ch1}${s.v1 != null ? ':' + s.v1 : ''}${(s.ch2 !== s.ch1 || (s.v2 != null && s.v2 !== s.v1)) ? '-' + (s.ch2 !== s.ch1 ? s.ch2 + ':' : '') + (s.v2 != null ? s.v2 : '') : ''}`).join('; ');
-  return 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(q) + '&version=RSVCE';
+  return 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(q) + '&version=NRSVCE';
 }

@@ -3,6 +3,8 @@
 // Hooks for the other workstreams (all optional, see docs/CALENDAR_API.md):
 //   window.LCalendarHooks.readingBody(reading, day) -> Promise<string|HTMLElement|null>   (English scripture text, Armenian text, audio)
 //   window.LCalendarHooks.afterRender(day, rootElement)
+import { refDisplay } from "./engine/chants-day.mjs";
+import { GOSPEL_BOOKS, APOSTLE_BOOKS, posFor as placePos } from "./chant-placement.mjs";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -166,7 +168,8 @@ function renderGenericSeg(sg, c) {
     const ge = CE ? Object.assign({}, CE.genericFor(e.gkey) || {}, e.english_ref_esv_lookup ? { esv_lookup: e.english_ref_esv_lookup } : {}) : null;
     if (ge && (ge.esv_lookup || ge.ai_translation || ge.kjv_text)) h += `<div class="en-col">${CE.englishHtml(ge, e)}</div></div>`;
     else h += e.english_full ? `<div class="en-col"><div class="chant-en">${esc(e.english_full)} <span class="cal-note">(KJV)</span></div></div></div>` : `<div class="en-col"><div class="cal-note">No sourced English for this verse yet.</div></div></div>`;
-    const refs = [e.arak29_ref && "Armenian numbering: " + e.arak29_ref, e.english_ref_kjv && "English numbering: " + e.english_ref_kjv].filter(Boolean);
+    const rdg = refDisplay(e.arak29_ref, e.english_ref_kjv);
+    const refs = rdg && rdg.startsWith("Psalm") ? [rdg] : [e.arak29_ref && "Armenian numbering: " + e.arak29_ref, e.english_ref_kjv && "English numbering: " + e.english_ref_kjv].filter(Boolean);
     if (refs.length) h += `<div class="cal-note">${esc(refs.join(" · "))}</div>`;
     if (e.pointer_to) h += `<div class="cal-note">The Zhamagirk prints only the opening here and refers to the verse above (mode ${esc(e.pointer_to.mode)}).</div>`;
     h += `</div>`;
@@ -217,7 +220,8 @@ function renderChantSeg(sg, c) {
   if (sg.status !== "matched" || !sg.armenian_full) {
     return `<div class="chant-seg chant-unsettled">${role}${opening}<div class="cal-note">${chip("verse not yet matched", "warn")} Only the printed opening is shown.${sg.note ? " " + esc(sg.note) : ""}</div></div>`;
   }
-  const refs = [sg.armenian_ref && String(sg.armenian_ref).replace(/ \(Arak29[^)]*\)/, ""), sg.english_ref_kjv && "English numbering: " + sg.english_ref_kjv].filter(Boolean);
+  const rd = refDisplay(sg.armenian_ref, sg.english_ref_kjv);
+  const refs = [rd && rd.startsWith("Psalm") ? rd : [sg.armenian_ref && String(sg.armenian_ref).replace(/ \(Arak29[^)]*\)/, ""), sg.english_ref_kjv && "English numbering: " + sg.english_ref_kjv].filter(Boolean).join(" · ")].filter(Boolean);
   const rv = sg.review_status === "needs_review" ? chip("check: " + (sg.note ? "numbering differs" : "pairing not confirmed"), "warn") : "";
   let h = `<div class="chant-seg">${role}`;
   h += `<div class="hy-en"><div class="hy-col"><div class="chant-hy script-original" lang="hy">${esc(sg.armenian_full).replace(/\n/g, "<br>")}</div></div>`;
@@ -410,8 +414,11 @@ const legendHtml = `<ul class="legend-list">${LEGEND.map(([k, t]) => `<li><span 
 const RULE_SLOT = { psalm: "Psalm", mesedi: "Mesedi (Մեսեդի)", alleluia: "Alleluia" };
 const RULE_STATUS = { verified: "checked against the Jashots and the Tonatsoyts", inferred: "inferred from the book; not checked against another source", per_zhamagirk_table: "printed in the Zhamagirk table; whether it is used on this day is not stated" };
 function renderRuleVerse(v) {
-  const en = v.english ? `<div class="en-col"><div class="chant-en">${esc(v.english)} <span class="cal-note">(${esc(v.english_label || "")}${v.ref_en ? " · " + esc(v.ref_en) : ""})</span></div></div>` : `<div class="en-col"><div class="cal-note">${esc(v.ref_en || "")}${v.esv_lookup ? " (ESV text is looked up by reference)" : ""}</div></div>`;
-  return `<div class="hy-en"><div class="hy-col"><div class="chant-hy script-original" lang="hy">${esc(v.armenian || "")}</div></div>${en}</div>`;
+  const ref = v.ref_display || refDisplay(v.ref_arm, v.ref_en);   // 'Psalm 64:2 [65:1]': Armenian number first, RSV/NRSV number in brackets
+  const en = v.english ? `<div class="en-col"><div class="chant-en">${esc(v.english)} <span class="cal-note">(${esc(v.english_label || "")}${ref ? " · " + esc(ref) : ""})</span></div></div>` : `<div class="en-col"><div class="cal-note">${esc(ref || "")}${v.esv_lookup ? " (ESV text is looked up by reference)" : ""}</div></div>`;
+  const fnote = v.english && v.footnote ? `<div class="en-col"><div class="cal-note chant-footnote"><small>${esc(v.footnote)}</small></div></div>` : "";   // owner-approved alteration of the NRSVCE text
+  const lab = v.label ? `<div class="chant-role" aria-hidden="false">${esc(v.label)}</div>` : "";   // Meseti: Response (gtsort) / Verse (pokh)
+  return `${lab}<div class="hy-en"><div class="hy-col"><div class="chant-hy chant-hy-secondary script-original" lang="hy">${esc(v.armenian || "")}</div></div>${en}</div>${fnote ? `<div class="hy-en"><div class="hy-col"></div>${fnote}</div>` : ""}`;
 }
 function renderRuleItem(it) {
   const head = `<div class="chant-head"><span class="chant-kind">${esc(RULE_SLOT[it.slot] || it.slot)}</span> ${chip(it.rule)}${it.status !== "verified" ? " " + chip(it.status === "inferred" ? "inferred" : "per Zhamagirk table", "warn") : ""}</div>`;
@@ -419,10 +426,13 @@ function renderRuleItem(it) {
   const verses = (it.verses || []).map(renderRuleVerse).join("");
   const after = it.after ? `<div class="hy-en chant-open"><div class="hy-col"><div class="chant-hy script-original" lang="hy">${esc(it.after.armenian)}</div></div><div class="en-col"><div class="chant-en">${esc(it.after.english)}</div></div></div><div class="cal-note">Read after each verse (the Zhamagirk: «Եւ ամէն փոխի վերջն երեք ալէլուիա ասա»).</div>` : "";
   const alt = (it.alternates || []).length ? `<details class="cal-other"><summary>Alternative verse(s) the book allows</summary>${it.alternates.map(renderRuleVerse).join("")}</details>` : "";
+  // owner 2026-11-29: after a Meseti Response + Verse the whole psalm is read. The public site stores no NRSVCE text, so it shows the reference only unless the data carries the verses (the feed does).
+  const fpv = it.full_psalm ? (it.full_psalm.verses || []) : [];
+  const fullPs = it.full_psalm ? `<details class="cal-other" data-full-psalm="${esc(String(it.full_psalm.psalm_arm))}"><summary>The psalm in full</summary><div class="cal-note"><b>${esc(it.full_psalm.ref_display)}</b>${fpv.length ? " (" + esc(fpv[0].english_label || "") + ")" : ""}</div>${fpv.length ? fpv.map((x) => `<div class="chant-en"><sup class="cal-note">${esc(String(x.n))}</sup> ${esc(x.english)}${x.footnote ? ` <small class="cal-note chant-footnote">${esc(x.footnote)}</small>` : ""}</div>`).join("") : `<div class="cal-note">Read in full after the Verse: ${esc(it.full_psalm.ref_display)}. The text is not stored on this site; read it by reference.</div>`}</details>` : "";
   const why = `<details class="cal-other"><summary>Why this chant</summary><ul><li>${esc(it.basis)}</li><li>Status: ${esc(RULE_STATUS[it.status] || it.status)}</li>${it.in_place_of_psalm ? "<li>Fast days have no first reading, so the Meseti stands where the psalm would be, before the Epistle.</li>" : ""}<li>Rule ${esc(it.rule)}; everything is read, not sung.</li></ul></details>`;
-  return `<div class="cal-chant cal-chant-rule">${head}${pre}${verses}${after}${alt}${why}</div>`;
+  return `<div class="cal-chant cal-chant-rule" data-slot="${esc(it.slot)}">${head}${pre}${verses}${fullPs}${after}${alt}${why}</div>`;
 }
-const GOSPEL_BOOKS = /^(Matthew|Mark|Luke|John)\b/, APOSTLE_BOOKS = /^(Acts|Romans|[123]? ?Corinthians|Galatians|Ephesians|Philippians|Colossians|[12]? ?Thessalonians|[12]? ?Timothy|Titus|Philemon|Hebrews|James|[12]? ?Peter|[123]? ?John|Jude|Revelation)\b/;
+const chantLabel = (h) => { const k = [["psalm", "Psalm"], ["mesedi", "Mesedi"], ["alleluia", "Alleluia"]].filter(([x]) => h.includes('data-slot="' + x + '"')).map(([, t]) => t); return k.length ? k.join(" + ") + " first" : "chants first"; };
 function renderDay(day) {
   if (day.error) return `<div class="empty-state">${esc(day.error)}</div>`;
   flags = [];
@@ -446,30 +456,21 @@ function renderDay(day) {
     hasJashoo = main.length > 0;
     const rest = idx.filter((i) => main.indexOf(i) < 0);
     const lead = main.length ? main : idx;
-    const rdItem = (r, i, open) => {
+    const rdItem = (r, i, open, chantHtml) => {
       const cite = r.citationEn || r.citationKey || "";
       const st = rdStatus(r);
       const svcWarn = r.service && r.service.label && !r.service.confident ? " (service unconfirmed)" : "";
-      return `<details class="cal-reading" data-ri="${i}"${open ? " open" : ""}><summary><span class="rd-dot">${statusDot(st, cite)}</span><strong class="rd-cite">${esc(cite)}</strong><span class="rd-hy script-original" lang="hy">${esc(r.verbatimArmenian || "")}</span>${r.service && r.service.label ? `<span class="meta-t rd-svc">${esc(r.service.label + svcWarn)}</span>` : ""}</summary><div class="cal-reading-body" id="cal-rb-${i}"><p class="cal-note">Loading&hellip;</p></div></details>`;
+      return `<details class="cal-reading" data-ri="${i}"${open ? " open" : ""}><summary><span class="rd-dot">${statusDot(st, cite)}</span><strong class="rd-cite">${esc(cite)}</strong><span class="rd-hy script-original" lang="hy">${esc(r.verbatimArmenian || "")}</span>${chantHtml ? `<span class="meta-t rd-chant-tag">${esc(chantLabel(chantHtml))}</span>` : ""}${r.service && r.service.label ? `<span class="meta-t rd-svc">${esc(r.service.label + svcWarn)}</span>` : ""}</summary><div class="cal-reading-body">${chantHtml ? `<div class="rd-chants">${chantHtml}</div>` : ""}<div class="rd-text" id="cal-rb-${i}"><p class="cal-note">Loading&hellip;</p></div></div></details>`;
     };
     // book-rule chant positions within the main (Jashoo) list (review RB): psalm before the first reading; Meseti before the first apostolic reading that is not Acts (after Acts when Acts is the only one);
     // alleluia before the first Gospel that follows an apostolic reading, else the last Gospel. At one position: rule psalm, Tonatsoyts psalm, rule Meseti, other Tonatsoyts chants, rule alleluia.
-    const bookOf = (j) => String(readings[j].book || readings[j].citationEn || "");
-    const posFor = (list) => {
-      const isG = (j) => GOSPEL_BOOKS.test(bookOf(j)), isAp = (j) => !isG(j) && APOSTLE_BOOKS.test(bookOf(j)), isActs = (j) => /^Acts\b/.test(bookOf(j));
-      let mes = list.findIndex((j) => isAp(j) && !isActs(j));
-      if (mes < 0) { const ac = list.findIndex((j) => isActs(j)); mes = ac >= 0 && ac + 1 < list.length ? ac + 1 : -1; }
-      if (mes < 0 && list.length > 1) mes = 1;   // no Epistle in the list: before the second reading (as the Tonatsoyts places it on these days)
-      const firstAp = list.findIndex((j) => isAp(j));
-      let al = list.findIndex((j, n) => isG(j) && firstAp >= 0 && n > firstAp);
-      if (al < 0) { for (let n = list.length - 1; n >= 0; n--) if (isG(list[n])) { al = n; break; } }
-      return { psalm: 0, mesedi: mes, alleluia: al };
-    };
+    const posFor = (list) => placePos(readings, list);
     const pos = posFor(lead);
     const ruleAt = (list, n, slot) => list !== lead ? "" : ruleItems.filter((it) => it.slot === slot && !rulePlaced.has(slot) && pos[slot] === n).map((it) => { rulePlaced.add(slot); return renderRuleItem(it); }).join("");
     const sequence = (list, openFirst) => list.map((i, n) => {
       const olds = chantsBefore(chants, i, readings[i], placed), oldPsalm = olds.filter((c) => String(c.kind || "").toLowerCase() === "psalm"), oldRest = olds.filter((c) => String(c.kind || "").toLowerCase() !== "psalm");
-      return ruleAt(list, n, "psalm") + oldPsalm.map(renderChant).join("") + ruleAt(list, n, "mesedi") + oldRest.map(renderChant).join("") + ruleAt(list, n, "alleluia") + rdItem(readings[i], i, n < openFirst);
+      const chantHtml = ruleAt(list, n, "psalm") + oldPsalm.map(renderChant).join("") + ruleAt(list, n, "mesedi") + oldRest.map(renderChant).join("") + ruleAt(list, n, "alleluia");   // chants open the body of the reading they precede
+      return rdItem(readings[i], i, n < openFirst, chantHtml);
     }).join("");
     if (main.length) readingsHtml += `<p class="cal-note">Readings of the Divine Liturgy (Jashoo), in service order</p>`;
     readingsHtml += `<div class="cal-readings">` + sequence(lead, 1) + `</div>`;
@@ -491,7 +492,7 @@ function renderDay(day) {
   pRead += readingsHtml;
   const ruleFoot = (day.chantsRules ? [] : []).concat((day.chants || []).filter((c) => ruleSlots.has(String(c.kind || "").toLowerCase()) && (c.group === "jashoo" || !c.group)));
   if (ruleFoot.length) pRead += `<p class="cal-note">The Tonatsoyts lists: ${ruleFoot.map((c) => esc(c.verbatim || c.incipit || "")).join("; ")}.</p>`;
-  pRead += `<details class="sources" id="src-readings"><summary>Sources and licences for these readings</summary><div class="src-body"><p>Armenian text: Armenian Bible, 1895 Constantinople edition (Armenian Bible Society 1997 reprint), plain verse text from Arak29 (arak29.org). The Jashots printed-page transcription is a second layer and may differ from the Bible text.</p><p>English: the ESV, loaded live from the ACHR website (achrct.org) under the church's Crossway licence, not stored on this site; Apocrypha from the RSVCE; verses beside chants are the King James Version (public domain).</p><div id="src-esv"></div><p>Audio: each reading is introduced by a short AI-generated spoken introduction (ElevenLabs; it never speaks chapter and verse), followed by the human-read ESV audio from Crossway (esv.org). Apocrypha passages are AI-generated speech. This follows the church's own site (achrct.org).</p></div></details>`;
+  pRead += `<details class="sources" id="src-readings"><summary>Sources and licences for these readings</summary><div class="src-body"><p>Armenian text: Armenian Bible, 1895 Constantinople edition (Armenian Bible Society 1997 reprint), plain verse text from Arak29 (arak29.org). The Jashots printed-page transcription is a second layer and may differ from the Bible text.</p><p>English: the ESV, loaded live from the ACHR website (achrct.org) under the church's Crossway licence, not stored on this site; Apocrypha from the NRSVCE; verses beside chants are the King James Version (public domain).</p><div id="src-esv"></div><p>Audio: each reading is introduced by a short AI-generated spoken introduction (ElevenLabs; it never speaks chapter and verse), followed by the human-read ESV audio from Crossway (esv.org). Apocrypha passages are AI-generated speech. This follows the church's own site (achrct.org).</p></div></details>`;
 
   let pShar = `<p class="panel-sub">${canon ? `${nLocated} of ${canon.parts.length} parts located &middot; ${nSt} stanza${nSt === 1 ? "" : "s"}` : `${hymns.length} hymn${hymns.length === 1 ? "" : "s"} named`}</p>`;
   if (canon) {

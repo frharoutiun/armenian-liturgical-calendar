@@ -8,14 +8,25 @@ const AL_OPEN = { armenian: 'Ալէլուիա, ալէլուիա։', english: 'Al
 const AL_AFTER = { armenian: 'Ալէլուիա, ալէլուիա, ալէլուիա։', english: 'Alleluia, alleluia, alleluia.' };
 const MON_TUE_THU = new Set(['Mon', 'Tue', 'Thu']);
 
+// Armenian (LXX) psalm number first, the RSV number in brackets: 'Psalm 64:2 [65:1]'
+export function refDisplay(refArm, refEn) {
+  const en = String(refEn || '').trim().replace(/^Ps\.?\s+/, 'Psalm '), am = String(refArm || '').split('(')[0].trim();
+  if (!en) return am || null;
+  if (en.startsWith('Psalm') && /^Ps\b/.test(am)) { const a = am.replace(/^Ps\.?\s*/, ''), e = en.slice(5).trim(); return a === e ? 'Psalm ' + a : 'Psalm ' + a + ' [' + e + ']'; }
+  return en;
+}
 export function createChantsDay(rules, textStore) {
   const T = (textStore && textStore.texts) || {};
   const flags = (rules && rules.flags) || {};
   const tx = (u) => {
     const t = T[u.text] || {};
-    return { role: u.role || 'kc', key: u.text, armenian: t.armenian || null, english: t.english || null, english_label: t.english_label || null, ref_arm: u.ref_arm || t.ref_arm || null, ref_en: u.ref_en || t.ref_en || null, rsv_ref: t.rsv_ref || null, audio_id: t.audio_id || null };
+    return { role: u.role || 'kc', key: u.text, armenian: t.armenian || null, english: t.english || null, english_label: t.english_label || null, ref_arm: u.ref_arm || t.ref_arm || null, ref_en: u.ref_en || t.ref_en || null, rsv_ref: t.rsv_ref || null, audio_id: t.audio_id || null, ref_display: refDisplay(u.ref_arm || t.ref_arm, u.ref_en || t.ref_en), footnote: t.footnote || null };
   };
-  const item = (slot, rule, status, basis, verses, extra = {}) => ({ slot, rule, status, basis, source: 'zhamagirk_rule', verses: verses.map(tx), ...extra });
+  // owner 2026-11-29: a Meseti with a Response (kc) AND a Verse (pokh) is followed by the whole psalm. Only the reference is carried here (rules.psalm_map: Armenian number -> NRSV chapter);
+  // the NRSVCE text is not stored in the public repo, so `verses` stays empty on the site and the data repo's feed fills it.
+  const psalmNo = (v) => { const m = /^Ps\.?\s*(\d+)/.exec(String(v.ref_arm || '')); return m ? m[1] : null; };
+  const fullPsalm = (vs) => { const kc = vs.find((v) => v.role === 'kc'), pk = vs.find((v) => v.role === 'pokh'); if (!kc || !pk) return null; const n = psalmNo(kc), pm = n && psalmNo(pk) === n && rules.psalm_map && rules.psalm_map[n]; return pm ? { psalm_arm: Number(n), nrsv_chapter: pm.nrsv_chapter, from: pm.from, to: pm.to, ref_display: pm.ref_display, verses: [] } : null; };
+  const item = (slot, rule, status, basis, verses, extra = {}) => { const vs = verses.map(tx); const both = slot === 'mesedi' && vs.some((v) => v.role === 'kc') && vs.some((v) => v.role === 'pokh'); if (both) vs.forEach((v) => { v.label = v.role === 'kc' ? 'Response' : 'Verse'; }); const fp = both ? fullPsalm(vs) : null; return { slot, rule, status, basis, source: 'zhamagirk_rule', verses: vs, ...(fp ? { full_psalm: fp } : {}), ...extra }; };   // owner: Response = gtsort (kc), Verse = pokh
   const alleluiaItem = (rule, status, basis, verses, alt) => item('alleluia', rule, status, basis, verses.slice(0, 1), { prefix: AL_OPEN, alternates: verses.slice(1).map(tx) });
 
   function forDay(d) { const r = forDay0(d); const rd = (d && d.readings) || [], GOS = /^(Matthew|Mark|Luke|John)\b/; if (rd.length || true) { r.items = r.items.filter((x) => !(x.slot === 'alleluia' && !rd.some((y) => GOS.test(String(y.book || '')))) && !(x.slot === 'mesedi' && !rd.length)); } return r; }

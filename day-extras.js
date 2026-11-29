@@ -1,7 +1,7 @@
 // Day page extras (W7/W8): fills each reading with English scripture, the Armenian Jashots text and the audio player,
 // and each appointed hymn with its AI English translation (if present).
 //   English, canonical books: fetched live in the reader's browser from ACHR's public scripture endpoint (Crossway ESV, under the
-//   church's own licence; never stored in this repository). Apocrypha/deuterocanon: cached RSVCE shards (the ESV has none).
+//   church's own licence; never stored in this repository). Apocrypha/deuterocanon: cached NRSVCE shards (the ESV has none).
 //   data/scripture/index.json + shards/<book>.json   (W3)     audio: <audio repo>/audio/index.json (W5)     data/ai-en.json (W2)
 import { buildLookup, findCitations, segmentsOf, bibleGatewayUrl, normBook } from "./scripture-match.mjs";
 import { fetchEsvRef } from "./chants-english.mjs";
@@ -138,8 +138,8 @@ function englishBlock(recs, correctedRef, audio) {
     const pi = audio ? expectPart(audio) : -1;
     if (isApoc(r.segment)) {
       if (audio) apocPart(audio, pi, r);
-      if (r.en && r.en.length) part.innerHTML = '<div class="cal-sub">English (RSVCE)</div><p class="cal-verses">' + r.en.map((v) => `<sup>${esc(v.r.split(":").pop())}</sup>${esc(v.t)}`).join(" ") + "</p>";
-      else part.innerHTML = `<div class="cal-sub">English (RSVCE)</div><p class="cal-pending">English text pending. <a href="${esc(bibleGatewayUrl({ book: r.segment.book, segments: [r.segment] }))}" target="_blank" rel="noopener">Read this passage on BibleGateway (RSVCE)</a></p>`;
+      if (r.en && r.en.length) part.innerHTML = '<div class="cal-sub">English (NRSVCE)</div><p class="cal-verses">' + r.en.map((v) => `<sup>${esc(v.r.split(":").pop())}</sup>${esc(v.t)}`).join(" ") + "</p>";
+      else part.innerHTML = `<div class="cal-sub">English (NRSVCE)</div><p class="cal-pending">English text pending. <a href="${esc(bibleGatewayUrl({ book: r.segment.book, segments: [r.segment] }))}" target="_blank" rel="noopener">Read this passage on BibleGateway (NRSVCE)</a></p>`;
     } else {
       const ref = correctedRef || esvQuery(r.segment);
       part.innerHTML = `<div class="cal-sub">English (ESV): ${esc(ref)}</div><p class="cal-pending cal-loading">Loading ESV text from achrct.org…</p>`;
@@ -447,7 +447,7 @@ async function afterRender(day, root) {
   const attr = await getAttr();
   const art = root.querySelector("#sec-notes") || root.querySelector("article");
   if (!attr || !art || root.querySelector(".cal-rsv-note")) return;
-  const apoc = [...root.querySelectorAll(".cal-en-part")].some((p) => /RSVCE/.test(p.textContent));
+  const apoc = [...root.querySelectorAll(".cal-en-part")].some((p) => /NRSVCE/.test(p.textContent));
   const arak = await getArakAttr();
   const msg = "Canonical English scripture is the ESV, loaded live from the ACHR website (achrct.org) under the church's Crossway licence; it is not stored on this site. "
     + (apoc && attr.english ? attr.english.copyright + " " : "")
