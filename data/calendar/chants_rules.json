@@ -1,0 +1,2431 @@
+{
+ "schema": "chants-rules/1.0",
+ "flags": {
+  "hinants_verse_alleluias": true,
+  "hinants_mesedi": true
+ },
+ "hinants_psalm": {
+  "1": {
+   "weekday": "Sun",
+   "psalms": [
+    {
+     "text": "1789c702fb47",
+     "role": "kc",
+     "ref_arm": "Ps 1:1",
+     "ref_en": "Psalm 1:1",
+     "psalm_arm": 1
+    },
+    {
+     "text": "ddd0a5103fe7",
+     "role": "kc",
+     "ref_arm": "Ps 2:1",
+     "ref_en": "Psalm 2:1",
+     "psalm_arm": 2
+    },
+    {
+     "text": "3a229a032d87",
+     "role": "kc",
+     "ref_arm": "Ps 3:2",
+     "ref_en": "Psalm 3:1",
+     "psalm_arm": 3
+    }
+   ],
+   "status": "verified"
+  },
+  "2": {
+   "weekday": "Mon",
+   "psalms": [
+    {
+     "text": "aa2f8508982f",
+     "role": "kc",
+     "ref_arm": "Ps 4:2",
+     "ref_en": "Psalm 4:1",
+     "psalm_arm": 4
+    },
+    {
+     "text": "b2c8af98e7b6",
+     "role": "kc",
+     "ref_arm": "Ps 5:2",
+     "ref_en": "Psalm 5:1",
+     "psalm_arm": 5
+    },
+    {
+     "text": "3ef3e5f1af66",
+     "role": "kc",
+     "ref_arm": "Ps 6:2",
+     "ref_en": "Psalm 6:1",
+     "psalm_arm": 6
+    }
+   ],
+   "status": "verified"
+  },
+  "3": {
+   "weekday": "Tue",
+   "psalms": [
+    {
+     "text": "a88aefa9e4a5",
+     "role": "kc",
+     "ref_arm": "Ps 7:2",
+     "ref_en": "Psalm 7:1",
+     "psalm_arm": 7
+    },
+    {
+     "text": "99048dc13c1e",
+     "role": "kc",
+     "ref_arm": "Ps 8:2",
+     "ref_en": "Psalm 8:1",
+     "psalm_arm": 8
+    },
+    {
+     "text": "4d9e3448d58d",
+     "role": "kc",
+     "ref_arm": "Ps 9:2",
+     "ref_en": "Psalm 9:1",
+     "psalm_arm": 9
+    }
+   ],
+   "status": "verified"
+  },
+  "4": {
+   "weekday": "Wed",
+   "psalms": [
+    {
+     "text": "eb1d77e9e959",
+     "role": "kc",
+     "ref_arm": "Ps 10:2",
+     "ref_en": "Psalm 11:1",
+     "psalm_arm": 10
+    },
+    {
+     "text": "867a177dea43",
+     "role": "kc",
+     "ref_arm": "Ps 11:2",
+     "ref_en": "Psalm 12:1",
+     "psalm_arm": 11
+    },
+    {
+     "text": "b14a7cd14bed",
+     "role": "kc",
+     "ref_arm": "Ps 12:1",
+     "ref_en": "Psalm 13:1",
+     "psalm_arm": 12
+    }
+   ],
+   "status": "verified"
+  },
+  "5": {
+   "weekday": "Thu",
+   "psalms": [
+    {
+     "text": "e8d16d81277c",
+     "role": "kc",
+     "ref_arm": "Ps 13:1",
+     "ref_en": "Psalm 14:1",
+     "psalm_arm": 13
+    },
+    {
+     "text": "94f2c9326e42",
+     "role": "kc",
+     "ref_arm": "Ps 14:1",
+     "ref_en": "Psalm 15:1",
+     "psalm_arm": 14
+    },
+    {
+     "text": "efa820e78875",
+     "role": "kc",
+     "ref_arm": "Ps 15:2",
+     "ref_en": "Psalm 16:1",
+     "psalm_arm": 15
+    }
+   ],
+   "status": "verified"
+  },
+  "6": {
+   "weekday": "Fri",
+   "psalms": [
+    {
+     "text": "28abf5df297c",
+     "role": "kc",
+     "ref_arm": "Ps 16:1",
+     "ref_en": "Psalm 17:1",
+     "psalm_arm": 16
+    },
+    {
+     "text": "7f1a0bdfe8fe",
+     "role": "kc",
+     "ref_arm": "Ps 17:2",
+     "ref_en": "Psalm 18:1",
+     "psalm_arm": 17
+    },
+    {
+     "text": "0b9b375ee512",
+     "role": "kc",
+     "ref_arm": "Ps 18:2",
+     "ref_en": "Psalm 19:1",
+     "psalm_arm": 18
+    }
+   ],
+   "status": "verified"
+  },
+  "7": {
+   "weekday": "Sat",
+   "psalms": [
+    {
+     "text": "418e84b648e9",
+     "role": "kc",
+     "ref_arm": "Ps 19:2",
+     "ref_en": "Psalm 20:1",
+     "psalm_arm": 19
+    },
+    {
+     "text": "307cc0a4d622",
+     "role": "kc",
+     "ref_arm": "Ps 20:2",
+     "ref_en": "Psalm 21:1",
+     "psalm_arm": 20
+    },
+    {
+     "text": "fd2208ae3ef6",
+     "role": "kc",
+     "ref_arm": "Ps 21:2",
+     "ref_en": "Psalm 22:1",
+     "psalm_arm": 21
+    }
+   ],
+   "status": "verified"
+  },
+  "8": {
+   "weekday": "Sun",
+   "psalms": [
+    {
+     "text": "ec585e64bc48",
+     "role": "kc",
+     "ref_arm": "Ps 22:2",
+     "ref_en": "Psalm 23:1",
+     "psalm_arm": 22
+    },
+    {
+     "text": "7dfe386f0ade",
+     "role": "kc",
+     "ref_arm": "Ps 23:1",
+     "ref_en": "Psalm 24:1",
+     "psalm_arm": 23
+    },
+    {
+     "text": "1c2c16b377c3",
+     "role": "kc",
+     "ref_arm": "Ps 24:2",
+     "ref_en": "Psalm 25:1",
+     "psalm_arm": 24
+    }
+   ],
+   "status": "verified"
+  },
+  "9": {
+   "weekday": "Mon",
+   "psalms": [
+    {
+     "text": "4b8ba9ad7552",
+     "role": "kc",
+     "ref_arm": "Ps 25:1",
+     "ref_en": "Psalm 26:1",
+     "psalm_arm": 25
+    },
+    {
+     "text": "7e5874ac520e",
+     "role": "kc",
+     "ref_arm": "Ps 26:1",
+     "ref_en": "Psalm 27:1",
+     "psalm_arm": 26
+    },
+    {
+     "text": "7f4b5c0cbb07",
+     "role": "kc",
+     "ref_arm": "Ps 27:1",
+     "ref_en": "Psalm 28:1",
+     "psalm_arm": 27
+    }
+   ],
+   "status": "verified"
+  },
+  "10": {
+   "weekday": "Tue",
+   "psalms": [
+    {
+     "text": "865de9886f50",
+     "role": "kc",
+     "ref_arm": "Ps 28:1",
+     "ref_en": "Psalm 29:1",
+     "psalm_arm": 28
+    },
+    {
+     "text": "9679e173ed9a",
+     "role": "kc",
+     "ref_arm": "Ps 29:1",
+     "ref_en": "Psalm 30:1",
+     "psalm_arm": 29
+    },
+    {
+     "text": "70fda1d171bd",
+     "role": "kc",
+     "ref_arm": "Ps 30:2",
+     "ref_en": "Psalm 31:1",
+     "psalm_arm": 30
+    }
+   ],
+   "status": "verified"
+  },
+  "11": {
+   "weekday": "Wed",
+   "psalms": [
+    {
+     "text": "08ad00666804",
+     "role": "kc",
+     "ref_arm": "Ps 31:1",
+     "ref_en": "Psalm 32:1",
+     "psalm_arm": 31
+    },
+    {
+     "text": "23c939e8c809",
+     "role": "kc",
+     "ref_arm": "Ps 32:1",
+     "ref_en": "Psalm 33:1",
+     "psalm_arm": 32
+    },
+    {
+     "text": "387e7ab260a9",
+     "role": "kc",
+     "ref_arm": "Ps 33:2",
+     "ref_en": "Psalm 34:1",
+     "psalm_arm": 33
+    }
+   ],
+   "status": "verified"
+  },
+  "12": {
+   "weekday": "Thu",
+   "psalms": [
+    {
+     "text": "1fb5d1be48be",
+     "role": "kc",
+     "ref_arm": "Ps 34:1",
+     "ref_en": "Psalm 35:1",
+     "psalm_arm": 34
+    },
+    {
+     "text": "f823559b97fd",
+     "role": "kc",
+     "ref_arm": "Ps 35:2",
+     "ref_en": "Psalm 36:1",
+     "psalm_arm": 35
+    },
+    {
+     "text": "c04c11dfff1e",
+     "role": "kc",
+     "ref_arm": "Ps 36:1",
+     "ref_en": "Psalm 37:1",
+     "psalm_arm": 36
+    }
+   ],
+   "status": "verified"
+  },
+  "13": {
+   "weekday": "Fri",
+   "psalms": [
+    {
+     "text": "3ef3e5f1af66",
+     "role": "kc",
+     "ref_arm": "Ps 37:2",
+     "ref_en": "Psalm 38:1",
+     "psalm_arm": 37
+    },
+    {
+     "text": "af6b4646c95a",
+     "role": "kc",
+     "ref_arm": "Ps 38:2",
+     "ref_en": "Psalm 39:1",
+     "psalm_arm": 38
+    },
+    {
+     "text": "d47c8c135180",
+     "role": "kc",
+     "ref_arm": "Ps 39:2",
+     "ref_en": "Psalm 40:1",
+     "psalm_arm": 39
+    }
+   ],
+   "status": "verified"
+  },
+  "14": {
+   "weekday": "Sat",
+   "psalms": [
+    {
+     "text": "2e8a4a8bf4a5",
+     "role": "kc",
+     "ref_arm": "Ps 40:2",
+     "ref_en": "Psalm 41:1",
+     "psalm_arm": 40
+    },
+    {
+     "text": "f44005442058",
+     "role": "kc",
+     "ref_arm": "Ps 41:2",
+     "ref_en": "Psalm 42:1",
+     "psalm_arm": 41
+    },
+    {
+     "text": "2c53d35e42bb",
+     "role": "kc",
+     "ref_arm": "Ps 42:1",
+     "ref_en": "Psalm 43:1",
+     "psalm_arm": 42
+    }
+   ],
+   "status": "verified"
+  },
+  "15": {
+   "weekday": "Sun",
+   "psalms": [
+    {
+     "text": "39ba45e02a76",
+     "role": "kc",
+     "ref_arm": "Ps 43:2",
+     "ref_en": "Psalm 44:1",
+     "psalm_arm": 43
+    },
+    {
+     "text": "5412e7e85b07",
+     "role": "kc",
+     "ref_arm": "Ps 44:2",
+     "ref_en": "Psalm 45:1",
+     "psalm_arm": 44
+    },
+    {
+     "text": "e86734dca54c",
+     "role": "kc",
+     "ref_arm": "Ps 45:2",
+     "ref_en": "Psalm 46:1",
+     "psalm_arm": 45
+    }
+   ],
+   "status": "verified"
+  },
+  "16": {
+   "weekday": "Mon",
+   "psalms": [
+    {
+     "text": "6fb1364c3010",
+     "role": "kc",
+     "ref_arm": "Ps 46:2",
+     "ref_en": "Psalm 47:1",
+     "psalm_arm": 46
+    },
+    {
+     "text": "0c3b4c57acc8",
+     "role": "kc",
+     "ref_arm": "Ps 47:2",
+     "ref_en": "Psalm 48:1",
+     "psalm_arm": 47
+    },
+    {
+     "text": "ce75cb40cdbc",
+     "role": "kc",
+     "ref_arm": "Ps 48:2",
+     "ref_en": "Psalm 49:1",
+     "psalm_arm": 48
+    }
+   ],
+   "status": "verified"
+  },
+  "17": {
+   "weekday": "Tue",
+   "psalms": [
+    {
+     "text": "ee388d34f5fb",
+     "role": "kc",
+     "ref_arm": "Ps 49:1",
+     "ref_en": "Psalm 50:1",
+     "psalm_arm": 49
+    },
+    {
+     "text": "e80c7e465fe6",
+     "role": "kc",
+     "ref_arm": "Ps 50:2",
+     "ref_en": "Psalm 51:1",
+     "psalm_arm": 50
+    },
+    {
+     "text": "c042c05e33d4",
+     "role": "kc",
+     "ref_arm": "Ps 51:2",
+     "ref_en": "Psalm 52:1",
+     "psalm_arm": 51
+    }
+   ],
+   "status": "verified"
+  },
+  "18": {
+   "weekday": "Wed",
+   "psalms": [
+    {
+     "text": "58e4e5aa30e3",
+     "role": "kc",
+     "ref_arm": "Ps 52:1",
+     "ref_en": "Psalm 53:1",
+     "psalm_arm": 52
+    },
+    {
+     "text": "9d427adaecd1",
+     "role": "kc",
+     "ref_arm": "Ps 53:2",
+     "ref_en": "Psalm 54:1",
+     "psalm_arm": 53
+    },
+    {
+     "text": "3bac6b5cec51",
+     "role": "kc",
+     "ref_arm": "Ps 54:2",
+     "ref_en": "Psalm 55:1",
+     "psalm_arm": 54
+    }
+   ],
+   "status": "verified"
+  },
+  "19": {
+   "weekday": "Thu",
+   "psalms": [
+    {
+     "text": "7eee124a54c4",
+     "role": "kc",
+     "ref_arm": "Ps 55:2",
+     "ref_en": "Psalm 56:1",
+     "psalm_arm": 55
+    },
+    {
+     "text": "cabe5ade35f9",
+     "role": "kc",
+     "ref_arm": "Ps 56:2",
+     "ref_en": "Psalm 57:1",
+     "psalm_arm": 56
+    },
+    {
+     "text": "84080c98426d",
+     "role": "kc",
+     "ref_arm": "Ps 57:2",
+     "ref_en": "Psalm 58:1",
+     "psalm_arm": 57
+    }
+   ],
+   "status": "verified"
+  },
+  "20": {
+   "weekday": "Fri",
+   "psalms": [
+    {
+     "text": "b19442e7e641",
+     "role": "kc",
+     "ref_arm": "Ps 58:2",
+     "ref_en": "Psalm 59:1",
+     "psalm_arm": 58
+    },
+    {
+     "text": "0dd89fb9a910",
+     "role": "kc",
+     "ref_arm": "Ps 59:2",
+     "ref_en": "Psalm 60:1",
+     "psalm_arm": 59
+    },
+    {
+     "text": "007b45880008",
+     "role": "kc",
+     "ref_arm": "Ps 60:2",
+     "ref_en": "Psalm 61:1",
+     "psalm_arm": 60
+    }
+   ],
+   "status": "verified"
+  },
+  "21": {
+   "weekday": "Sat",
+   "psalms": [
+    {
+     "text": "1b7bacf5f1ac",
+     "role": "kc",
+     "ref_arm": "Ps 61:2",
+     "ref_en": "Psalm 62:1",
+     "psalm_arm": 61
+    },
+    {
+     "text": "6892992a0df1",
+     "role": "kc",
+     "ref_arm": "Ps 62:2",
+     "ref_en": "Psalm 63:1",
+     "psalm_arm": 62
+    },
+    {
+     "text": "0699a7f68c58",
+     "role": "kc",
+     "ref_arm": "Ps 63:2",
+     "ref_en": "Psalm 64:1",
+     "psalm_arm": 63
+    }
+   ],
+   "status": "verified"
+  },
+  "22": {
+   "weekday": "Sun",
+   "psalms": [
+    {
+     "text": "9123e19a97a2",
+     "role": "kc",
+     "ref_arm": "Ps 64:2",
+     "ref_en": "Psalm 65:1",
+     "psalm_arm": 64
+    },
+    {
+     "text": "8ce1d4464cad",
+     "role": "kc",
+     "ref_arm": "Ps 65:2",
+     "ref_en": "Psalm 66:1",
+     "psalm_arm": 65
+    },
+    {
+     "text": "35cbe0d0594d",
+     "role": "kc",
+     "ref_arm": "Ps 66:2",
+     "ref_en": "Psalm 67:1",
+     "psalm_arm": 66
+    }
+   ],
+   "status": "verified"
+  },
+  "23": {
+   "weekday": "Mon",
+   "psalms": [
+    {
+     "text": "89fc9d7c398a",
+     "role": "kc",
+     "ref_arm": "Ps 67:2",
+     "ref_en": "Psalm 68:1",
+     "psalm_arm": 67
+    },
+    {
+     "text": "1b085a8aa166",
+     "role": "kc",
+     "ref_arm": "Ps 68:2",
+     "ref_en": "Psalm 69:1",
+     "psalm_arm": 68
+    },
+    {
+     "text": "9a0a4443990f",
+     "role": "kc",
+     "ref_arm": "Ps 69:2",
+     "ref_en": "Psalm 70:1",
+     "psalm_arm": 69
+    }
+   ],
+   "status": "verified"
+  },
+  "24": {
+   "weekday": "Tue",
+   "psalms": [
+    {
+     "text": "e0abd1ec9ace",
+     "role": "kc",
+     "ref_arm": "Ps 70:1",
+     "ref_en": "Psalm 71:1",
+     "psalm_arm": 70
+    },
+    {
+     "text": "5bdd39f45568",
+     "role": "kc",
+     "ref_arm": "Ps 71:2",
+     "ref_en": "Psalm 72:1",
+     "psalm_arm": 71
+    },
+    {
+     "text": "d22264c5f5f6",
+     "role": "kc",
+     "ref_arm": "Ps 72:1",
+     "ref_en": "Psalm 73:1",
+     "psalm_arm": 72
+    }
+   ],
+   "status": "verified"
+  },
+  "25": {
+   "weekday": "Wed",
+   "psalms": [
+    {
+     "text": "5aefb69c655e",
+     "role": "kc",
+     "ref_arm": "Ps 73:1",
+     "ref_en": "Psalm 74:1",
+     "psalm_arm": 73
+    },
+    {
+     "text": "a62172ccdfbe",
+     "role": "kc",
+     "ref_arm": "Ps 74:2",
+     "ref_en": "Psalm 75:1",
+     "psalm_arm": 74
+    },
+    {
+     "text": "efcfc2f14dbc",
+     "role": "kc",
+     "ref_arm": "Ps 75:2",
+     "ref_en": "Psalm 76:1",
+     "psalm_arm": 75
+    }
+   ],
+   "status": "verified"
+  },
+  "26": {
+   "weekday": "Thu",
+   "psalms": [
+    {
+     "text": "698e77dbcd52",
+     "role": "kc",
+     "ref_arm": "Ps 76:2",
+     "ref_en": "Psalm 77:1",
+     "psalm_arm": 76
+    },
+    {
+     "text": "a4b6986bcff5",
+     "role": "kc",
+     "ref_arm": "Ps 77:1",
+     "ref_en": "Psalm 78:1",
+     "psalm_arm": 77
+    },
+    {
+     "text": "f7e417571b58",
+     "role": "kc",
+     "ref_arm": "Ps 78:1",
+     "ref_en": "Psalm 79:1",
+     "psalm_arm": 78
+    }
+   ],
+   "status": "verified"
+  },
+  "27": {
+   "weekday": "Fri",
+   "psalms": [
+    {
+     "text": "1961e93911ca",
+     "role": "kc",
+     "ref_arm": "Ps 79:2",
+     "ref_en": "Psalm 80:1",
+     "psalm_arm": 79
+    },
+    {
+     "text": "2ada09fad08e",
+     "role": "kc",
+     "ref_arm": "Ps 80:2",
+     "ref_en": "Psalm 81:1",
+     "psalm_arm": 80
+    },
+    {
+     "text": "25c391aef880",
+     "role": "kc",
+     "ref_arm": "Ps 81:1",
+     "ref_en": "Psalm 82:1",
+     "psalm_arm": 81
+    }
+   ],
+   "status": "verified"
+  },
+  "28": {
+   "weekday": "Sat",
+   "psalms": [
+    {
+     "text": "d5442a22aee2",
+     "role": "kc",
+     "ref_arm": "Ps 82:2",
+     "ref_en": "Psalm 83:1",
+     "psalm_arm": 82
+    },
+    {
+     "text": "3e936dc0b3fe",
+     "role": "kc",
+     "ref_arm": "Ps 83:2",
+     "ref_en": "Psalm 84:1",
+     "psalm_arm": 83
+    },
+    {
+     "text": "2cf20b5d3dd2",
+     "role": "kc",
+     "ref_arm": "Ps 84:2",
+     "ref_en": "Psalm 85:1",
+     "psalm_arm": 84
+    }
+   ],
+   "status": "verified"
+  },
+  "29": {
+   "weekday": "Sun",
+   "psalms": [
+    {
+     "text": "1754e970c9ca",
+     "role": "kc",
+     "ref_arm": "Ps 85:1",
+     "ref_en": "Psalm 86:1",
+     "psalm_arm": 85
+    },
+    {
+     "text": "d0bdbf762f4b",
+     "role": "kc",
+     "ref_arm": "Ps 86:2",
+     "ref_en": "Psalm 87:1",
+     "psalm_arm": 86
+    },
+    {
+     "text": "27c44508fe48",
+     "role": "kc",
+     "ref_arm": "Ps 87:2",
+     "ref_en": "Psalm 88:1",
+     "psalm_arm": 87
+    }
+   ],
+   "status": "verified"
+  },
+  "30": {
+   "weekday": "Mon",
+   "psalms": [
+    {
+     "text": "72361327d7e8",
+     "role": "kc",
+     "ref_arm": "Ps 88:2",
+     "ref_en": "Psalm 89:1",
+     "psalm_arm": 88
+    },
+    {
+     "text": "bd24afc48b96",
+     "role": "kc",
+     "ref_arm": "Ps 89:1",
+     "ref_en": "Psalm 90:1",
+     "psalm_arm": 89
+    },
+    {
+     "text": "86bf26e39c6c",
+     "role": "kc",
+     "ref_arm": "Ps 90:1",
+     "ref_en": "Psalm 91:1",
+     "psalm_arm": 90
+    }
+   ],
+   "status": "verified"
+  },
+  "31": {
+   "weekday": "Tue",
+   "psalms": [
+    {
+     "text": "e676e33ba663",
+     "role": "kc",
+     "ref_arm": "Ps 91:2",
+     "ref_en": "Psalm 92:1",
+     "psalm_arm": 91
+    },
+    {
+     "text": "a1cac4f35227",
+     "role": "kc",
+     "ref_arm": "Ps 92:1",
+     "ref_en": "Psalm 93:1",
+     "psalm_arm": 92
+    },
+    {
+     "text": "7b94ccc9af3e",
+     "role": "kc",
+     "ref_arm": "Ps 93:1",
+     "ref_en": "Psalm 94:1",
+     "psalm_arm": 93
+    }
+   ],
+   "status": "verified"
+  },
+  "32": {
+   "weekday": "Wed",
+   "psalms": [
+    {
+     "text": "e94662de3d8a",
+     "role": "kc",
+     "ref_arm": "Ps 94:1",
+     "ref_en": "Psalm 95:1",
+     "psalm_arm": 94
+    },
+    {
+     "text": "19af3c48b0ff",
+     "role": "kc",
+     "ref_arm": "Ps 95:1",
+     "ref_en": "Psalm 96:1",
+     "psalm_arm": 95
+    },
+    {
+     "text": "042bf19c82d8",
+     "role": "kc",
+     "ref_arm": "Ps 96:1",
+     "ref_en": "Psalm 97:1",
+     "psalm_arm": 96
+    }
+   ],
+   "status": "verified"
+  },
+  "33": {
+   "weekday": "Thu",
+   "psalms": [
+    {
+     "text": "3412db7ec870",
+     "role": "kc",
+     "ref_arm": "Ps 97:1",
+     "ref_en": "Psalm 98:1",
+     "psalm_arm": 97
+    },
+    {
+     "text": "f11a4b9c0f1d",
+     "role": "kc",
+     "ref_arm": "Ps 98:1",
+     "ref_en": "Psalm 99:1",
+     "psalm_arm": 98
+    },
+    {
+     "text": "15fb85b99b8b",
+     "role": "kc",
+     "ref_arm": "Ps 99:2",
+     "ref_en": "Psalm 100:1",
+     "psalm_arm": 99
+    }
+   ],
+   "status": "verified"
+  },
+  "34": {
+   "weekday": "Fri",
+   "psalms": [
+    {
+     "text": "36efb02409ab",
+     "role": "kc",
+     "ref_arm": "Ps 100:1",
+     "ref_en": "Psalm 101:1",
+     "psalm_arm": 100
+    },
+    {
+     "text": "af753a78df60",
+     "role": "kc",
+     "ref_arm": "Ps 101:2",
+     "ref_en": "Psalm 102:1",
+     "psalm_arm": 101
+    },
+    {
+     "text": "33330b8d157c",
+     "role": "kc",
+     "ref_arm": "Ps 102:1",
+     "ref_en": "Psalm 103:1",
+     "psalm_arm": 102
+    }
+   ],
+   "status": "verified"
+  },
+  "35": {
+   "weekday": "Sat",
+   "psalms": [
+    {
+     "text": "27f295d7e85c",
+     "role": "kc",
+     "ref_arm": "Ps 103:1",
+     "ref_en": "Psalm 104:1",
+     "psalm_arm": 103
+    },
+    {
+     "text": "12fa3d94f55e",
+     "role": "kc",
+     "ref_arm": "Ps 104:1",
+     "ref_en": "Psalm 105:1",
+     "psalm_arm": 104
+    },
+    {
+     "text": "498439936d0e",
+     "role": "kc",
+     "ref_arm": "Ps 105:1",
+     "ref_en": "Psalm 106:1",
+     "psalm_arm": 105
+    }
+   ],
+   "status": "verified"
+  },
+  "36": {
+   "weekday": "Sun",
+   "psalms": [
+    {
+     "text": "49dafd76a20a",
+     "role": "kc",
+     "ref_arm": "Ps 106:1",
+     "ref_en": "Psalm 107:1",
+     "psalm_arm": 106
+    },
+    {
+     "text": "47a67ba0f8e3",
+     "role": "kc",
+     "ref_arm": "Ps 107:2",
+     "ref_en": "Psalm 108:1",
+     "psalm_arm": 107
+    },
+    {
+     "text": "ab8c170f50d4",
+     "role": "kc",
+     "ref_arm": "Ps 108:2",
+     "ref_en": "Psalm 109:1",
+     "psalm_arm": 108
+    }
+   ],
+   "status": "verified"
+  },
+  "37": {
+   "weekday": "Mon",
+   "psalms": [
+    {
+     "text": "50a34f1fbe5f",
+     "role": "kc",
+     "ref_arm": "Ps 109:1",
+     "ref_en": "Psalm 110:1",
+     "psalm_arm": 109
+    },
+    {
+     "text": "56585c8825f1",
+     "role": "kc",
+     "ref_arm": "Ps 110:1",
+     "ref_en": "Psalm 111:1",
+     "psalm_arm": 110
+    },
+    {
+     "text": "b785543eca58",
+     "role": "kc",
+     "ref_arm": "Ps 111:1",
+     "ref_en": "Psalm 112:1",
+     "psalm_arm": 111
+    }
+   ],
+   "status": "verified"
+  },
+  "38": {
+   "weekday": "Tue",
+   "psalms": [
+    {
+     "text": "698e55a73881",
+     "role": "kc",
+     "ref_arm": "Ps 112:1",
+     "ref_en": "Psalm 113:1",
+     "psalm_arm": 112
+    },
+    {
+     "text": "c5fdcbcba75b",
+     "role": "kc",
+     "ref_arm": "Ps 113:1",
+     "ref_en": "Psalm 114:1",
+     "psalm_arm": 113
+    },
+    {
+     "text": "97e0198a1c1d",
+     "role": "kc",
+     "ref_arm": "Ps 114:1",
+     "ref_en": "Psalm 116:1",
+     "psalm_arm": 114
+    }
+   ],
+   "status": "verified"
+  },
+  "39": {
+   "weekday": "Wed",
+   "psalms": [
+    {
+     "text": "6ca8115ac147",
+     "role": "kc",
+     "ref_arm": "Ps 115:10",
+     "ref_en": "Psalm 116:10",
+     "psalm_arm": 115
+    },
+    {
+     "text": "e59cb330345b",
+     "role": "kc",
+     "ref_arm": "Ps 116:1",
+     "ref_en": "Psalm 117:1",
+     "psalm_arm": 116
+    },
+    {
+     "text": "5ff2c0f1e2cf",
+     "role": "kc",
+     "ref_arm": "Ps 117:1",
+     "ref_en": "Psalm 118:1",
+     "psalm_arm": 117
+    }
+   ],
+   "status": "verified"
+  },
+  "40": {
+   "weekday": "Thu",
+   "psalms": [
+    {
+     "text": "e9ff5caf25c1",
+     "role": "kc",
+     "ref_arm": "Ps 118:1",
+     "ref_en": "Psalm 119:1",
+     "psalm_arm": 118
+    },
+    {
+     "text": "f5b0c70a41c6",
+     "role": "kc",
+     "ref_arm": "Ps 119:1",
+     "ref_en": "Psalm 120:1",
+     "psalm_arm": 119
+    },
+    {
+     "text": "54fccf0135fa",
+     "role": "kc",
+     "ref_arm": "Ps 120:1",
+     "ref_en": "Psalm 121:1",
+     "psalm_arm": 120
+    }
+   ],
+   "status": "verified"
+  },
+  "41": {
+   "weekday": "Fri",
+   "psalms": [
+    {
+     "text": "2dae123ef170",
+     "role": "kc",
+     "ref_arm": "Ps 121:1",
+     "ref_en": "Psalm 122:1",
+     "psalm_arm": 121
+    },
+    {
+     "text": "09fd2c52a8a1",
+     "role": "kc",
+     "ref_arm": "Ps 122:1",
+     "ref_en": "Psalm 123:1",
+     "psalm_arm": 122
+    },
+    {
+     "text": "83130385f7c1",
+     "role": "kc",
+     "ref_arm": "Ps 123:1",
+     "ref_en": "Psalm 124:1",
+     "psalm_arm": 123
+    }
+   ],
+   "status": "verified"
+  },
+  "42": {
+   "weekday": "Sat",
+   "psalms": [
+    {
+     "text": "60455a91c444",
+     "role": "kc",
+     "ref_arm": "Ps 124:1",
+     "ref_en": "Psalm 125:1",
+     "psalm_arm": 124
+    },
+    {
+     "text": "27502626a4d7",
+     "role": "kc",
+     "ref_arm": "Ps 125:1",
+     "ref_en": "Psalm 126:1",
+     "psalm_arm": 125
+    },
+    {
+     "text": "f17142a6dbe7",
+     "role": "kc",
+     "ref_arm": "Ps 126:1",
+     "ref_en": "Psalm 127:1",
+     "psalm_arm": 126
+    }
+   ],
+   "status": "verified"
+  },
+  "43": {
+   "weekday": "Sun",
+   "psalms": [
+    {
+     "text": "395ad66fca8f",
+     "role": "kc",
+     "ref_arm": "Ps 127:1",
+     "ref_en": "Psalm 128:1",
+     "psalm_arm": 127
+    },
+    {
+     "text": "bd01580c7f17",
+     "role": "kc",
+     "ref_arm": "Ps 128:1",
+     "ref_en": "Psalm 129:1",
+     "psalm_arm": 128
+    },
+    {
+     "text": "356abf208da3",
+     "role": "kc",
+     "ref_arm": "Ps 129:2",
+     "ref_en": "Psalm 130:1",
+     "psalm_arm": 129
+    }
+   ],
+   "status": "verified"
+  },
+  "44": {
+   "weekday": "Mon",
+   "psalms": [
+    {
+     "text": "e9e1ff5aa7f1",
+     "role": "kc",
+     "ref_arm": "Ps 130:1",
+     "ref_en": "Psalm 131:1",
+     "psalm_arm": 130
+    },
+    {
+     "text": "9e84c0d18644",
+     "role": "kc",
+     "ref_arm": "Ps 131:1",
+     "ref_en": "Psalm 132:1",
+     "psalm_arm": 131
+    },
+    {
+     "text": "98300e8df21e",
+     "role": "kc",
+     "ref_arm": "Ps 132:1",
+     "ref_en": "Psalm 133:1",
+     "psalm_arm": 132
+    }
+   ],
+   "status": "verified"
+  },
+  "45": {
+   "weekday": "Tue",
+   "psalms": [
+    {
+     "text": "ee8aef08281e",
+     "role": "kc",
+     "ref_arm": "Ps 133:1",
+     "ref_en": "Psalm 134:1",
+     "psalm_arm": 133
+    },
+    {
+     "text": "e22a02d404f2",
+     "role": "kc",
+     "ref_arm": "Ps 134:1",
+     "ref_en": "Psalm 135:1",
+     "psalm_arm": 134
+    },
+    {
+     "text": "27f87632b3a6",
+     "role": "kc",
+     "ref_arm": "Ps 135:1",
+     "ref_en": "Psalm 136:1",
+     "psalm_arm": 135
+    }
+   ],
+   "status": "verified"
+  },
+  "46": {
+   "weekday": "Wed",
+   "psalms": [
+    {
+     "text": "25074f06f04b",
+     "role": "kc",
+     "ref_arm": "Ps 136:1",
+     "ref_en": "Psalm 137:1",
+     "psalm_arm": 136
+    },
+    {
+     "text": "203abe7808f1",
+     "role": "kc",
+     "ref_arm": "Ps 137:1",
+     "ref_en": "Psalm 138:1",
+     "psalm_arm": 137
+    },
+    {
+     "text": "66f4607470bc",
+     "role": "kc",
+     "ref_arm": "Ps 138:1",
+     "ref_en": "Psalm 139:1",
+     "psalm_arm": 138
+    }
+   ],
+   "status": "verified"
+  },
+  "47": {
+   "weekday": "Thu",
+   "psalms": [
+    {
+     "text": "52155a2940c6",
+     "role": "kc",
+     "ref_arm": "Ps 139:2",
+     "ref_en": "Psalm 140:1",
+     "psalm_arm": 139
+    },
+    {
+     "text": "85abedcf8b8b",
+     "role": "kc",
+     "ref_arm": "Ps 140:1",
+     "ref_en": "Psalm 141:1",
+     "psalm_arm": 140
+    },
+    {
+     "text": "7f83a0bba6a3",
+     "role": "kc",
+     "ref_arm": "Ps 141:2",
+     "ref_en": "Psalm 142:1",
+     "psalm_arm": 141
+    }
+   ],
+   "status": "verified"
+  },
+  "48": {
+   "weekday": "Fri",
+   "psalms": [
+    {
+     "text": "0e7de3378eda",
+     "role": "kc",
+     "ref_arm": "Ps 142:1",
+     "ref_en": "Psalm 143:1",
+     "psalm_arm": 142
+    },
+    {
+     "text": "2a38dafe2179",
+     "role": "kc",
+     "ref_arm": "Ps 143:1",
+     "ref_en": "Psalm 144:1",
+     "psalm_arm": 143
+    },
+    {
+     "text": "ded4a3d0dca3",
+     "role": "kc",
+     "ref_arm": "Ps 144:1",
+     "ref_en": "Psalm 145:1",
+     "psalm_arm": 144
+    }
+   ],
+   "status": "verified"
+  },
+  "49": {
+   "weekday": "Sat",
+   "psalms": [
+    {
+     "text": "9fab29b885e7",
+     "role": "kc",
+     "ref_arm": "Ps 145:2",
+     "ref_en": "Psalm 146:1",
+     "psalm_arm": 145
+    },
+    {
+     "text": "d610a25ec161",
+     "role": "kc",
+     "ref_arm": "Ps 146:1",
+     "ref_en": "Psalm 147:1",
+     "psalm_arm": 146
+    },
+    {
+     "text": "f82aa94c92ed",
+     "role": "kc",
+     "ref_arm": "Ps 147:12",
+     "ref_en": "Psalm 147:12",
+     "psalm_arm": 147
+    }
+   ],
+   "status": "verified"
+  },
+  "50": {
+   "weekday": "Sun",
+   "psalms": [
+    {
+     "text": "6ce6547d1531",
+     "role": "kc",
+     "ref_arm": "Ps 148:1",
+     "ref_en": "Psalm 148:1",
+     "psalm_arm": 148
+    },
+    {
+     "text": "5b4625f84a27",
+     "role": "kc",
+     "ref_arm": "Ps 149:1",
+     "ref_en": "Psalm 149:1",
+     "psalm_arm": 149
+    },
+    {
+     "text": "2e6d3e6ff83b",
+     "role": "kc",
+     "ref_arm": "Ps 150:1",
+     "ref_en": "Psalm 150:1",
+     "psalm_arm": 150
+    }
+   ],
+   "status": "verified"
+  }
+ },
+ "alleluia": {
+  "by_mode_resurrection": {
+   "ԱՁ": [
+    {
+     "text": "0e50cec5b6b0",
+     "role": "kc",
+     "ref_arm": "Ps 101:14",
+     "ref_en": "Ps 102:13"
+    },
+    {
+     "text": "f54fefa81737",
+     "role": "kc",
+     "ref_arm": "Ps 46:8",
+     "ref_en": "Ps 47:7"
+    }
+   ],
+   "ԱԿ": [
+    {
+     "text": "d33b71b8d324",
+     "role": "kc",
+     "ref_arm": "Ps 149:1",
+     "ref_en": "Ps 149:1"
+    }
+   ],
+   "ԲՁ": [
+    {
+     "text": "794ad92ff14f",
+     "role": "kc",
+     "ref_arm": "Ps 46:2",
+     "ref_en": "Ps 47:1"
+    },
+    {
+     "text": "f8a44654065e",
+     "role": "kc",
+     "ref_arm": "Ps 84:7",
+     "ref_en": "Ps 85:6"
+    }
+   ],
+   "ԲԿ": [
+    {
+     "text": "2471798a9dae",
+     "role": "kc",
+     "ref_arm": "Ps 7:7-8",
+     "ref_en": "Ps 7:6-7"
+    }
+   ],
+   "ԳՁ": [
+    {
+     "text": "b2d2c1d7a9f5",
+     "role": "kc",
+     "ref_arm": "Ps 149:2",
+     "ref_en": "Ps 149:2"
+    }
+   ],
+   "ԳԿ": [
+    {
+     "text": "69090a1c9f46",
+     "role": "kc",
+     "ref_arm": "Ps 65:5",
+     "ref_en": "Ps 66:5"
+    }
+   ],
+   "ԴՁ": [
+    {
+     "text": "cca356e9230d",
+     "role": "kc",
+     "ref_arm": "Ps 84:2",
+     "ref_en": "Ps 85:1"
+    }
+   ],
+   "ԴԿ": [
+    {
+     "text": "04d469dfc9c7",
+     "role": "kc",
+     "ref_arm": "Ps 67:2",
+     "ref_en": "Ps 68:1"
+    }
+   ]
+  },
+  "by_mode_fast": {
+   "ԱՁ": [
+    {
+     "text": "6a29505b7b75",
+     "role": "kc",
+     "ref_arm": "Ps 142:10",
+     "ref_en": "Ps 143:10"
+    },
+    {
+     "text": "1bb76eb352f7",
+     "role": "kc",
+     "ref_arm": "Ps 142:11",
+     "ref_en": "Ps 143:11"
+    }
+   ],
+   "ԱԿ": [
+    {
+     "text": "17b01e9d1320",
+     "role": "kc",
+     "ref_arm": "Ps 6:2 or Ps 37:2 (identical wording; the book gives no psalm number)",
+     "ref_en": "Ps 6:1 or Ps 38:1"
+    },
+    {
+     "text": "7b23f1edae9c",
+     "role": "kc",
+     "ref_arm": "Ps 118:133",
+     "ref_en": "Ps 119:133"
+    }
+   ],
+   "ԲՁ": [
+    {
+     "text": "139a05619532",
+     "role": "kc",
+     "ref_arm": "Ps 54:5",
+     "ref_en": "Ps 55:4"
+    }
+   ],
+   "ԲԿ": [
+    {
+     "text": "166c728c2790",
+     "role": "kc",
+     "ref_arm": "Ps 6:5",
+     "ref_en": "Ps 6:4"
+    }
+   ],
+   "ԳՁ": [
+    {
+     "text": "ef66f4b7b071",
+     "role": "kc",
+     "ref_arm": "Ps 24:11",
+     "ref_en": "Ps 25:11"
+    }
+   ],
+   "ԳԿ": [
+    {
+     "text": "bf9f6068f241",
+     "role": "kc",
+     "ref_arm": "Ps 6:3",
+     "ref_en": "Ps 6:2"
+    }
+   ],
+   "ԴՁ": [
+    {
+     "text": "4b2611cac91d",
+     "role": "kc",
+     "ref_arm": "Ps 24:6",
+     "ref_en": "Ps 25:6"
+    },
+    {
+     "text": "d9e54965d169",
+     "role": "kc",
+     "ref_arm": "Ps 24:7",
+     "ref_en": "Ps 25:7"
+    }
+   ],
+   "ԴԿ": [
+    {
+     "text": "dd155da1dc68",
+     "role": "kc",
+     "ref_arm": "Ps 137:8",
+     "ref_en": "Ps 138:8"
+    },
+    {
+     "text": "d9e54965d169",
+     "role": "kc",
+     "ref_arm": "Ps 24:7",
+     "ref_en": "Ps 25:7"
+    },
+    {
+     "text": "d58b9a771187",
+     "role": "kc",
+     "ref_arm": "Ps 141:6",
+     "ref_en": "Ps 142:5"
+    }
+   ]
+  },
+  "hinants_weekday": {
+   "Sun": [
+    {
+     "text": "345b47a56de2",
+     "role": "kc",
+     "ref_arm": "Ps 147:12-20",
+     "ref_en": "Psalm 147:12-20"
+    }
+   ],
+   "Mon": [
+    {
+     "text": "345b47a56de2",
+     "role": "kc",
+     "ref_arm": "Ps 147:12-20",
+     "ref_en": "Psalm 147:12-20"
+    }
+   ],
+   "Tue": [
+    {
+     "text": "ae10f5e9cc6a",
+     "role": "kc",
+     "ref_arm": "Ps 20:2",
+     "ref_en": "Psalm 21:1"
+    }
+   ],
+   "Wed": [
+    {
+     "text": "9d4d552647a6",
+     "role": "kc",
+     "ref_arm": "Ps 64:2",
+     "ref_en": "Psalm 65:1"
+    }
+   ],
+   "Thu": [
+    {
+     "text": "174e2275a591",
+     "role": "kc",
+     "ref_arm": "Ps 14:1",
+     "ref_en": "Psalm 15:1"
+    }
+   ],
+   "Fri": [
+    {
+     "text": "fe9e8733b0d8",
+     "role": "kc",
+     "ref_arm": "Ps 92:1",
+     "ref_en": "Psalm 93:1"
+    }
+   ],
+   "Sat": [
+    {
+     "text": "dbc614589c68",
+     "role": "kc",
+     "ref_arm": "Ps 80:2",
+     "ref_en": "Psalm 81:1"
+    }
+   ]
+  },
+  "ascension_pentecost": [
+   {
+    "text": "4abd41bff4f9",
+    "role": "kc",
+    "ref_arm": "Ps 23:7",
+    "ref_en": "Psalm 24:7"
+   }
+  ],
+  "pentecost_sun": [
+   {
+    "text": "d901b505caf1",
+    "role": "kc",
+    "ref_arm": "Ps 32:5-6",
+    "ref_en": "Psalm 33:5-6"
+   }
+  ],
+  "pentecost_week": {
+   "Mon": [
+    {
+     "text": "6234fd215bde",
+     "role": "kc",
+     "ref_arm": "Ps 94:1",
+     "ref_en": "Psalm 95:1"
+    }
+   ],
+   "Tue": [
+    {
+     "text": "f0aac93e3825",
+     "role": "kc",
+     "ref_arm": "Ps 95:1; 99:2",
+     "ref_en": "Psalm 96:1; 100:2"
+    }
+   ],
+   "Wed": [
+    {
+     "text": "1bb76eb352f7",
+     "role": "kc",
+     "ref_arm": "Ps 142:11",
+     "ref_en": "Psalm 143:11"
+    }
+   ],
+   "Thu": [
+    {
+     "text": "bf9f6068f241",
+     "role": "kc",
+     "ref_arm": "Ps 6:3",
+     "ref_en": "Psalm 6:2"
+    }
+   ],
+   "Fri": [
+    {
+     "text": "c43d7af65fa5",
+     "role": "kc",
+     "ref_arm": "Ps 131:1",
+     "ref_en": "Psalm 132:1"
+    }
+   ],
+   "Sat": [
+    {
+     "text": "48d6d8c1fe6f",
+     "role": "kc",
+     "ref_arm": "Ps 67:27",
+     "ref_en": "Psalm 68:26"
+    }
+   ]
+  },
+  "shabatapahots": {
+   "Mon": [
+    {
+     "text": "6234fd215bde",
+     "role": "kc",
+     "ref_arm": "Ps 94:1",
+     "ref_en": "Psalm 95:1"
+    }
+   ],
+   "Tue": [
+    {
+     "text": "870ca334dab8",
+     "role": "kc",
+     "ref_arm": "Ps 95:1-2",
+     "ref_en": "Psalm 96:1-2"
+    }
+   ],
+   "Thu": [
+    {
+     "text": "a433fd8cdd7e",
+     "role": "kc",
+     "ref_arm": "Ps 88:20-21",
+     "ref_en": "Psalm 89:19-20"
+    }
+   ]
+  },
+  "lent_sunday": [
+   {
+    "text": "6064629fb456",
+    "role": "kc",
+    "ref_arm": "Ps 99:2-3",
+    "ref_en": "Psalm 100:1-2"
+   }
+  ],
+  "easter_day": [
+   {
+    "text": "d201c6225c09",
+    "role": "kc",
+    "ref_arm": "Ps 121:2",
+    "ref_en": "Psalm 122:2"
+   }
+  ],
+  "sunday_psalm": [
+   {
+    "text": "b0519b94c4a2",
+    "role": "kc",
+    "ref_arm": "Ps 64:2",
+    "ref_en": "Psalm 65:1"
+   }
+  ]
+ },
+ "mesedi": {
+  "hinants_weekdays": {
+   "pages": {
+    "typed": "243-244",
+    "echmiadzin": "342-343"
+   },
+   "rows": {
+    "Wed": [
+     {
+      "text": "bbda7c4ae5eb",
+      "role": "kc",
+      "ref_arm": "Ps 147:1a (LXX; Arak29 prints continued no. 147:12)",
+      "ref_en": "Psalm 147:12a"
+     },
+     {
+      "text": "1a0da383ed13",
+      "role": "kc_second",
+      "ref_arm": "Ps 147:1b (LXX; Arak29 147:12b); «եւ այլն» = continue Ps 147 (Arm 147 = ESV 147:12-20)",
+      "ref_en": "Psalm 147:12b (psalm continues to 147:20)"
+     }
+    ],
+    "Thu": [
+     {
+      "text": "0c20173b7556",
+      "role": "kc",
+      "ref_arm": "Ps 98:5",
+      "ref_en": "Psalm 99:5"
+     },
+     {
+      "text": "3d648757a665",
+      "role": "kc_second",
+      "ref_arm": "Ps 98:1; «եւ այլն» = continue Ps 98",
+      "ref_en": "Psalm 99:1 (psalm continues)"
+     }
+    ],
+    "Fri": [
+     {
+      "text": "09a32de11c54",
+      "role": "kc",
+      "ref_arm": "Ps 97:3 (typed prints only «զփր.», Echmiadzin the full line)",
+      "ref_en": "Psalm 98:3"
+     },
+     {
+      "text": "55df09abe447",
+      "role": "kc_second",
+      "ref_arm": "Ps 97:1; «եւ այլն» = continue Ps 97",
+      "ref_en": "Psalm 98:1 (psalm continues)"
+     }
+    ],
+    "Sat": [
+     {
+      "text": "a2bb3f737dfa",
+      "role": "kc",
+      "ref_arm": "Ps 66:2",
+      "ref_en": "Psalm 67:1"
+     },
+     {
+      "text": "3796a1c52b94",
+      "role": "kc_second",
+      "ref_arm": "Ps 66:3; «եւ այլն» = continue Ps 66",
+      "ref_en": "Psalm 67:2 (psalm continues)"
+     }
+    ],
+    "Sun": [
+     {
+      "text": "f21be43be5d1",
+      "role": "kc",
+      "ref_arm": "Ps 64:2 (typed prints one line + «եւ այլն»; Echmiadzin two lines)",
+      "ref_en": "Psalm 65:1"
+     },
+     {
+      "text": "e244d8a41b1e",
+      "role": "kc_second",
+      "ref_arm": "Ps 64:3; «եւ այլն» = continue Ps 64",
+      "ref_en": "Psalm 65:2 (psalm continues)"
+     }
+    ],
+    "Mon": [
+     {
+      "text": "f21be43be5d1",
+      "role": "kc",
+      "ref_arm": "Ps 64:2 (typed prints one line + «եւ այլն»; Echmiadzin two lines)",
+      "ref_en": "Psalm 65:1"
+     },
+     {
+      "text": "e244d8a41b1e",
+      "role": "kc_second",
+      "ref_arm": "Ps 64:3; «եւ այլն» = continue Ps 64",
+      "ref_en": "Psalm 65:2 (psalm continues)"
+     }
+    ],
+    "Tue": [
+     {
+      "text": "3bee2a008c31",
+      "role": "kc",
+      "ref_arm": "Ps 5:13",
+      "ref_en": "Psalm 5:12"
+     },
+     {
+      "text": "d0d1d3b2aecf",
+      "role": "kc_second",
+      "ref_arm": "Ps 5:2; «եւ այլն» = continue Ps 5 (typed line breaks off «եւ ի:»)",
+      "ref_en": "Psalm 5:1 (psalm continues)"
+     }
+    ]
+   }
+  },
+  "fast_weekdays": {
+   "pages": {
+    "typed": "244-245",
+    "echmiadzin": "343-344"
+   },
+   "rows": {
+    "Mon": [
+     {
+      "text": "f1836d77d6a8",
+      "role": "kc",
+      "ref_arm": "Ps 144:13a",
+      "ref_en": "Psalm 145:13a"
+     },
+     {
+      "text": "666ab26ff06a",
+      "role": "pokh",
+      "ref_arm": "Ps 144:13b (Arak29 prints 13b in the same row; LXX/DSS plus; cf. 144:17 «Արդար է Տէր յամենայն ճանապարհս իւր...»)",
+      "ref_en": "Psalm 145:13b (footnoted line in ESV; closest main-text verse 145:17)"
+     }
+    ],
+    "Tue": [
+     {
+      "text": "1d6f747cc258",
+      "role": "kc",
+      "ref_arm": "Ps 5:8",
+      "ref_en": "Psalm 5:7"
+     },
+     {
+      "text": "15f6f1ac43f9",
+      "role": "pokh",
+      "ref_arm": "Ps 5:13",
+      "ref_en": "Psalm 5:12"
+     }
+    ],
+    "Wed": [
+     {
+      "text": "2d02e552f5b4",
+      "role": "kc",
+      "ref_arm": "Ps 85:2",
+      "ref_en": "Psalm 86:2"
+     },
+     {
+      "text": "eb5e19eaad15",
+      "role": "pokh",
+      "ref_arm": "Ps 85:3",
+      "ref_en": "Psalm 86:3"
+     }
+    ],
+    "Thu": [
+     {
+      "text": "ea534142b1bf",
+      "role": "kc",
+      "ref_arm": "Ps 98:5",
+      "ref_en": "Psalm 99:5"
+     },
+     {
+      "text": "48b80be0680a",
+      "role": "pokh",
+      "ref_arm": "Ps 98:1",
+      "ref_en": "Psalm 99:1"
+     }
+    ],
+    "Fri": [
+     {
+      "text": "09a32de11c54",
+      "role": "kc",
+      "ref_arm": "Ps 97:3",
+      "ref_en": "Psalm 98:3"
+     },
+     {
+      "text": "b5d1e45fa4b9",
+      "role": "pokh",
+      "ref_arm": "Ps 97:1",
+      "ref_en": "Psalm 98:1"
+     }
+    ]
+   }
+  },
+  "lent_weekdays": {
+   "pages": {
+    "typed": "245",
+    "echmiadzin": "344-345"
+   },
+   "rows": {
+    "Mon": [
+     {
+      "text": "4be023a71c48",
+      "role": "kc",
+      "ref_arm": "Ps 50:11 (Arak29 KJV column says 51:10: shifted; text = ESV 51:9)",
+      "ref_en": "Psalm 51:9"
+     },
+     {
+      "text": "b085c07fed08",
+      "role": "pokh",
+      "ref_arm": "Ps 50:3 (Arak29 KJV column 51:2: shifted)",
+      "ref_en": "Psalm 51:1"
+     }
+    ],
+    "Tue": [
+     {
+      "text": "3508c6bbb7c3",
+      "role": "kc",
+      "ref_arm": "Ps 127:1",
+      "ref_en": "Psalm 128:1"
+     },
+     {
+      "text": "6d4ca4c147d5",
+      "role": "pokh",
+      "ref_arm": "Ps 127:2",
+      "ref_en": "Psalm 128:2"
+     }
+    ],
+    "Wed": [
+     {
+      "text": "a5240c68e6f4",
+      "role": "kc",
+      "ref_arm": "Ps 37:22-23 (Arak29 merges as one row carrying KJV 38:21+22)",
+      "ref_en": "Psalm 38:21-22"
+     },
+     {
+      "text": "5ea241e2aa05",
+      "role": "pokh",
+      "ref_arm": "Ps 37:10",
+      "ref_en": "Psalm 38:9"
+     }
+    ],
+    "Thu": [
+     {
+      "text": "dcaba0cceca2",
+      "role": "kc",
+      "ref_arm": "Ps 70:9",
+      "ref_en": "Psalm 71:9"
+     },
+     {
+      "text": "8a4b043aae11",
+      "role": "pokh",
+      "ref_arm": "Ps 70:1-2",
+      "ref_en": "Psalm 71:1-2"
+     }
+    ],
+    "Fri": [
+     {
+      "text": "1a431c5d8528",
+      "role": "kc",
+      "ref_arm": "Ps 118:169",
+      "ref_en": "Psalm 119:169"
+     },
+     {
+      "text": "b92f8603e363",
+      "role": "pokh",
+      "ref_arm": "Ps 118:149",
+      "ref_en": "Psalm 119:149"
+     }
+    ]
+   }
+  },
+  "lent_sundays": {
+   "pages": {
+    "typed": "246",
+    "echmiadzin": "346"
+   },
+   "rows": {
+    "Sun": [
+     {
+      "text": "7108ed520d3e",
+      "role": "kc",
+      "ref_arm": "Ps 75:12 (first half)",
+      "ref_en": "Psalm 76:11"
+     },
+     {
+      "text": "efcfc2f14dbc",
+      "role": "kc_second",
+      "ref_arm": "Ps 75:2",
+      "ref_en": "Psalm 76:1"
+     }
+    ]
+   }
+  },
+  "resurrection_by_mode": {
+   "pages": {
+    "typed": "245-246",
+    "echmiadzin": "345-346"
+   },
+   "rows": {
+    "ԱՁ": [
+     {
+      "text": "eaf4f9729c57",
+      "role": "kc",
+      "ref_arm": "Ps 65:4",
+      "ref_en": "Psalm 66:4"
+     },
+     {
+      "text": "16173c0489db",
+      "role": "pokh",
+      "ref_arm": "Ps 65:2 (Arak29 row carries KJV 66:1+2)",
+      "ref_en": "Psalm 66:1-2"
+     }
+    ],
+    "ԱԿ": [
+     {
+      "text": "96a8a913c7c2",
+      "role": "kc",
+      "ref_arm": "Ps 33:4",
+      "ref_en": "Psalm 34:3"
+     },
+     {
+      "text": "387e7ab260a9",
+      "role": "pokh",
+      "ref_arm": "Ps 33:2",
+      "ref_en": "Psalm 34:1"
+     }
+    ],
+    "ԲՁ": [
+     {
+      "text": "fdfb1f188583",
+      "role": "kc",
+      "ref_arm": "Ps 95:1",
+      "ref_en": "Psalm 96:1"
+     },
+     {
+      "text": "7b70eb0a0156",
+      "role": "pokh",
+      "ref_arm": "Ps 95:1b-2a (recombined)",
+      "ref_en": "Psalm 96:1b-2a"
+     }
+    ],
+    "ԲԿ": [
+     {
+      "text": "79a49d6637c3",
+      "role": "kc",
+      "ref_arm": "Ps 67:33 (probable; printed wording differs, begins «Օրհնեցէք զԱստուած մեր»); alternative Ps 65:8 «Օրհնեցէք, հեթանոսք, զԱստուած մեր»",
+      "ref_en": "Psalm 68:32 (alt. 66:8)"
+     },
+     {
+      "text": "28678391461d",
+      "role": "pokh",
+      "ref_arm": "Ps 67:20 (second clause only; text «օրհնեալ Տէր զօրհանապազ»)",
+      "ref_en": "Psalm 68:19"
+     }
+    ],
+    "ԳՁ": [
+     {
+      "text": "433b0bf80a38",
+      "role": "kc",
+      "ref_arm": "Ps 146:5",
+      "ref_en": "Psalm 147:5"
+     },
+     {
+      "text": "3ee659aab9e5",
+      "role": "pokh",
+      "ref_arm": "Ps 146:1",
+      "ref_en": "Psalm 147:1"
+     }
+    ],
+    "ԳԿ": [
+     {
+      "text": "b5f6c4ec11db",
+      "role": "kc",
+      "ref_arm": "Ps 46:7",
+      "ref_en": "Psalm 47:6"
+     },
+     {
+      "text": "f075aaf68742",
+      "role": "pokh",
+      "ref_arm": "Ps 46:2",
+      "ref_en": "Psalm 47:1"
+     }
+    ],
+    "ԴՁ": [
+     {
+      "text": "e77aae35a001",
+      "role": "kc",
+      "ref_arm": "Ps 64:5b-6a (clause «սուրբ է տաճար քո» + «սքանչելի արդարութեամբ»)",
+      "ref_en": "Psalm 65:4b-5a"
+     },
+     {
+      "text": "a41f3e8a8b13",
+      "role": "pokh",
+      "ref_arm": "Ps 64:2",
+      "ref_en": "Psalm 65:1"
+     }
+    ],
+    "ԴԿ": [
+     {
+      "text": "821a1762c7e1",
+      "role": "kc",
+      "ref_arm": "Ps 117:24",
+      "ref_en": "Psalm 118:24"
+     },
+     {
+      "text": "1112d9dca699",
+      "role": "pokh",
+      "ref_arm": "Ps 117:1 (identical wording also at 117:29)",
+      "ref_en": "Psalm 118:1 (or 118:29)"
+     }
+    ]
+   }
+  },
+  "holy_friday_psalms": {
+   "pages": {
+    "typed": "246-248",
+    "echmiadzin": "347-348"
+   },
+   "rows": {
+    "unit1": [
+     {
+      "text": "c889ba7b7e5a",
+      "role": "verse_1",
+      "ref_arm": "Ps 34:11",
+      "ref_en": "Psalm 35:11"
+     },
+     {
+      "text": "25d0e2fdac79",
+      "role": "verse_2",
+      "ref_arm": "Ps 34:1",
+      "ref_en": "Psalm 35:1"
+     }
+    ],
+    "unit2": [
+     {
+      "text": "bb3fc3777d07",
+      "role": "verse_1",
+      "ref_arm": "Ps 37:18",
+      "ref_en": "Psalm 38:17"
+     },
+     {
+      "text": "b6758aecfe67",
+      "role": "verse_2",
+      "ref_arm": "Ps 37:2",
+      "ref_en": "Psalm 38:1"
+     }
+    ],
+    "unit3": [
+     {
+      "text": "218e029602b7",
+      "role": "verse_1",
+      "ref_arm": "Ps 40:7",
+      "ref_en": "Psalm 41:6"
+     },
+     {
+      "text": "d4e5f756a169",
+      "role": "verse_2",
+      "ref_arm": "Ps 40:2",
+      "ref_en": "Psalm 41:1"
+     }
+    ],
+    "unit4": [
+     {
+      "text": "262cfc2b3e10",
+      "role": "verse_1",
+      "ref_arm": "Ps 21:19",
+      "ref_en": "Psalm 22:18"
+     },
+     {
+      "text": "9262b1f9a44d",
+      "role": "verse_2",
+      "ref_arm": "Ps 21:2",
+      "ref_en": "Psalm 22:1"
+     }
+    ],
+    "unit5": [
+     {
+      "text": "1597948f0e00",
+      "role": "verse_1",
+      "ref_arm": "Ps 30:6",
+      "ref_en": "Psalm 31:5"
+     },
+     {
+      "text": "8a4b043aae11",
+      "role": "verse_2",
+      "ref_arm": "Ps 30:2 (second sentence = 30:2b)",
+      "ref_en": "Psalm 31:1 (1c)"
+     }
+    ],
+    "unit6": [
+     {
+      "text": "d3005f9646d7",
+      "role": "verse_1",
+      "ref_arm": "Ps 68:22",
+      "ref_en": "Psalm 69:21"
+     },
+     {
+      "text": "99fdb0c7577d",
+      "role": "verse_2",
+      "ref_arm": "Ps 68:2",
+      "ref_en": "Psalm 69:1"
+     }
+    ],
+    "unit7": [
+     {
+      "text": "7b6a7970b65b",
+      "role": "verse_1",
+      "ref_arm": "Ps 87:5",
+      "ref_en": "Psalm 88:4-5"
+     },
+     {
+      "text": "4bfb3c70dfe6",
+      "role": "verse_2",
+      "ref_arm": "Ps 87:2",
+      "ref_en": "Psalm 88:1"
+     }
+    ],
+    "unit8": [
+     {
+      "text": "8c6ee861901a",
+      "role": "verse_1",
+      "ref_arm": "Ps 101:6-7",
+      "ref_en": "Psalm 102:5-6"
+     },
+     {
+      "text": "21ff18c6491b",
+      "role": "verse_2",
+      "ref_arm": "Ps 101:2-3",
+      "ref_en": "Psalm 102:1-2"
+     }
+    ]
+   }
+  }
+ },
+ "rule_sources": {
+  "HIN-PS-01": {
+   "title": "Hinants Jashoo psalm = psalms 3n-2, 3n-1, 3n",
+   "status": "verified",
+   "applies_when": {
+    "season": "Hinants (Easter to Pentecost)",
+    "day_number": "1..50, Easter Sunday = day 1, Pentecost = day 50",
+    "service": "Jashoo (midday) psalm",
+    "weekday": "all",
+    "mode": "any"
+   }
+  },
+  "HIN-PS-02": {
+   "title": "Jashots printing convention for the Hinants psalm",
+   "status": "verified",
+   "applies_when": {
+    "season": "Hinants",
+    "service": "Jashoo psalm"
+   }
+  },
+  "HIN-PS-03": {
+   "title": "Sundays in Hinants follow the day rule (they do not take the ordinary Sunday psalm 64)",
+   "status": "verified",
+   "applies_when": {
+    "season": "Hinants",
+    "weekday": "Sun",
+    "day_number": [
+     1,
+     8,
+     15,
+     22,
+     29,
+     36,
+     43,
+     50
+    ]
+   }
+  },
+  "HIN-PS-04": {
+   "title": "Ascension (day 40) and the days to Pentecost (days 41-49)",
+   "status": "verified",
+   "applies_when": {
+    "season": "Hinants",
+    "day_number": "40..49 (Thursday of Ascension through Saturday before Pentecost)"
+   }
+  },
+  "HIN-PS-05": {
+   "title": "Pentecost (day 50) closes the 150",
+   "status": "verified",
+   "applies_when": {
+    "season": "Hinants",
+    "day_number": 50,
+    "weekday": "Sun"
+   }
+  },
+  "HIN-PS-06": {
+   "title": "Easter Sunday (day 1) and Easter Monday (day 2)",
+   "status": "verified",
+   "applies_when": {
+    "season": "Hinants",
+    "day_number": [
+     1,
+     2
+    ]
+   }
+  },
+  "HIN-PS-07": {
+   "title": "Week after Pentecost (days 51-56) is NOT part of the 150",
+   "status": "inferred",
+   "applies_when": {
+    "season": "week after Pentecost",
+    "weekday": "Mon-Sat"
+   }
+  },
+  "HIN-PS-08": {
+   "title": "Ճաշու փոխ (midday proem verse) is a different item from the Jashoo psalm",
+   "status": "verified",
+   "applies_when": {
+    "service": "Midday Hour (Ճաշու ժամ) before the readings",
+    "season": "Easter to Pentecost, saints, fasts, feasts of Mary, Lord"
+   }
+  },
+  "HIN-AL-01": {
+   "title": "Alleluia before the Gospel, Easter to Ascension, by weekday",
+   "status": "verified",
+   "applies_when": {
+    "season": "Hinants, days 1-39 (Easter Sunday through the Wednesday before Ascension)",
+    "service": "alleluia before the Gospel",
+    "weekday": "by key"
+   }
+  },
+  "HIN-AL-02": {
+   "title": "Alleluia from Ascension to Pentecost (days 40-49)",
+   "status": "verified",
+   "applies_when": {
+    "season": "Hinants days 40-49",
+    "service": "alleluia before the Gospel",
+    "weekday": "all"
+   }
+  },
+  "HIN-AL-03": {
+   "title": "Pentecost Sunday and the week after: alleluia table «Հոգւոյն Սրբոյ Գալստեան»",
+   "status": "inferred",
+   "applies_when": {
+    "season": "day 50 and the following Monday to Saturday",
+    "service": "alleluia before the Gospel"
+   }
+  },
+  "ALL-AL-01": {
+   "title": "Alleluia on Sundays outside Hinants: «Ալէլուիայք ճաշու Յարութեան ըստ ձայնին»",
+   "status": "inferred",
+   "applies_when": {
+    "weekday": "Sun (resurrection Sunday service)",
+    "season": "any except Easter-to-Pentecost",
+    "mode": "by the Sunday tone"
+   }
+  },
+  "ALL-AL-02": {
+   "title": "Alleluia on fast days by mode: «Ալէլուիայք ճաշու աւուրց պահոց, որք ասին ըստ ձայնից»",
+   "status": "verified",
+   "applies_when": {
+    "day_type": "fasting day (any fasting period)",
+    "mode": "by the tone of the day"
+   }
+  },
+  "ALL-AL-03": {
+   "title": "«Ալէլուիայք շաբաթապահոց» decision table (owner decision: reading A)",
+   "status": "verified",
+   "applies_when": {
+    "day_type": "weekday fast, Monday/Tuesday/Thursday, in ANY fasting period (not Lent only)",
+    "mode": "decides which verse"
+   }
+  },
+  "ALL-AL-04": {
+   "title": "Alleluia on Lenten Sundays: «Ալէլուիա Աղցից կիւրակէից»",
+   "status": "verified",
+   "applies_when": {
+    "season": "Sundays of Lent (Աղցից = fasting) ",
+    "service": "alleluia before the Gospel"
+   }
+  },
+  "ALL-AL-05": {
+   "title": "Alleluia by feast (Zhamagirk list)",
+   "status": "open",
+   "applies_when": {
+    "day_type": "feasts",
+    "service": "alleluia before the Gospel"
+   }
+  },
+  "ALL-PS-01": {
+   "title": "Jashoo psalm on ordinary Sundays: Ps 64",
+   "status": "verified",
+   "applies_when": {
+    "weekday": "Sun",
+    "season": "outside Hinants",
+    "day_type": "no feast of its own"
+   }
+  },
+  "ALL-PS-02": {
+   "title": "Jashoo psalm of feasts (Zhamagirk list)",
+   "status": "inferred",
+   "applies_when": {
+    "day_type": "major feasts"
+   }
+  },
+  "ALL-PS-03": {
+   "title": "Jashoo psalm of saint categories",
+   "status": "inferred",
+   "applies_when": {
+    "day_type": "commemorations by category"
+   }
+  },
+  "ALL-PS-04": {
+   "title": "Weekdays outside Hinants (no feast, no fast)",
+   "status": "open",
+   "applies_when": {
+    "weekday": "Mon-Sat",
+    "day_type": "ordinary weekday",
+    "season": "outside Hinants and fasts"
+   }
+  },
+  "ALL-PS-05": {
+   "title": "Fast days: no Jashoo psalm; the Mesedi stands in its place",
+   "status": "open",
+   "applies_when": {
+    "day_type": "weekday fast (no first reading)"
+   }
+  },
+  "ALL-PS-06": {
+   "title": "Hinants Mesedi table «Մեսեդիք ճաշու Յինանցն զկնի Գործոցն ի չորեքշաբաթէն սկսեալ»",
+   "status": "open",
+   "applies_when": {
+    "season": "Hinants, Wednesday onward (after the Acts reading)"
+   }
+  }
+ }
+}

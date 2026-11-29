@@ -343,5 +343,6 @@
     "09-08, 11-21 on Mon-Fri and Sunday (2001-2040)"
    ]
   }
- ]
+ ],
+ "wired": "the decided items are WIRED in engine/calgen/engine/readings.mjs READ_CORR (new normalised citation effective, printed_citation kept, flag citation_normalised_L1_sweep, kill switch __F10_READCORR_OFF); needs_scan_check items stay staged"
 }

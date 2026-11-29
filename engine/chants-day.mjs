@@ -1,0 +1,77 @@
+// chants-day.mjs - the Psalm / Meseti / Alleluia a day takes BY BOOK RULE (Zhamagirk tables and rubrics), independent of which Jashots record a day is linked to.
+// Input : day facts (easterOffset, weekday, mode, fasting, commemorations) + data/calendar/chants_rules.json + chant_texts.json (built by pipeline/s170_export_chants_rules.py)
+// Output: { schema, items: [ {slot, rule, status, basis, verses:[{role, text:{armenian,english,english_label,ref_arm,ref_en,audio_id}}], prefix?, after?} ], notes }
+// Owner rulings (2026-11-28): everything is READ; no 'Alleluia, alleluia.' before a Psalm or Meseti unless the books call for it (the Hinants verse alleluias are called for);
+//   ALWAYS 'Alleluia, alleluia.' before the Alleluia verse; Psalm > 1st reading > Meseti > 2nd reading > Alleluia > Gospel; on days with no first reading the Meseti takes the psalm place.
+// Sources: Zhamagirk typed pp.228-253, Echmiadzin pp.324-355 (see output/site_build/j2/RULES_FROM_BOOKS.md in the data repo).
+const AL_OPEN = { armenian: 'Ալէլուիա, ալէլուիա։', english: 'Alleluia, alleluia.' };
+const AL_AFTER = { armenian: 'Ալէլուիա, ալէլուիա, ալէլուիա։', english: 'Alleluia, alleluia, alleluia.' };
+const MON_TUE_THU = new Set(['Mon', 'Tue', 'Thu']);
+
+export function createChantsDay(rules, textStore) {
+  const T = (textStore && textStore.texts) || {};
+  const flags = (rules && rules.flags) || {};
+  const tx = (u) => {
+    const t = T[u.text] || {};
+    return { role: u.role || 'kc', key: u.text, armenian: t.armenian || null, english: t.english || null, english_label: t.english_label || null, ref_arm: u.ref_arm || t.ref_arm || null, ref_en: u.ref_en || t.ref_en || null, rsv_ref: t.rsv_ref || null, audio_id: t.audio_id || null };
+  };
+  const item = (slot, rule, status, basis, verses, extra = {}) => ({ slot, rule, status, basis, source: 'zhamagirk_rule', verses: verses.map(tx), ...extra });
+  const alleluiaItem = (rule, status, basis, verses, alt) => item('alleluia', rule, status, basis, verses.slice(0, 1), { prefix: AL_OPEN, alternates: verses.slice(1).map(tx) });
+
+  function forDay(d) { const r = forDay0(d); const rd = (d && d.readings) || [], GOS = /^(Matthew|Mark|Luke|John)\b/; if (rd.length || true) { r.items = r.items.filter((x) => !(x.slot === 'alleluia' && !rd.some((y) => GOS.test(String(y.book || '')))) && !(x.slot === 'mesedi' && !rd.length)); } return r; }
+  function forDay0(d) {
+    const items = [], notes = [];
+    if (!rules || !rules.hinants_psalm || d == null || typeof d.easterOffset !== 'number') return { schema: 'chants-day/1.0', items, notes: ['no rules loaded'] };
+    const eo = d.easterOffset, wd = d.weekday, mode = d.mode && d.mode.armenian, fast = !!(d.fasting && d.fasting.status === 'fast');
+    const mains = (d.commemorations || []).filter((c) => c.role === 'main').map((c) => c.kind), sundayPlain = mains.length > 0 && mains.every((k) => k === 'sunday' || k === 'ferial');   // review RB: a feast Sunday keeps its own chants (older path)
+    const saintFast = mains.some((k) => ['saints_group', 'saint', 'feast_weekday', 'dominical_feast', 'other'].includes(k));   // a saint's or feast's own chants win over the generic fast-day tables (older path)
+    const rd = d.readings || [], GOS = /^(Matthew|Mark|Luke|John)\b/, hasGospel = rd.some((r) => GOS.test(String(r.book || '')));
+    const holyWeek = eo >= -8 && eo <= -1;   // Lazarus Saturday .. Holy Saturday: Holy Week has its own order (Avak Shapat); not by these tables
+    const A = rules.alleluia, M = rules.mesedi;
+    const rowsOf = (tbl, key) => ((M[tbl] || {}).rows || {})[key] || [];
+    const pair = (tbl, key) => rowsOf(tbl, key).filter((u) => ['kc', 'pokh', 'kc_second', 'verse_1', 'verse_2'].includes(u.role));
+    // ---- Eastertide (Hinants): Easter Sunday = day 1 .. Pentecost = day 50
+    if (eo >= 0 && eo <= 49) {
+      const n = eo + 1, h = rules.hinants_psalm[String(n)];
+      if (h) items.push(item('psalm', 'HIN-PS-01', h.status === 'verified' ? 'verified' : 'inferred', 'Zhamagirk: three փոխ (verses) a day through Hinants so that the 150 psalms are completed by Pentecost; day ' + n + ' = psalms ' + h.psalms.map((p) => p.psalm_arm).join(', '), h.psalms, { after: flags.hinants_verse_alleluias ? AL_AFTER : null, psalms: h.psalms.map((p) => p.psalm_arm), day_number: n }));
+      const al = eo === 0 && A.easter_day ? A.easter_day.concat(A.hinants_weekday[wd] || []) : eo <= 38 ? A.hinants_weekday[wd] : eo <= 48 ? A.ascension_pentecost : A.pentecost_sun;   // Easter Sunday: «Զատկին» verse first, the Sunday verse as the alternate (Zhamagirk typed p.251)
+      if (al) items.push(alleluiaItem(eo <= 38 ? 'HIN-AL-01' : eo <= 48 ? 'HIN-AL-02' : 'HIN-AL-03', eo <= 49 && eo !== 49 ? 'verified' : 'inferred', 'Zhamagirk alleluia table for Easter to Pentecost', al));
+      if (flags.hinants_mesedi && eo >= 1 && eo <= 48) {
+        const rows = wd === 'Sun' ? (A.by_mode_resurrection ? pair('resurrection_by_mode', mode) : []) : pair('hinants_weekdays', wd);
+        if (rows.length) items.push(item('mesedi', wd === 'Sun' ? 'MES-RES-MODE' : 'MES-HIN-WD', 'per_zhamagirk_table', wd === 'Sun' ? 'Zhamagirk Meseti of the Resurrection, by the day\'s mode' : 'Zhamagirk Meseti of the Jashoo in Hinants, after the Acts, by weekday (applicability not stated in the rubric)', rows));
+      }
+      return { schema: 'chants-day/1.0', items, notes };
+    }
+    // ---- week after Pentecost
+    if (eo >= 50 && eo <= 55 && A.pentecost_week[wd]) items.push(alleluiaItem('HIN-AL-03', 'inferred', 'Zhamagirk alleluia table of the Holy Spirit, week after Pentecost', A.pentecost_week[wd]));
+    if (holyWeek) { notes.push('Holy Week follows the Avak Shapat order; not generated by these tables'); return { schema: 'chants-day/1.0', items, notes }; }
+    // ---- Great Lent (Aghtsk): Monday of week 1 = Easter-48 .. Friday before Lazarus Saturday
+    const lent = eo >= -48 && eo <= -9;
+    if (eo >= -49 && eo <= -9 && wd === 'Sun' && (sundayPlain || eo === -49)) {   // Sundays of the Fast, and Poon Paregentan (the Tonatsoyts prints the Lent-Sunday set there)
+      const rows = pair('lent_sundays', 'Sun');
+      if (rows.length) items.push(item('mesedi', 'MES-LENT-SUN', 'per_zhamagirk_table', 'Zhamagirk Meseti of the Sundays of the Fast', rows));
+      if (A.sunday_psalm) items.push(item('psalm', 'ALL-PS-01', 'verified', 'Zhamagirk: the Jashoo psalm of a Sunday is Psalm 64 (65)', A.sunday_psalm.map((u) => ({ ...u, role: 'kc' })), {}));
+      if (A.lent_sunday) items.push(alleluiaItem('ALL-AL-04', 'verified', 'Zhamagirk alleluia of the Sundays of the Fast', A.lent_sunday));
+      return { schema: 'chants-day/1.0', items, notes };
+    }
+    if (fast && !saintFast && ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(wd)) {
+      const tbl = lent ? 'lent_weekdays' : 'fast_weekdays';
+      const rows = pair(tbl, wd);
+      if (rows.length) items.push(item('mesedi', lent ? 'MES-LENT-WD' : 'MES-FAST-WD', 'verified', 'Zhamagirk Meseti of the fast-day Jashoo (before the Epistle; fast days have no first reading), by weekday', rows, { in_place_of_psalm: true }));
+      const weekdayVerse = MON_TUE_THU.has(wd) && (mode === 'ԱՁ' || mode === 'ԴԿ') ? A.shabatapahots[wd] : null;
+      const verses = weekdayVerse || (A.by_mode_fast || {})[mode];
+      if (verses && !items.some((x) => x.slot === 'alleluia')) items.push(alleluiaItem(weekdayVerse ? 'ALL-AL-03' : 'ALL-AL-02', (weekdayVerse || ['Mon', 'Tue', 'Thu'].includes(wd)) ? 'verified' : 'inferred', weekdayVerse ? 'Zhamagirk «Ալէլուիայք շաբաթապահոց»: Mon/Tue/Thu fast in mode ԱՁ or ԴԿ' : 'Zhamagirk alleluia of the fast days, by the day\'s mode', verses));
+      return { schema: 'chants-day/1.0', items, notes };
+    }
+    // ---- ordinary Sundays (outside Hinants and Lent)
+    if (wd === 'Sun' && sundayPlain) {
+      if ( A.sunday_psalm) items.push(item('psalm', 'ALL-PS-01', 'verified', 'Zhamagirk: the Jashoo psalm of an ordinary Sunday is Psalm 64 (65)', A.sunday_psalm.map((u) => ({ ...u, role: 'kc' })), {}));
+      const rows = pair('resurrection_by_mode', mode);
+      if (rows.length) items.push(item('mesedi', 'MES-RES-MODE', 'per_zhamagirk_table', 'Zhamagirk Meseti of the Resurrection, by the day\'s mode', rows));
+      const v = (A.by_mode_resurrection || {})[mode];
+      if (v) items.push(alleluiaItem('ALL-AL-01', 'inferred', 'Zhamagirk alleluia of the Resurrection, by the day\'s mode', v));
+    }
+    return { schema: 'chants-day/1.0', items, notes };
+  }
+  return { forDay };
+}

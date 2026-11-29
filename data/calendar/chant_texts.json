@@ -1,0 +1,3512 @@
+{
+ "schema": "chant-texts/1.0",
+ "texts": {
+  "bbda7c4ae5eb": {
+   "key": "bbda7c4ae5eb",
+   "class": "plain",
+   "armenian": "Գովեա՛, Երուսաղէ՛մ զՏէր:",
+   "ref_arm": "Ps 147:1a (LXX; Arak29 prints continued no. 147:12)",
+   "ref_en": "Ps 147:12a",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": null,
+   "audio_id": "AU-ca82c17e79a0",
+   "sources": [
+    "S1:hinants_weekdays"
+   ]
+  },
+  "1a0da383ed13": {
+   "key": "1a0da383ed13",
+   "class": "plain",
+   "armenian": "Եւ օրհնեա՛ զԱստուած քո Սիոն.",
+   "ref_arm": "Ps 147:1b (LXX; Arak29 147:12b); «եւ այլն» = continue Ps 147 (Arm 147 = ESV 147:12-20)",
+   "ref_en": "Psalm 147:12b (psalm continues to 147:20)",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 147:12b",
+   "audio_id": "AU-c3127f244d78",
+   "sources": [
+    "S1:hinants_weekdays"
+   ]
+  },
+  "0c20173b7556": {
+   "key": "0c20173b7556",
+   "class": "plain",
+   "armenian": "Բա՛րձր արարէք զՏէր Աստուած մեր. երկի՛ր պագէք պատուանդանի ոտից նորա, զի սուրբ է:",
+   "ref_arm": "Ps 98:5",
+   "ref_en": "Psalm 99:5",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 99:5",
+   "audio_id": "AU-219662ee6fcc",
+   "sources": [
+    "S1:hinants_weekdays"
+   ]
+  },
+  "3d648757a665": {
+   "key": "3d648757a665",
+   "class": "plain",
+   "armenian": "Տէր թագաւորեաց, բարկացան ժողովուրդք, որ նստիս ի քրովբէս, սասանեցաւ երկիր.",
+   "ref_arm": "Ps 98:1; «եւ այլն» = continue Ps 98",
+   "ref_en": "Psalm 99:1 (psalm continues)",
+   "english": "The Lord reigns; the peoples are angry. You who sit upon the cherubim, the earth is shaken.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-23bcd25d36ec",
+   "sources": [
+    "S1:hinants_weekdays"
+   ]
+  },
+  "09a32de11c54": {
+   "key": "09a32de11c54",
+   "class": "plain",
+   "armenian": "Տեսին ամենայն ծագք երկրի զփրկութիւն Աստուծոյ մերոյ:",
+   "ref_arm": "Ps 97:3 (typed prints only «զփր.», Echmiadzin the full line)",
+   "ref_en": "Psalm 98:3",
+   "english": "All the ends of the earth have seen the salvation of our God.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-ed5a4d4b57c1",
+   "sources": [
+    "S1:hinants_weekdays",
+    "S1:fast_weekdays"
+   ]
+  },
+  "55df09abe447": {
+   "key": "55df09abe447",
+   "class": "plain",
+   "armenian": "Օրհնեցէք զՏէր յօրհնութիւն նոր, զի սքանչելիս արար.",
+   "ref_arm": "Ps 97:1; «եւ այլն» = continue Ps 97",
+   "ref_en": "Psalm 98:1 (psalm continues)",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": null,
+   "audio_id": "AU-d0833f069902",
+   "sources": [
+    "S1:hinants_weekdays"
+   ]
+  },
+  "a2bb3f737dfa": {
+   "key": "a2bb3f737dfa",
+   "class": "plain",
+   "armenian": "Աստուա՛ծ, ողորմեա՛ մեզ եւ օրհնեա՛ զմեզ, երեւեցո՛ զերեսս քո ի մեզ եւ ողորմեա՛ մեզ:",
+   "ref_arm": "Ps 66:2",
+   "ref_en": "Psalm 67:1",
+   "english": "God, have mercy on us and bless us; let your face appear upon us, and have mercy on us.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-86913817447a",
+   "sources": [
+    "S1:hinants_weekdays"
+   ]
+  },
+  "3796a1c52b94": {
+   "key": "3796a1c52b94",
+   "class": "plain",
+   "armenian": "Ճանաչել յերկրի զճանապարհս քո, յազինս ամենայն զփրկութիւնս քո.",
+   "ref_arm": "Ps 66:3; «եւ այլն» = continue Ps 66",
+   "ref_en": "Psalm 67:2 (psalm continues)",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 67:2",
+   "audio_id": "AU-b2e21c85b0d1",
+   "sources": [
+    "S1:hinants_weekdays"
+   ]
+  },
+  "f21be43be5d1": {
+   "key": "f21be43be5d1",
+   "class": "plain",
+   "armenian": "Քեզ վայել է օրհնութիւն Աստուած ի Սիոն. եւ քեզ տացին աղօթք յԵրուսաղէմ:",
+   "ref_arm": "Ps 64:2 (typed prints one line + «եւ այլն»; Echmiadzin two lines)",
+   "ref_en": "Psalm 65:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 65:1",
+   "audio_id": "AU-b7ea6c1c7fd1",
+   "sources": [
+    "S1:hinants_weekdays"
+   ]
+  },
+  "e244d8a41b1e": {
+   "key": "e244d8a41b1e",
+   "class": "plain",
+   "armenian": "Լո՛ւր աղօթից իմոց, զի առ քեզ ամենայն մարմին եկեսցէ.",
+   "ref_arm": "Ps 64:3; «եւ այլն» = continue Ps 64",
+   "ref_en": "Psalm 65:2 (psalm continues)",
+   "english": "Hear my prayer, for to you all flesh shall come.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-452cb713a0a3",
+   "sources": [
+    "S1:hinants_weekdays"
+   ]
+  },
+  "3bee2a008c31": {
+   "key": "3bee2a008c31",
+   "class": "plain",
+   "armenian": "Տէր, որպէս զինու հաճութեամբ քով պսակեցեր զմեզ:",
+   "ref_arm": "Ps 5:13",
+   "ref_en": "Psalm 5:12",
+   "english": "O Lord, as with a shield of your good pleasure you have crowned us.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-bc813c3044b0",
+   "sources": [
+    "S1:hinants_weekdays"
+   ]
+  },
+  "d0d1d3b2aecf": {
+   "key": "d0d1d3b2aecf",
+   "class": "plain",
+   "armenian": "Բանից իմոց ունկն դիր, Տէ՛ր, եւ ի մի՛տ առ զաղաղակ իմ.",
+   "ref_arm": "Ps 5:2; «եւ այլն» = continue Ps 5 (typed line breaks off «եւ ի:»)",
+   "ref_en": "Psalm 5:1 (psalm continues)",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 5:1",
+   "audio_id": "AU-254ab7cf4766",
+   "sources": [
+    "S1:hinants_weekdays"
+   ]
+  },
+  "f1836d77d6a8": {
+   "key": "f1836d77d6a8",
+   "class": "plain",
+   "armenian": "Արքայութիւն քո արքայութիւն ամենայն յաւիտենից, եւ տէրութիւն քո յազգէ մինչև յազգ:",
+   "ref_arm": "Ps 144:13a",
+   "ref_en": "Ps 145:13a",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": null,
+   "audio_id": "AU-7e02fa39fc20",
+   "sources": [
+    "S1:fast_weekdays"
+   ]
+  },
+  "666ab26ff06a": {
+   "key": "666ab26ff06a",
+   "class": "plain",
+   "armenian": "Հաւատարիմ է Տէր յամենայն բանս իւր եւ արդար է յամենայն գործս իւր:",
+   "ref_arm": "Ps 144:13b (Arak29 prints 13b in the same row; LXX/DSS plus; cf. 144:17 «Արդար է Տէր յամենայն ճանապարհս իւր...»)",
+   "ref_en": "Psalm 145:13b (footnoted line in ESV; closest main-text verse 145:17)",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 145:13b",
+   "audio_id": "AU-d05081ad994f",
+   "sources": [
+    "S1:fast_weekdays"
+   ]
+  },
+  "1d6f747cc258": {
+   "key": "1d6f747cc258",
+   "class": "plain",
+   "armenian": "Երկիրպագից ի տաճար սուրբ քո երկիւղիւ քո:",
+   "ref_arm": "Ps 5:8",
+   "ref_en": "Psalm 5:7",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": null,
+   "audio_id": "AU-f7aef949ef42",
+   "sources": [
+    "S1:fast_weekdays"
+   ]
+  },
+  "15f6f1ac43f9": {
+   "key": "15f6f1ac43f9",
+   "class": "plain",
+   "armenian": "Պարծեսցին ի քեզ սիրելիք անուան քո, զի օրհնեսցես դու զարդարն, Տէ՛ր, որպէս զինու հաճութեամբ քով պսակեցեր զնոսա:",
+   "ref_arm": "Ps 5:13",
+   "ref_en": "Psalm 5:12",
+   "english": "Let those who love thy name boast in thee; for thou wilt bless the righteous, O Lord; thou hast crowned them with thy good pleasure as with a shield.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-9080679ef7ad",
+   "sources": [
+    "S1:fast_weekdays"
+   ]
+  },
+  "2d02e552f5b4": {
+   "key": "2d02e552f5b4",
+   "class": "plain",
+   "armenian": "Կեցո՛ զծառայս քո, Աստուա՛ծ իմ, որ ի քեզ յուսացայ:",
+   "ref_arm": "Ps 85:2",
+   "ref_en": "Psalm 86:2",
+   "english": "Save your servant, my God, who has hoped in you.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-7ec01267fae2",
+   "sources": [
+    "S1:fast_weekdays"
+   ]
+  },
+  "eb5e19eaad15": {
+   "key": "eb5e19eaad15",
+   "class": "plain",
+   "armenian": "Ողորմեա՛ ինձ, Տէ՛ր, զի առ քեզ աղաղակեցի զօրհանապազ:",
+   "ref_arm": "Ps 85:3",
+   "ref_en": "Psalm 86:3",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 86:3",
+   "audio_id": "AU-a70a5dc370bd",
+   "sources": [
+    "S1:fast_weekdays"
+   ]
+  },
+  "ea534142b1bf": {
+   "key": "ea534142b1bf",
+   "class": "plain",
+   "armenian": "Բա՛րձր արարէք զՏէր Աստուած մեր, երկի՛ր պագէք պատուանդանի ոտից նորա՝ զի սուրբ է:",
+   "ref_arm": "Ps 98:5",
+   "ref_en": "Psalm 99:5",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 99:5",
+   "audio_id": "AU-219662ee6fcc",
+   "sources": [
+    "S1:fast_weekdays"
+   ]
+  },
+  "48b80be0680a": {
+   "key": "48b80be0680a",
+   "class": "plain",
+   "armenian": "Տէր թագաւորեաց, բարկացան ժողովուրդք, որ նստիս ի քրովբէս, սասանեցաւ երկիր:",
+   "ref_arm": "Ps 98:1",
+   "ref_en": "Psalm 99:1",
+   "english": "The Lord reigns; the peoples are angry. You who sit upon the cherubim, the earth is shaken.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-23bcd25d36ec",
+   "sources": [
+    "S1:fast_weekdays"
+   ]
+  },
+  "b5d1e45fa4b9": {
+   "key": "b5d1e45fa4b9",
+   "class": "plain",
+   "armenian": "Օրհնեցէք զՏէր յօրհնութիւն նոր, զի սքանչելիս արար:",
+   "ref_arm": "Ps 97:1",
+   "ref_en": "Psalm 98:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": null,
+   "audio_id": "AU-d0833f069902",
+   "sources": [
+    "S1:fast_weekdays"
+   ]
+  },
+  "4be023a71c48": {
+   "key": "4be023a71c48",
+   "class": "plain",
+   "armenian": "Դարձո՛ զիս, Տէ՛ր, ի մեղաց իմոց, եւ զամենայն անօրէնութիւնս իմ քաւեա՛ յինէն:",
+   "ref_arm": "Ps 50:11 (Arak29 KJV column says 51:10: shifted; text = ESV 51:9)",
+   "ref_en": "Psalm 51:9",
+   "english": "Turn me, O Lord, from my sins, and wipe away all my iniquities from me.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-5c7ff6cc313f",
+   "sources": [
+    "S1:lent_weekdays"
+   ]
+  },
+  "b085c07fed08": {
+   "key": "b085c07fed08",
+   "class": "plain",
+   "armenian": "Ողորմեա՛ ինձ, Աստուա՛ծ, ըստ մեծի ողորմութեան քում, ըստ բազում գթութեան քում քաւեա՛ զանօրէնութիւնս իմ:",
+   "ref_arm": "Ps 50:3 (Arak29 KJV column 51:2: shifted)",
+   "ref_en": "Psalm 51:1 (with LXX 'great mercy' wording; RSV 51:1 says 'steadfast love'/'transgressions')",
+   "english": "Have mercy on me, O God, according to thy great mercy; according to the multitude of thy compassion blot out my iniquities.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-89535a7292d6",
+   "sources": [
+    "S1:lent_weekdays"
+   ]
+  },
+  "3508c6bbb7c3": {
+   "key": "3508c6bbb7c3",
+   "class": "plain",
+   "armenian": "Երանի ամենեցուն, ոյք երկնչին ի Տեառնէ եւ գնան ի ճանապարհս նորա:",
+   "ref_arm": "Ps 127:1",
+   "ref_en": "Psalm 128:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 128:1",
+   "audio_id": "AU-336c9e474c6f",
+   "sources": [
+    "S1:lent_weekdays"
+   ]
+  },
+  "6d4ca4c147d5": {
+   "key": "6d4ca4c147d5",
+   "class": "plain",
+   "armenian": "Զվաստակս ձեռաց քոց կերիցես. երանի է քեզ, եւ բարի եղիցի:",
+   "ref_arm": "Ps 127:2",
+   "ref_en": "Psalm 128:2",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 128:2",
+   "audio_id": "AU-cf2721e2fd05",
+   "sources": [
+    "S1:lent_weekdays"
+   ]
+  },
+  "a5240c68e6f4": {
+   "key": "a5240c68e6f4",
+   "class": "plain",
+   "armenian": "Մի՛ թողուր զիս, Տէ՛ր Աստուած իմ, եւ մի՛ ի բացեայ առներ յինէն. հայեա՛ց յօգնել ինձ, Տէ՛ր փրկութեան իմոյ:",
+   "ref_arm": "Ps 37:22-23 (Arak29 merges as one row carrying KJV 38:21+22)",
+   "ref_en": "Psalm 38:21-22",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 38:21-22",
+   "audio_id": "AU-6cf2ec5dfd40",
+   "sources": [
+    "S1:lent_weekdays"
+   ]
+  },
+  "5ea241e2aa05": {
+   "key": "5ea241e2aa05",
+   "class": "plain",
+   "armenian": "Տէ՛ր, առաջի քո է ամենայն ցանկութիւն իմ. եւ հեծութիւն իմ ի քէն ոչ ծածկեցաւ:",
+   "ref_arm": "Ps 37:10",
+   "ref_en": "Psalm 38:9",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 38:9",
+   "audio_id": "AU-ec5de03db1cc",
+   "sources": [
+    "S1:lent_weekdays"
+   ]
+  },
+  "dcaba0cceca2": {
+   "key": "dcaba0cceca2",
+   "class": "plain",
+   "armenian": "Մի՛ ընկենուր զիս, Տէ՛ր, ի ժամանակի ծերութեան. ի պակասիլ զօրութեան իմոյ՝ մի՛ թողուր զիս:",
+   "ref_arm": "Ps 70:9",
+   "ref_en": "Psalm 71:9",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 71:9",
+   "audio_id": "AU-5e7d8da1d5c1",
+   "sources": [
+    "S1:lent_weekdays"
+   ]
+  },
+  "8a4b043aae11": {
+   "key": "8a4b043aae11",
+   "class": "plain",
+   "armenian": "Ի քեզ, Տէ՛ր, յուսացայ, մի՛ ամաչեցից յաւիտեան. յարդարութեան քում փրկեա՛ եւ ապրեցո՛ զիս:",
+   "ref_arm": "Ps 70:1-2",
+   "ref_en": "Psalm 71:1-2",
+   "english": "In you, O Lord, I have hoped; let me not be put to shame forever; in your righteousness save me and deliver me.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-8a0d1808ad2e",
+   "sources": [
+    "S1:lent_weekdays",
+    "S1:holy_friday_psalms"
+   ]
+  },
+  "1a431c5d8528": {
+   "key": "1a431c5d8528",
+   "class": "plain",
+   "armenian": "Մերձեսցին խնդրուածք իմ առաջի քո, Տէ՛ր, ըստ բանի քում իմաստո՛ւն արա զիս:",
+   "ref_arm": "Ps 118:169",
+   "ref_en": "Psalm 119:169",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 119:169",
+   "audio_id": "AU-ee1c04759cfa",
+   "sources": [
+    "S1:lent_weekdays"
+   ]
+  },
+  "b92f8603e363": {
+   "key": "b92f8603e363",
+   "class": "plain",
+   "armenian": "Ձայնի իմում լո՛ւր, Տէ՛ր, ըստ ողորմութեան քում. եւ յիրաւունս քո կեցո՛ զիս:",
+   "ref_arm": "Ps 118:149",
+   "ref_en": "Psalm 119:149",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 119:149",
+   "audio_id": "AU-19dd56524d76",
+   "sources": [
+    "S1:lent_weekdays"
+   ]
+  },
+  "7108ed520d3e": {
+   "key": "7108ed520d3e",
+   "class": "plain",
+   "armenian": "Ո՛ւխտս դիք եւ կատարեցէ՛ք Տեառն Աստուծոյ մերոյ:",
+   "ref_arm": "Ps 75:12 (first half)",
+   "ref_en": "Psalm 76:11",
+   "english": "Make vows and fulfil them to the Lord our God.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-1aae74501322",
+   "sources": [
+    "S1:lent_sundays"
+   ]
+  },
+  "efcfc2f14dbc": {
+   "key": "efcfc2f14dbc",
+   "class": "plain",
+   "armenian": "Յայտնի է ի Հրէաստանի Աստուած, եւ յԻսրայէլ մեծ է անուն նորա:",
+   "ref_arm": "Ps 75:2",
+   "ref_en": "Psalm 76:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 76:1",
+   "audio_id": "AU-0db98ab62de9",
+   "sources": [
+    "S1:lent_sundays",
+    "S2:HIN-PS-01"
+   ]
+  },
+  "eaf4f9729c57": {
+   "key": "eaf4f9729c57",
+   "class": "plain",
+   "armenian": "Ամենայն երկիր երկիրպագցեն քեզ, եւ սաղմոս ասասցեն քեզ:",
+   "ref_arm": "Ps 65:4",
+   "ref_en": "Psalm 66:4",
+   "english": "Let all the earth worship you and sing psalms to you.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-466581b6dffa",
+   "sources": [
+    "S1:resurrection_by_mode"
+   ]
+  },
+  "16173c0489db": {
+   "key": "16173c0489db",
+   "class": "plain",
+   "armenian": "Աղաղակեցէ՛ք առ Աստուած, ամենայն երկիր, սաղմո՛ս ասացէք անուան նորա, եւ տո՛ւք զփառս օրհնութեան նորա:",
+   "ref_arm": "Ps 65:2 (Arak29 row carries KJV 66:1+2)",
+   "ref_en": "Psalm 66:1-2",
+   "english": "Cry out to God, all the earth; sing a psalm to his name, and give the glory of his praise.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-22b39483a0bf",
+   "sources": [
+    "S1:resurrection_by_mode"
+   ]
+  },
+  "96a8a913c7c2": {
+   "key": "96a8a913c7c2",
+   "class": "plain",
+   "armenian": "Մե՛ծ արարէք զՏէր Աստուած մեր, եւ բա՛րձր արասցուք զանուն նորա ի միասին:",
+   "ref_arm": "Ps 33:4",
+   "ref_en": "Psalm 34:3",
+   "english": "Magnify the Lord our God, and let us exalt his name together.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-5c1a571585c6",
+   "sources": [
+    "S1:resurrection_by_mode"
+   ]
+  },
+  "387e7ab260a9": {
+   "key": "387e7ab260a9",
+   "class": "plain",
+   "armenian": "Օրհնեցից զՏէր յամենայն ժամ, յամենայն ժամ օրհնութիւն նորա ի բերան իմ:",
+   "ref_arm": "Ps 33:2",
+   "ref_en": "Psalm 34:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 34:1",
+   "audio_id": "AU-1abe17c780c2",
+   "sources": [
+    "S1:resurrection_by_mode",
+    "S2:HIN-PS-01"
+   ]
+  },
+  "fdfb1f188583": {
+   "key": "fdfb1f188583",
+   "class": "plain",
+   "armenian": "Օրհնեցէք զՏէր յօրհնութիւն նոր, օրհնեցէք զՏէր ամենայն երկիր:",
+   "ref_arm": "Ps 95:1",
+   "ref_en": "Psalm 96:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 96:1",
+   "audio_id": "AU-d749796f3dbe",
+   "sources": [
+    "S1:resurrection_by_mode"
+   ]
+  },
+  "7b70eb0a0156": {
+   "key": "7b70eb0a0156",
+   "class": "plain",
+   "armenian": "Օրհնեցէք զՏէր ամենայն երկիր, օրհնեցէք զՏէր եւ օրհնեցէք զանուն նորա:",
+   "ref_arm": "Ps 95:1b-2a (recombined)",
+   "ref_en": "Psalm 96:1b-2a",
+   "english": "Bless the Lord, all the earth; bless the Lord, and bless his name.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-59173f1a80c4",
+   "sources": [
+    "S1:resurrection_by_mode"
+   ]
+  },
+  "79a49d6637c3": {
+   "key": "79a49d6637c3",
+   "class": "plain",
+   "armenian": "Օրհնեցէ՛ք զԱստուած մեր, օրհնեցէ՛ք եւ սաղմո՛ս ասացէք Տեառն Աստուծոյ:",
+   "ref_arm": "Ps 67:33 (probable; printed wording differs, begins «Օրհնեցէք զԱստուած մեր»); alternative Ps 65:8 «Օրհնեցէք, հեթանոսք, զԱստուած մեր»",
+   "ref_en": "Psalm 68:32 (alt. 66:8)",
+   "english": "Bless our God; bless and sing psalms to the Lord God.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-0039a1e7ae8f",
+   "sources": [
+    "S1:resurrection_by_mode"
+   ]
+  },
+  "28678391461d": {
+   "key": "28678391461d",
+   "class": "plain",
+   "armenian": "Տէր Աստուած օրհնեալ, օրհնեալ է Տէր զօրհանապազ:",
+   "ref_arm": "Ps 67:20 (second clause only; text «օրհնեալ Տէր զօրհանապազ»)",
+   "ref_en": "Psalm 68:19",
+   "english": "The Lord God is blessed; blessed is the Lord every day.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-b09308b119ef",
+   "sources": [
+    "S1:resurrection_by_mode"
+   ]
+  },
+  "433b0bf80a38": {
+   "key": "433b0bf80a38",
+   "class": "plain",
+   "armenian": "Մե՛ծ է Տէր, եւ մեծ է զօրութիւն նորա. իմաստութեան նորա ոչ գոյ բաւ:",
+   "ref_arm": "Ps 146:5",
+   "ref_en": "Psalm 147:5",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 147:5",
+   "audio_id": "AU-9c9ed1b5661b",
+   "sources": [
+    "S1:resurrection_by_mode"
+   ]
+  },
+  "3ee659aab9e5": {
+   "key": "3ee659aab9e5",
+   "class": "plain",
+   "armenian": "Օրհնեցէ՛ք զՏէր, զի բարի է սաղմոս. Աստուծոյ մերում քաղցր եղիցի օրհնութիւն:",
+   "ref_arm": "Ps 146:1",
+   "ref_en": "Psalm 147:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 147:1",
+   "audio_id": "AU-ddd3defb7501",
+   "sources": [
+    "S1:resurrection_by_mode"
+   ]
+  },
+  "b5f6c4ec11db": {
+   "key": "b5f6c4ec11db",
+   "class": "plain",
+   "armenian": "Սաղմո՛ս ասացէք Աստուծոյ մերում, սաղմո՛ս ասացէք թագաւորին մերում, սաղմո՛ս ասացէք:",
+   "ref_arm": "Ps 46:7",
+   "ref_en": "Psalm 47:6",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 47:6",
+   "audio_id": "AU-694344a4882e",
+   "sources": [
+    "S1:resurrection_by_mode"
+   ]
+  },
+  "f075aaf68742": {
+   "key": "f075aaf68742",
+   "class": "plain",
+   "armenian": "Ծա՛փս հարէք, ամենայն հեթանոսք, աղաղակեցէ՛ք առ Աստուած ի ձայն ցնծութեան:",
+   "ref_arm": "Ps 46:2",
+   "ref_en": "Psalm 47:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 47:1",
+   "audio_id": "AU-6ad720d1c622",
+   "sources": [
+    "S1:resurrection_by_mode"
+   ]
+  },
+  "e77aae35a001": {
+   "key": "e77aae35a001",
+   "class": "plain",
+   "armenian": "Սուրբ է տաճար քո սքանչելի արդարութեամբ:",
+   "ref_arm": "Ps 64:5b-6a (clause «սուրբ է տաճար քո» + «սքանչելի արդարութեամբ»)",
+   "ref_en": "Psalm 65:4b-5a",
+   "english": "Holy is your temple, wonderful in righteousness.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-4d48d5b7e819",
+   "sources": [
+    "S1:resurrection_by_mode"
+   ]
+  },
+  "a41f3e8a8b13": {
+   "key": "a41f3e8a8b13",
+   "class": "plain",
+   "armenian": "Քեզ վայել է օրհնութիւն Աստուած ի Սիոն եւ քեզ տացին աղօթք Երուսաղէմ:",
+   "ref_arm": "Ps 64:2",
+   "ref_en": "Psalm 65:1",
+   "english": "Praise befits you, O God, in Zion; and to you let prayers be offered in Jerusalem.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-e1b60473d193",
+   "sources": [
+    "S1:resurrection_by_mode"
+   ]
+  },
+  "821a1762c7e1": {
+   "key": "821a1762c7e1",
+   "class": "plain",
+   "armenian": "Այսօր է, զոր արար Տէր, եկա՛յք ցնծասցուք եւ ուրա՛խ եղիցուք ի սմա:",
+   "ref_arm": "Ps 117:24",
+   "ref_en": "Psalm 118:24",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 118:24",
+   "audio_id": "AU-c47d8fe04ed3",
+   "sources": [
+    "S1:resurrection_by_mode"
+   ]
+  },
+  "1112d9dca699": {
+   "key": "1112d9dca699",
+   "class": "plain",
+   "armenian": "Խոստովա՛ն եղերուք Տեառն, զի բարի է. զի յաւիտեան է ողորմութիւն նորա:",
+   "ref_arm": "Ps 117:1 (identical wording also at 117:29)",
+   "ref_en": "Psalm 118:1 (or 118:29)",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 118:1",
+   "audio_id": "AU-2f0fcfdd624f",
+   "sources": [
+    "S1:resurrection_by_mode"
+   ]
+  },
+  "c889ba7b7e5a": {
+   "key": "c889ba7b7e5a",
+   "class": "plain",
+   "armenian": "Յարեան ի վերայ իմ վկայք չարաց, եւ զոր ինչ ոչ գիտէի՝ հարցանէին ցիս:",
+   "ref_arm": "Ps 34:11",
+   "ref_en": "Psalm 35:11",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 35:11",
+   "audio_id": "AU-ac8ebab1161d",
+   "sources": [
+    "S1:holy_friday_psalms"
+   ]
+  },
+  "25d0e2fdac79": {
+   "key": "25d0e2fdac79",
+   "class": "plain",
+   "armenian": "Դատեա, Տէ՛ր, զայնոսիկ՝ ոյք դատեն զիս. մարտիր ընդ այնոսիկ, որք մարտնչին ընդ իս:",
+   "ref_arm": "Ps 34:1",
+   "ref_en": "Psalm 35:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 35:1",
+   "audio_id": "AU-ebf139b7c10a",
+   "sources": [
+    "S1:holy_friday_psalms"
+   ]
+  },
+  "bb3fc3777d07": {
+   "key": "bb3fc3777d07",
+   "class": "plain",
+   "armenian": "Ես ի տանջանս պատրաստ եմ, եւ ցաւք իմ առաջի իմ են յամենայն ժամ:",
+   "ref_arm": "Ps 37:18",
+   "ref_en": "Psalm 38:17",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 38:17",
+   "audio_id": "AU-683a99f0707d",
+   "sources": [
+    "S1:holy_friday_psalms"
+   ]
+  },
+  "b6758aecfe67": {
+   "key": "b6758aecfe67",
+   "class": "plain",
+   "armenian": "Տէ՛ր, մի՛ սրտմտութեամբ քով յանդիմաներ զիս, եւ մի՛ բարկութեամբ քով խրատեր զիս :",
+   "ref_arm": "Ps 37:2",
+   "ref_en": "Psalm 38:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 38:1",
+   "audio_id": "AU-9594180e0445",
+   "sources": [
+    "S1:holy_friday_psalms"
+   ]
+  },
+  "218e029602b7": {
+   "key": "218e029602b7",
+   "class": "plain",
+   "armenian": "Մտանէր տեսանել զնանրութիւն, խօսէր ի սրտի իւրում, եւ ժողովէր զանօրէնութիւն յանձն իւր :",
+   "ref_arm": "Ps 40:7",
+   "ref_en": "Psalm 41:6",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 41:6",
+   "audio_id": "AU-706449485787",
+   "sources": [
+    "S1:holy_friday_psalms"
+   ]
+  },
+  "d4e5f756a169": {
+   "key": "d4e5f756a169",
+   "class": "plain",
+   "armenian": "Երանի որ խորհի զաղքատն եւ զտնանկն, յաւուր չարէ փրկէ զնա Տէր:",
+   "ref_arm": "Ps 40:2",
+   "ref_en": "Psalm 41:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 41:1",
+   "audio_id": "AU-c3483a2654a7",
+   "sources": [
+    "S1:holy_friday_psalms"
+   ]
+  },
+  "262cfc2b3e10": {
+   "key": "262cfc2b3e10",
+   "class": "plain",
+   "armenian": "Բաժանեցին զհանդերձս իմ ի մէջ իւրեանց եւ ի վերայ պատմուճանի իմոյ վիճակս արկանէին:",
+   "ref_arm": "Ps 21:19",
+   "ref_en": "Psalm 22:18",
+   "english": "They divided my garments among themselves, and for my vesture they cast lots.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-637e9eb11d26",
+   "sources": [
+    "S1:holy_friday_psalms"
+   ]
+  },
+  "9262b1f9a44d": {
+   "key": "9262b1f9a44d",
+   "class": "plain",
+   "armenian": "Աստուա՛ծ, Աստուա՛ծ իմ, նայեա՛ց առ իս, ընդէ՞ր թողեր զիս. հեռի եղէ ի փրկութենէ իմմէ՝ վասն բանից յանցանաց իմոց :",
+   "ref_arm": "Ps 21:2",
+   "ref_en": "Psalm 22:1",
+   "english": "O God, O my God, look upon me; why have you forsaken me? I am far from my salvation by reason of the words of my transgressions.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-96316701542f",
+   "sources": [
+    "S1:holy_friday_psalms"
+   ]
+  },
+  "1597948f0e00": {
+   "key": "1597948f0e00",
+   "class": "plain",
+   "armenian": "Ի ձեռս քո յանձն առնեմ զհոգի իմ:",
+   "ref_arm": "Ps 30:6",
+   "ref_en": "Psalm 31:5",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": null,
+   "audio_id": "AU-609fda8efd9e",
+   "sources": [
+    "S1:holy_friday_psalms"
+   ]
+  },
+  "d3005f9646d7": {
+   "key": "d3005f9646d7",
+   "class": "plain",
+   "armenian": "Ետուն ի կերակուր ինձ լեղի, եւ ի ծարաւ իմ արբուցին ինձ քացախ:",
+   "ref_arm": "Ps 68:22",
+   "ref_en": "Psalm 69:21",
+   "english": "They gave me gall for my food, and for my thirst they gave me vinegar to drink.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-e6c8c75e37b5",
+   "sources": [
+    "S1:holy_friday_psalms"
+   ]
+  },
+  "99fdb0c7577d": {
+   "key": "99fdb0c7577d",
+   "class": "plain",
+   "armenian": "Կեցո՛ զիս, Աստուա՛ծ, զի հասին ջուրք յանձն իմ, ընկլայ ես ի խորս անդնդոց, ուր ոչ գոյ ինձ հանգիստ:",
+   "ref_arm": "Ps 68:2",
+   "ref_en": "Psalm 69:1",
+   "english": "Save me, O God, for the waters have come to my soul; I sank into the depths of the abyss, where there is no rest for me.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-cb902803f341",
+   "sources": [
+    "S1:holy_friday_psalms"
+   ]
+  },
+  "7b6a7970b65b": {
+   "key": "7b6a7970b65b",
+   "class": "plain",
+   "armenian": "Եղէ ես որպէս մարդ առանց օգնականի, եւ ի մեռեալս ազատ:",
+   "ref_arm": "Ps 87:5",
+   "ref_en": "Psalm 88:4-5",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 88:4-5",
+   "audio_id": "AU-5a92b0651da3",
+   "sources": [
+    "S1:holy_friday_psalms"
+   ]
+  },
+  "4bfb3c70dfe6": {
+   "key": "4bfb3c70dfe6",
+   "class": "plain",
+   "armenian": "Տէր Աստուած փրկութեան իմոյ, ի տուէ կարդացի եւ ի գիշերի առաջի քո:",
+   "ref_arm": "Ps 87:2",
+   "ref_en": "Psalm 88:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 88:1",
+   "audio_id": "AU-be1067ee499e",
+   "sources": [
+    "S1:holy_friday_psalms"
+   ]
+  },
+  "8c6ee861901a": {
+   "key": "8c6ee861901a",
+   "class": "plain",
+   "armenian": "Կցեցաւ ոսկր իմ ի մարմին իմ, նմանեցայ ես հաւալսան անապատի:",
+   "ref_arm": "Ps 101:6-7",
+   "ref_en": "Psalm 102:5-6",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 102:5-6",
+   "audio_id": "AU-63f65eb04c1a",
+   "sources": [
+    "S1:holy_friday_psalms"
+   ]
+  },
+  "21ff18c6491b": {
+   "key": "21ff18c6491b",
+   "class": "plain",
+   "armenian": "Տէ՛ր, լո՛ւր աղօթից իմոց, աղաղակ իմ առ քեզ եկեսցէ, եւ մի՛ դարձուցաներ զերեսս քո յինէն:",
+   "ref_arm": "Ps 101:2-3",
+   "ref_en": "Psalm 102:1-2",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 102:1-2",
+   "audio_id": "AU-fe48a700ed87",
+   "sources": [
+    "S1:holy_friday_psalms"
+   ]
+  },
+  "1789c702fb47": {
+   "key": "1789c702fb47",
+   "class": "plain",
+   "armenian": "Երանեալ է այր որ ոչ գնաց ի խորհուրդս ամպարշտաց, ի ճանապարհի մեղաւորաց նա ոչ եկաց, եւ յաթոռս ժանտից ոչ նստաւ:",
+   "ref_arm": "Ps 1:1",
+   "ref_en": "Psalm 1:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 1:1",
+   "audio_id": "AU-986b6c5b46a3",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "ddd0a5103fe7": {
+   "key": "ddd0a5103fe7",
+   "class": "plain",
+   "armenian": "Ընդէ՞ր խռովեցան հեթանոսք, եւ ժողովուրդք խորհեցան ի սնոտիս:",
+   "ref_arm": "Ps 2:1",
+   "ref_en": "Psalm 2:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 2:1",
+   "audio_id": "AU-b8d538695f09",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "3a229a032d87": {
+   "key": "3a229a032d87",
+   "class": "plain",
+   "armenian": "Տէր, զի՜ բազում եղեն նեղիչք իմ. բազումք յարեան ի վերայ իմ:",
+   "ref_arm": "Ps 3:2",
+   "ref_en": "Psalm 3:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 3:1",
+   "audio_id": "AU-328c66595533",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "aa2f8508982f": {
+   "key": "aa2f8508982f",
+   "class": "plain",
+   "armenian": "Ի կարդալ իմում լուար ինձ, Աստուած, ըստ արդարութեան. ի նեղութեան ինձ անդորր արարեր. ողորմեա ինձ եւ լուր աղօթից իմոց:",
+   "ref_arm": "Ps 4:2",
+   "ref_en": "Psalm 4:1",
+   "english": "When I called, you heard me, O God, according to righteousness; in distress you gave me ease. Have mercy on me and hear my prayer.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-166f3be3f908",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "b2c8af98e7b6": {
+   "key": "b2c8af98e7b6",
+   "class": "plain",
+   "armenian": "Բանից իմոց ունկն դիր, Տէր, եւ ի միտ առ զաղաղակ իմ:",
+   "ref_arm": "Ps 5:2",
+   "ref_en": "Psalm 5:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 5:1",
+   "audio_id": "AU-254ab7cf4766",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "3ef3e5f1af66": {
+   "key": "3ef3e5f1af66",
+   "class": "plain",
+   "armenian": "Տէր, մի՛ սրտմտութեամբ քով յանդիմաներ զիս, եւ մի՛ բարկութեամբ քով խրատեր զիս:",
+   "ref_arm": "Ps 6:2",
+   "ref_en": "Psalm 6:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 6:1",
+   "audio_id": "AU-76fd19cdf26b",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "a88aefa9e4a5": {
+   "key": "a88aefa9e4a5",
+   "class": "plain",
+   "armenian": "Տէր Աստուած իմ, ի քեզ յուսացայ, եւ փրկեա զիս յամենայն հալածչաց իմոց եւ ապրեցո զիս:",
+   "ref_arm": "Ps 7:2",
+   "ref_en": "Psalm 7:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 7:1",
+   "audio_id": "AU-94ee38888e66",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "99048dc13c1e": {
+   "key": "99048dc13c1e",
+   "class": "plain",
+   "armenian": "Տէր, Տէր մեր, զի՜ սքանչելի է անուն քո յամենայն երկրի, համբարձաւ մեծվայելչութիւն քո ի վերոյ քան զերկինս:",
+   "ref_arm": "Ps 8:2",
+   "ref_en": "Psalm 8:1",
+   "english": "O Lord, our Lord, how wonderful is your name in all the earth! Your majesty was exalted above the heavens.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-901654656d64",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "4d9e3448d58d": {
+   "key": "4d9e3448d58d",
+   "class": "plain",
+   "armenian": "Գոհացայց զքէն, Տէր, բոլորով սրտիւ իմով, պատմեցից զամենայն սքանչելիս քո:",
+   "ref_arm": "Ps 9:2",
+   "ref_en": "Psalm 9:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 9:1",
+   "audio_id": "AU-fd0151ee9b04",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "eb1d77e9e959": {
+   "key": "eb1d77e9e959",
+   "class": "plain",
+   "armenian": "Ի Տէր յուսացայ. ո՞րպէս ասիցէք ցանձն իմ. Փոփոխեաց ի լերինս որպէս ճնճղուկ:",
+   "ref_arm": "Ps 10:2",
+   "ref_en": "Psalm 11:1",
+   "english": "In the Lord I have trusted; how can you say to my soul, “Flee to the mountains like a sparrow”?",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-5e0ed32c49c9",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "867a177dea43": {
+   "key": "867a177dea43",
+   "class": "plain",
+   "armenian": "Ապրեցո զիս, Տէր, զի նուազեաց սուրբ. նուաղեցան ճշմարտութիւնք յորդւոց ի մարդկանէ:",
+   "ref_arm": "Ps 11:2",
+   "ref_en": "Psalm 12:1",
+   "english": "Save me, O Lord, for the holy one has failed; truth has vanished from among the sons of men.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-0c056fba3517",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "b14a7cd14bed": {
+   "key": "b14a7cd14bed",
+   "class": "plain",
+   "armenian": "Մինչեւ յե՞րբ, Տէր, մոռանաս զիս ի սպառ, մինչեւ յե՞րբ դարձուցանես զերեսս քո յինէն:",
+   "ref_arm": "Ps 12:1",
+   "ref_en": "Psalm 13:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 13:1",
+   "audio_id": "AU-8ab0f3392d0c",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "e8d16d81277c": {
+   "key": "e8d16d81277c",
+   "class": "plain",
+   "armenian": "Ասաց անզգամն ի սրտի իւրում, թէ Ոչ գոյ Աստուած. ապականեցան եւ պղծեցան յանօրէնութեան իւրեանց, եւ ոչ ոք է որ առնէ զբարի:",
+   "ref_arm": "Ps 13:1",
+   "ref_en": "Psalm 14:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": null,
+   "audio_id": "AU-ee21a8af8e46",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "94f2c9326e42": {
+   "key": "94f2c9326e42",
+   "class": "plain",
+   "armenian": "Տէր, ո՞վ կացցէ ի խորանի քում, կամ ո՞վ բնակեսցէ ի լեառն սուրբ քո:",
+   "ref_arm": "Ps 14:1",
+   "ref_en": "Psalm 15:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 15:1",
+   "audio_id": "AU-5746026929ad",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "efa820e78875": {
+   "key": "efa820e78875",
+   "class": "plain",
+   "armenian": "Պահեա զիս, Աստուած, զի ես ի քեզ յուսացայ. ասացի Տեառն. Տէր իմ ես դու, եւ բարիք իմ ինձ ի քէն են:",
+   "ref_arm": "Ps 15:2",
+   "ref_en": "Ps 16:1-2",
+   "english": "Preserve me, O God, for I have hoped in you. I said to the Lord, You are my Lord, and my good comes from you.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-d07d757946e9",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "28abf5df297c": {
+   "key": "28abf5df297c",
+   "class": "plain",
+   "armenian": "Լուր, Տէր, արդարութեան, եւ նայեա ի խնդրուածս իմ. ունկն դիր աղօթից իմոց, զի ոչ շրթամբք նենգաւորօք:",
+   "ref_arm": "Ps 16:1",
+   "ref_en": "Psalm 17:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 17:1",
+   "audio_id": "AU-75c09c781db5",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "7f1a0bdfe8fe": {
+   "key": "7f1a0bdfe8fe",
+   "class": "plain",
+   "armenian": "Սիրեցից զքեզ, Տէր, զօրութիւն իմ. Տէր հաստատիչ իմ, ապաւէն իմ եւ փրկիչ իմ:",
+   "ref_arm": "Ps 17:2",
+   "ref_en": "Psalm 18:1",
+   "english": "I will love you, O Lord, my strength; O Lord, my support, my refuge and my savior.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-f82bcc007f1e",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "0b9b375ee512": {
+   "key": "0b9b375ee512",
+   "class": "plain",
+   "armenian": "Երկինք պատմեն զփառս Աստուծոյ, եւ զարարածս ձեռաց նորա պատմէ հաստատութիւն:",
+   "ref_arm": "Ps 18:2",
+   "ref_en": "Psalm 19:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 19:1",
+   "audio_id": "AU-1fe9a9a1737f",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "418e84b648e9": {
+   "key": "418e84b648e9",
+   "class": "plain",
+   "armenian": "Լուիցէ քեզ Տէր յաւուր անձկութեան, օգնական եղիցի քեզ անուն Աստուծոյ Յակովբայ:",
+   "ref_arm": "Ps 19:2",
+   "ref_en": "Psalm 20:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 20:1",
+   "audio_id": "AU-d01274626cbb",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "307cc0a4d622": {
+   "key": "307cc0a4d622",
+   "class": "plain",
+   "armenian": "Տէր, ի զօրութեան քում ուրախ եղիցի թագաւորն, ի փրկութեան քում ցնծասցէ յոյժ:",
+   "ref_arm": "Ps 20:2",
+   "ref_en": "Psalm 21:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 21:1",
+   "audio_id": "AU-2261806e2ef6",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "fd2208ae3ef6": {
+   "key": "fd2208ae3ef6",
+   "class": "plain",
+   "armenian": "Աստուած, Աստուած իմ, նայեաց առ իս, ընդէ՞ր թողեր զիս. հեռի եղեր ի փրկութենէ իմմէ վասն բանից յանցանաց իմոց:",
+   "ref_arm": "Ps 21:2",
+   "ref_en": "Psalm 22:1",
+   "english": "O God, O my God, look upon me; why have you forsaken me? You have been far from my salvation because of the words of my transgressions.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-4eb11c34ca87",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "ec585e64bc48": {
+   "key": "ec585e64bc48",
+   "class": "plain",
+   "armenian": "Տէր հովուեսցէ զիս, եւ ինձ ինչ ոչ պակասեսցէ: Ի վայրի դալարւոջ անդ բնակեցոյց զիս, եւ առ ջուրս հանգստեան սնոյց զիս:",
+   "ref_arm": "Ps 22:2",
+   "ref_en": "Psalm 23:1-2",
+   "english": "The Lord will shepherd me, and I shall lack nothing. In a green place he made me dwell, and beside waters of rest he nourished me.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-9a73cabf3bc9",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "7dfe386f0ade": {
+   "key": "7dfe386f0ade",
+   "class": "plain",
+   "armenian": "Տեառն է երկիր լրիւ իւրով, աշխարհ եւ ամենայն բնակիչք նորա:",
+   "ref_arm": "Ps 23:1",
+   "ref_en": "Psalm 24:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 24:1",
+   "audio_id": "AU-909729202315",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "1c2c16b377c3": {
+   "key": "1c2c16b377c3",
+   "class": "plain",
+   "armenian": "Առ քեզ, Տէր, համբարձի զանձն իմ:",
+   "ref_arm": "Ps 24:2",
+   "ref_en": "Psalm 25:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 25:1",
+   "audio_id": "AU-7885ba39da2d",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "4b8ba9ad7552": {
+   "key": "4b8ba9ad7552",
+   "class": "plain",
+   "armenian": "Դատ արա ինձ, Տէր, զի ես յամբծութեան իմում գնացի, ի Տէր յուսացայ զի մի՛ եղէց հիւանդ:",
+   "ref_arm": "Ps 25:1",
+   "ref_en": "Psalm 26:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 26:1",
+   "audio_id": "AU-4d596fd7033f",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "7e5874ac520e": {
+   "key": "7e5874ac520e",
+   "class": "plain",
+   "armenian": "Տէր լոյս իմ եւ կեանք իմ, ես յումմէ՞ երկեայց. Տէր ապաւէն կենաց իմոց, ես յումմէ՞ դողացայց:",
+   "ref_arm": "Ps 26:1",
+   "ref_en": "Psalm 27:1",
+   "english": "The Lord is my light and my life; whom shall I fear? The Lord is the refuge of my life; of whom shall I tremble?",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-be9e94ded1b0",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "7f4b5c0cbb07": {
+   "key": "7f4b5c0cbb07",
+   "class": "plain",
+   "armenian": "Առ քեզ, Տէր, կարդացի. Աստուած իմ, մի՛ լռեր յինէն. մի՛ երբեք լռեսցես յինէն, զի մի՛ նմանիցիմ այնոցիկ ոյք իջանեն ի գուբ:",
+   "ref_arm": "Ps 27:1",
+   "ref_en": "Psalm 28:1",
+   "english": "To you, O Lord, I called; my God, be not silent to me; never be silent to me, lest I become like those who go down into the pit.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-d3107ecc519e",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "865de9886f50": {
+   "key": "865de9886f50",
+   "class": "plain",
+   "armenian": "Մատուցէք Տեառն, որդիք Աստուծոյ, մատուցէք Տեառն զորդիս խոյոց. մատուցէք Տեառն զփառս եւ զպատիւ:",
+   "ref_arm": "Ps 28:1",
+   "ref_en": "Psalm 29:1",
+   "english": "Offer to the Lord, you sons of God; offer to the Lord the young of rams; offer to the Lord glory and honor.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-4cee569b83c5",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "9679e173ed9a": {
+   "key": "9679e173ed9a",
+   "class": "plain",
+   "armenian": "Բարձր առնեմ զքեզ, Տէր, զի ընկալար զիս, եւ ոչ ուրախ արարեր զթշնամին իմ յիս:",
+   "ref_arm": "Ps 29:1",
+   "ref_en": "Psalm 30:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 30:1",
+   "audio_id": "AU-ebc17836ba95",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "70fda1d171bd": {
+   "key": "70fda1d171bd",
+   "class": "plain",
+   "armenian": "Ի քեզ, Տէր, յուսացայ, մի՛ ամաչեցից յաւիտեան. յարդարութեան քում փրկեա եւ ապրեցո զիս:",
+   "ref_arm": "Ps 30:2",
+   "ref_en": "Psalm 31:1",
+   "english": "In you, O Lord, I have hoped; let me not be put to shame forever; in your righteousness save me and deliver me.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-8a0d1808ad2e",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "08ad00666804": {
+   "key": "08ad00666804",
+   "class": "plain",
+   "armenian": "Երանի՛ ում թողութիւն եղեւ մեղաց, եւ ծածկեցան ամենայն յանցանք նորա:",
+   "ref_arm": "Ps 31:1",
+   "ref_en": "Psalm 32:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 32:1",
+   "audio_id": "AU-b8f09bf8dac7",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "23c939e8c809": {
+   "key": "23c939e8c809",
+   "class": "plain",
+   "armenian": "Ցնծացէք, արդարք, ի Տէր. ուղղոց վայելէ օրհնութիւն:",
+   "ref_arm": "Ps 32:1",
+   "ref_en": "Psalm 33:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 33:1",
+   "audio_id": "AU-a931b7cd548b",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "1fb5d1be48be": {
+   "key": "1fb5d1be48be",
+   "class": "plain",
+   "armenian": "Դատեա, Տէր, զայնոսիկ ոյք դատին զիս, մարտիր ընդ այնոսիկ որ մարտնչին ընդ իս:",
+   "ref_arm": "Ps 34:1",
+   "ref_en": "Psalm 35:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 35:1",
+   "audio_id": "AU-ebf139b7c10a",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "f823559b97fd": {
+   "key": "f823559b97fd",
+   "class": "plain",
+   "armenian": "Ասէ անօրէնն ի մեղանչել ընդ միտս իւր. թէ չիք երկեւղ Աստուծոյ առաջի աչաց նորա:",
+   "ref_arm": "Ps 35:2",
+   "ref_en": "Psalm 36:1",
+   "english": "The lawless man says within himself, as he sins, that there is no fear of God before his eyes.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-0395b4582fd5",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "c04c11dfff1e": {
+   "key": "c04c11dfff1e",
+   "class": "plain",
+   "armenian": "Մի՛ նախանձիր ընդ չարս, մի՛ ընդ այնոսիկ որ գործեն զանօրէնութիւն:",
+   "ref_arm": "Ps 36:1",
+   "ref_en": "Psalm 37:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 37:1",
+   "audio_id": "AU-a211da53f957",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "af6b4646c95a": {
+   "key": "af6b4646c95a",
+   "class": "plain",
+   "armenian": "Ասացի թէ Պահեցից զճանապարհս իմ, զի մի՛ մեղայց լեզուաւ իմով. եդի պահապան բերանոյ իմոյ ի հակառակել մեղաւորին առաջի իմ:",
+   "ref_arm": "Ps 38:2",
+   "ref_en": "Psalm 39:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 39:1",
+   "audio_id": "AU-f2ee54e10554",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "d47c8c135180": {
+   "key": "d47c8c135180",
+   "class": "plain",
+   "armenian": "Համբերելով համբերի Տեառն, եւ նայեցաւ առ իս, եւ լուաւ աղօթից իմոց:",
+   "ref_arm": "Ps 39:2",
+   "ref_en": "Psalm 40:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 40:1",
+   "audio_id": "AU-da102c863dc3",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "2e8a4a8bf4a5": {
+   "key": "2e8a4a8bf4a5",
+   "class": "plain",
+   "armenian": "Երանի՛ որ խորհի զաղքատն եւ զտնանկն, յաւուր չարի փրկէ զնա Տէր:",
+   "ref_arm": "Ps 40:2",
+   "ref_en": "Psalm 41:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 41:1",
+   "audio_id": "AU-c3483a2654a7",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "f44005442058": {
+   "key": "f44005442058",
+   "class": "plain",
+   "armenian": "Որպէս փափաքէ եղջերու յաղբերս ջուրց, այնպէս փափաքէ անձն իմ առ քեզ, Աստուած:",
+   "ref_arm": "Ps 41:2",
+   "ref_en": "Psalm 42:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 42:1",
+   "audio_id": "AU-ace3db08cbd5",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "2c53d35e42bb": {
+   "key": "2c53d35e42bb",
+   "class": "plain",
+   "armenian": "Դատ արա ինձ, Աստուած, եւ իրաւ արա ինձ ի դատաստանի իմում. յազգէ, որ ոչ է սուրբ, ի մարդոյ մեղաւորէ նենգաւորէ փրկեա զիս:",
+   "ref_arm": "Ps 42:1",
+   "ref_en": "Psalm 43:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 43:1",
+   "audio_id": "AU-87403d50fff5",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "39ba45e02a76": {
+   "key": "39ba45e02a76",
+   "class": "plain",
+   "armenian": "Աստուած, ականջօք մերովք լուաք, զոր հարքն մեր պատմեցին մեզ. զգործն զոր գործեցեր յաւուրս նոցա, յաւուրսն առաջինս:",
+   "ref_arm": "Ps 43:2",
+   "ref_en": "Psalm 44:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 44:1",
+   "audio_id": "AU-e0543204c5de",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "5412e7e85b07": {
+   "key": "5412e7e85b07",
+   "class": "plain",
+   "armenian": "Բղխեսցէ սիրտ իմ զպատգամս քո բարիս, եւ ասեմ զգործս իմ թագաւորի. լեզու իմ որպէս գրիչ արագագիր դպրի:",
+   "ref_arm": "Ps 44:2",
+   "ref_en": "Psalm 45:1",
+   "english": "Let my heart pour forth your good words, and I will tell my works to the king; my tongue is the pen of a swift-writing scribe.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-76e31769ffa8",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "e86734dca54c": {
+   "key": "e86734dca54c",
+   "class": "plain",
+   "armenian": "Աստուած մեր ապաւէն եւ զօրութիւն, օգնական ի վերայ նեղութեանց որ գտին զմեզ յոյժ:",
+   "ref_arm": "Ps 45:2",
+   "ref_en": "Psalm 46:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 46:1",
+   "audio_id": "AU-beb0e5d7f1ff",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "6fb1364c3010": {
+   "key": "6fb1364c3010",
+   "class": "plain",
+   "armenian": "Ծափս հարէք, ամենայն հեթանոսք, աղաղակեցէք առ Աստուած ի ձայն ցնծութեան:",
+   "ref_arm": "Ps 46:2",
+   "ref_en": "Psalm 47:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 47:1",
+   "audio_id": "AU-6ad720d1c622",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "0c3b4c57acc8": {
+   "key": "0c3b4c57acc8",
+   "class": "plain",
+   "armenian": "Մեծ է Տէր եւ օրհնեալ է յոյժ ի քաղաք Աստուծոյ մերոյ, ի լեառն սուրբ նորա:",
+   "ref_arm": "Ps 47:2",
+   "ref_en": "Psalm 48:1",
+   "english": "Great is the Lord and highly blessed in the city of our God, in his holy mountain.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-acd0425a00cc",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "ce75cb40cdbc": {
+   "key": "ce75cb40cdbc",
+   "class": "plain",
+   "armenian": "Լուարուք զայս, ամենայն ազգք, ունկնդիր լերուք ամենեքեան ոյք բնակեալ էք յաշխարհի:",
+   "ref_arm": "Ps 48:2",
+   "ref_en": "Psalm 49:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 49:1",
+   "audio_id": "AU-7e5720b6fda1",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "ee388d34f5fb": {
+   "key": "ee388d34f5fb",
+   "class": "plain",
+   "armenian": "Աստուած աստուծոց Տէր խօսեցաւ, եւ կոչեաց զերկիր յարեւելից մինչեւ ի մուտս արեւու:",
+   "ref_arm": "Ps 49:1",
+   "ref_en": "Psalm 50:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 50:1",
+   "audio_id": "AU-c05219419d2e",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "e80c7e465fe6": {
+   "key": "e80c7e465fe6",
+   "class": "plain",
+   "armenian": "ի ժամանակի իբրեւ եկն առ նա Նաթան մարգարէ, յորժամ մտեալ էր նա առ Բերսաբէէ:",
+   "ref_arm": "Ps 50:2",
+   "ref_en": "Psalm 51:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 51:1",
+   "audio_id": "AU-93e3ad897446",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "c042c05e33d4": {
+   "key": "c042c05e33d4",
+   "class": "plain",
+   "armenian": "ի ժամանակի զի եկն Դովեկ Եդովմայեցի պատմեաց Սաւուղի, թէ Ահաւասիկ Դաւիթ ի տան Աքիմելիքայ է:",
+   "ref_arm": "Ps 51:2",
+   "ref_en": "Psalm 52:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 52:1",
+   "audio_id": "AU-ba6976870d4f",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "58e4e5aa30e3": {
+   "key": "58e4e5aa30e3",
+   "class": "plain",
+   "armenian": "Ասաց անզգամն ի սրտի իւրում թէ Ոչ գոյ Աստուած:",
+   "ref_arm": "Ps 52:1",
+   "ref_en": "Psalm 53:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": null,
+   "audio_id": "AU-ee21a8af8e46",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "9d427adaecd1": {
+   "key": "9d427adaecd1",
+   "class": "plain",
+   "armenian": "ի ժամանակի զի եկին Զիփացիքն, եւ ասեն ցՍաւուղ. Ահաւասիկ Դաւիթ թաքուցեալ նստի առ մեզ:",
+   "ref_arm": "Ps 53:2",
+   "ref_en": "Psalm 54:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 54:1",
+   "audio_id": "AU-790fcee1328b",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "3bac6b5cec51": {
+   "key": "3bac6b5cec51",
+   "class": "plain",
+   "armenian": "Ունկն դիր, Աստուած, աղօթից իմոց, եւ մի՛ անտես առներ զխնդրուածս իմ:",
+   "ref_arm": "Ps 54:2",
+   "ref_en": "Psalm 55:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 55:1",
+   "audio_id": "AU-3b9f142ea372",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "7eee124a54c4": {
+   "key": "7eee124a54c4",
+   "class": "plain",
+   "armenian": "Ողորմեա ինձ, Աստուած, զի կոխեաց զիս մարդ, զօրհանապազ պատերազմունք նեղեցին զիս:",
+   "ref_arm": "Ps 55:2",
+   "ref_en": "Psalm 56:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 56:1",
+   "audio_id": "AU-db0b7d84f001",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "cabe5ade35f9": {
+   "key": "cabe5ade35f9",
+   "class": "plain",
+   "armenian": "Ողորմեա ինձ, Աստուած, ողորմեա ինձ, զի ի քեզ յուսացաւ անձն իմ. ի հովանի թեւոց քոց յուսացայց, մինչեւ անցցէ անօրէնութիւն:",
+   "ref_arm": "Ps 56:2",
+   "ref_en": "Psalm 57:1",
+   "english": "Be merciful to me, O God, be merciful to me, for my soul has trusted in thee; in the shadow of thy wings I will hope, until iniquity pass by.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-3546d09ebe80",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "84080c98426d": {
+   "key": "84080c98426d",
+   "class": "plain",
+   "armenian": "Թէ արդարեւ զարդարութի՞ւն խօսէիք, եւ ուղի՞ղս դատէիք, որդիք մարդկան:",
+   "ref_arm": "Ps 57:2",
+   "ref_en": "Psalm 58:1",
+   "english": "Do you truly speak righteousness, and judge uprightly, O sons of men?",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-ef512db402c4",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "b19442e7e641": {
+   "key": "b19442e7e641",
+   "class": "plain",
+   "armenian": "Փրկեա զիս ի թշնամեաց իմոց, Աստուած, յայնցանէ որ յարուցեալ են ի վերայ իմ ապրեցո զիս:",
+   "ref_arm": "Ps 58:2",
+   "ref_en": "Psalm 59:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 59:1",
+   "audio_id": "AU-d8e73048bb92",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "0dd89fb9a910": {
+   "key": "0dd89fb9a910",
+   "class": "plain",
+   "armenian": "ի ժամանակի զի հրձիգ արար նա զՄիջագետս եւ զԱսորեստանն Սոբողայ, եւ ի դարձին հարկանէր Յովաբ զձորն Աղտից յերկոտասան հազարս. արձանագիր. Սաղմոս Դաւթի:",
+   "ref_arm": "Ps 59:2",
+   "ref_en": "Psalm 60:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 60:1",
+   "audio_id": "AU-c9413b8e13e7",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "007b45880008": {
+   "key": "007b45880008",
+   "class": "plain",
+   "armenian": "Լուր, Աստուած, աղօթից իմոց, եւ նայեաց, Տէր, յաղօթս իմ:",
+   "ref_arm": "Ps 60:2",
+   "ref_en": "Psalm 61:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 61:1",
+   "audio_id": "AU-5c5012fc6538",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "1b7bacf5f1ac": {
+   "key": "1b7bacf5f1ac",
+   "class": "plain",
+   "armenian": "Բայց միայն Աստուծոյ հնազանդ լեր, անձն իմ, զի ի նմանէ է ինձ փրկութիւն:",
+   "ref_arm": "Ps 61:2",
+   "ref_en": "Psalm 62:1",
+   "english": "But be subject to God alone, my soul, for from him is my salvation.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-7e7a2e7cde66",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "6892992a0df1": {
+   "key": "6892992a0df1",
+   "class": "plain",
+   "armenian": "Աստուած, Աստուած իմ, ես առ քեզ առաւօտ առնեմ. ծարաւեաց առ քեզ հոգի իմ, քանիպատի՞կ եւս եւ մարմին իմ, որպէս երկիր անապատ եւ անջուր:",
+   "ref_arm": "Ps 62:2",
+   "ref_en": "Psalm 63:1",
+   "english": "O God, my God, to you I rise at dawn; my soul thirsted for you, how often also my flesh, like a desert land without water.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-353da9a057c9",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "0699a7f68c58": {
+   "key": "0699a7f68c58",
+   "class": "plain",
+   "armenian": "Լուր, Աստուած, աղօթից իմոց յաղաչել ինձ առ քեզ, յերկիւղէ թշնամւոյն փրկեա զանձն իմ:",
+   "ref_arm": "Ps 63:2",
+   "ref_en": "Psalm 64:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 64:1",
+   "audio_id": "AU-e619bc2ff60c",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "9123e19a97a2": {
+   "key": "9123e19a97a2",
+   "class": "plain",
+   "armenian": "Քեզ վայելէ օրհնութիւն, Աստուած, ի Սիոն, եւ քեզ տացին աղօթք յԵրուսաղէմ:",
+   "ref_arm": "Ps 64:2",
+   "ref_en": "Psalm 65:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 65:1",
+   "audio_id": "AU-b7ea6c1c7fd1",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "8ce1d4464cad": {
+   "key": "8ce1d4464cad",
+   "class": "plain",
+   "armenian": "Աղաղակեցէք առ Աստուած ամենայն երկիր. սաղմոս ասացէք անուան նորա, եւ տուք զփառս օրհնութեան նորա:",
+   "ref_arm": "Ps 65:2",
+   "ref_en": "Psalm 66:1-2",
+   "english": "Cry out to God, all the earth; sing a psalm to his name, and give the glory of his praise.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-22b39483a0bf",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "35cbe0d0594d": {
+   "key": "35cbe0d0594d",
+   "class": "plain",
+   "armenian": "Աստուած, ողորմեա մեզ եւ օրհնեա զմեզ, երեւեցո զերեսս քո ի մեզ, եւ ողորմեա մեզ:",
+   "ref_arm": "Ps 66:2",
+   "ref_en": "Psalm 67:1",
+   "english": "God, have mercy on us and bless us; let your face appear upon us, and have mercy on us.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-86913817447a",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "89fc9d7c398a": {
+   "key": "89fc9d7c398a",
+   "class": "plain",
+   "armenian": "Յարիցէ Աստուած եւ ցրուեսցին ամենայն թշնամիք նորա, փախիցեն ատելիք նորա յերեսաց նորա:",
+   "ref_arm": "Ps 67:2",
+   "ref_en": "Psalm 68:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 68:1",
+   "audio_id": "AU-d9f836891e0c",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "1b085a8aa166": {
+   "key": "1b085a8aa166",
+   "class": "plain",
+   "armenian": "Կեցո զիս, Աստուած, զի հասին ջուրք յանձն իմ, ընկլայ ես ի խորս անդնդոց, ուր ոչ գոյ ինձ հանգիստ:",
+   "ref_arm": "Ps 68:2",
+   "ref_en": "Psalm 69:1",
+   "english": "Save me, O God, for the waters have come to my soul; I sank into the depths of the abyss, where there is no rest for me.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-cb902803f341",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "9a0a4443990f": {
+   "key": "9a0a4443990f",
+   "class": "plain",
+   "armenian": "Աստուած, յօգնել ինձ նայեա, եւ, Տէր, յընկերել ինձ փութա:",
+   "ref_arm": "Ps 69:2",
+   "ref_en": "Psalm 70:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 70:1",
+   "audio_id": "AU-d773bb72b904",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "e0abd1ec9ace": {
+   "key": "e0abd1ec9ace",
+   "class": "plain",
+   "armenian": "Ի կատարած. Սաղմոս Դաւթի, որդւոցն Յովնադաբայ եւ առաջին գերութեանն:",
+   "ref_arm": "Ps 70:1",
+   "ref_en": "Psalm 71:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 71:1",
+   "audio_id": "AU-fabd60e88046",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "5bdd39f45568": {
+   "key": "5bdd39f45568",
+   "class": "plain",
+   "armenian": "Աստուած, զիրաւունս քո արքայի տուր, եւ զարդարութիւնս քո որդւոյ թագաւորի, դատել զժողովուրդս քո արդարութեամբ, եւ զաղքատս քո իրաւամբք:",
+   "ref_arm": "Ps 71:2",
+   "ref_en": "Psalm 72:1-2",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": null,
+   "audio_id": "AU-3bea5367fe35",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "d22264c5f5f6": {
+   "key": "d22264c5f5f6",
+   "class": "plain",
+   "armenian": "Իբրեւ զի՛ բարի է Աստուած Իսրայելի, եւ ոյք ուղիղ են սրտիւք:",
+   "ref_arm": "Ps 72:1",
+   "ref_en": "Psalm 73:1",
+   "english": "How good is the God of Israel to those who are upright in heart.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-fa401be49974",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "5aefb69c655e": {
+   "key": "5aefb69c655e",
+   "class": "plain",
+   "armenian": "Իմաստութիւն Ասափայ: 1Ընդէ՞ր մերժեցեր, Աստուած, ի սպառ. բարկացաւ սրտմտութիւն քո ի վերայ խաշին արօտի քո:",
+   "ref_arm": "Ps 73:1",
+   "ref_en": "Psalm 74:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 74:1",
+   "audio_id": "AU-809aba8c0f30",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "a62172ccdfbe": {
+   "key": "a62172ccdfbe",
+   "class": "plain",
+   "armenian": "Խոստովան եղիցուք առ քեզ, Աստուած, խոստովան եղիցուք եւ կարդասցուք զանուն քո. պատմեցից զամենայն սքանչելիս քո:",
+   "ref_arm": "Ps 74:2",
+   "ref_en": "Psalm 75:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 75:1",
+   "audio_id": "AU-e09a79f07058",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "698e77dbcd52": {
+   "key": "698e77dbcd52",
+   "class": "plain",
+   "armenian": "Ձայնիւ իմով ես առ Տէր կարդացի, ձայնիւ իմով առ Աստուած, եւ նայեցաւ առ իս:",
+   "ref_arm": "Ps 76:2",
+   "ref_en": "Psalm 77:1",
+   "english": "With my voice I cried to the Lord, with my voice to God, and he gave heed to me.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-b27c5df5890e",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "a4b6986bcff5": {
+   "key": "a4b6986bcff5",
+   "class": "plain",
+   "armenian": "Նայեցարուք, ժողովուրդք, յօրէնս իմ, խոնարհեցուցէք զունկն ձեր ի բանս բերանոյ իմոյ:",
+   "ref_arm": "Ps 77:1",
+   "ref_en": "Psalm 78:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 78:1",
+   "audio_id": "AU-5c1b0f264979",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "f7e417571b58": {
+   "key": "f7e417571b58",
+   "class": "plain",
+   "armenian": "Աստուած, մտին հեթանոսք ի ժառանգութիւն քո, պղծեցին զտաճար սուրբ քո, արարին զԵրուսաղէմ որպէս զհիւղս մրգապահաց:",
+   "ref_arm": "Ps 78:1",
+   "ref_en": "Psalm 79:1",
+   "english": "O God, the nations have entered your inheritance; they have defiled your holy temple; they have made Jerusalem like a shelter for fruit-keepers.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-75850d92db73",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "1961e93911ca": {
+   "key": "1961e93911ca",
+   "class": "plain",
+   "armenian": "Որ հովուեսդ Իսրայելի նայեաց, որ առաջնորդես որպէս խաշին Յովսեփու. որ նստիսդ ի քերովբէս յայտնեաց:",
+   "ref_arm": "Ps 79:2",
+   "ref_en": "Psalm 80:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 80:1",
+   "audio_id": "AU-e0bc017c683c",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "2ada09fad08e": {
+   "key": "2ada09fad08e",
+   "class": "plain",
+   "armenian": "Ցնծացէք առ Աստուած, օգնական է մեր, աղաղակեցէք առ Աստուած Յակոբայ:",
+   "ref_arm": "Ps 80:2",
+   "ref_en": "Psalm 81:1",
+   "english": "Rejoice in God, who is our helper; cry aloud to the God of Jacob.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-2b157d88e48d",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "25c391aef880": {
+   "key": "25c391aef880",
+   "class": "plain",
+   "armenian": "Աստուած եկաց ի ժողովս աստուածոց, եւ ի միջի նոցա դատէր զնոսա:",
+   "ref_arm": "Ps 81:1",
+   "ref_en": "Psalm 82:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 82:1",
+   "audio_id": "AU-142d7153ae67",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "d5442a22aee2": {
+   "key": "d5442a22aee2",
+   "class": "plain",
+   "armenian": "Աստուած, ո՞ քեզ նմանիցէ. մի՛ լռեր եւ մի՛ դադարեր, Աստուած:",
+   "ref_arm": "Ps 82:2",
+   "ref_en": "Psalm 83:1",
+   "english": "O God, who is like you? Do not keep silent, and do not cease, O God.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-bc125099829c",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "3e936dc0b3fe": {
+   "key": "3e936dc0b3fe",
+   "class": "plain",
+   "armenian": "Ո՜րպէս սիրելի են յարկք քո, Տէր զօրութեանց:",
+   "ref_arm": "Ps 83:2",
+   "ref_en": "Psalm 84:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 84:1",
+   "audio_id": "AU-f6c2603c90dc",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "2cf20b5d3dd2": {
+   "key": "2cf20b5d3dd2",
+   "class": "plain",
+   "armenian": "Հաճեցար, Տէր, ընդ երկիր քո, եւ դարձուցեր զգերութիւն Յակոբայ:",
+   "ref_arm": "Ps 84:2",
+   "ref_en": "Psalm 85:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 85:1",
+   "audio_id": "AU-ccf07985d7df",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "1754e970c9ca": {
+   "key": "1754e970c9ca",
+   "class": "plain",
+   "armenian": "Խոնարհեցո, Տէր, զունկն քո եւ լուր ինձ, զի աղքատ եւ տնանկ եմ ես:",
+   "ref_arm": "Ps 85:1",
+   "ref_en": "Psalm 86:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 86:1",
+   "audio_id": "AU-a15d37a0c7ad",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "d0bdbf762f4b": {
+   "key": "d0bdbf762f4b",
+   "class": "plain",
+   "armenian": "Հիմունք նորա ի լեառն սուրբ նորա. սիրէ Տէր զդրունս Սիոնի առաւել քան զամենայն յարկսն Յակոբայ:",
+   "ref_arm": "Ps 86:2",
+   "ref_en": "Psalm 87:1",
+   "english": "His foundations are on his holy mountain; the Lord loves the gates of Zion more than all the dwellings of Jacob.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-2e30a2dac72e",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "27c44508fe48": {
+   "key": "27c44508fe48",
+   "class": "plain",
+   "armenian": "Տէր Աստուած փրկութեան իմոյ, ի տուէ կարդացի եւ գիշերի առաջի քո:",
+   "ref_arm": "Ps 87:2",
+   "ref_en": "Psalm 88:1",
+   "english": "Lord God of my salvation, by day I cried out, and by night before you.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-0d45883a3f06",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "72361327d7e8": {
+   "key": "72361327d7e8",
+   "class": "plain",
+   "armenian": "Զողորմութիւնս քո, Տէր, յաւիտեան օրհնեցից, ազգէ յազգ պատմեցից զճշմարտութիւնս քո բերանով իմով:",
+   "ref_arm": "Ps 88:2",
+   "ref_en": "Psalm 89:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 89:1",
+   "audio_id": "AU-eb006655251a",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "bd24afc48b96": {
+   "key": "bd24afc48b96",
+   "class": "plain",
+   "armenian": "Տէր, ապաւէն եղեր մեր ազգէ մինչեւ յազգ:",
+   "ref_arm": "Ps 89:1",
+   "ref_en": "Psalm 90:1",
+   "english": "Lord, you have been our refuge from generation to generation.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-28f66330332c",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "86bf26e39c6c": {
+   "key": "86bf26e39c6c",
+   "class": "plain",
+   "armenian": "Որ բնակեալ է յօգնութեան Բարձրելոյն, ընդ հովանեաւ Աստուծոյ յերկինս հանգիցէ:",
+   "ref_arm": "Ps 90:1",
+   "ref_en": "Psalm 91:1",
+   "english": "He who dwells in the help of the Most High shall rest under the shelter of the God of heaven.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-cdf3436d16a6",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "e676e33ba663": {
+   "key": "e676e33ba663",
+   "class": "plain",
+   "armenian": "Բարի է խոստովան լինել Տեառն, սաղմոս ասել անուան քում, Բարձրեալ:",
+   "ref_arm": "Ps 91:2",
+   "ref_en": "Psalm 92:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 92:1",
+   "audio_id": "AU-27155b4f77fb",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "a1cac4f35227": {
+   "key": "a1cac4f35227",
+   "class": "plain",
+   "armenian": "Տէր թագաւորեաց վայելչութիւն զգեցաւ, զգեցաւ Տէր զօրութիւն ընդ մէջ իւր ածաւ:",
+   "ref_arm": "Ps 92:1",
+   "ref_en": "Psalm 93:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": null,
+   "audio_id": "AU-d11ae2ada83f",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "7b94ccc9af3e": {
+   "key": "7b94ccc9af3e",
+   "class": "plain",
+   "armenian": "Աստուած վրէժխնդիր Տէր, Աստուած վրէժխնդիր յայտնեցար:",
+   "ref_arm": "Ps 93:1",
+   "ref_en": "Psalm 94:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 94:1",
+   "audio_id": "AU-57228c1abe62",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "e94662de3d8a": {
+   "key": "e94662de3d8a",
+   "class": "plain",
+   "armenian": "Եկայք ցնծասցուք ի Տէր, աղաղակեսցուք առ Աստուած փրկիչ մեր:",
+   "ref_arm": "Ps 94:1",
+   "ref_en": "Psalm 95:1",
+   "english": "Come, let us rejoice in the Lord; let us shout aloud to God our Savior.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-06ae25c37662",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "19af3c48b0ff": {
+   "key": "19af3c48b0ff",
+   "class": "plain",
+   "armenian": "Օրհնեցէք զՏէր յօրհնութիւն նոր. օրհնեցէք զՏէր ամենայն երկիր:",
+   "ref_arm": "Ps 95:1",
+   "ref_en": "Psalm 96:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 96:1",
+   "audio_id": "AU-d749796f3dbe",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "042bf19c82d8": {
+   "key": "042bf19c82d8",
+   "class": "plain",
+   "armenian": "Տէր թագաւորեաց, ցնծասցէ երկիր, ուրախ եղիցին կղզիք բազումք:",
+   "ref_arm": "Ps 96:1",
+   "ref_en": "Psalm 97:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 97:1",
+   "audio_id": "AU-69d096502192",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "3412db7ec870": {
+   "key": "3412db7ec870",
+   "class": "plain",
+   "armenian": "Օրհնեցէք զՏէր յօրհնութիւն նոր, զի սքանչելիս արար. փրկեաց զնա աջ իւր եւ բազուկ սուրբ իւր:",
+   "ref_arm": "Ps 97:1",
+   "ref_en": "Psalm 98:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": null,
+   "audio_id": "AU-d0833f069902",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "f11a4b9c0f1d": {
+   "key": "f11a4b9c0f1d",
+   "class": "plain",
+   "armenian": "Տէր թագաւորեաց, բարկացան ժողովուրդք. որ նստի ի քերովբէս, սասանեցաւ երկիր:",
+   "ref_arm": "Ps 98:1",
+   "ref_en": "Psalm 99:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 99:1",
+   "audio_id": "AU-8685e422e737",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "15fb85b99b8b": {
+   "key": "15fb85b99b8b",
+   "class": "plain",
+   "armenian": "Աղաղակեցէք առ Տէր, ամենայն երկիր:",
+   "ref_arm": "Ps 99:2",
+   "ref_en": "Psalm 100:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 100:1",
+   "audio_id": "AU-fd821b1b614d",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "36efb02409ab": {
+   "key": "36efb02409ab",
+   "class": "plain",
+   "armenian": "Յողորմութիւն եւ յիրաւունս օրհնեցից զքեզ, Տէր. սաղմոս ասացից:",
+   "ref_arm": "Ps 100:1",
+   "ref_en": "Psalm 101:1",
+   "english": "Of mercy and judgment I will bless you, O Lord; I will sing a psalm.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-f09888b66aa6",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "af753a78df60": {
+   "key": "af753a78df60",
+   "class": "plain",
+   "armenian": "Տէր, լուր աղօթից իմոց, աղաղակ իմ առ քեզ եկեսցէ:",
+   "ref_arm": "Ps 101:2",
+   "ref_en": "Psalm 102:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 102:1",
+   "audio_id": "AU-ebfb047bd6af",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "33330b8d157c": {
+   "key": "33330b8d157c",
+   "class": "plain",
+   "armenian": "Օրհնեա, անձն իմ, զՏէր, եւ ամենայն ոսկերք իմ զանուն սուրբ նորա:",
+   "ref_arm": "Ps 102:1",
+   "ref_en": "Psalm 103:1",
+   "english": "Bless the Lord, O my soul, and let all my bones bless his holy name.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-802bb4b9398a",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "27f295d7e85c": {
+   "key": "27f295d7e85c",
+   "class": "plain",
+   "armenian": "Օրհնեա, անձն իմ, զՏէր. Տէր Աստուած իմ, մեծ եղեր յոյժ. խոստովանութիւն եւ մեծվայելչութիւն զգեցար:",
+   "ref_arm": "Ps 103:1",
+   "ref_en": "Psalm 104:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 104:1",
+   "audio_id": "AU-3bc34ab542c6",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "12fa3d94f55e": {
+   "key": "12fa3d94f55e",
+   "class": "plain",
+   "armenian": "Խոստովան եղերուք Տեառն եւ կարդացէք զանուն նորա, պատմեցէք ի հեթանոսս զգործս նորա:",
+   "ref_arm": "Ps 104:1",
+   "ref_en": "Psalm 105:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 105:1",
+   "audio_id": "AU-733eb12ae5c1",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "498439936d0e": {
+   "key": "498439936d0e",
+   "class": "plain",
+   "armenian": "Ալէլուիա: Խոստովան եղերուք Տեառն զի քաղցր է, զի յաւիտեան է ողորմութիւն նորա:",
+   "ref_arm": "Ps 105:1",
+   "ref_en": "Psalm 106:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 106:1",
+   "audio_id": "AU-27ddda0b449e",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "49dafd76a20a": {
+   "key": "49dafd76a20a",
+   "class": "plain",
+   "armenian": "Խոստովան եղերուք Տեառն, զի քաղցր է, զի յաւիտեան է ողորմութիւն նորա:",
+   "ref_arm": "Ps 106:1",
+   "ref_en": "Psalm 107:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 107:1",
+   "audio_id": "AU-4152ccb41fc6",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "47a67ba0f8e3": {
+   "key": "47a67ba0f8e3",
+   "class": "plain",
+   "armenian": "Պատրաստ է սիրտ իմ, Աստուած, պատրաստ է սիրտ իմ օրհնել եւ սաղմոս ասել քեզ փառօք իմովք:",
+   "ref_arm": "Ps 107:2",
+   "ref_en": "Ps 108:1a",
+   "english": "My heart is ready, O God, my heart is ready to bless you and to sing a psalm with my glory.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-84c3e9950741",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "ab8c170f50d4": {
+   "key": "ab8c170f50d4",
+   "class": "plain",
+   "armenian": "Աստուած օրհնութեան իմոյ, մի՛ լռեր, զի բերան մեղաւորի, բերան նենգաւորի բացաւ ի վերայ իմ. խօսեցան զինէն լեզուաւ նենգաւորաւ:",
+   "ref_arm": "Ps 108:2",
+   "ref_en": "Ps 109:1-2",
+   "english": "Be not silent, O God of my praise, for the mouth of the sinner, the mouth of the deceitful, has opened against me; they have spoken against me with a deceitful tongue.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-beb18d0be6f1",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "50a34f1fbe5f": {
+   "key": "50a34f1fbe5f",
+   "class": "plain",
+   "armenian": "Ասաց Տէր ցՏէր իմ. Նիստ ընդ աջմէ իմմէ, մինչեւ եդից զթշնամիս քո պատուանդան ոտից քոց:",
+   "ref_arm": "Ps 109:1",
+   "ref_en": "Psalm 110:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 110:1",
+   "audio_id": "AU-b19758cb509a",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "56585c8825f1": {
+   "key": "56585c8825f1",
+   "class": "plain",
+   "armenian": "Խոստովան եղէց քեզ, Տէր, բոլորով սրտիւ իմով ի խորհուրդս ուղղոց, ի ժողովուրդս:",
+   "ref_arm": "Ps 110:1",
+   "ref_en": "Ps 111:1b",
+   "english": "I will confess to you, O Lord, with my whole heart, in the counsel of the upright, in the assembly.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-2c7da34ec01a",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "b785543eca58": {
+   "key": "b785543eca58",
+   "class": "plain",
+   "armenian": "Երանեալ է այր որ երկնչի ի Տեառնէ, զպատուիրանս նորա նա կամի յոյժ:",
+   "ref_arm": "Ps 111:1",
+   "ref_en": "Ps 112:1b",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": null,
+   "audio_id": "AU-ab6ebecf0058",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "698e55a73881": {
+   "key": "698e55a73881",
+   "class": "plain",
+   "armenian": "Օրհնեցէք, մանկունք, զՏէր, եւ օրհնեցէք զանուն Տեառն:",
+   "ref_arm": "Ps 112:1",
+   "ref_en": "Ps 113:1b",
+   "english": "Bless the Lord, O children, and bless the name of the Lord.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-ff898da2ed31",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "c5fdcbcba75b": {
+   "key": "c5fdcbcba75b",
+   "class": "plain",
+   "armenian": "Յելանելն Իսրայելի յԵգիպտոսէ, տանն Յակոբայ ի ժողովրդենէ այլազգեաց:",
+   "ref_arm": "Ps 113:1",
+   "ref_en": "Psalm 114:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 114:1",
+   "audio_id": "AU-be2fec02dfb7",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "97e0198a1c1d": {
+   "key": "97e0198a1c1d",
+   "class": "plain",
+   "armenian": "Սիրեցի զի լուիցէ Տէր զձայն աղօթից իմոց:",
+   "ref_arm": "Ps 114:1",
+   "ref_en": "Psalm 116:1",
+   "english": "I have loved, because the Lord will hear the voice of my prayers.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-786adf69a20f",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "6ca8115ac147": {
+   "key": "6ca8115ac147",
+   "class": "plain",
+   "armenian": "Հաւատացի զոր եւ խօսեցայ, եւ ես խոնարհ եղէ յոյժ:",
+   "ref_arm": "Ps 115:10",
+   "ref_en": "Psalm 116:10",
+   "english": "I believed, and therefore I spoke; and I was greatly humbled.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-592c0df9ffae",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "e59cb330345b": {
+   "key": "e59cb330345b",
+   "class": "plain",
+   "armenian": "Օրհնեցէք զՏէր ամենայն ազինք, գովեցէք զնա ամենայն ժողովուրդք:",
+   "ref_arm": "Ps 116:1",
+   "ref_en": "Psalm 117:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 117:1",
+   "audio_id": "AU-1d9d89ba98c5",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "5ff2c0f1e2cf": {
+   "key": "5ff2c0f1e2cf",
+   "class": "plain",
+   "armenian": "Խոստովան եղերուք Տեառն, զի բարի է. զի յաւիտեան է ողորմութիւն նորա:",
+   "ref_arm": "Ps 117:1",
+   "ref_en": "Psalm 118:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 118:1",
+   "audio_id": "AU-2f0fcfdd624f",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "e9ff5caf25c1": {
+   "key": "e9ff5caf25c1",
+   "class": "plain",
+   "armenian": "Երանեալ են ամբիծք ի ճանապարհի, եւ ոյք գնան յօրէնս Տեառն:",
+   "ref_arm": "Ps 118:1",
+   "ref_en": "Psalm 119:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 119:1",
+   "audio_id": "AU-40a7bc4c7db6",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "f5b0c70a41c6": {
+   "key": "f5b0c70a41c6",
+   "class": "plain",
+   "armenian": "Ի նեղութեան իմում ես առ Տէր կարդացի, եւ լուաւ ինձ:",
+   "ref_arm": "Ps 119:1",
+   "ref_en": "Psalm 120:1",
+   "english": "In my distress I called to the Lord, and he heard me.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-16de188898f9",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "54fccf0135fa": {
+   "key": "54fccf0135fa",
+   "class": "plain",
+   "armenian": "Համբարձի զաչս իմ ի լերինս, ուստի եկեսցէ ինձ օգնութիւն:",
+   "ref_arm": "Ps 120:1",
+   "ref_en": "Psalm 121:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 121:1",
+   "audio_id": "AU-fdc5cd84e9b1",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "2dae123ef170": {
+   "key": "2dae123ef170",
+   "class": "plain",
+   "armenian": "Ուրախ եղէ ես ոյք ասէին ցիս. Ի տուն Տեառն երթիցուք մեք:",
+   "ref_arm": "Ps 121:1",
+   "ref_en": "Psalm 122:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 122:1",
+   "audio_id": "AU-5c4a78bedaed",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "09fd2c52a8a1": {
+   "key": "09fd2c52a8a1",
+   "class": "plain",
+   "armenian": "Առ քեզ, Տէր, համբարձի զաչս իմ, որ բնակեալդ ես ի յերկինս:",
+   "ref_arm": "Ps 122:1",
+   "ref_en": "Psalm 123:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 123:1",
+   "audio_id": "AU-496aac150ed3",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "83130385f7c1": {
+   "key": "83130385f7c1",
+   "class": "plain",
+   "armenian": "Եթէ ոչ Տէր էր առ մեզ, ասասցէ Իսրայէլ:",
+   "ref_arm": "Ps 123:1",
+   "ref_en": "Psalm 124:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 124:1",
+   "audio_id": "AU-27ae1bb7f70f",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "60455a91c444": {
+   "key": "60455a91c444",
+   "class": "plain",
+   "armenian": "Որ յուսայ ի Տէր որպէս լեառն Սիոն, մի՛ սասանեսցի յաւիտեան որ բնակեալն է յԵրուսաղէմ:",
+   "ref_arm": "Ps 124:1",
+   "ref_en": "Psalm 125:1",
+   "english": "He who trusts in the Lord, like Mount Zion, shall not be moved for ever, he who dwells in Jerusalem.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-75453fd429c0",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "27502626a4d7": {
+   "key": "27502626a4d7",
+   "class": "plain",
+   "armenian": "Ի դարձուցանել Տեառն զգերութիւն Սիոնի, եղաք մեք մխիթարեալք:",
+   "ref_arm": "Ps 125:1",
+   "ref_en": "Psalm 126:1",
+   "english": "When the Lord turned back the captivity of Zion, we were comforted.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-797424a155ce",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "f17142a6dbe7": {
+   "key": "f17142a6dbe7",
+   "class": "plain",
+   "armenian": "Եթէ ոչ Տէր շինէ զտուն, ի նանիր վաստակին շինօղք նորա. եթէ ոչ Տէր պահէ զքաղաք, ընդունայն տքնին պահապանք նորա:",
+   "ref_arm": "Ps 126:1",
+   "ref_en": "Psalm 127:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 127:1",
+   "audio_id": "AU-ad5e3c4bab46",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "395ad66fca8f": {
+   "key": "395ad66fca8f",
+   "class": "plain",
+   "armenian": "Երանի՛ ամենեցուն ոյք երկնչին ի Տեառնէ, եւ գնան ի ճանապարհս նորա:",
+   "ref_arm": "Ps 127:1",
+   "ref_en": "Psalm 128:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 128:1",
+   "audio_id": "AU-336c9e474c6f",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "bd01580c7f17": {
+   "key": "bd01580c7f17",
+   "class": "plain",
+   "armenian": "Բազում անգամ մարտեան ընդ իս ի մանկութենէ իմմէ, ասասցէ Իսրայէլ:",
+   "ref_arm": "Ps 128:1",
+   "ref_en": "Psalm 129:1",
+   "english": "Many times they fought against me from my youth; let Israel say.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-0e7cec0bc8b5",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "356abf208da3": {
+   "key": "356abf208da3",
+   "class": "plain",
+   "armenian": "Ի խորոց կարդացի առ քեզ, Տէր. Տէր, լուր ձայնի իմում. եղիցին ականջք քո, ի լսել զձայն աղօթից իմոց:",
+   "ref_arm": "Ps 129:2",
+   "ref_en": "Psalm 130:1-2",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": null,
+   "audio_id": "AU-d4b923bcfe6c",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "e9e1ff5aa7f1": {
+   "key": "e9e1ff5aa7f1",
+   "class": "plain",
+   "armenian": "Տէր, ոչ բարձրացաւ սիրտ իմ, եւ ոչ զբօսան աչք իմ. ոչ գնացի ես ընդ մեծամեծս, եւ ոչ ընդ այնոսիկ որ սքանչելի եղեն քան զիս:",
+   "ref_arm": "Ps 130:1",
+   "ref_en": "Psalm 131:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 131:1",
+   "audio_id": "AU-31340696fb77",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "9e84c0d18644": {
+   "key": "9e84c0d18644",
+   "class": "plain",
+   "armenian": "Յիշեա, Տէր, զԴաւիթ, եւ զամենայն հեզութիւն նորա:",
+   "ref_arm": "Ps 131:1",
+   "ref_en": "Psalm 132:1",
+   "english": "Remember, O Lord, David and all his meekness.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-a47ff3e0503c",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "98300e8df21e": {
+   "key": "98300e8df21e",
+   "class": "plain",
+   "armenian": "Զի՜ բարի կամ զի՜ վայելուչ, զի բնակեն եղբարք ի միասին:",
+   "ref_arm": "Ps 132:1",
+   "ref_en": "Psalm 133:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 133:1",
+   "audio_id": "AU-0f862ff2430d",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "ee8aef08281e": {
+   "key": "ee8aef08281e",
+   "class": "plain",
+   "armenian": "Աստ օրհնեցէք, ամենայն ծառայք Տեառն, զՏէր, ո կայք ի տան Տեառն եւ ի գաւիթս Աստուծոյ մերոյ, ի գիշերի:",
+   "ref_arm": "Ps 133:1",
+   "ref_en": "Psalm 134:1",
+   "english": "Here bless the Lord, all you servants of the Lord, you who stand in the house of the Lord and in the courts of our God, by night.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-0660be7d2797",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "e22a02d404f2": {
+   "key": "e22a02d404f2",
+   "class": "plain",
+   "armenian": "Օրհնեցէք զանուն Տեառն, օրհնեցէք, ծառայք Տեառն, զՏէր:",
+   "ref_arm": "Ps 134:1",
+   "ref_en": "Ps 135:1b",
+   "english": "Bless the name of the Lord; bless the Lord, O servants of the Lord.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-da50ead0e2b0",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "27f87632b3a6": {
+   "key": "27f87632b3a6",
+   "class": "plain",
+   "armenian": "Խոստովան եղերուք Տեառն, զի բարի է. զի յաւիտեան է ողորմ նորա:",
+   "ref_arm": "Ps 135:1",
+   "ref_en": "Psalm 136:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 136:1",
+   "audio_id": "AU-b582fae7877e",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "25074f06f04b": {
+   "key": "25074f06f04b",
+   "class": "plain",
+   "armenian": "Առ գետս Բաբելացւոց անդ նստէաք, եւ լայաք որպէս յիշեցաք մեք անդ զՍիոն:",
+   "ref_arm": "Ps 136:1",
+   "ref_en": "Psalm 137:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 137:1",
+   "audio_id": "AU-eeb785a011ab",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "203abe7808f1": {
+   "key": "203abe7808f1",
+   "class": "plain",
+   "armenian": "Խոստովան եղէց քեզ, Տէր, բոլորով սրտիւ իմով. առաջի հրեշտակաց սաղմոս ասացից քեզ:",
+   "ref_arm": "Ps 137:1",
+   "ref_en": "Psalm 138:1",
+   "english": "I will confess to you, O Lord, with my whole heart; before the angels I will sing psalms to you.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-6459aba460d3",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "66f4607470bc": {
+   "key": "66f4607470bc",
+   "class": "plain",
+   "armenian": "Տէր, փորձեցեր զիս եւ ծանեար զիս:",
+   "ref_arm": "Ps 138:1",
+   "ref_en": "Psalm 139:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 139:1",
+   "audio_id": "AU-364c835b0d80",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "52155a2940c6": {
+   "key": "52155a2940c6",
+   "class": "plain",
+   "armenian": "Ապրեցո զիս, Տէր, ի մարդոյ չարէ, յառնէ անիրաւէ փրկեա զիս:",
+   "ref_arm": "Ps 139:2",
+   "ref_en": "Psalm 140:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 140:1",
+   "audio_id": "AU-27a117a79c03",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "85abedcf8b8b": {
+   "key": "85abedcf8b8b",
+   "class": "plain",
+   "armenian": "Տէր, կարդացի առ քեզ, եւ լուր ինձ, նայեաց ի ձայն աղօթից իմոց ի կարդալ իմում առ քեզ:",
+   "ref_arm": "Ps 140:1",
+   "ref_en": "Psalm 141:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 141:1",
+   "audio_id": "AU-4e4be4ec0b3f",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "7f83a0bba6a3": {
+   "key": "7f83a0bba6a3",
+   "class": "plain",
+   "armenian": "Ձայնիւ իմով ես առ Տէր կարդացի, ձայնիւ իմով զՏէր աղաչեցի:",
+   "ref_arm": "Ps 141:2",
+   "ref_en": "Psalm 142:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 142:1",
+   "audio_id": "AU-e2cc25942d18",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "0e7de3378eda": {
+   "key": "0e7de3378eda",
+   "class": "plain",
+   "armenian": "Տէր, լուր աղօթից իմոց, ունկն դիր խնդրուածաց իմոց ճշմարտութեամբ քով. լուր ինձ արդարութեամբ քով:",
+   "ref_arm": "Ps 142:1",
+   "ref_en": "Psalm 143:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 143:1",
+   "audio_id": "AU-e5e6dd78e8e8",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "2a38dafe2179": {
+   "key": "2a38dafe2179",
+   "class": "plain",
+   "armenian": "Օրհնեալ Տէր Աստուած իմ, որ ուսոյց զձեռս իմ ի պատերազմ, եւ զմատունս իմ ի ճակատամարտ:",
+   "ref_arm": "Ps 143:1",
+   "ref_en": "Psalm 144:1",
+   "english": "Blessed be the Lord my God, who taught my hands for war and my fingers for battle.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-58c8ba064ff3",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "ded4a3d0dca3": {
+   "key": "ded4a3d0dca3",
+   "class": "plain",
+   "armenian": "Բարձր առնեմ զքեզ, Աստուած իմ եւ Թագաւոր իմ, եւ օրհնեմ զանուն քո յաւիտեան եւ յաւիտեանս յաւիտենից:",
+   "ref_arm": "Ps 144:1",
+   "ref_en": "Psalm 145:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 145:1",
+   "audio_id": "AU-35b8ff38d196",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "9fab29b885e7": {
+   "key": "9fab29b885e7",
+   "class": "plain",
+   "armenian": "Օրհնեա, անձն իմ, զՏէր. օրհնեցից զՏէր ի կեանս իմ, սաղմոս ասացից Աստուծոյ իմոյ մինչեւ եմ ես:",
+   "ref_arm": "Ps 145:2",
+   "ref_en": "Ps 146:1-2",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": null,
+   "audio_id": "AU-4287ff4ffff2",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "d610a25ec161": {
+   "key": "d610a25ec161",
+   "class": "plain",
+   "armenian": "Օրհնեցէք զՏէր, զի բարի են սաղմոսք Աստուծոյ մերում. քաղցր եղիցի օրհնութիւն:",
+   "ref_arm": "Ps 146:1",
+   "ref_en": "Psalm 147:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 147:1",
+   "audio_id": "AU-ddd3defb7501",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "f82aa94c92ed": {
+   "key": "f82aa94c92ed",
+   "class": "plain",
+   "armenian": "Գովեա, Երուսաղէմ, զՏէր. եւ օրհնեա զԱստուած քո, Սիոն:",
+   "ref_arm": "Ps 147:12",
+   "ref_en": "Ps 147:12",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": null,
+   "audio_id": "AU-c3127f244d78",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "6ce6547d1531": {
+   "key": "6ce6547d1531",
+   "class": "plain",
+   "armenian": "Օրհնեցէք զՏէր յերկնից, օրհնեցէք զնա ի բարձանց:",
+   "ref_arm": "Ps 148:1",
+   "ref_en": "Ps 148:1b",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": null,
+   "audio_id": "AU-60b81d896c00",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "5b4625f84a27": {
+   "key": "5b4625f84a27",
+   "class": "plain",
+   "armenian": "Օրհնեցէք զՏէր յօրհնութիւն նոր, օրհնութիւն նմա յեկեղեցիս սրբոց:",
+   "ref_arm": "Ps 149:1",
+   "ref_en": "Ps 149:1b",
+   "english": "Bless the Lord with a new praise; let praise be to him in the church of the saints.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-c7a3390e08b2",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "2e6d3e6ff83b": {
+   "key": "2e6d3e6ff83b",
+   "class": "plain",
+   "armenian": "Օրհնեցէք զԱստուած ի սրբութեան նորա, օրհնեցէք զնա ի հաստատութեան զօրութեան նորա:",
+   "ref_arm": "Ps 150:1",
+   "ref_en": "Ps 150:1b",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": null,
+   "audio_id": "AU-e383ac5cf465",
+   "sources": [
+    "S2:HIN-PS-01"
+   ]
+  },
+  "0e50cec5b6b0": {
+   "key": "0e50cec5b6b0",
+   "class": "alleluia",
+   "armenian": "Դու յարուցեալ գթասցիս ի վերայ Սիոնի. ժամանակ գթալոյ նորա հասեալ է ժամ",
+   "ref_arm": "Ps 101:14",
+   "ref_en": "Ps 102:13",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 102:13",
+   "audio_id": "AU-3ae3d9dc227c",
+   "sources": [
+    "S2:ALL-AL-01"
+   ]
+  },
+  "f54fefa81737": {
+   "key": "f54fefa81737",
+   "class": "alleluia",
+   "armenian": "Թագաւոր մեծ ի վերայ ամենայն երկրի Աստուած է, սաղմոս ասացէք նմա իմաստութեամբ",
+   "ref_arm": "Ps 46:8",
+   "ref_en": "Ps 47:7",
+   "english": "God is a great King over all the earth; sing a psalm to him with wisdom.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-a4530d4ee1a9",
+   "sources": [
+    "S2:ALL-AL-01"
+   ]
+  },
+  "d33b71b8d324": {
+   "key": "d33b71b8d324",
+   "class": "alleluia",
+   "armenian": "Օրհնեցէք զՏէր յօրհնութիւն ի նոր, օրհնութիւն նմա յեկեղեցիս սրբոց",
+   "ref_arm": "Ps 149:1",
+   "ref_en": "Ps 149:1b",
+   "english": "Bless the Lord with a new praise; let praise be to him in the church of the saints.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-29e155cb9a74",
+   "sources": [
+    "S2:ALL-AL-01"
+   ]
+  },
+  "794ad92ff14f": {
+   "key": "794ad92ff14f",
+   "class": "alleluia",
+   "armenian": "Ծափս հարէք ամենայն հեթանոսք, աղաղակեցէք առ Աստուած ի ձայն ցնծութեան",
+   "ref_arm": "Ps 46:2",
+   "ref_en": "Ps 47:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 47:1",
+   "audio_id": "AU-f62bc6e76fa5",
+   "sources": [
+    "S2:ALL-AL-01"
+   ]
+  },
+  "f8a44654065e": {
+   "key": "f8a44654065e",
+   "class": "alleluia",
+   "armenian": "Աստուած, դու դարձեալ կեցուսցես զմեզ, եւ ժողովուրդ քո ուրախ եղիցի ի քեզ",
+   "ref_arm": "Ps 84:7",
+   "ref_en": "Ps 85:6",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 85:6",
+   "audio_id": "AU-180eddd67b9b",
+   "sources": [
+    "S2:ALL-AL-01"
+   ]
+  },
+  "2471798a9dae": {
+   "key": "2471798a9dae",
+   "class": "alleluia",
+   "armenian": "Արի՛, Տէ՛ր Աստուած իմ, ի հրամանս քո, զոր պատուիրեցեր, եւ ժողովք ժողովրդոց շուրջ եղիցին զքեւ. վասն այսորիկ ի բարձունս դարձ, Տէ՛ր, եւ Տէր դատի զժողովուրդս իւր",
+   "ref_arm": "Ps 7:7-8",
+   "ref_en": "Ps 7:6-7",
+   "english": "Arise, O Lord my God, at your command, which you have commanded; and let the congregations of peoples be gathered about you; and for their sake return on high, O Lord, and the Lord will judge his people.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-f73a95f86cd7",
+   "sources": [
+    "S2:ALL-AL-01"
+   ]
+  },
+  "b2d2c1d7a9f5": {
+   "key": "b2d2c1d7a9f5",
+   "class": "alleluia",
+   "armenian": "Ուրախ եղեւ Իսրայէլ յԱրարիչ իւր, որդիք Սիոնի ցնծասցեն ի թագաւորն իւրեանց",
+   "ref_arm": "Ps 149:2",
+   "ref_en": "Ps 149:2",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 149:2",
+   "audio_id": "AU-454a78cd1562",
+   "sources": [
+    "S2:ALL-AL-01"
+   ]
+  },
+  "69090a1c9f46": {
+   "key": "69090a1c9f46",
+   "class": "alleluia",
+   "armenian": "Եկայք եւ տեսէք զգործս Աստուծոյ, որպէս զի ահեղ են խորհրդով քան զամենայն որդւոց մարդկան",
+   "ref_arm": "Ps 65:5",
+   "ref_en": "Ps 66:5",
+   "english": "Come and see the works of God, how awesome they are in counsel above all the sons of men.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-c39380a82aaa",
+   "sources": [
+    "S2:ALL-AL-01"
+   ]
+  },
+  "cca356e9230d": {
+   "key": "cca356e9230d",
+   "class": "alleluia",
+   "armenian": "Հաճեցար, Տէր, ընդ երկիր քո, եւ դարձուցեր զգերութիւն Յակոբայ",
+   "ref_arm": "Ps 84:2",
+   "ref_en": "Ps 85:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 85:1",
+   "audio_id": "AU-2db930582ed9",
+   "sources": [
+    "S2:ALL-AL-01"
+   ]
+  },
+  "04d469dfc9c7": {
+   "key": "04d469dfc9c7",
+   "class": "alleluia",
+   "armenian": "Յարեաւ Աստուած, եւ ցրուեցան ամենայն թշնամիք նորա, փախեան ատելիք նորա յերեսաց նորա",
+   "ref_arm": "Ps 67:2",
+   "ref_en": "Ps 68:1",
+   "english": "God arose, and all his enemies were scattered; those who hate him fled from his face.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-49c1dcd7d437",
+   "sources": [
+    "S2:ALL-AL-01"
+   ]
+  },
+  "6a29505b7b75": {
+   "key": "6a29505b7b75",
+   "class": "alleluia",
+   "armenian": "Հոգի քո բարի առաջնորդեսցէ ինձ ի յերկիր ուղիղ",
+   "ref_arm": "Ps 142:10",
+   "ref_en": "Ps 143:10b",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": null,
+   "audio_id": "AU-5ec479e6e9c8",
+   "sources": [
+    "S2:ALL-AL-02"
+   ]
+  },
+  "1bb76eb352f7": {
+   "key": "1bb76eb352f7",
+   "class": "alleluia",
+   "armenian": "Վասն անուան քո, Տէր, կեցուսցես զիս, արդարութեամբ քով հանցես ի նեղութենէ զանձն իմ",
+   "ref_arm": "Ps 142:11",
+   "ref_en": "Ps 143:11",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 143:11",
+   "audio_id": "AU-3d6cda008353",
+   "sources": [
+    "S2:ALL-AL-02",
+    "S2:HIN-AL-03"
+   ]
+  },
+  "17b01e9d1320": {
+   "key": "17b01e9d1320",
+   "class": "alleluia",
+   "armenian": "Տէր, մի սրտմտութեամբ քով յանդիմաներ զիս եւ մի բարկութեամբ քո խրատեր զիս",
+   "ref_arm": "Ps 6:2 or Ps 37:2 (identical wording; the book gives no psalm number)",
+   "ref_en": "Ps 6:1 or Ps 38:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 6:1",
+   "audio_id": "AU-d982f459dd34",
+   "sources": [
+    "S2:ALL-AL-02"
+   ]
+  },
+  "7b23f1edae9c": {
+   "key": "7b23f1edae9c",
+   "class": "alleluia",
+   "armenian": "Զգնացս իմ ուղիղ արա ինձ ըստ բանի քում, եւ մի տիրեսցեն ինձ ամենայն մեղք",
+   "ref_arm": "Ps 118:133",
+   "ref_en": "Ps 119:133",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 119:133",
+   "audio_id": "AU-01f2f7fe5b53",
+   "sources": [
+    "S2:ALL-AL-02"
+   ]
+  },
+  "139a05619532": {
+   "key": "139a05619532",
+   "class": "alleluia",
+   "armenian": "Սիրտ իմ խռովեցաւ յիս, եւ երկիւղ մահու անկաւ ի վերայ իմ",
+   "ref_arm": "Ps 54:5",
+   "ref_en": "Ps 55:4",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 55:4",
+   "audio_id": "AU-bf774a4621f0",
+   "sources": [
+    "S2:ALL-AL-02"
+   ]
+  },
+  "166c728c2790": {
+   "key": "166c728c2790",
+   "class": "alleluia",
+   "armenian": "Դարձ, Տէր, եւ փրկեա զանձն իմ. կեցո զիս, Տէր, ըստ ողորմութեան քում",
+   "ref_arm": "Ps 6:5",
+   "ref_en": "Ps 6:4",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 6:4",
+   "audio_id": "AU-3b304b2e8879",
+   "sources": [
+    "S2:ALL-AL-02"
+   ]
+  },
+  "ef66f4b7b071": {
+   "key": "ef66f4b7b071",
+   "class": "alleluia",
+   "armenian": "Վասն անուան քոյ, Տէր, քաւեա զմեղս իմ, զի բազում եղեն յոյժ",
+   "ref_arm": "Ps 24:11",
+   "ref_en": "Ps 25:11",
+   "english": "For your name's sake, O Lord, cleanse my sins, for they have become very many.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-6d4f8b02101d",
+   "sources": [
+    "S2:ALL-AL-02"
+   ]
+  },
+  "bf9f6068f241": {
+   "key": "bf9f6068f241",
+   "class": "alleluia",
+   "armenian": "Ողորմեա՛ ինձ, Տէ՛ր, զի հիւանդ եմ ես, բժշկեա՛ զանձն իմ, զի խռովեցան ոսկերք իմ",
+   "ref_arm": "Ps 6:3",
+   "ref_en": "Ps 6:2",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 6:2",
+   "audio_id": "AU-fb8af7ccd0dc",
+   "sources": [
+    "S2:ALL-AL-02",
+    "S2:HIN-AL-03"
+   ]
+  },
+  "4b2611cac91d": {
+   "key": "4b2611cac91d",
+   "class": "alleluia",
+   "armenian": "Յիշեա, Տէր, զգթութիւնս քո, եւ զողորմութիւնս քո, որք են յաւիտենից",
+   "ref_arm": "Ps 24:6",
+   "ref_en": "Ps 25:6",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 25:6",
+   "audio_id": "AU-9743f70aaaf5",
+   "sources": [
+    "S2:ALL-AL-02"
+   ]
+  },
+  "d9e54965d169": {
+   "key": "d9e54965d169",
+   "class": "alleluia",
+   "armenian": "Զմեղս մանկութեան իմոյ եւ զանգիտութեան իմոյ մի՛ յիշեր. այլ յիշեա՛ զիս, Տէ՛ր, ըստ ողորմութեան քում՝ վասն քաղցրութեան քոյ, զի քաղցր եւ ուղիղ ես",
+   "ref_arm": "Ps 24:7",
+   "ref_en": "Ps 25:7",
+   "english": "Remember not the sins of my youth or my ignorance; but remember me, O Lord, according to your mercy, for the sake of your sweetness; for you are sweet and upright.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-dfcf29af74bb",
+   "sources": [
+    "S2:ALL-AL-02"
+   ]
+  },
+  "dd155da1dc68": {
+   "key": "dd155da1dc68",
+   "class": "alleluia",
+   "armenian": "Տէր, ողորմութիւն քո յաւիտեան, զգործս ձեռաց քոց մի անտես առներ",
+   "ref_arm": "Ps 137:8",
+   "ref_en": "Ps 138:8b",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": null,
+   "audio_id": "AU-214baacfc3f6",
+   "sources": [
+    "S2:ALL-AL-02"
+   ]
+  },
+  "d58b9a771187": {
+   "key": "d58b9a771187",
+   "class": "alleluia",
+   "armenian": "Աղաղակեցի առ քեզ, Տէր, եւ ասացի. դու ես յոյս եւ բաժին իմ յերկրին կենդանեաց",
+   "ref_arm": "Ps 141:6",
+   "ref_en": "Ps 142:5",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 142:5",
+   "audio_id": "AU-5e6f5ff8df0c",
+   "sources": [
+    "S2:ALL-AL-02"
+   ]
+  },
+  "345b47a56de2": {
+   "key": "345b47a56de2",
+   "class": "alleluia",
+   "armenian": "Գովեա Երուսաղէմ զՏէր. եւ օրհնեա զԱստուած քո, Սիոն",
+   "ref_arm": "Ps 147:12-20",
+   "ref_en": "Ps 147:12",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": null,
+   "audio_id": "AU-e5f445044fcb",
+   "sources": [
+    "S2:HIN-AL-01"
+   ]
+  },
+  "ae10f5e9cc6a": {
+   "key": "ae10f5e9cc6a",
+   "class": "alleluia",
+   "armenian": "Տէր, ի զօրութեան քում ուրախ եղիցի թագաւորն, ի փրկութեան քում ցնծասցէ յոյժ",
+   "ref_arm": "Ps 20:2",
+   "ref_en": "Psalm 21:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 21:1",
+   "audio_id": "AU-1af14cfee0ad",
+   "sources": [
+    "S2:HIN-AL-01"
+   ]
+  },
+  "9d4d552647a6": {
+   "key": "9d4d552647a6",
+   "class": "alleluia",
+   "armenian": "Քեզ վայել է օրհնութիւն, Աստուած, ի Սիոն, եւ քեզ տացին աղօթք Երուսաղէմ",
+   "ref_arm": "Ps 64:2",
+   "ref_en": "Psalm 65:1",
+   "english": "Praise befits you, O God, in Zion; and to you let prayers be offered in Jerusalem.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-df886f89b9a9",
+   "sources": [
+    "S2:HIN-AL-01"
+   ]
+  },
+  "174e2275a591": {
+   "key": "174e2275a591",
+   "class": "alleluia",
+   "armenian": "Տէր, ո՞վ կացցէ ի խորանի քում, կամ ո՞վ բնակեսցի ի լեառն սուրբ քո",
+   "ref_arm": "Ps 14:1",
+   "ref_en": "Psalm 15:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 15:1",
+   "audio_id": "AU-c64e233f6792",
+   "sources": [
+    "S2:HIN-AL-01"
+   ]
+  },
+  "fe9e8733b0d8": {
+   "key": "fe9e8733b0d8",
+   "class": "alleluia",
+   "armenian": "Տէր թագաւորեաց՝ վայելչութիւն զգեցաւ. զգեցաւ Տէր զօրութիւն ընդ մէջ իւր",
+   "ref_arm": "Ps 92:1",
+   "ref_en": "Psalm 93:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": null,
+   "audio_id": "AU-d5e1f9da2291",
+   "sources": [
+    "S2:HIN-AL-01"
+   ]
+  },
+  "dbc614589c68": {
+   "key": "dbc614589c68",
+   "class": "alleluia",
+   "armenian": "Ցնծացէք առ Աստուած, օգնական է մեր, աղաղակեցէք առ Աստուած Յակոբայ",
+   "ref_arm": "Ps 80:2",
+   "ref_en": "Psalm 81:1",
+   "english": "Rejoice in God, who is our helper; cry aloud to the God of Jacob.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-0bcf408860e0",
+   "sources": [
+    "S2:HIN-AL-01"
+   ]
+  },
+  "4abd41bff4f9": {
+   "key": "4abd41bff4f9",
+   "class": "alleluia",
+   "armenian": "Համբարձէք, իշխանք, զդրունս ձեր ի վեր. համբարձցին դրունք յաւիտենից, եւ մտցէ թագաւոր փառաց",
+   "ref_arm": "Ps 23:7",
+   "ref_en": "Psalm 24:7",
+   "english": "Lift up your gates, O princes; and let the eternal doors be lifted up, and the King of glory shall enter.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-ba6aa253f53c",
+   "sources": [
+    "S2:HIN-AL-02"
+   ]
+  },
+  "d901b505caf1": {
+   "key": "d901b505caf1",
+   "class": "alleluia",
+   "armenian": "Ողորմութեամբ Տեառն լի եղեւ երկիր, եւ բանիւ Տեառն երկինք հաստատեցան, եւ հոգւով բերանոյ նորա ամենայն զօրութիւնք նոցա",
+   "ref_arm": "Ps 32:5-6",
+   "ref_en": "Psalm 33:5-6",
+   "english": "The earth is full of the mercy of the Lord; by the word of the Lord the heavens were established, and all their powers by the breath of his mouth.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-79c98946bed0",
+   "sources": [
+    "S2:HIN-AL-03"
+   ]
+  },
+  "6234fd215bde": {
+   "key": "6234fd215bde",
+   "class": "alleluia",
+   "armenian": "Եկայք ցնծասցուք ի Տէր, աղաղակեսցուք առ Աստուած Փրկիչ մեր",
+   "ref_arm": "Ps 94:1",
+   "ref_en": "Psalm 95:1",
+   "english": "Come, let us rejoice in the Lord; let us shout aloud to God our Savior.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-4b5e5224e652",
+   "sources": [
+    "S2:HIN-AL-03",
+    "S2:ALL-AL-03"
+   ]
+  },
+  "f0aac93e3825": {
+   "key": "f0aac93e3825",
+   "class": "alleluia",
+   "armenian": "Երգեցէք Տեառն երգ նոր, ծառայեցէք Տեառն ուրախութեամբ",
+   "ref_arm": "Ps 95:1; 99:2",
+   "ref_en": "Psalm 96:1; 100:2",
+   "english": "Sing to the Lord a new song; serve the Lord with gladness.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-370a6cadff62",
+   "sources": [
+    "S2:HIN-AL-03"
+   ]
+  },
+  "c43d7af65fa5": {
+   "key": "c43d7af65fa5",
+   "class": "alleluia",
+   "armenian": "Յիշեա՛, Տէ՛ր, զԴաւիթ եւ զամենայն հեզութիւն նորա",
+   "ref_arm": "Ps 131:1",
+   "ref_en": "Psalm 132:1",
+   "english": "Remember, O Lord, David and all his meekness.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-66616ab115fd",
+   "sources": [
+    "S2:HIN-AL-03"
+   ]
+  },
+  "48d6d8c1fe6f": {
+   "key": "48d6d8c1fe6f",
+   "class": "alleluia",
+   "armenian": "Յեկեղեցիս օրհնեցէք զԱստուած եւ զՏէր յաղբերացն Իսրայելի",
+   "ref_arm": "Ps 67:27",
+   "ref_en": "Psalm 68:26",
+   "english": "In the churches bless God and the Lord, from the fountains of Israel.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-02ff85e04819",
+   "sources": [
+    "S2:HIN-AL-03"
+   ]
+  },
+  "870ca334dab8": {
+   "key": "870ca334dab8",
+   "class": "alleluia",
+   "armenian": "Երգեցէք Տեառն երգ նոր, երգեցէք Տեառն ամենայն երկիր, երգեցէք Տեառն եւ բարձր արարէք զանուն նորա",
+   "ref_arm": "Ps 95:1-2",
+   "ref_en": "Psalm 96:1-2",
+   "english": "Sing to the Lord a new song; sing to the Lord, all the earth; sing to the Lord and exalt his name.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-7b4029d75d70",
+   "sources": [
+    "S2:ALL-AL-03"
+   ]
+  },
+  "a433fd8cdd7e": {
+   "key": "a433fd8cdd7e",
+   "class": "alleluia",
+   "armenian": "Բարձր արարից զընտրեալն ի ժողովրդենէ իմմէ. գտի զԴաւիթ ծառայ իմ եւ իւղով սրբով իմով օծի զնա",
+   "ref_arm": "Ps 88:20-21",
+   "ref_en": "Psalm 89:19-20",
+   "english": "I will exalt the one chosen from my people. I found David my servant; with my holy oil I anointed him.",
+   "english_label": "AI translation (Claude)",
+   "rsv_ref": null,
+   "audio_id": "AU-4c761d402aa7",
+   "sources": [
+    "S2:ALL-AL-03"
+   ]
+  },
+  "6064629fb456": {
+   "key": "6064629fb456",
+   "class": "alleluia",
+   "armenian": "Աղաղակեցէք առ Տէր, ամենայն երկիր, ծառայեցէք Տեառն ուրախութեամբ. մտէք առաջի նորա ցնծութեամբ",
+   "ref_arm": "Ps 99:2-3",
+   "ref_en": "Psalm 100:1-2",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 100:1-2",
+   "audio_id": "AU-16167a647d41",
+   "sources": [
+    "S2:ALL-AL-04"
+   ]
+  },
+  "d201c6225c09": {
+   "key": "d201c6225c09",
+   "class": "alleluia",
+   "armenian": "Հասեալ կային ոտք մեր առ դրունս քո, Երուսաղէմ",
+   "ref_arm": "Ps 121:2",
+   "ref_en": "Psalm 122:2",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": "Psalm 122:2",
+   "audio_id": "AU-76938bd69f22",
+   "sources": [
+    "S2:review-RC:Zatkin"
+   ]
+  },
+  "b0519b94c4a2": {
+   "key": "b0519b94c4a2",
+   "class": "plain",
+   "armenian": "Քեզ վայելէ օրհնութիւն, Աստուած, ի Սիովն",
+   "ref_arm": "Ps 64:2",
+   "ref_en": "Psalm 65:1",
+   "english": null,
+   "english_label": "RSV",
+   "rsv_ref": null,
+   "audio_id": "AU-5befe440841d",
+   "sources": [
+    "S2:ALL-PS-01"
+   ]
+  }
+ }
+}

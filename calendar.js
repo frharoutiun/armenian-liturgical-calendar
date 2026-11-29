@@ -405,6 +405,24 @@ const statusDot = (st, cite) => { if (st.kind === "amber" || st.kind === "red") 
 const LEGEND = [["green", "Checked: nothing open"], ["amber", "Provisional or needs a second look (hover or tap for the reason)"], ["red", "Not confirmed: shown as printed, may not be exact"], ["grey", "Not compared / no data"]];
 const legendHtml = `<ul class="legend-list">${LEGEND.map(([k, t]) => `<li><span class="dot dot-${k}"></span> ${esc(t)}</li>`).join("")}</ul><p class="cal-note">Words such as &ldquo;provisional&rdquo;, &ldquo;composed name&rdquo; and &ldquo;AI translation&rdquo; mean: provisional = a calendar rule not yet demonstrated from the books; composed name = an English name made up here, not a published one; AI translation = machine translation nobody has reviewed.</p>`;
 
+
+// ---- chants by BOOK RULE (J2): the Zhamagirk tables / rubrics (engine/chants-day.mjs; rules in RULES_FROM_BOOKS.md). Everything is read, not sung.
+const RULE_SLOT = { psalm: "Psalm", mesedi: "Mesedi (Մեսեդի)", alleluia: "Alleluia" };
+const RULE_STATUS = { verified: "checked against the Jashots and the Tonatsoyts", inferred: "inferred from the book; not checked against another source", per_zhamagirk_table: "printed in the Zhamagirk table; whether it is used on this day is not stated" };
+function renderRuleVerse(v) {
+  const en = v.english ? `<div class="en-col"><div class="chant-en">${esc(v.english)} <span class="cal-note">(${esc(v.english_label || "")}${v.ref_en ? " · " + esc(v.ref_en) : ""})</span></div></div>` : `<div class="en-col"><div class="cal-note">${esc(v.ref_en || "")}${v.esv_lookup ? " (ESV text is looked up by reference)" : ""}</div></div>`;
+  return `<div class="hy-en"><div class="hy-col"><div class="chant-hy script-original" lang="hy">${esc(v.armenian || "")}</div></div>${en}</div>`;
+}
+function renderRuleItem(it) {
+  const head = `<div class="chant-head"><span class="chant-kind">${esc(RULE_SLOT[it.slot] || it.slot)}</span> ${chip(it.rule)}${it.status !== "verified" ? " " + chip(it.status === "inferred" ? "inferred" : "per Zhamagirk table", "warn") : ""}</div>`;
+  const pre = it.prefix ? `<div class="hy-en chant-open"><div class="hy-col"><div class="chant-hy script-original" lang="hy">${esc(it.prefix.armenian)}</div></div><div class="en-col"><div class="chant-en">${esc(it.prefix.english)}</div></div></div>` : "";
+  const verses = (it.verses || []).map(renderRuleVerse).join("");
+  const after = it.after ? `<div class="hy-en chant-open"><div class="hy-col"><div class="chant-hy script-original" lang="hy">${esc(it.after.armenian)}</div></div><div class="en-col"><div class="chant-en">${esc(it.after.english)}</div></div></div><div class="cal-note">Read after each verse (the Zhamagirk: «Եւ ամէն փոխի վերջն երեք ալէլուիա ասա»).</div>` : "";
+  const alt = (it.alternates || []).length ? `<details class="cal-other"><summary>Alternative verse(s) the book allows</summary>${it.alternates.map(renderRuleVerse).join("")}</details>` : "";
+  const why = `<details class="cal-other"><summary>Why this chant</summary><ul><li>${esc(it.basis)}</li><li>Status: ${esc(RULE_STATUS[it.status] || it.status)}</li>${it.in_place_of_psalm ? "<li>Fast days have no first reading, so the Meseti stands where the psalm would be, before the Epistle.</li>" : ""}<li>Rule ${esc(it.rule)}; everything is read, not sung.</li></ul></details>`;
+  return `<div class="cal-chant cal-chant-rule">${head}${pre}${verses}${after}${alt}${why}</div>`;
+}
+const GOSPEL_BOOKS = /^(Matthew|Mark|Luke|John)\b/, APOSTLE_BOOKS = /^(Acts|Romans|[123]? ?Corinthians|Galatians|Ephesians|Philippians|Colossians|[12]? ?Thessalonians|[12]? ?Timothy|Titus|Philemon|Hebrews|James|[12]? ?Peter|[123]? ?John|Jude|Revelation)\b/;
 function renderDay(day) {
   if (day.error) return `<div class="empty-state">${esc(day.error)}</div>`;
   flags = [];
@@ -416,8 +434,11 @@ function renderDay(day) {
   if (day.provisional) flags.push("Some calendar rules for this day are provisional");
 
   // Readings (Jashots), with the chants (psalm / mesedi / alleluia) interleaved before the reading each precedes
-  const chants = day.chants || [];
+  const ruleItems = (day.chantsRules && day.chantsRules.items) || [];
+  const ruleSlots = new Set(ruleItems.map((x) => x.slot));
+  const chants = (day.chants || []).filter((c) => !(ruleSlots.has(String(c.kind || "").toLowerCase()) && (c.group === "jashoo" || !c.group)));   // a book rule replaces the Tonatsoyts-named chant of the same slot in the Jashoo
   const placed = new Set();
+  const rulePlaced = new Set();
   let readingsHtml = "", hasJashoo = false;
   if (readings.length) {
     const idx = readings.map((r, i) => i);
@@ -431,11 +452,32 @@ function renderDay(day) {
       const svcWarn = r.service && r.service.label && !r.service.confident ? " (service unconfirmed)" : "";
       return `<details class="cal-reading" data-ri="${i}"${open ? " open" : ""}><summary><span class="rd-dot">${statusDot(st, cite)}</span><strong class="rd-cite">${esc(cite)}</strong><span class="rd-hy script-original" lang="hy">${esc(r.verbatimArmenian || "")}</span>${r.service && r.service.label ? `<span class="meta-t rd-svc">${esc(r.service.label + svcWarn)}</span>` : ""}</summary><div class="cal-reading-body" id="cal-rb-${i}"><p class="cal-note">Loading&hellip;</p></div></details>`;
     };
-    const sequence = (list, openFirst) => list.map((i, n) => chantsBefore(chants, i, readings[i], placed).map(renderChant).join("") + rdItem(readings[i], i, n < openFirst)).join("");
+    // book-rule chant positions within the main (Jashoo) list (review RB): psalm before the first reading; Meseti before the first apostolic reading that is not Acts (after Acts when Acts is the only one);
+    // alleluia before the first Gospel that follows an apostolic reading, else the last Gospel. At one position: rule psalm, Tonatsoyts psalm, rule Meseti, other Tonatsoyts chants, rule alleluia.
+    const bookOf = (j) => String(readings[j].book || readings[j].citationEn || "");
+    const posFor = (list) => {
+      const isG = (j) => GOSPEL_BOOKS.test(bookOf(j)), isAp = (j) => !isG(j) && APOSTLE_BOOKS.test(bookOf(j)), isActs = (j) => /^Acts\b/.test(bookOf(j));
+      let mes = list.findIndex((j) => isAp(j) && !isActs(j));
+      if (mes < 0) { const ac = list.findIndex((j) => isActs(j)); mes = ac >= 0 && ac + 1 < list.length ? ac + 1 : -1; }
+      if (mes < 0 && list.length > 1) mes = 1;   // no Epistle in the list: before the second reading (as the Tonatsoyts places it on these days)
+      const firstAp = list.findIndex((j) => isAp(j));
+      let al = list.findIndex((j, n) => isG(j) && firstAp >= 0 && n > firstAp);
+      if (al < 0) { for (let n = list.length - 1; n >= 0; n--) if (isG(list[n])) { al = n; break; } }
+      return { psalm: 0, mesedi: mes, alleluia: al };
+    };
+    const pos = posFor(lead);
+    const ruleAt = (list, n, slot) => list !== lead ? "" : ruleItems.filter((it) => it.slot === slot && !rulePlaced.has(slot) && pos[slot] === n).map((it) => { rulePlaced.add(slot); return renderRuleItem(it); }).join("");
+    const sequence = (list, openFirst) => list.map((i, n) => {
+      const olds = chantsBefore(chants, i, readings[i], placed), oldPsalm = olds.filter((c) => String(c.kind || "").toLowerCase() === "psalm"), oldRest = olds.filter((c) => String(c.kind || "").toLowerCase() !== "psalm");
+      return ruleAt(list, n, "psalm") + oldPsalm.map(renderChant).join("") + ruleAt(list, n, "mesedi") + oldRest.map(renderChant).join("") + ruleAt(list, n, "alleluia") + rdItem(readings[i], i, n < openFirst);
+    }).join("");
     if (main.length) readingsHtml += `<p class="cal-note">Readings of the Divine Liturgy (Jashoo), in service order</p>`;
     readingsHtml += `<div class="cal-readings">` + sequence(lead, 1) + `</div>`;
     if (rest.length && main.length) readingsHtml += `<details class="cal-other"><summary>Other services (${rest.length} reading${rest.length > 1 ? "s" : ""})</summary><div class="cal-readings">` + sequence(rest, 0) + `</div></details>`;
   } else readingsHtml += `<div class="empty-state">No readings are appointed, or none could be resolved, for this day.</div>`;
+  const looseRules = ruleItems.filter((it) => !rulePlaced.has(it.slot));
+  if (looseRules.length) readingsHtml += `<details class="cal-other"><summary>Chants by book rule not tied to a reading (${looseRules.length})</summary><div class="cal-chantlist">` + looseRules.map(renderRuleItem).join("") + `</div></details>`;
+  const footnotes = ruleItems.filter((it) => it.footnote);
   const loose = chants.filter((c) => !placed.has(c));
   if (loose.length) readingsHtml += `<details class="cal-other"><summary>Chants not tied to a reading (${loose.length})</summary><div class="cal-chantlist">` + loose.map(renderChant).join("") + `</div></details>`;
 
@@ -447,6 +489,8 @@ function renderDay(day) {
   if (hasJashoo && !dominical) pRead += `<p class="cal-note">These readings (Jashoo) are appointed for the day. On an ordinary weekday there is no Divine Liturgy; on a feast day it is celebrated. ${chip("The Divine Liturgy is unconfirmed for this day", "warn")}</p>`;
   if (readings.length) pRead += `<div class="cal-listall"><button type="button" class="plain-link cal-listall-btn">Listen to all readings &rarr;</button></div>`;
   pRead += readingsHtml;
+  const ruleFoot = (day.chantsRules ? [] : []).concat((day.chants || []).filter((c) => ruleSlots.has(String(c.kind || "").toLowerCase()) && (c.group === "jashoo" || !c.group)));
+  if (ruleFoot.length) pRead += `<p class="cal-note">The Tonatsoyts lists: ${ruleFoot.map((c) => esc(c.verbatim || c.incipit || "")).join("; ")}.</p>`;
   pRead += `<details class="sources" id="src-readings"><summary>Sources and licences for these readings</summary><div class="src-body"><p>Armenian text: Armenian Bible, 1895 Constantinople edition (Armenian Bible Society 1997 reprint), plain verse text from Arak29 (arak29.org). The Jashots printed-page transcription is a second layer and may differ from the Bible text.</p><p>English: the ESV, loaded live from the ACHR website (achrct.org) under the church's Crossway licence, not stored on this site; Apocrypha from the RSVCE; verses beside chants are the King James Version (public domain).</p><div id="src-esv"></div><p>Audio: each reading is introduced by a short AI-generated spoken introduction (ElevenLabs; it never speaks chapter and verse), followed by the human-read ESV audio from Crossway (esv.org). Apocrypha passages are AI-generated speech. This follows the church's own site (achrct.org).</p></div></details>`;
 
   let pShar = `<p class="panel-sub">${canon ? `${nLocated} of ${canon.parts.length} parts located &middot; ${nSt} stanza${nSt === 1 ? "" : "s"}` : `${hymns.length} hymn${hymns.length === 1 ? "" : "s"} named`}</p>`;

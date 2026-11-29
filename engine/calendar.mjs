@@ -19,6 +19,7 @@ import { applyCueLines } from './cues.mjs';
 import { linkGeneric, categoriesOfNames } from './generic.mjs';
 import { applyOverrides, samePage, primaryCanon } from './hymn_refine.mjs';
 import { interleave } from '../chant-order.mjs';
+import { createChantsDay } from './chants-day.mjs';
 import { citationEnglish } from './citations.mjs';
 import { readingsForRecords as recReadings } from './calgen/engine/readings.mjs';
 import { repairReading, repairBook, bookByNormalizedName, passageOverlap, bookKeyEn } from './validate.mjs';
@@ -200,6 +201,8 @@ export async function createCalendar(opts = {}) {
   };
   const ordinaryTable = globalThis.__F10_TABLE || await loadData('ordinary_sets.json').catch(() => ({ rules: [] }));   // F10: hymns by rule where the Tonatsoyts names none
   const orhSeries = await loadData('orhnutyun_series.json').catch(() => ({ series: {} }));   // F9: the book's penitential and martyrs Orhnutyun by mode
+  const chantsRulesData = await loadData('chants_rules.json').catch(() => null), chantTexts = await loadData('chant_texts.json').catch(() => ({ texts: {} }));   // J2: book-rule chants (Zhamagirk tables)
+  const chantsDay = createChantsDay(chantsRulesData, chantTexts);
   const [readingsIdx, hymnIdx, recCanons, recService, hymnOpenings, canonParts, canonMarks, chantsLayer, versif, cueLines, hymnAliases, hymnOverrides, chapterVerses, recordSupp] = await Promise.all([
     loadData('readings_index.json').catch(() => ({ keys: {} })), loadData('hymn_index.json').catch(() => ({ hymns: [], sections: [] })), loadData('record_canons.json').catch(() => ({ records: {} })),
     loadData('record_service.json').catch(() => ({ keys: {} })), loadData('hymn_openings.json').catch(() => ({ rows: [] })), loadData('canon_parts.json').catch(() => ({ canons: {} })), loadData('canon_marks.json').catch(() => ({ marks: {} })),
@@ -867,7 +870,8 @@ export async function createCalendar(opts = {}) {
       mode: { number: day.mode.number, armenian: day.mode.armenian, since: day.mode.since, basis: 'computed from the eight-week mode cycle' },
       table: day.table, status: day.status, provisional: needsReview || fasting.provisional,
       records: day.records || [], overlays: day.overlays || [],   // Hador 1 record ordinals the day is built from (the feed uses them for the non-biblical lections)
-      commemorations: comms, fasting, readings, secondaryReadings, chants, chantLayout: layout, hymns, canons, sharagnots: sharagnotsGroups(hymns), canon: canonObj,
+      commemorations: comms, fasting, readings, secondaryReadings, chants, chantLayout: layout,
+      chantsRules: chantsDay.forDay({ easterOffset: day.easterOffset, weekday: day.weekday, mode: day.mode, fasting, commemorations: comms, readings: readings.map((r) => ({ book: r.book || (r.passage && r.passage.book) || '' })) }), hymns, canons, sharagnots: sharagnotsGroups(hymns), canon: canonObj,
       labels: day.labels || [], annotations: day.annotations || [], unresolved,
       provenance: { claims: (day.claims || []).map((c) => ({ rule: c.rule, status: c.status, kind: c.kind, records: c.records, pages: c.source && c.source.pages })), records: day.records, overlays: day.overlays, hador2Rows: day.hador2Rows.map((r) => r.id), easterRule: day.easterRule },
     };

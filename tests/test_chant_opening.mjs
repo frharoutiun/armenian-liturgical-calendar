@@ -6,14 +6,14 @@ const layer = JSON.parse(fs.readFileSync(new URL('../data/calendar/chants_layer.
 assert(layer.opening_rules && layer.opening_rules.rules.length >= 6, 'rules present');
 const ARM = 'Ալէլուիա, ալէլուիա:', EN = 'Alleluia, alleluia:';
 let o = openingFor('psalm', 1, { verbatim: 'Սաղմոս Բ.' }, layer);
-assert.equal(o.rule_id, 'R1-PSALM-FIRST'); assert.equal(o.armenian_prefix, ARM); assert.equal(o.english_prefix, EN); assert.equal(o.applies, true);
+assert.equal(o.rule_id, 'R1-PSALM-FIRST'); assert.equal(o.armenian_prefix, null); assert.equal(o.english_prefix, null); assert.equal(o.applies, false);   // owner ruling 2026-11-28
 o = openingFor('mesedi', 2, { verbatim: 'Մեսեդի' }, layer);
 assert.equal(o.rule_id, 'R1-MESEDI-SECOND'); assert.equal(o.applies, false); assert.equal(o.armenian_prefix, null); assert.equal(o.english_prefix, null);
 o = openingFor('mesedi', 1, { verbatim: 'Մեսեդի' }, layer);
-assert.equal(o.rule_id, 'R1-MESEDI-FIRST'); assert.equal(o.applies, false); assert.equal(o.review_status, 'unconfirmed');
-o = openingFor('psalm', 2, {}, layer); assert.equal(o.rule_id, 'R1-PSALM-LATER'); assert.equal(o.applies, true); assert.equal(o.review_status, 'unconfirmed');
+assert.equal(o.rule_id, 'R1-MESEDI-FIRST'); assert.equal(o.applies, false);
+o = openingFor('psalm', 2, {}, layer); assert.equal(o.rule_id, 'R1-PSALM-LATER'); assert.equal(o.applies, false);
 o = openingFor('alleluia', 3, { verbatim: 'Ալէլուիա. Յարութեան ՚ի ձայնէն' }, layer);
-assert.equal(o.rule_id, 'R1-ALLELUIA-TONE'); assert.equal(o.applies, true); assert.equal(o.review_status, 'unconfirmed');
+assert.equal(o.rule_id, 'R1-ALLELUIA-TONE'); assert.equal(o.applies, true); assert.equal(o.review_status, 'rule_applied');
 o = openingFor('alleluia', 3, { verbatim: 'Ալէլուիա. Այսօր ծնաւ' }, layer);
 assert.equal(o.rule_id, 'R1-ALLELUIA-VERSE'); assert.equal(o.applies, true); assert.equal(o.review_status, 'rule_applied');
 assert.equal(openingFor('hymn', 1, {}, layer), null);
@@ -23,5 +23,5 @@ const day = { readings: [{ passage: { book: 'Isaiah' }, citationKey: 'a', servic
   chants: [{ kind: 'psalm', service: 'Jashoo', verbatim: 'Սաղմոս' }, { kind: 'mesedi', service: 'Jashoo', verbatim: 'Մեսեդի' }, { kind: 'alleluia', service: 'Jashoo', verbatim: 'Ալէլուիա' }] };
 const lay = interleave(day, layer);
 const ch = lay.groups[0].items.filter((x) => x.type === 'chant');
-assert.deepEqual(ch.map((x) => [x.kind, x.opening.rule_id, x.opening.applies]), [['psalm', 'R1-PSALM-FIRST', true], ['mesedi', 'R1-MESEDI-SECOND', false], ['alleluia', 'R1-ALLELUIA-VERSE', true]]);
+assert.deepEqual(ch.map((x) => [x.kind, x.opening.rule_id, x.opening.applies]), [['psalm', 'R1-PSALM-FIRST', false], ['mesedi', 'R1-MESEDI-SECOND', false], ['alleluia', 'R1-ALLELUIA-VERSE', true]]);
 console.log('chant opening tests OK');
