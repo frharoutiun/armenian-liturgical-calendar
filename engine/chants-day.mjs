@@ -25,8 +25,22 @@ export function createChantsDay(rules, textStore) {
   // owner 2026-11-29: a Meseti with a Response (kc) AND a Verse (pokh) is followed by the whole psalm. Only the reference is carried here (rules.psalm_map: Armenian number -> NRSV chapter);
   // the NRSVCE text is not stored in the public repo, so `verses` stays empty on the site and the data repo's feed fills it.
   const psalmNo = (v) => { const m = /^Ps\.?\s*(\d+)/.exec(String(v.ref_arm || '')); return m ? m[1] : null; };
-  const fullPsalm = (vs) => { const kc = vs.find((v) => v.role === 'kc'), pk = vs.find((v) => v.role === 'pokh'); if (!kc || !pk) return null; const n = psalmNo(kc), pm = n && psalmNo(pk) === n && rules.psalm_map && rules.psalm_map[n]; return pm ? { psalm_arm: Number(n), nrsv_chapter: pm.nrsv_chapter, from: pm.from, to: pm.to, ref_display: pm.ref_display, verses: [] } : null; };
-  const item = (slot, rule, status, basis, verses, extra = {}) => { const vs = verses.map(tx); const both = slot === 'mesedi' && vs.some((v) => v.role === 'kc') && vs.some((v) => v.role === 'pokh'); if (both) vs.forEach((v) => { v.label = v.role === 'kc' ? 'Response' : 'Verse'; }); const fp = both ? fullPsalm(vs) : null; return { slot, rule, status, basis, source: 'zhamagirk_rule', verses: vs, ...(fp ? { full_psalm: fp } : {}), ...extra }; };   // owner: Response = gtsort (kc), Verse = pokh
+  // Owner 2026-11-29: the Meseti is the Response (kc) once, then 'Verses' = the psalm read from the verse the pokh names through the END of the psalm. The pokh is only the starting point.
+  const firstVerse = (ref) => { const m = /^Psalm\s+(\d+):(\d+)/.exec(String(ref || '')); return m ? { ch: Number(m[1]), v: Number(m[2]) } : null; };
+  const armStart = (v) => { const m = /^Ps\.?\s*\d+:(\d+)/.exec(String(v.ref_arm || '')); return m ? Number(m[1]) : null; };
+  const fullPsalm = (vs) => {
+    const kc = vs.find((v) => v.role === 'kc'), pk = vs.find((v) => v.role === 'pokh'); if (!kc || !pk) return null;
+    const n = psalmNo(kc), pm = n && psalmNo(pk) === n && rules.psalm_map && rules.psalm_map[n]; if (!pm) return null;
+    const fv = firstVerse(pk.ref_en), from = fv && fv.ch === pm.nrsv_chapter ? fv.v : (pm.from || 1), to = pm.to || pm.nrsv_last || null;
+    const a1 = armStart(pk), aLast = pm.arm_last || null, rng = (c, a, b) => (b == null || a === b ? c + ':' + a : c + ':' + a + '-' + b);
+    // Armenian verse range only when it has the same length as the NRSV range (the numberings differ by superscriptions); otherwise the Armenian psalm number alone
+    const sameLen = to != null && a1 != null && aLast != null && (aLast - a1) === (to - from);
+    const nr = to != null ? rng(pm.nrsv_chapter, from, to) : pm.nrsv_chapter + ':' + from + '-';
+    const ref_display = sameLen ? 'Psalm ' + rng(n, a1, aLast) + (String(n) === String(pm.nrsv_chapter) && a1 === from ? '' : ' [' + nr + ']') : 'Psalm ' + n + ' [' + nr + ']';
+    return { label: 'Verses', psalm_arm: Number(n), nrsv_chapter: pm.nrsv_chapter, from, to, ref_display, start_armenian: tx0(pk).armenian || null, verses: [] };
+  };
+  const tx0 = (v) => v;
+  const item = (slot, rule, status, basis, verses, extra = {}) => { let vs = verses.map(tx); const both = slot === 'mesedi' && vs.some((v) => v.role === 'kc') && vs.some((v) => v.role === 'pokh'); const fp = both ? fullPsalm(vs) : null; if (both) { vs.forEach((v) => { v.label = v.role === 'kc' ? 'Response' : 'Verse'; }); if (fp) vs = vs.filter((v) => v.role !== 'pokh'); } return { slot, rule, status, basis, source: 'zhamagirk_rule', verses: vs, ...(fp ? { full_psalm: fp } : {}), ...extra }; };   // owner: Response = gtsort (kc); the Verse (pokh) only marks where the whole psalm starts
   const alleluiaItem = (rule, status, basis, verses, alt) => item('alleluia', rule, status, basis, verses.slice(0, 1), { prefix: AL_OPEN, alternates: verses.slice(1).map(tx) });
 
   function forDay(d) { const r = forDay0(d); const rd = (d && d.readings) || [], GOS = /^(Matthew|Mark|Luke|John)\b/; if (rd.length || true) { r.items = r.items.filter((x) => !(x.slot === 'alleluia' && !rd.some((y) => GOS.test(String(y.book || '')))) && !(x.slot === 'mesedi' && !rd.length)); } return r; }

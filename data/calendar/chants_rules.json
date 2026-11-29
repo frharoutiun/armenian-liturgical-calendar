@@ -2,108 +2,144 @@
  "schema": "chants-rules/1.0",
  "psalm_map": {
   "5": {
+   "nrsv_last": 12,
+   "arm_last": 13,
    "nrsv_chapter": 5,
    "from": 1,
    "to": null,
    "ref_display": "Psalm 5"
   },
   "33": {
+   "nrsv_last": 22,
+   "arm_last": 23,
    "nrsv_chapter": 34,
    "from": 1,
    "to": null,
    "ref_display": "Psalm 33 [34]"
   },
   "37": {
+   "nrsv_last": 22,
+   "arm_last": 22,
    "nrsv_chapter": 38,
    "from": 1,
    "to": null,
    "ref_display": "Psalm 37 [38]"
   },
   "46": {
+   "nrsv_last": 9,
+   "arm_last": 10,
    "nrsv_chapter": 47,
    "from": 1,
    "to": null,
    "ref_display": "Psalm 46 [47]"
   },
   "50": {
+   "nrsv_last": 19,
+   "arm_last": 21,
    "nrsv_chapter": 51,
    "from": 1,
    "to": null,
    "ref_display": "Psalm 50 [51]"
   },
   "64": {
+   "nrsv_last": 13,
+   "arm_last": 14,
    "nrsv_chapter": 65,
    "from": 1,
    "to": null,
    "ref_display": "Psalm 64 [65]"
   },
   "65": {
+   "nrsv_last": 20,
+   "arm_last": 20,
    "nrsv_chapter": 66,
    "from": 1,
    "to": null,
    "ref_display": "Psalm 65 [66]"
   },
   "67": {
+   "nrsv_last": 35,
+   "arm_last": 36,
    "nrsv_chapter": 68,
    "from": 1,
    "to": null,
    "ref_display": "Psalm 67 [68]"
   },
   "70": {
+   "nrsv_last": 24,
+   "arm_last": 24,
    "nrsv_chapter": 71,
    "from": 1,
    "to": null,
    "ref_display": "Psalm 70 [71]"
   },
   "85": {
+   "nrsv_last": 17,
+   "arm_last": 17,
    "nrsv_chapter": 86,
    "from": 1,
    "to": null,
    "ref_display": "Psalm 85 [86]"
   },
   "95": {
+   "nrsv_last": 13,
+   "arm_last": 13,
    "nrsv_chapter": 96,
    "from": 1,
    "to": null,
    "ref_display": "Psalm 95 [96]"
   },
   "97": {
+   "nrsv_last": 9,
+   "arm_last": 9,
    "nrsv_chapter": 98,
    "from": 1,
    "to": null,
    "ref_display": "Psalm 97 [98]"
   },
   "98": {
+   "nrsv_last": 9,
+   "arm_last": 9,
    "nrsv_chapter": 99,
    "from": 1,
    "to": null,
    "ref_display": "Psalm 98 [99]"
   },
   "117": {
+   "nrsv_last": 29,
+   "arm_last": 29,
    "nrsv_chapter": 118,
    "from": 1,
    "to": null,
    "ref_display": "Psalm 117 [118]"
   },
   "118": {
+   "nrsv_last": 176,
+   "arm_last": 176,
    "nrsv_chapter": 119,
    "from": 1,
    "to": null,
    "ref_display": "Psalm 118 [119]"
   },
   "127": {
+   "nrsv_last": 6,
+   "arm_last": 6,
    "nrsv_chapter": 128,
    "from": 1,
    "to": null,
    "ref_display": "Psalm 127 [128]"
   },
   "144": {
+   "nrsv_last": 21,
+   "arm_last": 21,
    "nrsv_chapter": 145,
    "from": 1,
    "to": null,
    "ref_display": "Psalm 144 [145]"
   },
   "146": {
+   "nrsv_last": 11,
+   "arm_last": 11,
    "nrsv_chapter": 147,
    "from": 1,
    "to": 11,
@@ -558,16 +594,16 @@
      "psalm_arm": 49
     },
     {
-     "text": "e80c7e465fe6",
+     "text": "a4d616bb6bcf",
      "role": "kc",
-     "ref_arm": "Ps 50:2",
+     "ref_arm": "Ps 50:3",
      "ref_en": "Psalm 51:1",
      "psalm_arm": 50
     },
     {
-     "text": "c042c05e33d4",
+     "text": "7fcebfbda2a4",
      "role": "kc",
-     "ref_arm": "Ps 51:2",
+     "ref_arm": "Ps 51:3",
      "ref_en": "Psalm 52:1",
      "psalm_arm": 51
     }
@@ -585,9 +621,9 @@
      "psalm_arm": 52
     },
     {
-     "text": "9d427adaecd1",
+     "text": "c807f0851ac7",
      "role": "kc",
-     "ref_arm": "Ps 53:2",
+     "ref_arm": "Ps 53:3",
      "ref_en": "Psalm 54:1",
      "psalm_arm": 53
     },
@@ -639,9 +675,9 @@
      "psalm_arm": 58
     },
     {
-     "text": "0dd89fb9a910",
+     "text": "ddc57881f0cc",
      "role": "kc",
-     "ref_arm": "Ps 59:2",
+     "ref_arm": "Ps 59:3",
      "ref_en": "Psalm 60:1",
      "psalm_arm": 59
     },

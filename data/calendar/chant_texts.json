@@ -10,7 +10,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 147:12a",
-   "audio_id": "AU-c3127f244d78",
+   "audio_id": "AU-ca82c17e79a0",
    "sources": [
     "S1:hinants_weekdays"
    ],
@@ -25,7 +25,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 147:12b (psalm continues to 147:20)",
-   "audio_id": "AU-c3127f244d78",
+   "audio_id": "AU-a98449268c89",
    "sources": [
     "S1:hinants_weekdays"
    ],
@@ -70,7 +70,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 98:3",
-   "audio_id": "AU-d4eeb6d5eb81",
+   "audio_id": "AU-34c90baaf21b",
    "sources": [
     "S1:hinants_weekdays",
     "S1:fast_weekdays"
@@ -86,7 +86,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 98:1 (psalm continues)",
-   "audio_id": "AU-f5be1e70c185",
+   "audio_id": "AU-3ade511fdb25",
    "sources": [
     "S1:hinants_weekdays"
    ],
@@ -161,7 +161,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 5:12",
-   "audio_id": "AU-f6f208749961",
+   "audio_id": "AU-2955e93e684c",
    "sources": [
     "S1:hinants_weekdays"
    ],
@@ -191,7 +191,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 145:13a",
-   "audio_id": "AU-be69edd84016",
+   "audio_id": "AU-1b7f2acfca50",
    "sources": [
     "S1:fast_weekdays"
    ],
@@ -206,7 +206,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 145:13b (footnoted line in ESV; closest main-text verse 145:17)",
-   "audio_id": "AU-be69edd84016",
+   "audio_id": "AU-bd48347b4201",
    "sources": [
     "S1:fast_weekdays"
    ],
@@ -221,7 +221,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 5:7",
-   "audio_id": "AU-fe0659b6afe8",
+   "audio_id": "AU-93d890df987c",
    "sources": [
     "S1:fast_weekdays"
    ],
@@ -232,11 +232,11 @@
    "class": "plain",
    "armenian": "Պարծեսցին ի քեզ սիրելիք անուան քո, զի օրհնեսցես դու զարդարն, Տէ՛ր, որպէս զինու հաճութեամբ քով պսակեցեր զնոսա:",
    "ref_arm": "Ps 5:13",
-   "ref_en": "Psalm 5:12",
+   "ref_en": "Psalm 5:11-12",
    "english": null,
    "english_label": "NRSVCE",
-   "rsv_ref": "Psalm 5:12",
-   "audio_id": "AU-f6f208749961",
+   "rsv_ref": "Psalm 5:11-12",
+   "audio_id": "AU-b7195c25965c",
    "sources": [
     "S1:fast_weekdays"
    ],
@@ -251,7 +251,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 86:2",
-   "audio_id": "AU-9a7e051aab39",
+   "audio_id": "AU-b9cfea91a270",
    "sources": [
     "S1:fast_weekdays"
    ],
@@ -311,7 +311,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 98:1",
-   "audio_id": "AU-f5be1e70c185",
+   "audio_id": "AU-3ade511fdb25",
    "sources": [
     "S1:fast_weekdays"
    ],
@@ -431,7 +431,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 71:1-2",
-   "audio_id": "AU-1a8afc10cdf9",
+   "audio_id": "AU-6ea1e5ea71c2",
    "sources": [
     "S1:lent_weekdays",
     "S1:holy_friday_psalms"
@@ -477,7 +477,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 76:11",
-   "audio_id": "AU-932e9f263dfc",
+   "audio_id": "AU-d5cdcbd77cf3",
    "sources": [
     "S1:lent_sundays"
    ],
@@ -508,7 +508,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 66:4",
-   "audio_id": "AU-a98097107de4",
+   "audio_id": "AU-c4b2cabd50c7",
    "sources": [
     "S1:resurrection_by_mode"
    ],
@@ -584,7 +584,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 96:1b-2a",
-   "audio_id": "AU-6c5643a8eff5",
+   "audio_id": "AU-4545e5247afa",
    "sources": [
     "S1:resurrection_by_mode"
    ],
@@ -599,11 +599,11 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 68:32 (alt. 66:8)",
-   "audio_id": "AU-c2294c5367a2",
+   "audio_id": "AU-2749c60b759a",
    "sources": [
     "S1:resurrection_by_mode"
    ],
-   "footnote": null
+   "footnote": "Altered to match the original liturgical text."
   },
   "28678391461d": {
    "key": "28678391461d",
@@ -689,11 +689,11 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 65:4b-5a",
-   "audio_id": "AU-f3071ff07821",
+   "audio_id": "AU-4d48d5b7e819",
    "sources": [
     "S1:resurrection_by_mode"
    ],
-   "footnote": null
+   "footnote": "Altered to match the original liturgical text."
   },
   "a41f3e8a8b13": {
    "key": "a41f3e8a8b13",
@@ -809,7 +809,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 41:6",
-   "audio_id": "AU-88985cd4a18e",
+   "audio_id": "AU-232fa41ca212",
    "sources": [
     "S1:holy_friday_psalms"
    ],
@@ -869,7 +869,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 31:5",
-   "audio_id": "AU-8461a60da197",
+   "audio_id": "AU-9ea92d13c885",
    "sources": [
     "S1:holy_friday_psalms"
    ],
@@ -895,11 +895,11 @@
    "class": "plain",
    "armenian": "Կեցո՛ զիս, Աստուա՛ծ, զի հասին ջուրք յանձն իմ, ընկլայ ես ի խորս անդնդոց, ուր ոչ գոյ ինձ հանգիստ:",
    "ref_arm": "Ps 68:2",
-   "ref_en": "Psalm 69:1",
+   "ref_en": "Psalm 69:1-2",
    "english": null,
    "english_label": "NRSVCE",
-   "rsv_ref": "Psalm 69:1",
-   "audio_id": "AU-7fd37e51e1cb",
+   "rsv_ref": "Psalm 69:1-2",
+   "audio_id": "AU-26bceae4656f",
    "sources": [
     "S1:holy_friday_psalms"
    ],
@@ -914,7 +914,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 88:4-5",
-   "audio_id": "AU-c4c25a3e4b1f",
+   "audio_id": "AU-c08148267a56",
    "sources": [
     "S1:holy_friday_psalms"
    ],
@@ -959,7 +959,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 102:1-2",
-   "audio_id": "AU-95f5b15f960a",
+   "audio_id": "AU-7e6f78bc74f6",
    "sources": [
     "S1:holy_friday_psalms"
    ],
@@ -1180,11 +1180,11 @@
    "class": "plain",
    "armenian": "Պահեա զիս, Աստուած, զի ես ի քեզ յուսացայ. ասացի Տեառն. Տէր իմ ես դու, եւ բարիք իմ ինձ ի քէն են:",
    "ref_arm": "Ps 15:2",
-   "ref_en": "Psalm 16:1",
+   "ref_en": "Psalm 16:1-2",
    "english": null,
    "english_label": "NRSVCE",
-   "rsv_ref": "Psalm 16:1",
-   "audio_id": "AU-6f6ba006b2dc",
+   "rsv_ref": "Psalm 16:1-2",
+   "audio_id": "AU-b88ccf8c4fb1",
    "sources": [
     "S2:HIN-PS-01"
    ],
@@ -1210,11 +1210,11 @@
    "class": "plain",
    "armenian": "Սիրեցից զքեզ, Տէր, զօրութիւն իմ. Տէր հաստատիչ իմ, ապաւէն իմ եւ փրկիչ իմ:",
    "ref_arm": "Ps 17:2",
-   "ref_en": "Psalm 18:1",
+   "ref_en": "Psalm 18:1-2",
    "english": null,
    "english_label": "NRSVCE",
-   "rsv_ref": "Psalm 18:1",
-   "audio_id": "AU-3c781d09a234",
+   "rsv_ref": "Psalm 18:1-2",
+   "audio_id": "AU-d2cb3afe8ab4",
    "sources": [
     "S2:HIN-PS-01"
    ],
@@ -1285,11 +1285,11 @@
    "class": "plain",
    "armenian": "Տէր հովուեսցէ զիս, եւ ինձ ինչ ոչ պակասեսցէ: Ի վայրի դալարւոջ անդ բնակեցոյց զիս, եւ առ ջուրս հանգստեան սնոյց զիս:",
    "ref_arm": "Ps 22:2",
-   "ref_en": "Psalm 23:1",
+   "ref_en": "Psalm 23:1-2",
    "english": null,
    "english_label": "NRSVCE",
-   "rsv_ref": "Psalm 23:1",
-   "audio_id": "AU-58c5a8c1ccea",
+   "rsv_ref": "Psalm 23:1-2",
+   "audio_id": "AU-f9a0f7921317",
    "sources": [
     "S2:HIN-PS-01"
    ],
@@ -1670,11 +1670,11 @@
    ],
    "footnote": null
   },
-  "e80c7e465fe6": {
-   "key": "e80c7e465fe6",
+  "a4d616bb6bcf": {
+   "key": "a4d616bb6bcf",
    "class": "plain",
-   "armenian": "ի ժամանակի իբրեւ եկն առ նա Նաթան մարգարէ, յորժամ մտեալ էր նա առ Բերսաբէէ:",
-   "ref_arm": "Ps 50:2",
+   "armenian": "Ողորմեա ինձ, Աստուած, ըստ մեծի ողորմութեան քում, ըստ բազում գթութեան քում քաւեա զանօրէնութիւնս իմ:",
+   "ref_arm": "Ps 50:3",
    "ref_en": "Psalm 51:1",
    "english": null,
    "english_label": "NRSVCE",
@@ -1685,16 +1685,16 @@
    ],
    "footnote": null
   },
-  "c042c05e33d4": {
-   "key": "c042c05e33d4",
+  "7fcebfbda2a4": {
+   "key": "7fcebfbda2a4",
    "class": "plain",
-   "armenian": "ի ժամանակի զի եկն Դովեկ Եդովմայեցի պատմեաց Սաւուղի, թէ Ահաւասիկ Դաւիթ ի տան Աքիմելիքայ է:",
-   "ref_arm": "Ps 51:2",
+   "armenian": "Զի՞ պարծի ի չարութեան, հզօր, զանօրէնութիւն:",
+   "ref_arm": "Ps 51:3",
    "ref_en": "Psalm 52:1",
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 52:1",
-   "audio_id": "AU-54a8f78c9178",
+   "audio_id": "AU-e9762c5e8531",
    "sources": [
     "S2:HIN-PS-01"
    ],
@@ -1709,17 +1709,17 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 53:1",
-   "audio_id": "AU-960bfe215027",
+   "audio_id": "AU-375afceec73f",
    "sources": [
     "S2:HIN-PS-01"
    ],
    "footnote": null
   },
-  "9d427adaecd1": {
-   "key": "9d427adaecd1",
+  "c807f0851ac7": {
+   "key": "c807f0851ac7",
    "class": "plain",
-   "armenian": "ի ժամանակի զի եկին Զիփացիքն, եւ ասեն ցՍաւուղ. Ահաւասիկ Դաւիթ թաքուցեալ նստի առ մեզ:",
-   "ref_arm": "Ps 53:2",
+   "armenian": "Աստուած, յանուան քում կեցո զիս, եւ ի զօրութեան քում իրաւ արա ինձ:",
+   "ref_arm": "Ps 53:3",
    "ref_en": "Psalm 54:1",
    "english": null,
    "english_label": "NRSVCE",
@@ -1805,11 +1805,11 @@
    ],
    "footnote": null
   },
-  "0dd89fb9a910": {
-   "key": "0dd89fb9a910",
+  "ddc57881f0cc": {
+   "key": "ddc57881f0cc",
    "class": "plain",
-   "armenian": "ի ժամանակի զի հրձիգ արար նա զՄիջագետս եւ զԱսորեստանն Սոբողայ, եւ ի դարձին հարկանէր Յովաբ զձորն Աղտից յերկոտասան հազարս. արձանագիր. Սաղմոս Դաւթի:",
-   "ref_arm": "Ps 59:2",
+   "armenian": "Աստուած, մերժեցեր եւ աւերեցեր զմեզ, բարկացար եւ գթասցիս ի մեզ:",
+   "ref_arm": "Ps 59:3",
    "ref_en": "Psalm 60:1",
    "english": null,
    "english_label": "NRSVCE",
@@ -1901,11 +1901,11 @@
    "class": "plain",
    "armenian": "Աղաղակեցէք առ Աստուած ամենայն երկիր. սաղմոս ասացէք անուան նորա, եւ տուք զփառս օրհնութեան նորա:",
    "ref_arm": "Ps 65:2",
-   "ref_en": "Psalm 66:1",
+   "ref_en": "Psalm 66:1-2",
    "english": null,
    "english_label": "NRSVCE",
-   "rsv_ref": "Psalm 66:1",
-   "audio_id": "AU-f3f7ab4afb5a",
+   "rsv_ref": "Psalm 66:1-2",
+   "audio_id": "AU-f28fb03b22c2",
    "sources": [
     "S2:HIN-PS-01"
    ],
@@ -1946,11 +1946,11 @@
    "class": "plain",
    "armenian": "Կեցո զիս, Աստուած, զի հասին ջուրք յանձն իմ, ընկլայ ես ի խորս անդնդոց, ուր ոչ գոյ ինձ հանգիստ:",
    "ref_arm": "Ps 68:2",
-   "ref_en": "Psalm 69:1",
+   "ref_en": "Psalm 69:1-2",
    "english": null,
    "english_label": "NRSVCE",
-   "rsv_ref": "Psalm 69:1",
-   "audio_id": "AU-7fd37e51e1cb",
+   "rsv_ref": "Psalm 69:1-2",
+   "audio_id": "AU-26bceae4656f",
    "sources": [
     "S2:HIN-PS-01"
    ],
@@ -1976,11 +1976,11 @@
    "class": "plain",
    "armenian": "Ի քեզ, Տէր, յուսացայ, մի՛ ամաչեցից յաւիտեան, յարդարութեան քում փրկեա զիս եւ ապրեցո զիս. խոնարհեցո առ իս զունկն քո, եւ կեցո զիս:",
    "ref_arm": "Ps 70:2",
-   "ref_en": "Psalm 71:1",
+   "ref_en": "Psalm 71:1-2",
    "english": null,
    "english_label": "NRSVCE",
-   "rsv_ref": "Psalm 71:1",
-   "audio_id": "AU-e227fd4cfd60",
+   "rsv_ref": "Psalm 71:1-2",
+   "audio_id": "AU-1a8afc10cdf9",
    "sources": [
     "S2:HIN-PS-01"
    ],
@@ -1991,11 +1991,11 @@
    "class": "plain",
    "armenian": "Աստուած, զիրաւունս քո արքայի տուր, եւ զարդարութիւնս քո որդւոյ թագաւորի, դատել զժողովուրդս քո արդարութեամբ, եւ զաղքատս քո իրաւամբք:",
    "ref_arm": "Ps 71:2",
-   "ref_en": "Psalm 72:1",
+   "ref_en": "Psalm 72:1-2",
    "english": null,
    "english_label": "NRSVCE",
-   "rsv_ref": "Psalm 72:1",
-   "audio_id": "AU-906e7f68ae96",
+   "rsv_ref": "Psalm 72:1-2",
+   "audio_id": "AU-7fa19d93d31f",
    "sources": [
     "S2:HIN-PS-01"
    ],
@@ -2040,11 +2040,11 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 75:1",
-   "audio_id": "AU-a0e476d6ed6c",
+   "audio_id": "AU-d50116866fe8",
    "sources": [
     "S2:HIN-PS-01"
    ],
-   "footnote": null
+   "footnote": "Altered to match the original liturgical text."
   },
   "698e77dbcd52": {
    "key": "698e77dbcd52",
@@ -2201,11 +2201,11 @@
    "class": "plain",
    "armenian": "Հիմունք նորա ի լեառն սուրբ նորա. սիրէ Տէր զդրունս Սիոնի առաւել քան զամենայն յարկսն Յակոբայ:",
    "ref_arm": "Ps 86:2",
-   "ref_en": "Psalm 87:1",
+   "ref_en": "Psalm 87:1-2",
    "english": null,
    "english_label": "NRSVCE",
-   "rsv_ref": "Psalm 87:1",
-   "audio_id": "AU-ab61864ce6a3",
+   "rsv_ref": "Psalm 87:1-2",
+   "audio_id": "AU-5f64ee34205d",
    "sources": [
     "S2:HIN-PS-01"
    ],
@@ -2265,11 +2265,11 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 91:1",
-   "audio_id": "AU-90c7d447eadb",
+   "audio_id": "AU-2e98c7fbf368",
    "sources": [
     "S2:HIN-PS-01"
    ],
-   "footnote": null
+   "footnote": "Altered to match the original liturgical text."
   },
   "e676e33ba663": {
    "key": "e676e33ba663",
@@ -2295,7 +2295,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 93:1",
-   "audio_id": "AU-e9fd835b72d1",
+   "audio_id": "AU-5d0add65e657",
    "sources": [
     "S2:HIN-PS-01"
    ],
@@ -2520,7 +2520,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 108:1",
-   "audio_id": "AU-c8ac62f97916",
+   "audio_id": "AU-00702dd9781b",
    "sources": [
     "S2:HIN-PS-01"
    ],
@@ -2531,11 +2531,11 @@
    "class": "plain",
    "armenian": "Աստուած օրհնութեան իմոյ, մի՛ լռեր, զի բերան մեղաւորի, բերան նենգաւորի բացաւ ի վերայ իմ. խօսեցան զինէն լեզուաւ նենգաւորաւ:",
    "ref_arm": "Ps 108:2",
-   "ref_en": "Psalm 109:1",
+   "ref_en": "Psalm 109:1-2",
    "english": null,
    "english_label": "NRSVCE",
-   "rsv_ref": "Psalm 109:1",
-   "audio_id": "AU-9622e8c64347",
+   "rsv_ref": "Psalm 109:1-2",
+   "audio_id": "AU-2a1c414e04df",
    "sources": [
     "S2:HIN-PS-01"
    ],
@@ -2565,7 +2565,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 111:1",
-   "audio_id": "AU-51fb62b9fea4",
+   "audio_id": "AU-925c3ada763b",
    "sources": [
     "S2:HIN-PS-01"
    ],
@@ -2580,7 +2580,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 112:1",
-   "audio_id": "AU-cd02fe6af44c",
+   "audio_id": "AU-da99a76d76f9",
    "sources": [
     "S2:HIN-PS-01"
    ],
@@ -2595,7 +2595,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 113:1",
-   "audio_id": "AU-2a33705641e6",
+   "audio_id": "AU-1264d11aac9c",
    "sources": [
     "S2:HIN-PS-01"
    ],
@@ -2846,11 +2846,11 @@
    "class": "plain",
    "armenian": "Ի խորոց կարդացի առ քեզ, Տէր. Տէր, լուր ձայնի իմում. եղիցին ականջք քո, ի լսել զձայն աղօթից իմոց:",
    "ref_arm": "Ps 129:2",
-   "ref_en": "Psalm 130:1",
+   "ref_en": "Psalm 130:1-2",
    "english": null,
    "english_label": "NRSVCE",
-   "rsv_ref": "Psalm 130:1",
-   "audio_id": "AU-48963b4e74ff",
+   "rsv_ref": "Psalm 130:1-2",
+   "audio_id": "AU-5f13732b37fb",
    "sources": [
     "S2:HIN-PS-01"
    ],
@@ -2925,7 +2925,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 135:1",
-   "audio_id": "AU-27c1825d6284",
+   "audio_id": "AU-fb1124c006b7",
    "sources": [
     "S2:HIN-PS-01"
    ],
@@ -3015,11 +3015,11 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 141:1",
-   "audio_id": "AU-837247ebab80",
+   "audio_id": "AU-295e009eb1b2",
    "sources": [
     "S2:HIN-PS-01"
    ],
-   "footnote": null
+   "footnote": "Altered to match the original liturgical text."
   },
   "7f83a0bba6a3": {
    "key": "7f83a0bba6a3",
@@ -3086,11 +3086,11 @@
    "class": "plain",
    "armenian": "Օրհնեա, անձն իմ, զՏէր. օրհնեցից զՏէր ի կեանս իմ, սաղմոս ասացից Աստուծոյ իմոյ մինչեւ եմ ես:",
    "ref_arm": "Ps 145:2",
-   "ref_en": "Psalm 146:1",
+   "ref_en": "Psalm 146:1-2",
    "english": null,
    "english_label": "NRSVCE",
-   "rsv_ref": "Psalm 146:1",
-   "audio_id": "AU-8584038bacff",
+   "rsv_ref": "Psalm 146:1-2",
+   "audio_id": "AU-8b9b73bbda6e",
    "sources": [
     "S2:HIN-PS-01"
    ],
@@ -3135,7 +3135,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 148:1",
-   "audio_id": "AU-c899c10dafc1",
+   "audio_id": "AU-af65f22bdb64",
    "sources": [
     "S2:HIN-PS-01"
    ],
@@ -3150,7 +3150,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 149:1",
-   "audio_id": "AU-45b690cb0c06",
+   "audio_id": "AU-3553cf69ace9",
    "sources": [
     "S2:HIN-PS-01"
    ],
@@ -3165,7 +3165,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 150:1",
-   "audio_id": "AU-939bd1412dad",
+   "audio_id": "AU-8c713fd2ab0a",
    "sources": [
     "S2:HIN-PS-01"
    ],
@@ -3180,7 +3180,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 102:13",
-   "audio_id": "AU-53d3c749a891",
+   "audio_id": "AU-9838d0954fb2",
    "sources": [
     "S2:ALL-AL-01"
    ],
@@ -3195,7 +3195,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 47:7",
-   "audio_id": "AU-4f9c2806ad28",
+   "audio_id": "AU-9e0427c0a2d8",
    "sources": [
     "S2:ALL-AL-01"
    ],
@@ -3210,7 +3210,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 149:1",
-   "audio_id": "AU-131316ce9233",
+   "audio_id": "AU-34e66677b29a",
    "sources": [
     "S2:ALL-AL-01"
    ],
@@ -3225,7 +3225,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 47:1",
-   "audio_id": "AU-e1eca8fd7a9a",
+   "audio_id": "AU-6d2fc363a3f8",
    "sources": [
     "S2:ALL-AL-01"
    ],
@@ -3240,7 +3240,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 85:6",
-   "audio_id": "AU-e286a3323362",
+   "audio_id": "AU-7c4fb5bc8141",
    "sources": [
     "S2:ALL-AL-01"
    ],
@@ -3255,11 +3255,11 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 7:6-7",
-   "audio_id": "AU-19d7d53f0386",
+   "audio_id": "AU-7cf93a0d3d31",
    "sources": [
     "S2:ALL-AL-01"
    ],
-   "footnote": null
+   "footnote": "Altered to match the original liturgical text."
   },
   "b2d2c1d7a9f5": {
    "key": "b2d2c1d7a9f5",
@@ -3270,7 +3270,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 149:2",
-   "audio_id": "AU-47faa3e8e01e",
+   "audio_id": "AU-c41640159535",
    "sources": [
     "S2:ALL-AL-01"
    ],
@@ -3285,7 +3285,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 66:5",
-   "audio_id": "AU-3e16d4c83bd5",
+   "audio_id": "AU-4fe65b4211f1",
    "sources": [
     "S2:ALL-AL-01"
    ],
@@ -3300,7 +3300,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 85:1",
-   "audio_id": "AU-88e40ccbbf37",
+   "audio_id": "AU-3f95e9dfbe3c",
    "sources": [
     "S2:ALL-AL-01"
    ],
@@ -3315,7 +3315,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 68:1",
-   "audio_id": "AU-52f36066671f",
+   "audio_id": "AU-0fdd9757f5e1",
    "sources": [
     "S2:ALL-AL-01"
    ],
@@ -3330,7 +3330,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 143:10",
-   "audio_id": "AU-b24a4dd3348b",
+   "audio_id": "AU-dc563bb6718b",
    "sources": [
     "S2:ALL-AL-02"
    ],
@@ -3345,7 +3345,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 143:11",
-   "audio_id": "AU-d97a5821f083",
+   "audio_id": "AU-c631a3d71ed2",
    "sources": [
     "S2:ALL-AL-02",
     "S2:HIN-AL-03"
@@ -3361,7 +3361,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 6:1 or Ps 38:1",
-   "audio_id": "AU-32499b327e0b",
+   "audio_id": "AU-a80815ba41c4",
    "sources": [
     "S2:ALL-AL-02"
    ],
@@ -3376,7 +3376,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 119:133",
-   "audio_id": "AU-cc82032f2822",
+   "audio_id": "AU-7ac3b6bceec6",
    "sources": [
     "S2:ALL-AL-02"
    ],
@@ -3391,7 +3391,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 55:4",
-   "audio_id": "AU-f51dd038870f",
+   "audio_id": "AU-bf774a4621f0",
    "sources": [
     "S2:ALL-AL-02"
    ],
@@ -3406,7 +3406,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 6:4",
-   "audio_id": "AU-3c1552ae7e9c",
+   "audio_id": "AU-29b57cd30812",
    "sources": [
     "S2:ALL-AL-02"
    ],
@@ -3421,7 +3421,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 25:11",
-   "audio_id": "AU-211738ac434b",
+   "audio_id": "AU-96dc4808a1a7",
    "sources": [
     "S2:ALL-AL-02"
    ],
@@ -3436,7 +3436,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 6:2",
-   "audio_id": "AU-a2a064c98b76",
+   "audio_id": "AU-6200d31a9428",
    "sources": [
     "S2:ALL-AL-02",
     "S2:HIN-AL-03"
@@ -3452,7 +3452,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 25:6",
-   "audio_id": "AU-6e034af03862",
+   "audio_id": "AU-34fbfffe0404",
    "sources": [
     "S2:ALL-AL-02"
    ],
@@ -3463,11 +3463,11 @@
    "class": "alleluia",
    "armenian": "Զմեղս մանկութեան իմոյ եւ զանգիտութեան իմոյ մի՛ յիշեր. այլ յիշեա՛ զիս, Տէ՛ր, ըստ ողորմութեան քում՝ վասն քաղցրութեան քոյ, զի քաղցր եւ ուղիղ ես",
    "ref_arm": "Ps 24:7",
-   "ref_en": "Psalm 25:7",
+   "ref_en": "Psalm 25:7-8",
    "english": null,
    "english_label": "NRSVCE",
-   "rsv_ref": "Psalm 25:7",
-   "audio_id": "AU-d84b0be6907c",
+   "rsv_ref": "Psalm 25:7-8",
+   "audio_id": "AU-70af8f691334",
    "sources": [
     "S2:ALL-AL-02"
    ],
@@ -3482,7 +3482,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 138:8",
-   "audio_id": "AU-ea60071e4bff",
+   "audio_id": "AU-d2879c8f2c15",
    "sources": [
     "S2:ALL-AL-02"
    ],
@@ -3497,7 +3497,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 142:5",
-   "audio_id": "AU-7afdbc2324ad",
+   "audio_id": "AU-1ebd694de22d",
    "sources": [
     "S2:ALL-AL-02"
    ],
@@ -3512,7 +3512,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 147:12",
-   "audio_id": "AU-a91ac574b93a",
+   "audio_id": "AU-e5f445044fcb",
    "sources": [
     "S2:HIN-AL-01"
    ],
@@ -3527,7 +3527,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 21:1",
-   "audio_id": "AU-a597b5e52574",
+   "audio_id": "AU-6f4602158ce0",
    "sources": [
     "S2:HIN-AL-01"
    ],
@@ -3542,7 +3542,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 65:1",
-   "audio_id": "AU-2e47f0e0ba51",
+   "audio_id": "AU-18d9aa296df4",
    "sources": [
     "S2:HIN-AL-01"
    ],
@@ -3557,7 +3557,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 15:1",
-   "audio_id": "AU-0c784bfafaa5",
+   "audio_id": "AU-f494795215ea",
    "sources": [
     "S2:HIN-AL-01"
    ],
@@ -3572,7 +3572,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 93:1",
-   "audio_id": "AU-2b0b97f4201f",
+   "audio_id": "AU-5bb1c548749c",
    "sources": [
     "S2:HIN-AL-01"
    ],
@@ -3587,7 +3587,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 81:1",
-   "audio_id": "AU-05e46e8b0d11",
+   "audio_id": "AU-de6227419fc0",
    "sources": [
     "S2:HIN-AL-01"
    ],
@@ -3602,7 +3602,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 24:7",
-   "audio_id": "AU-2e72d58a62e5",
+   "audio_id": "AU-3f8f8f913446",
    "sources": [
     "S2:HIN-AL-02"
    ],
@@ -3617,7 +3617,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 33:5-6",
-   "audio_id": "AU-9cc51a571528",
+   "audio_id": "AU-955e33d19475",
    "sources": [
     "S2:HIN-AL-03"
    ],
@@ -3632,7 +3632,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 95:1",
-   "audio_id": "AU-f0ac0c28e3d9",
+   "audio_id": "AU-eb09fc531f0e",
    "sources": [
     "S2:HIN-AL-03",
     "S2:ALL-AL-03"
@@ -3648,7 +3648,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 96:1; 100:2",
-   "audio_id": "AU-83bf217578bd",
+   "audio_id": "AU-0237a14a36c0",
    "sources": [
     "S2:HIN-AL-03"
    ],
@@ -3663,7 +3663,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 132:1",
-   "audio_id": "AU-7e53525d71cc",
+   "audio_id": "AU-832b474e6072",
    "sources": [
     "S2:HIN-AL-03"
    ],
@@ -3678,7 +3678,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 68:26",
-   "audio_id": "AU-a42545d687d6",
+   "audio_id": "AU-de2396c05ea6",
    "sources": [
     "S2:HIN-AL-03"
    ],
@@ -3693,7 +3693,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 96:1-2",
-   "audio_id": "AU-69461398513d",
+   "audio_id": "AU-8759807d84ec",
    "sources": [
     "S2:ALL-AL-03"
    ],
@@ -3708,7 +3708,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 89:19-20",
-   "audio_id": "AU-207f9ea0b47c",
+   "audio_id": "AU-fd7b08823405",
    "sources": [
     "S2:ALL-AL-03"
    ],
@@ -3723,7 +3723,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 100:1-2",
-   "audio_id": "AU-89ff8efc732b",
+   "audio_id": "AU-89056918ceb2",
    "sources": [
     "S2:ALL-AL-04"
    ],
@@ -3738,7 +3738,7 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 122:2",
-   "audio_id": "AU-1a3db90c6f1d",
+   "audio_id": "AU-6587271365d7",
    "sources": [
     "S2:review-RC:Zatkin"
    ],
