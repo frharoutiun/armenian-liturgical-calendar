@@ -231,7 +231,19 @@ function settlePart(box, idx, part) {
 }
 async function apocPart(box, idx, rec) {
   const ai = await getAudio();
-  const e = ai && ai.by_citation && ai.by_citation[rec.exactKey || rec.key];
+  let e = ai && ai.by_citation && ai.by_citation[rec.exactKey || rec.key];
+  // Round 4: the exact/segment key can be a renumbered (NRSVCE) or one-verse sibling whose `text` list is empty while the clip sits under the printed full range
+  // (Judith 15:7-16:3, Esther 10:4-9, Daniel 3:1-90): use the same-book citation with a clip that overlaps the passage most.
+  if (ai && ai.by_citation && (!e || !(e.text || []).length) && rec.segment && rec.segment.book) {
+    const sg = rec.segment, nb = normBook(sg.book); let best = null, bestN = 0;
+    for (const [k, v] of Object.entries(ai.by_citation)) {
+      const x = /^(.+)\|(\d+):(\d+)-(\d+):(\d+)$/.exec(k); if (!x || normBook(x[1]) !== nb || !(v.text || []).length) continue;
+      const a = [+x[2], +x[3]], b = [+x[4], +x[5]], lo = cmp(a, [sg.ch1, sg.v1]) > 0 ? a : [sg.ch1, sg.v1], hi = cmp(b, [sg.ch2, sg.v2]) < 0 ? b : [sg.ch2, sg.v2];
+      if (cmp(lo, hi) > 0) continue;
+      const n = (hi[0] - lo[0]) * 1000 + (hi[1] - lo[1]) + 1; if (n > bestN) { bestN = n; best = v; }
+    }
+    if (best) e = best;
+  }
   settlePart(box, idx, e ? { kind: "apoc", introText: e.intro_text, introClip: e.intro, clips: e.text || [] } : null);
 }
 async function finalizeAudio(box) {
@@ -451,7 +463,7 @@ async function afterRender(day, root) {
   const arak = await getArakAttr();
   const msg = "Canonical English scripture is the ESV, loaded live from the ACHR website (achrct.org) under the church's Crossway licence; it is not stored on this site. "
     + (apoc && attr.english ? attr.english.copyright + " " : "")
-    + (arak ? "Armenian scripture verses: " + arak.armenian_text + " English verses shown beside chants are the King James Version (public domain). " : "Armenian reading text is from the Jashots. ")
+    + (arak ? "Armenian scripture verses: " + arak.armenian_text + " English verses shown beside the Psalm, Mesedi and Alleluia are the King James Version (public domain). " : "Armenian reading text is from the Jashots. ")
     + "Hymn text of the Sharagnots supplement is the Unicode edition prepared by Fr Ghevond Ajemian, checked against the printed scan; Krapar sections are from the Krapar Sharagnots. The Armenian Bible text (Arak29) and the Sharagnots Unicode text are used with permission. Audio: the short spoken introductions are AI-generated speech; the canonical passages are the human-read ESV audio from Crossway. This is a draft: items marked needs review are not confirmed.";
   art.insertAdjacentHTML("beforeend", `<p class="cal-foot cal-rsv-note">${esc(msg)}</p>`);
 }

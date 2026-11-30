@@ -38,11 +38,11 @@ assert.equal(part(c, bk, 'jashoo').hymns[0].hymnId, 'SH808bbaf980');
 // hymn with comm_text (v2 scope): Sahak and Hovsep
 const sd = dates('2027-06-01', 40).find((d) => (day(base, d).commemorations || []).some((y) => /Սահակայ/.test(y.armenian || '')));
 if (sd) { c = await cal(doc(D('t-h', 'hymn', { part: 'jashoo', comm_text: 'Սահակայ եւ Յովսեփայ' }, { hymnId: 'SH3aafac72a7' }))); assert.equal(part(c, sd, 'jashoo').hymns[0].hymnId, 'SH3aafac72a7'); }
-// collision switch: 2026-12-05 the second record's readings become main
+// collision switch: 2026-10-27 the second record's readings become main (J2: 2026-12-05 is now decided by the printed lists, data/calendar/collision_governing.json, so the switch is tested on a day the first-commemoration rule still governs)
 const keys = (x, d) => day(x, d).readings.map((r) => r.citationKey);
-const kBase = keys(base, '2026-12-05');   // switch flags are process-global (read at resolve time): read the baseline first
+const kBase = keys(base, '2026-10-27');   // switch flags are process-global (read at resolve time): read the baseline first
 c = await cal(doc(D('t-sw2', 'switch', { area: 'engine' }, { flag: '__F10_COLL_SECOND_ON', value: true })));
-assert.ok(!kBase.includes('Ezekiel 3:16-19') && keys(c, '2026-12-05').includes('Ezekiel 3:16-19'));
+assert.ok(!kBase.includes('Isaiah 66:18-21') && keys(c, '2026-10-27').includes('Isaiah 66:18-21'));
 // invalid kinds / flags are ignored
 c = await cal(doc(D('t-bad', 'switch', { area: 'engine' }, { flag: '__F10_NOT_ALLOWED', value: true }))); assert.equal(globalThis.__F10_NOT_ALLOWED, undefined);
 for (const f of FLAGS) delete globalThis[f]; delete globalThis.__F10_OWNERDEC;

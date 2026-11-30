@@ -28,7 +28,7 @@ for (const [fam, modes] of [['alleluia/martyrs', ['ԱՁ', 'ԱԿ', 'ԲՁ', 'ԲԿ'
 }
 ok('all listed family/mode pairs resolve');
 const miss = resolveGeneric({ kind: 'alleluia', category: 'martyrs' }, { mode: 'ԴՁ' }, table);
-assert.equal(miss.status, 'unresolved'); assert(/no entry for mode ԴՁ/.test(miss.why)); ok('martyrs ԴՁ is absent from the typed Zhamagirk and says so');
+assert.equal(miss.status, 'resolved'); assert(/^Արդարքն որպէս զարմաւենիս/.test(miss.entries[0].armenian_full)); ok('martyrs ԴՁ resolves since round 3 (Echmiadzin Zhamagirk p.362 label restored by pipeline/s166)');
 assert.equal(resolveGeneric({ kind: 'alleluia', category: 'martyrs' }, {}, table).why, 'mode not determined'); ok('no mode: "mode not determined", no guess');
 assert.equal(resolveGeneric({ kind: 'alleluia', category: 'by_day' }, { mode: 'ԳՁ', weekday: 'Mon' }, table).why, 'category not determined'); ok('no category: "category not determined", no guess');
 const bare = resolveGeneric({ kind: 'alleluia', category: 'by_day', by_record: { 7: { category: 'fast_days', method: 'title_pattern', confidence: 0.8, alternatives: [], why: 'x', record_name: 'Չորեքշաբաթ պահոց' } } }, { mode: 'ԲԿ', recordOrdinal: 7 }, table);

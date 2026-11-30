@@ -200,6 +200,8 @@ export async function createCalendar(opts = {}) {
     return null;
   };
   const ordinaryTable = globalThis.__F10_TABLE || await loadData('ordinary_sets.json').catch(() => ({ rules: [] }));   // F10: hymns by rule where the Tonatsoyts names none
+  const svcOver = await loadData('record_service_overrides.json').catch(() => ({ keys: {} }));   // J2 readings audit
+  const collisionGov = await loadData('collision_governing.json').catch(() => ({ pairs: [] }));   // J2 readings audit
   const orhSeries = await loadData('orhnutyun_series.json').catch(() => ({ series: {} }));   // F9: the book's penitential and martyrs Orhnutyun by mode
   const chantsRulesData = await loadData('chants_rules.json').catch(() => null), chantTexts = await loadData('chant_texts.json').catch(() => ({ texts: {} }));   // J2: book-rule chants (Zhamagirk tables)
   const chantsDay = createChantsDay(chantsRulesData, chantTexts);
@@ -276,6 +278,9 @@ export async function createCalendar(opts = {}) {
       const lab = ({ Jashoo: ['jashoo', 'Divine Liturgy (Synaxis)'], Morning: ['other', 'Matins (Morning)'], Evening: ['other', 'Vespers (Evening)'], Night: ['other', 'Night'], Dismissal: ['other', 'Dismissal'] })[reading.service];
       return { class: lab ? lab[0] : 'other', label: lab ? lab[1] : reading.service, basis: 'service printed with the citation in Hador 1', share: 1, confident: true, level: 'printed' };
     }
+    // J2 readings audit: the printed Jashoo lists of the directories beat the tables' plurality where they contradict it on every observed day (data/calendar/record_service_overrides.json). Kill switch __J2_SVCOVER_OFF.
+    const so = !globalThis.__J2_SVCOVER_OFF && k && svcOver.keys[`${reading.ordinal}|${k}`];
+    if (so) return { class: so.class, label: so.label, basis: `printed Jashoo lists of the yearly directories: ${so.evidence.printed_on} of ${so.evidence.directory_days} observed days (${so.evidence.years.join(', ')}); the lectionary-table plurality said otherwise`, share: 1, confident: true, level: 'record+passage:printed_directories', alternatives: so.was.map((c) => ({ class: c[0], label: c[1], n: c[2] })) };
     const rs = k && recService.keys[`${reading.ordinal}|${k}`];
     if (rs) {
       const tot = rs.reduce((a, c) => a + c[2], 0), top = rs[0], share = top[2] / tot;
@@ -297,7 +302,7 @@ export async function createCalendar(opts = {}) {
   function readingView(r, role) {
     const k = citeKey(r), ie = indexEntry(r), e = ie && ie.entries[0];
     return {
-      verbatimArmenian: r.verbatim, passage: { book: r.book, ch1: r.ch1, v1: r.v1, ch2: r.ch2, v2: r.v2, segments: r.segments }, citationKey: k, citationEn: e && !BOOK_ALIAS[String(r.book || '').trim().toLowerCase()] ? (ie.exact ? e.citation_en : ie.entries.map((x) => x.citation_en).join(' + ')) : citationEnglish(r), citationEnSource: e && !BOOK_ALIAS[String(r.book || '').trim().toLowerCase()] ? 'jashots index' : 'composed from the parsed passage', citationIndexMatch: ie ? (ie.exact ? 'exact' : 'overlapping passages (the tables split or merge the range differently)') : 'none', book: r.book || null, bookHy: r.book_hy || null, kind: r.kind || null, recordOrdinal: r.ordinal, role: role || null,
+      verbatimArmenian: r.verbatim, passage: { book: r.book, ch1: r.ch1, v1: r.v1, ch2: r.ch2, v2: r.v2, segments: r.segments }, citationKey: k, citationEn: e && !BOOK_ALIAS[String(r.book || '').trim().toLowerCase()] ? (ie.exact ? e.citation_en : (globalThis.__R4_OVERLAPCITE_OFF ? ie.entries.map((x) => x.citation_en).join(' + ') : citationEnglish(r))) : citationEnglish(r), citationEnSource: e && !BOOK_ALIAS[String(r.book || '').trim().toLowerCase()] && (ie.exact || globalThis.__R4_OVERLAPCITE_OFF) ? 'jashots index' : 'composed from the parsed passage', citationIndexMatch: ie ? (ie.exact ? 'exact' : 'overlapping passages (the tables split or merge the range differently)') : 'none', book: r.book || null, bookHy: r.book_hy || null, kind: r.kind || null, recordOrdinal: r.ordinal, role: role || null,
       qualifiers: r.qualifiers || [], status: r.status, endPrinted: r.end_source === 'printed', flags: r.flags || [], needsPageCheck: !!(r.flags && r.flags.length) || !!r.reason, reason: r.reason || null,
       service: serviceFor(r),
       // Armenian Bible text (Arak29, 1895) is looked up in this shard by this key; versification is the Armenian-vs-English numbering check
@@ -320,6 +325,12 @@ export async function createCalendar(opts = {}) {
     // 2001-2040: the first commemoration's readings are in the lectionary tables on 96% of days, a later commemoration's on 0-13% (G2_REPORT.md).
     const dayComm = items.filter((x) => x.role === 'day' && (x.readings || []).length > 0 && rb.H1.get(x.ordinal) && rb.H1.get(x.ordinal).kind === 'commemoration').map((x) => x.ordinal).sort((a, b) => a - b);
     const secondaryComm = new Set(typeof process !== 'undefined' && process.env && process.env.CALGEN_NO_COLLISION === '1' ? [] : (globalThis.__F10_COLL_SECOND_ON ? dayComm.slice(0, -1) : dayComm.slice(1)));
+    // J2 readings audit: record PAIRS whose governing member is decided by the printed Jashoo lists / Andy+Vemkar (data/calendar/collision_governing.json), applied on top of the first-commemoration rule. Kill switch __J2_COLLGOV_OFF.
+    const pairSecond = new Set();
+    if (!globalThis.__J2_COLLGOV_OFF) {
+      const present = new Set(items.filter((x) => x.role === 'day' && (x.readings || []).length > 0).map((x) => x.ordinal));
+      for (const pr of (collisionGov.pairs || [])) if ((!pr.md || pr.md === String(day.date).slice(5)) && pr.records.every((r) => present.has(r))) for (const r of pr.records) { if (r === pr.governs) secondaryComm.delete(r); else pairSecond.add(r); }
+    }
     for (const it of items) {
       const itemViews = (it.readings || []).map((r0) => readingView(((r1) => repairReading(chapterVerses, bookEn(r1.book), r1))(repairBook(chapterVerses, r0)), it.role));
       // An Old Testament reading the Jashots index does not know (the opening Wisdom / Song of Songs reading printed with the 'Առակ' head) belongs to the
@@ -337,7 +348,7 @@ export async function createCalendar(opts = {}) {
       for (const v of itemViews) v.record = it.ordinal;   // the Hador 1 record this reading was parsed from (collision-day analysis)
       // readings added after a page break (L1 readings4/5) are looked up in the Gospel page table like supplements (generic key), not under the record: the table was built before they were known
       for (const v of itemViews) if ((v.flags || []).some((f) => /^added_after_page_break/.test(f))) v.recordOrdinal = null;
-      if (secondaryComm.has(it.ordinal)) { for (const v of itemViews) { v.flags = [...new Set([...(v.flags || []), 'collision_secondary_commemoration'])]; secondaryReadings.push(v); } continue; }
+      if (secondaryComm.has(it.ordinal) || pairSecond.has(it.ordinal)) { for (const v of itemViews) { v.flags = [...new Set([...(v.flags || []), pairSecond.has(it.ordinal) ? 'collision_secondary_pair' : 'collision_secondary_commemoration'])]; secondaryReadings.push(v); } continue; }
       readings.push(...itemViews);
       // round 3: a record the Tonatsoyts leaves silent may carry a chant its linked Jashots call prints (chants_layer.json record_supplement; machine-proposed link, flagged)
       for (const c of [...(it.chants || []), ...(((chantsLayer.record_supplement || {})[String(it.ordinal)]) || [])]) chants.push({ recordOrdinal: it.ordinal, role: it.role, kind: c.kind, service: c.service, verbatim: c.verbatim, incipit: c.incipit, psalm: c.psalm_number, flags: c.flags || [] });
@@ -346,9 +357,13 @@ export async function createCalendar(opts = {}) {
     // Not on Saturday or Sunday, not on Dec 9 (Vemkar never appends). Hador 1 is silent: majority-of-sources. Kill switch __F10_DISPSERIES_OFF.
     if (!globalThis.__F10_OFF && !globalThis.__F10_DISPSERIES_OFF && (day.records || []).some((o) => o === 262 || o === 336) && !['Sat', 'Sun'].includes(day.weekday)) {
       try {
-        const ord = displacedRecord((dd) => engineResolveDay(rb, t + dd * core.DAY), [1, 31, 32, 116, 262, 336, 358]);
+        let ord = displacedRecord((dd) => engineResolveDay(rb, t + dd * core.DAY), [1, 31, 32, 116, 262, 336, 358]);
+        // J2 readings audit: on a MONDAY the previous ordinary day is the Sunday record (not consecutive), so the series Monday is the record just before Tuesday's (Sep 8 2031 -> 'first day of the Fast of the Holy Cross', Nov 21 -> 'first day of Advent'); checked against Andy/Vemkar. Kill switch __J2_MONDISP_OFF.
+        if (ord == null && day.weekday === 'Mon' && !globalThis.__J2_MONDISP_OFF) { const nx = engineResolveDay(rb, t + core.DAY); const x = nx && (nx.records || []).find((q) => ![1, 31, 32, 116, 262, 336, 358].includes(q)); if (x != null) ord = x - 1; }
         if (ord != null && !(day.records || []).includes(ord)) for (const r0 of recReadings({ H1: rb.H1 }, [ord])) {
           const v = readingView(repairReading(chapterVerses, bookEn(r0.book), repairBook(chapterVerses, r0)), 'displaced');
+          // J2 readings audit: the displaced series is NOT read at the Divine Liturgy of the feast: the printed Ճշ. lists of 2015/2016/2020/2022/2026 (Sep 8) and 2013/2016/2019/2022 (Nov 21) print the feast set only, while Vemkar and Andy list the series beside it. Class other (the spec of this rule), kill switch __J2_DISPCLASS_OFF.
+          if (!globalThis.__J2_DISPCLASS_OFF) v.service = { class: 'other', label: 'Displaced reading (not read at the Divine Liturgy on this date)', level: 'printed_directories', confident: true, share: null, basis: 'printed Ճշ. lists of the yearly directories print the feast set only on every weekday Sep 8 / Nov 21 observed (9 days); Vemkar and Andy list the displaced series beside it' };
           v.record = ord; v.flags = [...new Set([...(v.flags || []), 'displaced_weekday_series'])]; v.displaced = { record: ord, rule: 'R-FEAST-DISPLACED-SERIES', basis: 'the weekday record the fixed feast displaces; Vemkar and the reconciled feed read it too (Hador 1 silent)' };
           if (!readings.some((x) => x.verbatimArmenian === v.verbatimArmenian && x.record === ord)) readings.push(v);
         }

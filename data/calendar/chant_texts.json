@@ -73,12 +73,12 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 98:3",
-   "audio_id": "AU-34c90baaf21b",
+   "audio_id": "AU-ed5a4d4b57c1",
    "sources": [
     "S1:hinants_weekdays",
     "S1:fast_weekdays"
    ],
-   "footnote": null,
+   "footnote": "Altered to match the original liturgical text.",
    "ref_note": "typed prints only «զփր.», Echmiadzin the full line"
   },
   "55df09abe447": {
@@ -246,11 +246,11 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 5:11-12",
-   "audio_id": "AU-b7195c25965c",
+   "audio_id": "AU-e481e6aa922e",
    "sources": [
     "S1:fast_weekdays"
    ],
-   "footnote": null
+   "footnote": "Altered to match the original liturgical text."
   },
   "2d02e552f5b4": {
    "key": "2d02e552f5b4",
@@ -919,11 +919,11 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 69:1-2",
-   "audio_id": "AU-26bceae4656f",
+   "audio_id": "AU-43a7ce942680",
    "sources": [
     "S1:holy_friday_psalms"
    ],
-   "footnote": null
+   "footnote": "Altered to match the original liturgical text."
   },
   "7b6a7970b65b": {
    "key": "7b6a7970b65b",
@@ -1341,7 +1341,8 @@
    "rsv_ref": "Psalm 25:1",
    "audio_id": "AU-6b6bb2642fdb",
    "sources": [
-    "S2:HIN-PS-01"
+    "S2:HIN-PS-01",
+    "AWAG:HW-TU-PSALM"
    ],
    "footnote": null
   },
@@ -1551,7 +1552,8 @@
    "rsv_ref": "Psalm 41:1",
    "audio_id": "AU-88869f804e44",
    "sources": [
-    "S2:HIN-PS-01"
+    "S2:HIN-PS-01",
+    "AWAG:HW-WE-PSALM"
    ],
    "footnote": null
   },
@@ -1912,7 +1914,8 @@
    "audio_id": "AU-8e7099b80e1f",
    "sources": [
     "S2:HIN-PS-01",
-    "S2:ALL-PS-01"
+    "S2:ALL-PS-01",
+    "AWAG:HW-MO-PSALM"
    ],
    "footnote": "Altered to match the original liturgical text."
   },
@@ -1970,11 +1973,11 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 69:1-2",
-   "audio_id": "AU-26bceae4656f",
+   "audio_id": "AU-43a7ce942680",
    "sources": [
     "S2:HIN-PS-01"
    ],
-   "footnote": null
+   "footnote": "Altered to match the original liturgical text."
   },
   "9a0a4443990f": {
    "key": "9a0a4443990f",
@@ -2617,7 +2620,8 @@
    "rsv_ref": "Psalm 113:1",
    "audio_id": "AU-1264d11aac9c",
    "sources": [
-    "S2:HIN-PS-01"
+    "S2:HIN-PS-01",
+    "AWAG:HW-SA-PSALM-112"
    ],
    "footnote": null
   },
@@ -2645,11 +2649,11 @@
    "english": null,
    "english_label": "NRSVCE",
    "rsv_ref": "Psalm 116:1",
-   "audio_id": "AU-c716b0b41bd3",
+   "audio_id": "AU-61728df733a0",
    "sources": [
     "S2:HIN-PS-01"
    ],
-   "footnote": null
+   "footnote": "Altered to match the original liturgical text."
   },
   "6ca8115ac147": {
    "key": "6ca8115ac147",
@@ -2692,7 +2696,8 @@
    "rsv_ref": "Psalm 118:1",
    "audio_id": "AU-f48951941674",
    "sources": [
-    "S2:HIN-PS-01"
+    "S2:HIN-PS-01",
+    "AWAG:HW-SA-PSALM-117"
    ],
    "footnote": null
   },
@@ -3942,6 +3947,111 @@
    "audio_id": "AU-0fdd9757f5e1",
    "sources": [
     "AWAG:HW-SA-EVENING-ALLELUIA"
+   ],
+   "footnote": null
+  },
+  "2a2c402f821f": {
+   "key": "2a2c402f821f",
+   "class": "alleluia",
+   "armenian": "Օրհնեալ եկեալ անուամբ Տեառն, օրհնեալ որ գալոց ես:",
+   "ref_arm": "Ps 117:26",
+   "ref_en": "Psalm 118:26",
+   "english": null,
+   "english_label": "NRSVCE",
+   "rsv_ref": "Psalm 118:26",
+   "audio_id": "AU-7e981fb04b0f",
+   "sources": [
+    "AWAG:HW-PS-MORNING-ALLELUIA"
+   ],
+   "footnote": null
+  },
+  "137c98c5fa6a": {
+   "key": "137c98c5fa6a",
+   "class": "alleluia",
+   "armenian": "Տէր ի տաճար սուրբ իւրում, Տէր յերկինս յաթոռ իւրում:",
+   "ref_arm": "Ps 10:5",
+   "ref_en": "Psalm 11:4",
+   "english": null,
+   "english_label": "NRSVCE",
+   "rsv_ref": "Psalm 11:4",
+   "audio_id": "AU-8b7089f2015b",
+   "sources": [
+    "AWAG:HW-PS-EVENING-ALLELUIA"
+   ],
+   "footnote": null
+  },
+  "6f525f802a14": {
+   "key": "6f525f802a14",
+   "class": "alleluia",
+   "armenian": "Ընդ երեկոյս հանգիցեն լալիք, առաւօտու եղիցի ուրախութիւն:",
+   "ref_arm": "Ps 29:6",
+   "ref_en": "Psalm 30:5",
+   "english": null,
+   "english_label": "NRSVCE",
+   "rsv_ref": "Psalm 30:5",
+   "audio_id": "AU-1de48f2d1f16",
+   "sources": [
+    "AWAG:HW-FR-ALLELUIA"
+   ],
+   "footnote": null
+  },
+  "a99bf994553d": {
+   "key": "a99bf994553d",
+   "class": "plain",
+   "armenian": "Լուր մեզ, Աստուած փրկիչ մեր, յոյս ամենայն ծագաց երկրի եւ որ ի ծով հեռի:",
+   "ref_arm": "Ps 64:6",
+   "ref_en": "Psalm 65:5",
+   "english": null,
+   "english_label": "NRSVCE",
+   "rsv_ref": "Psalm 65:5",
+   "audio_id": "AU-90db1d5dc45a",
+   "sources": [
+    "AWAG:HW-MO-PSALM"
+   ],
+   "footnote": "Altered to match the original liturgical text."
+  },
+  "494cfbf18f4a": {
+   "key": "494cfbf18f4a",
+   "class": "plain",
+   "armenian": "Ես ասացի, Տէր, ողորմեա ինձ, բժշկեա զանձն իմ, ես մեղայ քեզ:",
+   "ref_arm": "Ps 40:5",
+   "ref_en": "Psalm 41:4",
+   "english": null,
+   "english_label": "NRSVCE",
+   "rsv_ref": "Psalm 41:4",
+   "audio_id": "AU-d132f6f65e09",
+   "sources": [
+    "AWAG:HW-WE-PSALM"
+   ],
+   "footnote": null
+  },
+  "4c8637feba4e": {
+   "key": "4c8637feba4e",
+   "class": "plain",
+   "armenian": "Եղիցի անուն Տեառն օրհնեալ, յայսմ հետէ մինչեւ յաւիտեան:",
+   "ref_arm": "Ps 112:2",
+   "ref_en": "Psalm 113:2",
+   "english": null,
+   "english_label": "NRSVCE",
+   "rsv_ref": "Psalm 113:2",
+   "audio_id": "AU-808394b239d3",
+   "sources": [
+    "AWAG:HW-SA-PSALM-112"
+   ],
+   "footnote": null
+  },
+  "5aadd55bcd84": {
+   "key": "5aadd55bcd84",
+   "class": "plain",
+   "armenian": "Այսօր է զոր արար Տէր, եկայք ցնծասցուք եւ ուրախ եղիցուք ի սմա:",
+   "ref_arm": "Ps 117:24",
+   "ref_en": "Psalm 118:24",
+   "english": null,
+   "english_label": "NRSVCE",
+   "rsv_ref": "Psalm 118:24",
+   "audio_id": "AU-a2d9b944b208",
+   "sources": [
+    "AWAG:HW-SA-PSALM-117"
    ],
    "footnote": null
   }

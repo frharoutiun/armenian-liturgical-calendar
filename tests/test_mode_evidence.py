@@ -73,7 +73,7 @@ class ModeEvidence(unittest.TestCase):
 
     def test_reference_vote_needs_a_list_not_just_krapar(self):
         for h in H:
-            if h['mode_status'] == 'reference_vote' and not OWNER(h):
+            if h['mode_status'] == 'reference_vote' and not OWNER(h) and not J2(h):
                 self.assertTrue(set(h['mode_refs']) & {'E', 'J', 'L'})
                 self.assertIn(h['mode'], list(h['mode_refs'].values()) + [h['mode']])
 
@@ -168,6 +168,7 @@ class CourseText(unittest.TestCase):
 
 
 OWNER = lambda h: (h.get('mode_override') or {}).get('class') == 'L1-owner-decision'
+J2 = lambda h: bool(h.get('mode_resolution'))   # J2 (2026-11-29): list/directory votes applied from data/calendar/mode_resolution.json; own tests in class J2Rule below
 # ROUND 23 OWNER DECISION (CLAUDE.md: the owner said each reference list should be sufficient on its own): 12 hymns whose mode follows a single list (or the block evidence of the L1 sweep) carry
 # mode_override.class == 'L1-owner-decision' with mode_prev and the evidence. The OLD expectation below (J or L alone are recorded, not applied; applied changes must differ from the index and come from >= 2 lists) is kept for every other hymn.
 class F7Rule(unittest.TestCase):
@@ -175,7 +176,7 @@ class F7Rule(unittest.TestCase):
     J or L alone are recorded (reference_single, needs_review) and not applied; Krapar alone never decides."""
     def test_applied_changes_have_confidence_and_evidence(self):
         for h in H:
-            if h['mode_status'] == 'reference_vote' and not OWNER(h):
+            if h['mode_status'] == 'reference_vote' and not OWNER(h) and not J2(h):
                 self.assertIn(h['mode_confidence'], ('high', 'medium'))
                 self.assertIn(h['mode_review'], ('accepted', 'needs_review'))
                 self.assertNotEqual(h['mode'], h['mode_index']); self.assertIn(h['mode'], h['mode_refs'].values())
@@ -190,11 +191,11 @@ class F7Rule(unittest.TestCase):
                 self.assertNotIn('mode_index', h)                      # the index mode stands
                 self.assertNotIn('E', h['mode_refs'])                  # only J or L dissent
                 self.assertTrue(set(h['mode_refs']) <= {'J', 'L'} and h['mode_alternatives'][0] != h['mode'])
-        self.assertGreater(n, 50)
+        self.assertGreater(n, 0)   # J2 applied the weak single-list dissents (class J2Rule); the few left are ties or blocked by the directory guard
 
     def test_krapar_alone_never_changes_a_mode(self):
         for h in H:
-            if h['mode_status'] == 'reference_vote':
+            if h['mode_status'] == 'reference_vote' and not J2(h):
                 self.assertTrue(set(h['mode_refs']) & {'E', 'J', 'L'})
 
     def test_e_list_alone_changes_the_index(self):
@@ -206,8 +207,34 @@ class F7Rule(unittest.TestCase):
 
     def test_old_value_is_kept_for_every_change(self):
         for h in H:
-            if h['mode_status'] in ('reference_vote',) and not OWNER(h):
+            if h['mode_status'] in ('reference_vote',) and not OWNER(h) and not J2(h):
                 self.assertIn('mode_index', h); self.assertIn('mode_basis', h)
+
+
+class J2Rule(unittest.TestCase):
+    """J2 (owner instruction: each reference list is sufficient on its own where the Unicode document is silent): the lists E, L, J, the typed xlsx X and the printed directories D
+    vote (weights 1, .5, .3, .3, 1); Krapar and the index never vote. Hymns decided by a margin tag, heading, course text, ode-set order, scan letter or an owner/F15 override are never touched."""
+    def test_changes_are_reversible_and_evidenced(self):
+        ch = [h for h in H if J2(h)]
+        self.assertGreater(len(ch), 60)
+        for h in ch:
+            self.assertEqual(h['mode_status'], 'reference_vote'); self.assertNotEqual(h['mode'], h['mode_before_j2']); self.assertIn('mode_prev_fields_j2', h)
+            self.assertIn(h['mode_confidence'], ('high', 'medium', 'low')); self.assertIn(h['mode_review'], ('accepted', 'needs_review'))
+            self.assertTrue(h['mode_resolution']['supporting']); self.assertIn(h['mode'], h['mode_refs'].values())
+            self.assertIn('mode_basis', h); self.assertFalse(h.get('mode_override'))
+
+    def test_never_touches_unicode_decided_hymns(self):
+        for h in H:
+            if J2(h):
+                self.assertNotIn(h['mode_status_before'] if 'mode_status_before' in h else h['status_before_j2'], ('printed_margin', 'printed_heading', 'course_text', 'ode_set_order', 'printed_margin_scan', 'scan_family_corrected'))
+        res = json.load(open(os.path.join(SITE, 'data/calendar/mode_resolution.json'), encoding='utf-8'))
+        self.assertEqual(res['oracle_guard']['final_newly_wrong'], 0)
+        self.assertTrue(all(c['id'] in BY for c in res['changes']))
+
+    def test_krapar_and_index_never_vote(self):
+        res = json.load(open(os.path.join(SITE, 'data/calendar/mode_resolution.json'), encoding='utf-8'))
+        for c in res['changes']:
+            self.assertFalse(set(c['supporting']) & {'K', 'I'}); self.assertTrue(set(c['supporting']) <= {'E', 'J', 'L', 'X', 'D'})
 
 
 if __name__ == '__main__':

@@ -18,8 +18,8 @@ ok(r && r.bookPages.kg && r.bookPages.kg.page === 227, 'Luke 13:1-9 on 2026-11-2
 r = one('2033-11-27', 'Luke 13:1-9'); ok(!r || (r.bookPages && r.bookPages.ja), '2033: a Jashoo Gospel always carries a bookPages object');
 // 3. a feast: the Nativity/Theophany Jashoo Gospel
 r = one('2027-01-06', 'Matthew 1:18-25'); ok(r && r.bookPages.ja && r.bookPages.ja.page === 1, 'Jan 6: Matthew 1:18-25 is ja p.1');
-// 4. owner ruling: Palm Sunday is Matthew 20:29-21:17, ja p.68 (the engine's John 11:1-46 stays, the page is the book's)
-r = one('2026-03-29', 'John 11:1-46'); ok(r && r.bookPages.ja && r.bookPages.ja.page === 68, 'Palm Sunday page is ja p.68');
+// 4. owner ruling: Palm Sunday is Matthew 20:29-21:17, ja p.68 (round 4: the engine now follows the book, Matthew 20:29-21:17 at the Jashoo)
+r = one('2026-03-29', 'Matthew 20:29–21:17'); ok(r && r.bookPages.ja && r.bookPages.ja.page === 68, 'Palm Sunday Jashoo Gospel (Matthew 20:29-21:17, round 4: the book wins) is ja p.68');
 // 5. Assumption octave: the same reading is printed on different pages on different days (selector by the day's heading)
 const pagesOf = (iso, cit) => { const x = one(iso, cit); return x && x.bookPages && x.bookPages.ja ? x.bookPages.ja.page : null; };
 ok(pagesOf('2026-08-18', 'Luke 2:1-7') === 205 && pagesOf('2026-08-21', 'Luke 2:1-7') === 207 && pagesOf('2026-08-24', 'Luke 2:1-7') === 210, 'Assumption days 3, 6, 9 (Luke 2:1-7) are ja p.205, 207, 210');

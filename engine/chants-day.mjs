@@ -78,8 +78,11 @@ export function createChantsDay(rules, textStore) {
         for (const it of hw.items || []) {
           const vs = it.verses.map(tx);
           if (it.slot === 'mesedi' && vs.some((v) => v.role === 'kc') && vs.some((v) => v.role === 'pokh')) vs.forEach((v) => { v.label = v.role === 'kc' ? 'Response' : 'Verse'; });   // the book prints Response + Verse only: no full psalm
-          const { verses, ...meta } = it;
-          items.push({ ...meta, source: 'awag_shabat_1895', verses: vs, ...(it.slot === 'alleluia' ? { prefix: AL_OPEN } : {}) });
+          if (it.label_rv && vs.some((v) => v.role === 'kc') && vs.some((v) => v.role === 'pokh')) vs.forEach((v) => { v.label = v.role === 'kc' ? 'Response' : 'Verse'; });   // round 4: psalm items with Response + Verse
+          const { verses, full_psalm_arm, full_from, ...meta } = it;
+          let fp = null; const pm = full_psalm_arm && rules.psalm_map && rules.psalm_map[String(full_psalm_arm)];   // round 4: the book prints the whole psalm (Mon, Tue before the Gospel; Holy Saturday psalm 117); reference only, the feed fills the verses
+          if (pm) { const from = full_from || pm.from || 1, to = pm.to || pm.nrsv_last || null; fp = { label: 'Verses', psalm_arm: Number(full_psalm_arm), nrsv_chapter: pm.nrsv_chapter, from, to, ref_display: 'Psalm ' + full_psalm_arm + ' [' + pm.nrsv_chapter + ':' + from + '-' + to + ']', verses: [] }; }
+          items.push({ ...meta, source: 'awag_shabat_1895', verses: vs, ...(fp ? { full_psalm: fp } : {}), ...(it.slot === 'alleluia' ? { prefix: AL_OPEN } : {}) });
         }
         notes.push('Holy Week: chants as printed in Awag Shabat (Nor Jugha 1895); the book wins over the Zhamagirk rules');
         return { schema: 'chants-day/1.0', items, notes, ...((hw.suppress || []).length ? { suppress: hw.suppress } : {}) };

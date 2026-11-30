@@ -1,0 +1,25 @@
+{
+ "schema": "collision-governing/1",
+ "note": "J2 readings audit. When BOTH records of a pair have readings on one day, the 'governs' record's readings are the day's and the other record's go to secondaryReadings (flag collision_secondary_pair). Kill switch globalThis.__J2_COLLGOV_OFF.",
+ "pairs": [
+  {
+   "records": [
+    254,
+    261
+   ],
+   "governs": 261,
+   "name": "Fourth Sunday after the Assumption + Barekendan of the Fast of the Holy Cross (Sundays Sep 4-8)",
+   "evidence": "Andy Ylitalo 2002-2027 (every year), Vemkar 2020-2026, printed directory Ճշ. lists 2016, 2020, 2022, 2026 all read Isaiah 13:2-11 / 2 Corinthians 7:4-16 / Mark 7:31-37 (record 261); only 2015 prints record 254 (Isaiah 10:12-19)"
+  },
+  {
+   "records": [
+    342,
+    356
+   ],
+   "governs": 356,
+   "name": "Sts Gregory/Nicholas wonderworkers (342) + St Nicholas of Smyrna (356) when both fall on a Saturday DEC 5 (not Nov 25: no printed observation there)",
+   "evidence": "printed directory Ճշ. lists 2020-12-05 and 2026-12-05 both print record 356 (Ezekiel 3:16-19 / 2 Timothy 3:10-15 / John 10:11-16); Andy and the first-commemoration rule choose 342 (contradicted by both printed lists)",
+   "md": "12-05"
+  }
+ ]
+}

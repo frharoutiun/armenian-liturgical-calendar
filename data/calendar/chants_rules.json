@@ -18,6 +18,43 @@
        "ref_arm": "Ps 117:27",
        "ref_en": "Psalm 118:27"
       }
+     ],
+     "precedes_ref": "Matthew 20:29-21:17"
+    },
+    {
+     "slot": "alleluia",
+     "rule": "AWAG-PS-MORNING-ALLELUIA",
+     "status": "book_verified",
+     "basis": "Round 4 (book wins in Holy Week): Awag Shabat' (Nor Jugha 1895) pdf p.153, before Mark 10:46-11:11 (Matins); Jashots 175/484, Tonatsoyts record 94",
+     "service": "morning",
+     "pdf_page": 153,
+     "source_book": "Awag Shabat' (Nor Jugha 1895)",
+     "precedes_ref": "Mark 10:46-11:11",
+     "verses": [
+      {
+       "text": "2a2c402f821f",
+       "role": "kc",
+       "ref_arm": "Ps 117:26",
+       "ref_en": "Psalm 118:26"
+      }
+     ]
+    },
+    {
+     "slot": "alleluia",
+     "rule": "AWAG-PS-EVENING-ALLELUIA",
+     "status": "book_verified",
+     "basis": "Round 4 (book wins in Holy Week): Awag Shabat' (Nor Jugha 1895) pdf p.169, before Luke 19:29-48 (Evening); printed in full",
+     "service": "evening",
+     "pdf_page": 169,
+     "source_book": "Awag Shabat' (Nor Jugha 1895)",
+     "precedes_ref": "Luke 19:29-48",
+     "verses": [
+      {
+       "text": "137c98c5fa6a",
+       "role": "kc",
+       "ref_arm": "Ps 10:5",
+       "ref_en": "Psalm 11:4"
+      }
      ]
     }
    ],
@@ -51,6 +88,35 @@
      ],
      "in_place_of_psalm": true,
      "precedes": "first_reading"
+    },
+    {
+     "slot": "psalm",
+     "precedes": "gospel",
+     "order": 3,
+     "service": "evening",
+     "label_rv": true,
+     "source_book": "Awag Shabat' (Nor Jugha 1895)",
+     "rule": "AWAG-MO-PSALM-BEFORE-GOSPEL",
+     "status": "book_verified",
+     "basis": "Round 4 (book wins in Holy Week): Awag Shabat' (Nor Jugha 1895) pdf pp.245-246 «Սաղմոս ԿԴ»: Response Ps 64:6, Verse Ps 64:2, then the psalm to its end, before Matthew 20:17; Tonatsoyts «Երեկոյեան Սաղմոս ԿԴ»",
+     "pdf_page": 245,
+     "precedes_ref": "Matthew 20:17-28",
+     "full_psalm_arm": 64,
+     "full_from": 1,
+     "verses": [
+      {
+       "text": "a99bf994553d",
+       "role": "kc",
+       "ref_arm": "Ps 64:6",
+       "ref_en": "Psalm 65:5"
+      },
+      {
+       "text": "9123e19a97a2",
+       "role": "pokh",
+       "ref_arm": "Ps 64:2",
+       "ref_en": "Psalm 65:1"
+      }
+     ]
     }
    ],
    "suppress": []
@@ -81,6 +147,29 @@
      ],
      "in_place_of_psalm": true,
      "precedes": "first_reading"
+    },
+    {
+     "slot": "psalm",
+     "precedes": "gospel",
+     "order": 3,
+     "service": "evening",
+     "label_rv": true,
+     "source_book": "Awag Shabat' (Nor Jugha 1895)",
+     "rule": "AWAG-TU-PSALM-BEFORE-GOSPEL",
+     "status": "book_verified",
+     "basis": "Round 4 (book wins in Holy Week): Awag Shabat' (Nor Jugha 1895) pdf pp.288-289 whole Psalm 24 before Matthew 24:1 (the engine's Ps 122:1 was a wrong incipit match; the Tonatsoyts prints «ԻԴ»)",
+     "pdf_page": 288,
+     "precedes_ref": "Matthew 24:1-36",
+     "full_psalm_arm": 24,
+     "full_from": 1,
+     "verses": [
+      {
+       "text": "1c2c16b377c3",
+       "role": "kc",
+       "ref_arm": "Ps 24:2",
+       "ref_en": "Psalm 25:1"
+      }
+     ]
     }
    ],
    "suppress": []
@@ -111,6 +200,33 @@
      ],
      "in_place_of_psalm": true,
      "precedes": "first_reading"
+    },
+    {
+     "slot": "psalm",
+     "precedes": "gospel",
+     "order": 3,
+     "service": "evening",
+     "label_rv": true,
+     "source_book": "Awag Shabat' (Nor Jugha 1895)",
+     "rule": "AWAG-WE-PSALM-BEFORE-GOSPEL",
+     "status": "book_verified",
+     "basis": "Round 4 (book wins in Holy Week): Awag Shabat' (Nor Jugha 1895) pdf p.318 «Այլ սաղմոս Խ.»: Response Ps 40:5 + Verse Ps 40:2 only (no full psalm), before Matthew 26:3",
+     "pdf_page": 318,
+     "precedes_ref": "Matthew 26:1-16",
+     "verses": [
+      {
+       "text": "494cfbf18f4a",
+       "role": "kc",
+       "ref_arm": "Ps 40:5",
+       "ref_en": "Psalm 41:4"
+      },
+      {
+       "text": "2e8a4a8bf4a5",
+       "role": "pokh",
+       "ref_arm": "Ps 40:2",
+       "ref_en": "Psalm 41:1"
+      }
+     ]
     }
    ],
    "suppress": []
@@ -174,6 +290,24 @@
      "in_place_of_psalm": true,
      "precedes": "second_reading",
      "precedes_note": "printed in the burial section (p.561) before the Jeremiah reading: the second reading of the day"
+    },
+    {
+     "slot": "alleluia",
+     "rule": "AWAG-FR-ALLELUIA",
+     "status": "book_verified",
+     "basis": "Round 4 (book wins in Holy Week): Awag Shabat' (Nor Jugha 1895) pdf p.567, printed in full under «Ալէլուիա, ալէլուիա» before Matthew 27:57-61; Jashots 250, Tonatsoyts",
+     "service": "evening",
+     "pdf_page": 567,
+     "source_book": "Awag Shabat' (Nor Jugha 1895)",
+     "precedes_ref": "Matthew 27:57-61",
+     "verses": [
+      {
+       "text": "6f525f802a14",
+       "role": "kc",
+       "ref_arm": "Ps 29:6",
+       "ref_en": "Psalm 30:5"
+      }
+     ]
     }
    ],
    "suppress": []
@@ -194,6 +328,58 @@
        "role": "kc",
        "ref_arm": "Ps 67:2",
        "ref_en": "Psalm 68:1"
+      }
+     ]
+    },
+    {
+     "slot": "psalm",
+     "precedes": "first_reading",
+     "service": "vigil",
+     "label_rv": true,
+     "source_book": "Awag Shabat' (Nor Jugha 1895)",
+     "rule": "AWAG-SA-VIGIL-PSALM-112",
+     "status": "book_verified",
+     "basis": "Round 4 (book wins in Holy Week): Awag Shabat' (Nor Jugha 1895) pdf p.589 «Սաղմոս ԺԲ»: Response Ps 112:2, Verse Ps 112:1, before the Vigil's first reading (Genesis 1:1, p.592)",
+     "pdf_page": 589,
+     "verses": [
+      {
+       "text": "4c8637feba4e",
+       "role": "kc",
+       "ref_arm": "Ps 112:2",
+       "ref_en": "Psalm 113:2"
+      },
+      {
+       "text": "698e55a73881",
+       "role": "pokh",
+       "ref_arm": "Ps 112:1",
+       "ref_en": "Psalm 113:1"
+      }
+     ]
+    },
+    {
+     "slot": "psalm",
+     "precedes": "first_reading",
+     "service": "vigil",
+     "label_rv": true,
+     "source_book": "Awag Shabat' (Nor Jugha 1895)",
+     "rule": "AWAG-SA-VIGIL-PSALM-117",
+     "status": "book_verified",
+     "basis": "Round 4 (book wins in Holy Week): Awag Shabat' (Nor Jugha 1895) pdf pp.590-592 «Դարձեալ սաղմոս ՃԺԷ»: Response Ps 117:24, Verse Ps 117:1, the psalm through 117:29, before Genesis 1:1",
+     "pdf_page": 590,
+     "full_psalm_arm": 117,
+     "full_from": 1,
+     "verses": [
+      {
+       "text": "5aadd55bcd84",
+       "role": "kc",
+       "ref_arm": "Ps 117:24",
+       "ref_en": "Psalm 118:24"
+      },
+      {
+       "text": "5ff2c0f1e2cf",
+       "role": "pokh",
+       "ref_arm": "Ps 117:1",
+       "ref_en": "Psalm 118:1"
       }
      ]
     }
@@ -319,6 +505,22 @@
    "from": 1,
    "to": null,
    "ref_display": "Psalm 117 [118]"
+  },
+  "24": {
+   "nrsv_last": 22,
+   "arm_last": 22,
+   "nrsv_chapter": 25,
+   "from": 1,
+   "to": null,
+   "ref_display": "Psalm 24 [25]"
+  },
+  "112": {
+   "nrsv_last": 9,
+   "arm_last": 9,
+   "nrsv_chapter": 113,
+   "from": 1,
+   "to": null,
+   "ref_display": "Psalm 112 [113]"
   },
   "118": {
    "nrsv_last": 176,

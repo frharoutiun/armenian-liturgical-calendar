@@ -116,6 +116,24 @@
    ],
    "segments": [
     {
+     "incipit": "Մարտիրոսաց",
+     "role": "generic",
+     "status": "generic",
+     "review_status": "needs_review",
+     "generic": {
+      "category": "martyrs",
+      "category_basis": "round 4: category rubric «alleluia of martyrs» (reviewed)",
+      "category_word": "Մարտիրոս",
+      "kind": "alleluia"
+     },
+     "round3": {
+      "id": "R4-MARTYRS-ALLELUIA",
+      "method": "category_rubric_by_day_mode",
+      "evidence": "j2/round4_proposals_A.json item 2: 55 days (Sts Adom, Vartan, Vahan...); Zhamagirk martyrs alleluia table p.259 by the day's mode; confidence 0.8",
+      "review_status": "needs_review"
+     }
+    },
+    {
      "alternatives": [
       "Zhamagirk: Մարտիրոսք ցանկալիք եւ օթեւանք Հոգւոյն ճշմրատութեանն, որք յաղ",
       "Zhamagirk: Բարեխօսութեամբ եւ աղօթիւք սրբոց մարտիրոսացն, որոց այսօր է յի",
@@ -130,7 +148,14 @@
      "review_status": "needs_review",
      "role": "incipit",
      "status": "matched",
-     "zhamagirk_page": 225
+     "zhamagirk_page": 225,
+     "rubric": true,
+     "round3": {
+      "id": "R4-MARTYRS-ALLELUIA",
+      "method": "hymn_line_not_the_verse",
+      "evidence": "round 4: the printed «Մարտիրոսաց» is the category rubric; the hymn line of Zhamagirk p.225 is not the alleluia verse",
+      "review_status": "needs_review"
+     }
     }
    ],
    "service": null,
@@ -1311,11 +1336,11 @@
      "match_method": "round3_weekday_gap:k1_precedent+zhamagirk_exact_incipit",
      "review_status": "needs_review",
      "alternatives": [],
-     "evidence": "Tonatsoyts record 46 names psalm «Ճաշու Սաղ. ՁԵ. Կեցո զծառայս քո» (psalm numeral 85); the engine found no verse (chants_layer CH-0b07f3c40a: the incipit was not found in Psalm 85 (Armenian/LXX numbering) in the Zhamagirk or the 1895 Bible; no verse is shown; found in Psalm 115 (Zhamagirk) instead). Jashots call JC-fa03b467a0 (record 85, pages legacy record, no page, printed «Սաղմոս ՁԵ», weekday Wed) is linked to the same Tonatsoyts feast by LK-0becffec63d1 (conf 0.8, machine_proposed); incipits agree.",
+     "evidence": "Tonatsoyts record 46 names psalm «Ճաշու Սաղ. ՁԵ. Կեցո զծառայս քո» (psalm numeral 85); the engine found no verse (layer entry CH-0b07f3c40a: the incipit was not found in Psalm 85 (Armenian/LXX numbering) in the Zhamagirk or the 1895 Bible; no verse is shown; found in Psalm 115 (Zhamagirk) instead). Jashots call JC-fa03b467a0 (record 85, pages legacy record, no page, printed «Սաղմոս ՁԵ», weekday Wed) is linked to the same Tonatsoyts feast by LK-0becffec63d1 (conf 0.8, machine_proposed); incipits agree.",
      "round3": {
       "id": "GAP-CH-0b07f3c40a",
       "method": "round3_weekday_gap:k1_precedent+zhamagirk_exact_incipit",
-      "evidence": "Tonatsoyts record 46 names psalm «Ճաշու Սաղ. ՁԵ. Կեցո զծառայս քո» (psalm numeral 85); the engine found no verse (chants_layer CH-0b07f3c40a: the incipit was not found in Psalm 85 (Armenian/LXX numbering) in the Zhamagirk or the 1895 Bible; no verse is shown; found in Psalm 115 (Zhamagirk) instead). Jashots call JC-fa03b467a0 (record 85, pages legacy record, no page, printed «Սաղմոս ՁԵ», weekday Wed) is linked to the same Tonatsoyts feast by LK-0becffec63d1 (conf 0.8, machine_proposed); incipits agree.",
+      "evidence": "Tonatsoyts record 46 names psalm «Ճաշու Սաղ. ՁԵ. Կեցո զծառայս քո» (psalm numeral 85); the engine found no verse (layer entry CH-0b07f3c40a: the incipit was not found in Psalm 85 (Armenian/LXX numbering) in the Zhamagirk or the 1895 Bible; no verse is shown; found in Psalm 115 (Zhamagirk) instead). Jashots call JC-fa03b467a0 (record 85, pages legacy record, no page, printed «Սաղմոս ՁԵ», weekday Wed) is linked to the same Tonatsoyts feast by LK-0becffec63d1 (conf 0.8, machine_proposed); incipits agree.",
       "review_status": "needs_review"
      }
     }
@@ -1874,7 +1899,7 @@
      "round3": {
       "id": "UNC-CH-11f9ace9db",
       "method": "ambiguous_hymn_line_demoted",
-      "evidence": "the same Tonatsoyts line names a scriptural chant (next segment); the one-word hymn incipit is not used",
+      "evidence": "the same Tonatsoyts line names a scriptural Psalm or Alleluia verse (next segment); the one-word hymn incipit is not used",
       "review_status": "needs_review"
      }
     },
@@ -2683,11 +2708,11 @@
      "match_method": "round3_weekday_gap:named_psalm+exact_prefix",
      "review_status": "needs_review",
      "alternatives": [],
-     "evidence": "Tonatsoyts record 278 names psalm «Ճաշու սաղ. ՃԽԳ. Օգնութիւն է մեզ» (psalm numeral 143); the engine found no verse (chants_layer CH-18107ce690: the incipit was not found in Psalm 143 (Armenian/LXX numbering) in the Zhamagirk or the 1895 Bible; no verse is shown; found in Psalm 123 (1895 Bible) instead). Jashots call JC-ec608b9155 (record 750, pages {'start': 677, 'end': 678, 'images': ['jashots_page_0677.jpg', 'jashots_page_0678.jpg']}, printed «Ճաշու սաղմոս՝ ՃԻԳ», weekday Mon) is linked to the same Tonatsoyts feast by LK-c8a2ecee2059 (conf 0.97, machine_accepted_strong); incipits agree; a psalm-numeral slip is possible: Tonatsoyts numeral 143 vs Jashots 123.",
+     "evidence": "Tonatsoyts record 278 names psalm «Ճաշու սաղ. ՃԽԳ. Օգնութիւն է մեզ» (psalm numeral 143); the engine found no verse (layer entry CH-18107ce690: the incipit was not found in Psalm 143 (Armenian/LXX numbering) in the Zhamagirk or the 1895 Bible; no verse is shown; found in Psalm 123 (1895 Bible) instead). Jashots call JC-ec608b9155 (record 750, pages {'start': 677, 'end': 678, 'images': ['jashots_page_0677.jpg', 'jashots_page_0678.jpg']}, printed «Ճաշու սաղմոս՝ ՃԻԳ», weekday Mon) is linked to the same Tonatsoyts feast by LK-c8a2ecee2059 (conf 0.97, machine_accepted_strong); incipits agree; a psalm-numeral slip is possible: Tonatsoyts numeral 143 vs Jashots 123.",
      "round3": {
       "id": "GAP-CH-18107ce690",
       "method": "round3_weekday_gap:named_psalm+exact_prefix",
-      "evidence": "Tonatsoyts record 278 names psalm «Ճաշու սաղ. ՃԽԳ. Օգնութիւն է մեզ» (psalm numeral 143); the engine found no verse (chants_layer CH-18107ce690: the incipit was not found in Psalm 143 (Armenian/LXX numbering) in the Zhamagirk or the 1895 Bible; no verse is shown; found in Psalm 123 (1895 Bible) instead). Jashots call JC-ec608b9155 (record 750, pages {'start': 677, 'end': 678, 'images': ['jashots_page_0677.jpg', 'jashots_page_0678.jpg']}, printed «Ճաշու սաղմոս՝ ՃԻԳ», weekday Mon) is linked to the same Tonatsoyts feast by LK-c8a2ecee2059 (conf 0.97, machine_accepted_strong); incipits agree; a psalm-numeral slip is possible: Tonatsoyts numeral 143 vs Jashots 123.",
+      "evidence": "Tonatsoyts record 278 names psalm «Ճաշու սաղ. ՃԽԳ. Օգնութիւն է մեզ» (psalm numeral 143); the engine found no verse (layer entry CH-18107ce690: the incipit was not found in Psalm 143 (Armenian/LXX numbering) in the Zhamagirk or the 1895 Bible; no verse is shown; found in Psalm 123 (1895 Bible) instead). Jashots call JC-ec608b9155 (record 750, pages {'start': 677, 'end': 678, 'images': ['jashots_page_0677.jpg', 'jashots_page_0678.jpg']}, printed «Ճաշու սաղմոս՝ ՃԻԳ», weekday Mon) is linked to the same Tonatsoyts feast by LK-c8a2ecee2059 (conf 0.97, machine_accepted_strong); incipits agree; a psalm-numeral slip is possible: Tonatsoyts numeral 143 vs Jashots 123.",
       "review_status": "needs_review"
      }
     }
@@ -6433,7 +6458,7 @@
      "armenian_full": "Օրհնեցէք զՏէր եւ օրհնեցէք զանուն նորա, աւետարանեցէք օր ըստ օրէ զփրկութիւն նորա:",
      "armenian_ref": "Ps 95:2 (Arak29 / Armenian-LXX numbering)",
      "armenian_source": "Arak29 (https://arak29.org/bible/), Classical Armenian Bible, 1895 Constantinople edition (Armenian Bible Society, Yerevan, 1997 reprint)",
-     "arshen_evidence": "Fr. Arshen's Lectionary uses Psalm 95:2 as a chant verse (verses it uses in this psalm: [2, 11, 12]); the other candidate verses of this opening ([1]) it does not",
+     "arshen_evidence": "Fr. Arshen's Lectionary uses Psalm 95:2 as an Alleluia verse (verses it uses in this psalm: [2, 11, 12]); the other candidate verses of this opening ([1]) it does not",
      "confidence": 0.8,
      "english_full": "Sing unto the LORD, bless his name; shew forth his salvation from day to day:",
      "english_pairing": {
@@ -13161,18 +13186,18 @@
      "status": "matched",
      "armenian_full": "Պարծեսցին ի քեզ սիրելիք անուան քո, զի օրհնեսցես դու զարդարն, Տէր, որպէս զինու հաճութեամբ քով պսակեցեր զնոսա:",
      "armenian_source": "Ժամագիրք (typed edition, owner's; text f",
-     "armenian_ref": "Ps 5:13 (Arak29 / Armenian-LXX numbering)",
+     "armenian_ref": "Ps 5:12-13",
      "english_ref_kjv": "Ps 5:12",
      "english_ref_esv_lookup": "Psalm 5:12",
      "confidence": 0.87,
      "match_method": "round3_weekday_gap:named_psalm+exact_inside_verse",
      "review_status": "needs_review",
      "alternatives": [],
-     "evidence": "Tonatsoyts record 285 names psalm «Ճաշու սաղ. Ե. Տէր որպէս զէնու» (psalm numeral 5); the engine found no verse (chants_layer CH-6f6fb947f2: the incipit was not found in Psalm 5 (Armenian/LXX numbering) in the Zhamagirk or the 1895 Bible; no verse is shown; found in Psalm 115 (Zhamagirk) instead). Jashots call JC-693c359c63 (record 758, pages {'start': 683, 'end': 684, 'images': ['jashots_page_0683.jpg', 'jashots_page_0684.jpg']}, printed «Ճաշու սաղմոս՝ Ե», weekday Mon) is linked to the same Tonatsoyts feast by LK-e0401a5ef45a (conf 0.72, machine_proposed); incipits agree.",
+     "evidence": "Tonatsoyts record 285 names psalm «Ճաշու սաղ. Ե. Տէր որպէս զէնու» (psalm numeral 5); the engine found no verse (layer entry CH-6f6fb947f2: the incipit was not found in Psalm 5 (Armenian/LXX numbering) in the Zhamagirk or the 1895 Bible; no verse is shown; found in Psalm 115 (Zhamagirk) instead). Jashots call JC-693c359c63 (record 758, pages {'start': 683, 'end': 684, 'images': ['jashots_page_0683.jpg', 'jashots_page_0684.jpg']}, printed «Ճաշու սաղմոս՝ Ե», weekday Mon) is linked to the same Tonatsoyts feast by LK-e0401a5ef45a (conf 0.72, machine_proposed); incipits agree.",
      "round3": {
       "id": "GAP-CH-6f6fb947f2",
       "method": "round3_weekday_gap:named_psalm+exact_inside_verse",
-      "evidence": "Tonatsoyts record 285 names psalm «Ճաշու սաղ. Ե. Տէր որպէս զէնու» (psalm numeral 5); the engine found no verse (chants_layer CH-6f6fb947f2: the incipit was not found in Psalm 5 (Armenian/LXX numbering) in the Zhamagirk or the 1895 Bible; no verse is shown; found in Psalm 115 (Zhamagirk) instead). Jashots call JC-693c359c63 (record 758, pages {'start': 683, 'end': 684, 'images': ['jashots_page_0683.jpg', 'jashots_page_0684.jpg']}, printed «Ճաշու սաղմոս՝ Ե», weekday Mon) is linked to the same Tonatsoyts feast by LK-e0401a5ef45a (conf 0.72, machine_proposed); incipits agree.",
+      "evidence": "Tonatsoyts record 285 names psalm «Ճաշու սաղ. Ե. Տէր որպէս զէնու» (psalm numeral 5); the engine found no verse (layer entry CH-6f6fb947f2: the incipit was not found in Psalm 5 (Armenian/LXX numbering) in the Zhamagirk or the 1895 Bible; no verse is shown; found in Psalm 115 (Zhamagirk) instead). Jashots call JC-693c359c63 (record 758, pages {'start': 683, 'end': 684, 'images': ['jashots_page_0683.jpg', 'jashots_page_0684.jpg']}, printed «Ճաշու սաղմոս՝ Ե», weekday Mon) is linked to the same Tonatsoyts feast by LK-e0401a5ef45a (conf 0.72, machine_proposed); incipits agree.",
       "review_status": "needs_review"
      }
     }
@@ -15234,7 +15259,7 @@
      "round3": {
       "id": "LF-002",
       "method": "rubric_word_segment",
-      "evidence": "the Tonatsoyts line also names a real chant after the rubric/heading word; the first segment is the rubric word matched to a rubric/index unit of the Zhamagirk",
+      "evidence": "the Tonatsoyts line also names a real Psalm or Alleluia verse after the rubric/heading word; the first segment is the rubric word matched to a rubric/index unit of the Zhamagirk",
       "review_status": "needs_review"
      }
     },
@@ -15254,7 +15279,7 @@
      "round3": {
       "id": "LF-002",
       "method": "not_a_chant_segment",
-      "evidence": "the Tonatsoyts line also names a real chant after the rubric/heading word; the first segment is the rubric word matched to a rubric/index unit of the Zhamagirk",
+      "evidence": "the Tonatsoyts line also names a real Psalm or Alleluia verse after the rubric/heading word; the first segment is the rubric word matched to a rubric/index unit of the Zhamagirk",
       "review_status": "needs_review"
      }
     },
@@ -17421,7 +17446,7 @@
      "round3": {
       "id": "LF-003",
       "method": "rubric_word_segment",
-      "evidence": "the Tonatsoyts line also names a real chant after the rubric/heading word; the first segment is the rubric word matched to a rubric/index unit of the Zhamagirk",
+      "evidence": "the Tonatsoyts line also names a real Psalm or Alleluia verse after the rubric/heading word; the first segment is the rubric word matched to a rubric/index unit of the Zhamagirk",
       "review_status": "needs_review"
      }
     },
@@ -18943,11 +18968,11 @@
      "match_method": "round3_weekday_gap:tonatsoyts_unresolved_chant+linked_jashots_call(incipit match)",
      "review_status": "needs_review",
      "alternatives": [],
-     "evidence": "Tonatsoyts record 162 names psalm «Արձակման սաղ. ԻԸ (Ձայն տեառն)» (psalm numeral None); the engine found no verse (chants_layer CH-a36c600e27: unmatched). Jashots call JC-4cfb187059 (record 540, pages legacy record, no page, printed «արձակման Սաղմոս ԻԸ», weekday Mon) is linked to the same Tonatsoyts feast by LK-d9925916613b (conf 0.88, machine_accepted_strong); incipits agree.",
+     "evidence": "Tonatsoyts record 162 names psalm «Արձակման սաղ. ԻԸ (Ձայն տեառն)» (psalm numeral None); the engine found no verse (layer entry CH-a36c600e27: unmatched). Jashots call JC-4cfb187059 (record 540, pages legacy record, no page, printed «արձակման Սաղմոս ԻԸ», weekday Mon) is linked to the same Tonatsoyts feast by LK-d9925916613b (conf 0.88, machine_accepted_strong); incipits agree.",
      "round3": {
       "id": "GAP-CH-a36c600e27",
       "method": "round3_weekday_gap:tonatsoyts_unresolved_chant+linked_jashots_call(incipit match)",
-      "evidence": "Tonatsoyts record 162 names psalm «Արձակման սաղ. ԻԸ (Ձայն տեառն)» (psalm numeral None); the engine found no verse (chants_layer CH-a36c600e27: unmatched). Jashots call JC-4cfb187059 (record 540, pages legacy record, no page, printed «արձակման Սաղմոս ԻԸ», weekday Mon) is linked to the same Tonatsoyts feast by LK-d9925916613b (conf 0.88, machine_accepted_strong); incipits agree.",
+      "evidence": "Tonatsoyts record 162 names psalm «Արձակման սաղ. ԻԸ (Ձայն տեառն)» (psalm numeral None); the engine found no verse (layer entry CH-a36c600e27: unmatched). Jashots call JC-4cfb187059 (record 540, pages legacy record, no page, printed «արձակման Սաղմոս ԻԸ», weekday Mon) is linked to the same Tonatsoyts feast by LK-d9925916613b (conf 0.88, machine_accepted_strong); incipits agree.",
       "review_status": "needs_review"
      }
     },
@@ -18964,11 +18989,11 @@
      "match_method": "round3_weekday_gap:tonatsoyts_unresolved_chant+linked_jashots_call(incipit match)",
      "review_status": "needs_review",
      "alternatives": [],
-     "evidence": "Tonatsoyts record 162 names psalm «Արձակման սաղ. ԻԸ (Ձայն տեառն)» (psalm numeral None); the engine found no verse (chants_layer CH-a36c600e27: unmatched). Jashots call JC-4cfb187059 (record 540, pages legacy record, no page, printed «արձակման Սաղմոս ԻԸ», weekday Mon) is linked to the same Tonatsoyts feast by LK-d9925916613b (conf 0.88, machine_accepted_strong); incipits agree.",
+     "evidence": "Tonatsoyts record 162 names psalm «Արձակման սաղ. ԻԸ (Ձայն տեառն)» (psalm numeral None); the engine found no verse (layer entry CH-a36c600e27: unmatched). Jashots call JC-4cfb187059 (record 540, pages legacy record, no page, printed «արձակման Սաղմոս ԻԸ», weekday Mon) is linked to the same Tonatsoyts feast by LK-d9925916613b (conf 0.88, machine_accepted_strong); incipits agree.",
      "round3": {
       "id": "GAP-CH-a36c600e27",
       "method": "round3_weekday_gap:tonatsoyts_unresolved_chant+linked_jashots_call(incipit match)",
-      "evidence": "Tonatsoyts record 162 names psalm «Արձակման սաղ. ԻԸ (Ձայն տեառն)» (psalm numeral None); the engine found no verse (chants_layer CH-a36c600e27: unmatched). Jashots call JC-4cfb187059 (record 540, pages legacy record, no page, printed «արձակման Սաղմոս ԻԸ», weekday Mon) is linked to the same Tonatsoyts feast by LK-d9925916613b (conf 0.88, machine_accepted_strong); incipits agree.",
+      "evidence": "Tonatsoyts record 162 names psalm «Արձակման սաղ. ԻԸ (Ձայն տեառն)» (psalm numeral None); the engine found no verse (layer entry CH-a36c600e27: unmatched). Jashots call JC-4cfb187059 (record 540, pages legacy record, no page, printed «արձակման Սաղմոս ԻԸ», weekday Mon) is linked to the same Tonatsoyts feast by LK-d9925916613b (conf 0.88, machine_accepted_strong); incipits agree.",
       "review_status": "needs_review"
      }
     }
@@ -19803,7 +19828,7 @@
      "armenian_full": "Խոստովան եղերուք Տեառն, զի քաղցր է, զի յաւիտեան է ողորմութիւն նորա:",
      "armenian_ref": "Ps 106:1 (Arak29 / Armenian-LXX numbering)",
      "armenian_source": "Arak29 (https://arak29.org/bible/), Classical Armenian Bible, 1895 Constantinople edition (Armenian Bible Society, Yerevan, 1997 reprint)",
-     "arshen_evidence": "Fr. Arshen's Lectionary uses Psalm 106:1 as a chant verse (verses it uses in this psalm: [1]); the other candidate verses of this opening ([8, 15, 21]) it does not",
+     "arshen_evidence": "Fr. Arshen's Lectionary uses Psalm 106:1 as an Alleluia verse (verses it uses in this psalm: [1]); the other candidate verses of this opening ([8, 15, 21]) it does not",
      "confidence": 0.8,
      "english_full": "O give thanks unto the LORD, for [he is] good: for his mercy [endureth] for ever:",
      "english_pairing": {
@@ -21203,11 +21228,11 @@
      "match_method": "round3_weekday_gap:k1_precedent+zhamagirk_exact_incipit",
      "review_status": "needs_review",
      "alternatives": [],
-     "evidence": "Tonatsoyts record 322 names psalm «Ճաշու սաղ. ՁԵ. Կեցո զծառայս» (psalm numeral 85); the engine found no verse (chants_layer CH-bf03a388e6: the incipit was not found in Psalm 85 (Armenian/LXX numbering) in the Zhamagirk or the 1895 Bible; no verse is shown; found in Psalm 115 (Zhamagirk) instead). Jashots call JC-03c07524e2 (record 813, pages {'start': 727, 'end': 728, 'images': ['jashots_page_0727.jpg', 'jashots_page_0728.jpg']}, printed «Ճաշու սաղմոս՝ ՁԵ», weekday Wed) is linked to the same Tonatsoyts feast by LK-8697764ce370 (conf 0.8, machine_proposed); incipits agree. | also: JC-0d05ba0919 (record 361, link conf 0.8) | also: JC-221ac661ee (record 353, link conf 0.8) | also: JC-2b679a5b90 (record 243, link conf 0.8) | also: JC-4055cc132d (record 368, link conf 0.8) | also: JC-622262ab63 (record 280, link conf 0.8) | also: JC-658e092e18 (record 329, link conf 0.8)",
+     "evidence": "Tonatsoyts record 322 names psalm «Ճաշու սաղ. ՁԵ. Կեցո զծառայս» (psalm numeral 85); the engine found no verse (layer entry CH-bf03a388e6: the incipit was not found in Psalm 85 (Armenian/LXX numbering) in the Zhamagirk or the 1895 Bible; no verse is shown; found in Psalm 115 (Zhamagirk) instead). Jashots call JC-03c07524e2 (record 813, pages {'start': 727, 'end': 728, 'images': ['jashots_page_0727.jpg', 'jashots_page_0728.jpg']}, printed «Ճաշու սաղմոս՝ ՁԵ», weekday Wed) is linked to the same Tonatsoyts feast by LK-8697764ce370 (conf 0.8, machine_proposed); incipits agree. | also: JC-0d05ba0919 (record 361, link conf 0.8) | also: JC-221ac661ee (record 353, link conf 0.8) | also: JC-2b679a5b90 (record 243, link conf 0.8) | also: JC-4055cc132d (record 368, link conf 0.8) | also: JC-622262ab63 (record 280, link conf 0.8) | also: JC-658e092e18 (record 329, link conf 0.8)",
      "round3": {
       "id": "GAP-CH-bf03a388e6",
       "method": "round3_weekday_gap:k1_precedent+zhamagirk_exact_incipit",
-      "evidence": "Tonatsoyts record 322 names psalm «Ճաշու սաղ. ՁԵ. Կեցո զծառայս» (psalm numeral 85); the engine found no verse (chants_layer CH-bf03a388e6: the incipit was not found in Psalm 85 (Armenian/LXX numbering) in the Zhamagirk or the 1895 Bible; no verse is shown; found in Psalm 115 (Zhamagirk) instead). Jashots call JC-03c07524e2 (record 813, pages {'start': 727, 'end': 728, 'images': ['jashots_page_0727.jpg', 'jashots_page_0728.jpg']}, printed «Ճաշու սաղմոս՝ ՁԵ», weekday Wed) is linked to the same Tonatsoyts feast by LK-8697764ce370 (conf 0.8, machine_proposed); incipits agree. | also: JC-0d05ba0919 (record 361, link conf 0.8) | also: JC-221ac661ee (record 353, link conf 0.8) | also: JC-2b679a5b90 (record 243, link conf 0.8) | also: JC-4055cc132d (record 368, link conf 0.8) | also: JC-622262ab63 (record 280, link conf 0.8) | also: JC-658e092e18 (record 329, link conf 0.8)",
+      "evidence": "Tonatsoyts record 322 names psalm «Ճաշու սաղ. ՁԵ. Կեցո զծառայս» (psalm numeral 85); the engine found no verse (layer entry CH-bf03a388e6: the incipit was not found in Psalm 85 (Armenian/LXX numbering) in the Zhamagirk or the 1895 Bible; no verse is shown; found in Psalm 115 (Zhamagirk) instead). Jashots call JC-03c07524e2 (record 813, pages {'start': 727, 'end': 728, 'images': ['jashots_page_0727.jpg', 'jashots_page_0728.jpg']}, printed «Ճաշու սաղմոս՝ ՁԵ», weekday Wed) is linked to the same Tonatsoyts feast by LK-8697764ce370 (conf 0.8, machine_proposed); incipits agree. | also: JC-0d05ba0919 (record 361, link conf 0.8) | also: JC-221ac661ee (record 353, link conf 0.8) | also: JC-2b679a5b90 (record 243, link conf 0.8) | also: JC-4055cc132d (record 368, link conf 0.8) | also: JC-622262ab63 (record 280, link conf 0.8) | also: JC-658e092e18 (record 329, link conf 0.8)",
       "review_status": "needs_review"
      }
     }
@@ -21765,7 +21790,7 @@
      "round3": {
       "id": "UNC-CH-c44bdbdf48",
       "method": "ambiguous_hymn_line_demoted",
-      "evidence": "the same Tonatsoyts line names a scriptural chant (next segment); the one-word hymn incipit is not used",
+      "evidence": "the same Tonatsoyts line names a scriptural Psalm or Alleluia verse (next segment); the one-word hymn incipit is not used",
       "review_status": "needs_review"
      }
     },
@@ -21796,24 +21821,32 @@
      "zhamagirk_page": 92
     },
     {
-     "alternatives": [
-      "Zhamagirk: Ընդէ՞ր խռովեցան հեթանոսք, եւ ժողովուրդք խորհեցան ի սնոտիս. ե",
-      "Zhamagirk: Առաջին սաղմոս Բ. Ընդէ՞ր խռովեցան հեթանոսք:"
-     ],
-     "armenian_full": "Ընդէ՞ր խռովեցան հեթանոսք. ալէ. Տէր, զի բազում եղեն նեղիչք. ալէ.",
-     "armenian_source": "Ժամագիրք (typed edition, owner's; text from Armenian Apostolic Church Library Online)",
-     "confidence": 0.57,
-     "evidence": "incipit tokens vs Zhamagirk verse; scope=zhamagirk; method=exact_prefix",
-     "incipit": "Ընդէ՞ր խռովեցան",
-     "match_method": "zhamagirk+exact_prefix",
-     "review_status": "needs_review",
      "role": "pokh",
-     "status": "ambiguous",
-     "zhamagirk_page": 238
+     "incipit": "Ընդէ՞ր խռովեցան",
+     "status": "matched",
+     "armenian_full": "Ընդէ՞ր խռովեցան հեթանոսք, եւ ժողովուրդք խորհեցան ի սնոտիս:",
+     "armenian_source": "Arak29 1895 Armenian Bible",
+     "armenian_ref": "Ps 2:1 (Arak29 / Armenian-LXX numbering)",
+     "english_ref_kjv": "Ps 2:1",
+     "english_ref_esv_lookup": "Psalm 2:1",
+     "confidence": 0.9,
+     "match_method": "tonatsoyts_phok_incipit+arak29",
+     "review_status": "needs_review",
+     "alternatives": [],
+     "evidence": "round 4: the Tonatsoyts line names the փոխ «Ընդէ՞ր խռովեցան»",
+     "round3": {
+      "id": "R4-PS-2-1",
+      "method": "tonatsoyts_phok_incipit+arak29",
+      "evidence": "round 4: the Tonatsoyts line names the փոխ «Ընդէ՞ր խռովեցան»",
+      "review_status": "needs_review"
+     }
     }
    ],
    "service": null,
-   "verbatim": "Ծննդեան. Տէր ասաց ցիս (փոխ՝ Ընդէ՞ր խռովեցան)"
+   "verbatim": "Ծննդեան. Տէր ասաց ցիս (փոխ՝ Ընդէ՞ր խռովեցան)",
+   "also_segment_indexes": [
+    2
+   ]
   },
   "CH-c523da72e7": {
    "flags": [],
@@ -22890,7 +22923,7 @@
      "armenian_full": "Օրհնեցէք զՏէր յերկնից, օրհնեցէք զնա ի բարձանց:",
      "armenian_ref": "Ps 148:1 (Arak29 / Armenian-LXX numbering)",
      "armenian_source": "Arak29 (https://arak29.org/bible/), Classical Armenian Bible, 1895 Constantinople edition (Armenian Bible Society, Yerevan, 1997 reprint)",
-     "arshen_evidence": "Fr. Arshen's Lectionary uses Psalm 148:1 as a chant verse (verses it uses in this psalm: [1]); the other candidate verses of this opening ([2, 3, 7]) it does not",
+     "arshen_evidence": "Fr. Arshen's Lectionary uses Psalm 148:1 as an Alleluia verse (verses it uses in this psalm: [1]); the other candidate verses of this opening ([2, 3, 7]) it does not",
      "confidence": 0.8,
      "english_full": "Praise ye the LORD from the heavens: praise him in the heights:",
      "english_pairing": {
@@ -29727,7 +29760,7 @@
     "evidence": "Arshen: 'The Synaxis Psalm' opens with the Alleluia line in 77 of 77 sets; Jashots prints the psalm verse without the word, the Alleluia line is the Lectionary's convention | OWNER RULING 2026-11-28: no Alleluia line before a Psalm or Meseti unless the books call for it (Fr. Arshen prefixes all 77 synaxis psalms; the Jashots prints it in 2 of 514 psalm fields, the Zhamagirk in none).",
     "id": "R1-PSALM-FIRST",
     "kind": "psalm",
-    "when": "first chant of its service group (the Synaxis Psalm, before the first reading)"
+    "when": "first item of its service group (the Synaxis Psalm, before the first reading)"
    },
    {
     "armenian_prefix": null,
@@ -29736,16 +29769,16 @@
     "evidence": "Arshen: 'The Second Synaxis Psalm' has no Alleluia line in 13 of 13 sets and always follows a first psalm in the same set (pp. 350, 352, 359, 362, 371, 376, 423, 429, 431, 434, 462, 465, 472)",
     "id": "R1-MESEDI-SECOND",
     "kind": "mesedi",
-    "when": "the second chant, before the apostolic reading ('The Second Synaxis Psalm')"
+    "when": "the second item, before the apostolic reading ('The Second Synaxis Psalm')"
    },
    {
     "armenian_prefix": null,
     "confidence": "high",
     "english_prefix": null,
-    "evidence": "Arshen: the Alleluia line also opens 'The Gospel Psalm' (6 of 6) and the psalm of the Blessing of Water (p.10, Psalm 28 (29)); only the SECOND synaxis psalm (our 'mesedi') has none. The rule is therefore by the chant's label, not by its position | OWNER RULING 2026-11-28: no Alleluia line before a Psalm or Meseti unless the books call for it (Fr. Arshen prefixes all 77 synaxis psalms; the Jashots prints it in 2 of 514 psalm fields, the Zhamagirk in none).",
+    "evidence": "Arshen: the Alleluia line also opens 'The Gospel Psalm' (6 of 6) and the psalm of the Blessing of Water (p.10, Psalm 28 (29)); only the SECOND synaxis psalm (our 'mesedi') has none. The rule is therefore by the item's label, not by its position | OWNER RULING 2026-11-28: no Alleluia line before a Psalm or Meseti unless the books call for it (Fr. Arshen prefixes all 77 synaxis psalms; the Jashots prints it in 2 of 514 psalm fields, the Zhamagirk in none).",
     "id": "R1-PSALM-LATER",
     "kind": "psalm",
-    "when": "a psalm that is not the first chant of its group (e.g. the Gospel Psalm, the water-blessing psalm)"
+    "when": "a psalm that is not the first item of its group (e.g. the Gospel Psalm, the water-blessing psalm)"
    },
    {
     "armenian_prefix": null,
@@ -29754,7 +29787,7 @@
     "evidence": "Arshen has no set in which the second psalm stands first; label-based, unconfirmed",
     "id": "R1-MESEDI-FIRST",
     "kind": "mesedi",
-    "when": "a mesedi that is the first chant of its group (no psalm before it)"
+    "when": "a mesedi that is the first item of its group (no psalm before it)"
    },
    {
     "armenian_prefix": "Ալէլուիա, ալէլուիա:",
@@ -29763,7 +29796,7 @@
     "evidence": "Arshen: Synaxis/Gospel Alleluia verse opens with the Alleluia line in 58 of 60 sets; Jashots prints «Ալէլուիա(յ).» before 71 of 327 alleluia verses | OWNER RULING 2026-11-28: always \"Alleluia, alleluia.\" before the Alleluia verse.",
     "id": "R1-ALLELUIA-VERSE",
     "kind": "alleluia",
-    "when": "an Alleluia chant with a printed verse"
+    "when": "an Alleluia verse with a printed verse"
    },
    {
     "armenian_prefix": "Ալէլուիա, ալէլուիա:",
@@ -29778,7 +29811,7 @@
     "armenian_prefix": "Ալէլուիա, ալէլուիա:",
     "confidence": "high",
     "english_prefix": "Alleluia, alleluia:",
-    "evidence": "Arshen: 'The Gospel Psalm' opens with the Alleluia line in 6 of 6 sets; not produced by the current chant order (kept for the vigil sets) | OWNER RULING 2026-11-28: always \"Alleluia, alleluia.\" before the Alleluia verse.",
+    "evidence": "Arshen: 'The Gospel Psalm' opens with the Alleluia line in 6 of 6 sets; not produced by the current order (kept for the vigil sets) | OWNER RULING 2026-11-28: always \"Alleluia, alleluia.\" before the Alleluia verse.",
     "id": "R1-GOSPEL-PSALM",
     "kind": "psalm",
     "when": "a psalm before the Gospel (vigil/field blessing sets)"

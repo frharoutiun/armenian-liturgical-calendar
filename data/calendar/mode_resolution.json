@@ -1,0 +1,2273 @@
+{
+ "schema": "mode-resolution/1",
+ "generated": "2026-11-29T23:08:20.158950Z",
+ "rule": {
+  "weights": {
+   "E": 1.0,
+   "L": 0.5,
+   "J": 0.3,
+   "X": 0.3,
+   "D": 1.0
+  },
+  "need": 0.3,
+  "gap": 0.3,
+  "krapar_and_index_vote": false,
+  "tag_test": {
+   "index only": {
+    "right": 233,
+    "of": 346,
+    "pct": 67.3,
+    "changes": 0,
+    "changes_right": 0,
+    "letter_right": 251,
+    "half_right": 320
+   },
+   "F7 (E 1, L .5, J .3; changes need >=.5)": {
+    "right": 280,
+    "of": 346,
+    "pct": 80.9,
+    "changes": 54,
+    "changes_right": 48,
+    "letter_right": 296,
+    "half_right": 322
+   },
+   "any single list (E, L, J)": {
+    "right": 282,
+    "of": 346,
+    "pct": 81.5,
+    "changes": 65,
+    "changes_right": 54,
+    "letter_right": 300,
+    "half_right": 321
+   },
+   "+ directories D 1.0": {
+    "right": 285,
+    "of": 346,
+    "pct": 82.4,
+    "changes": 66,
+    "changes_right": 56,
+    "letter_right": 301,
+    "half_right": 323
+   },
+   "+ D 1.0 + xlsx X .3 (chosen)": {
+    "right": 285,
+    "of": 346,
+    "pct": 82.4,
+    "changes": 66,
+    "changes_right": 56,
+    "letter_right": 301,
+    "half_right": 323
+   },
+   "+ D, X, Krapar .3": {
+    "right": 285,
+    "of": 346,
+    "pct": 82.4,
+    "changes": 62,
+    "changes_right": 55,
+    "letter_right": 301,
+    "half_right": 323
+   }
+  }
+ },
+ "note": "J2 hymn-mode resolution; applied by tools/apply_mode_resolution.py (reversible: --revert). Hymns decided by printed evidence or owner/F15 overrides are never listed.",
+ "blocked": [
+  {
+   "id": "SH12d4e5f7bb",
+   "incipit": "Որ ըզհուր սիրոյ քո քրիստոս",
+   "pages": [
+    303
+   ],
+   "kept": "ԲԿ",
+   "rejected": "ԲՁ",
+   "directories_print": {
+    "ԲԿ": 8
+   },
+   "lists": {
+    "J": "ԲՁ",
+    "K": "ԲԿ"
+   }
+  },
+  {
+   "id": "SHcb0aea0c98",
+   "incipit": "Յիսո՜ւս միածի՛նն",
+   "pages": [
+    483
+   ],
+   "kept": "ԴԿ",
+   "rejected": "ԳԿ",
+   "directories_print": {
+    "ԲԿ": 7,
+    "ԴԿ": 1
+   },
+   "lists": {
+    "J": "ԳԿ",
+    "K": "ԴԿ"
+   }
+  }
+ ],
+ "changes": [
+  {
+   "id": "SH425886daea",
+   "incipit": "Օ՜րհնեցէ՛ք մանկունք ը́զտէ՜ր եւ օրհնեսցէք զա՛նո՜ւնը՛ն տեա՜ռն։ Լո՜ւսապայծա՛ռն։",
+   "pages": [
+    6
+   ],
+   "old": "ԴԿ",
+   "new": "ԲԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԲԿ",
+    "D": {
+     "ԲԿ": 8
+    },
+    "K": "ԴԿ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "D",
+    "J"
+   ],
+   "against": [],
+   "confidence": "medium",
+   "review_status": "needs_review",
+   "class": "list_vote_multi",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHd1ada30c51",
+   "incipit": "Ամենիմաստ ամենից հայր բազ–",
+   "pages": [
+    26
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHc24d0407ee",
+   "incipit": "Սուրբ զաստուածածինն օրհ–",
+   "pages": [
+    26
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ",
+    "X": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "J",
+    "X"
+   ],
+   "against": [],
+   "confidence": "medium",
+   "review_status": "needs_review",
+   "class": "list_vote_multi",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH06316d9b1e",
+   "incipit": "Անտանելւոյն տաղաւար",
+   "pages": [
+    33
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "agreed",
+   "witnesses": {
+    "X": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "X"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH25a446cc6a",
+   "incipit": "Որ խոնարհեցար յերկնից բանդ աստուած",
+   "pages": [
+    34
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "agreed",
+   "witnesses": {
+    "X": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "X"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH5ab1801894",
+   "incipit": "Ուրա՛խ լեր աստուածածի՛ն",
+   "pages": [
+    36
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ",
+    "X": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "J",
+    "X"
+   ],
+   "against": [],
+   "confidence": "medium",
+   "review_status": "needs_review",
+   "class": "list_vote_multi",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH8d886f503e",
+   "incipit": "Բարե՛խօսեա անդադա՛ր",
+   "pages": [
+    36
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "agreed",
+   "witnesses": {
+    "X": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "X"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHd0f407f747",
+   "incipit": "Ո՛ր համագոյդ ե՛ս հօ՛ր",
+   "pages": [
+    36
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ",
+    "X": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "J",
+    "X"
+   ],
+   "against": [],
+   "confidence": "medium",
+   "review_status": "needs_review",
+   "class": "list_vote_multi",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHad07da096b",
+   "incipit": "Արա՛րչագո՛րծ աստըւա՛ծ",
+   "pages": [
+    36,
+    37
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "agreed",
+   "witnesses": {
+    "X": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "X"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH522ad820f3",
+   "incipit": "Որ ունիս իշխանութիւն մահու",
+   "pages": [
+    47
+   ],
+   "old": "ԴԿ",
+   "new": "ԴՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "L": "ԴՁ",
+    "X": "ԴՁ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "L",
+    "X"
+   ],
+   "against": [],
+   "confidence": "medium",
+   "review_status": "needs_review",
+   "class": "list_vote_multi",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHf3d19f4491",
+   "incipit": "Զգալուստ քո քրիստոս այսօր",
+   "pages": [
+    47,
+    48
+   ],
+   "old": "ԴԿ",
+   "new": "ԴՁ",
+   "status_before": "index_only",
+   "witnesses": {
+    "X": "ԴՁ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "X"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH4f80ac91eb",
+   "incipit": "Լուսաւորեա՛ Երուսաղէ՛մ զար-դարեա՛ զամուրս քո",
+   "pages": [
+    48
+   ],
+   "old": "ԴԿ",
+   "new": "ԴՁ",
+   "status_before": "agreed",
+   "witnesses": {
+    "X": "ԴՁ",
+    "K": "ԴԿ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "X"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH48bb175efc",
+   "incipit": "Անարատ կոյս աստուածածի՛ն մարիա՛մ",
+   "pages": [
+    48
+   ],
+   "old": "ԴԿ",
+   "new": "ԴՁ",
+   "status_before": "agreed",
+   "witnesses": {
+    "X": "ԴՁ",
+    "K": "ԴԿ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "X"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH2fc99c0f49",
+   "incipit": "Բազմերա՛մք վեհագունի՛ցըն հոյլքըն",
+   "pages": [
+    48
+   ],
+   "old": "ԴԿ",
+   "new": "ԴՁ",
+   "status_before": "agreed",
+   "witnesses": {
+    "X": "ԴՁ",
+    "K": "ԴԿ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "X"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHf5d8b247b7",
+   "incipit": "Առաքեալն յաստուծոյ",
+   "pages": [
+    72
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ",
+    "X": "ԳՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "J",
+    "X"
+   ],
+   "against": [],
+   "confidence": "medium",
+   "review_status": "needs_review",
+   "class": "list_vote_multi",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH2bd766e45c",
+   "incipit": "Ժողովեալ սուրբ հայրապետքըն",
+   "pages": [
+    72,
+    73
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "index_only",
+   "witnesses": {
+    "X": "ԳՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "X"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH68bac8a63d",
+   "incipit": "Որք արժանաւորեցայք կոչիլ",
+   "pages": [
+    73
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ",
+    "X": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "J",
+    "X"
+   ],
+   "against": [],
+   "confidence": "medium",
+   "review_status": "needs_review",
+   "class": "list_vote_multi",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH198ccaf6ec",
+   "incipit": "Որ համագոյդ ես հօր և որդւոյ",
+   "pages": [
+    73
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ",
+    "X": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "J",
+    "X"
+   ],
+   "against": [],
+   "confidence": "medium",
+   "review_status": "needs_review",
+   "class": "list_vote_multi",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH2ae6715e05",
+   "incipit": "Յահաւոր քո գալըստեանըն",
+   "pages": [
+    73
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "agreed",
+   "witnesses": {
+    "X": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "X"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHa0a9a3d871",
+   "incipit": "Ըզծնեալն ՚ի սըրբոյ կուսէն",
+   "pages": [
+    73
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "agreed",
+   "witnesses": {
+    "X": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "X"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH269b630d7c",
+   "incipit": "Այսօր որ էն ՚ի յերկինս բան",
+   "pages": [
+    73,
+    74
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "agreed",
+   "witnesses": {
+    "X": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "X"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH3a49cb7ff1",
+   "incipit": "Որ տիրականդ իշխանութեան",
+   "pages": [
+    78
+   ],
+   "old": "ԴԿ",
+   "new": "ԳՁ",
+   "status_before": "agreed",
+   "witnesses": {
+    "D": {
+     "ԳՁ": 7
+    },
+    "K": "ԴԿ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "D"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH326e43887b",
+   "incipit": "Անըսկիզբն աստուած անճառելի",
+   "pages": [
+    82,
+    83
+   ],
+   "old": "ԱԿ",
+   "new": "ԴՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԴՁ",
+    "K": "ԱԿ"
+   },
+   "index": "ԱԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH0809a13174",
+   "incipit": "Այսօր հրեշտակաց դասքն",
+   "pages": [
+    84
+   ],
+   "old": "ԴԿ",
+   "new": "ԳԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳԿ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH3019a45644",
+   "incipit": "Ա՛յսօր զանյաղթելի՛",
+   "pages": [
+    101
+   ],
+   "old": "ԳԿ",
+   "new": "ԴԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԴԿ",
+    "K": "ԳԿ"
+   },
+   "index": "ԳԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHdfb92fa089",
+   "incipit": "Այսօր հրեշտակաց դասքն ՚ի յերկի՛նս",
+   "pages": [
+    102
+   ],
+   "old": "ԴԿ",
+   "new": "ԳԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳԿ",
+    "K": "ԴԿ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHae8ebf0572",
+   "incipit": "Ճրագ ճըշմարտութեան սուրբ",
+   "pages": [
+    111
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHe6bcd5d02f",
+   "incipit": "Ուրախ լեր աստուածածին յոյս",
+   "pages": [
+    111
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHb880f967ca",
+   "incipit": "Աստուածատունկ խընկաբեր",
+   "pages": [
+    114
+   ],
+   "old": "ԴԿ",
+   "new": "ԳԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳԿ",
+    "K": "ԴԿ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH4327f27841",
+   "incipit": "Զքե՛զ հայր յառաջ քան զյաւիտեանս",
+   "pages": [
+    117
+   ],
+   "old": "ԴԿ",
+   "new": "ԲՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԲՁ",
+    "K": "ԴԿ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH7bf17face0",
+   "incipit": "Բազում են քո գըթութիւնքըդ",
+   "pages": [
+    117
+   ],
+   "old": "ԴԿ",
+   "new": "ԲՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "L": "ԲՁ",
+    "K": "ԴԿ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "L"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHd3b8ad3fbd",
+   "incipit": "Ըզկուսութիւնըդ քո աստուածածին",
+   "pages": [
+    118
+   ],
+   "old": "ԴԿ",
+   "new": "ԲՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԲՁ",
+    "K": "ԴԿ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHb6a7a5b392",
+   "incipit": "Մա՛յր լուսոյն մարի՛ամ",
+   "pages": [
+    121
+   ],
+   "old": "ԲԿ",
+   "new": "ԴՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԴՁ",
+    "K": "ԲԿ"
+   },
+   "index": "ԲԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHccb59ebc02",
+   "incipit": "Մեղա՛յ քեզ տէր",
+   "pages": [
+    121
+   ],
+   "old": "ԲԿ",
+   "new": "ԱԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "L": "ԱԿ",
+    "K": "ԲԿ"
+   },
+   "index": "ԲԿ",
+   "supporting": [
+    "L"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH34d2c238db",
+   "incipit": "Ամենիմաստ ամենից հայր",
+   "pages": [
+    127
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH9512834720",
+   "incipit": "Քե՛զ քրիստոսի կաթուղիկէ",
+   "pages": [
+    127,
+    128
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "L": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "L"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH51619f7b29",
+   "incipit": "Անըսկիզբն աստուած",
+   "pages": [
+    134
+   ],
+   "old": "ԳՁ",
+   "new": "ԴՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "L": "ԴՁ",
+    "K": "ԳՁ"
+   },
+   "index": "ԳՁ",
+   "supporting": [
+    "L"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH0e6d083860",
+   "incipit": "Ո՛վ երջանիկ ճառագայթ",
+   "pages": [
+    135
+   ],
+   "old": "ԴԿ",
+   "new": "ԳԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳԿ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH2272089262",
+   "incipit": "Այսօր հրեշտակաց դասքն ՚ի յերկինս",
+   "pages": [
+    135,
+    136
+   ],
+   "old": "ԴԿ",
+   "new": "ԳԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳԿ",
+    "K": "ԴԿ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH355706bda5",
+   "incipit": "Որ ՚ի վե՛րդ ես",
+   "pages": [
+    152,
+    153
+   ],
+   "old": "ԲՁ",
+   "new": "ԴՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԴՁ",
+    "D": {
+     "ԴՁ": 14
+    },
+    "K": "ԲՁ"
+   },
+   "index": "ԲՁ",
+   "supporting": [
+    "D",
+    "J"
+   ],
+   "against": [],
+   "confidence": "medium",
+   "review_status": "needs_review",
+   "class": "list_vote_multi",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH0b4cac2211",
+   "incipit": "Ը՛զքե՜զ օրհնե՛մք տէր . քե՛զ",
+   "pages": [
+    156
+   ],
+   "old": "ԴԿ",
+   "new": "ԲՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԲՁ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHeb6ba3b9ae",
+   "incipit": "Մեղա՛յ քեզ տէր",
+   "pages": [
+    158
+   ],
+   "old": "ԴԿ",
+   "new": "ԱԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "L": "ԱԿ",
+    "K": "ԴԿ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "L"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH531f523079",
+   "incipit": "Որ ՚ի լերինն այլակերպեալ ցուցեր",
+   "pages": [
+    163
+   ],
+   "old": "ԴՁ",
+   "new": "ԱՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԱՁ",
+    "D": {
+     "ԱՁ": 8
+    },
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "D",
+    "J"
+   ],
+   "against": [],
+   "confidence": "medium",
+   "review_status": "needs_review",
+   "class": "list_vote_multi",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHba1330493d",
+   "incipit": "Այսօր զուարճացան տիեզերք",
+   "pages": [
+    164,
+    165
+   ],
+   "old": "ԱՁ",
+   "new": "ԲՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "L": "ԲՁ",
+    "K": "ԱՁ"
+   },
+   "index": "ԱՁ",
+   "supporting": [
+    "L"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH50510ba3d2",
+   "incipit": "Նոր ըսքանչելիք այսօր տեսանեմք",
+   "pages": [
+    175
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "index_only",
+   "witnesses": {
+    "D": {
+     "ԳՁ": 3
+    }
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "D"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHf6faeecd6e",
+   "incipit": "Յարեաւ տէրն ՚ի մեռելոց",
+   "pages": [
+    197
+   ],
+   "old": "ԱԿ",
+   "new": "ԳԿ",
+   "status_before": "index_only",
+   "witnesses": {
+    "D": {
+     "ԳԿ": 15
+    }
+   },
+   "index": "ԱԿ",
+   "supporting": [
+    "D"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHdaf75541e0",
+   "incipit": "Արեգակն արդարութեան",
+   "pages": [
+    202
+   ],
+   "old": "ԳՁ",
+   "new": "ԴԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "L": "ԴԿ",
+    "K": "ԳՁ"
+   },
+   "index": "ԳՁ",
+   "supporting": [
+    "L"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHce395d35a7",
+   "incipit": "Փա՜ռք քեզ աստըւած փառաւորեալ յաւիտեան",
+   "pages": [
+    204
+   ],
+   "old": "ԴԿ",
+   "new": "ԳԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "L": "ԳԿ",
+    "K": "ԴԿ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "L"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHcd936e3840",
+   "incipit": "Աստուածածին մայր լուսոյ",
+   "pages": [
+    206
+   ],
+   "old": "ԴՁ",
+   "new": "ԴԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԴԿ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH25dcc34791",
+   "incipit": "Ուրախ լեր եկեղեցի սուրբ հարսն",
+   "pages": [
+    236
+   ],
+   "old": "ԲՁ",
+   "new": "ԲԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԲԿ",
+    "K": "ԲՁ"
+   },
+   "index": "ԲՁ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH6abada8e8b",
+   "incipit": "Մա՛յր լո՛ւսոյն մարիամ",
+   "pages": [
+    244
+   ],
+   "old": "ԲԿ",
+   "new": "ԴՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԴՁ",
+    "K": "ԲԿ"
+   },
+   "index": "ԲԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHba3a844fbf",
+   "incipit": "Ըզքեզ աղաչեմք ողորմեա մարդասէր",
+   "pages": [
+    259
+   ],
+   "old": "ԴՁ",
+   "new": "ԴԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԴԿ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH0e0c9021bf",
+   "incipit": "Օրհնեմք ըզքեզ անըսկիզբըն հայր",
+   "pages": [
+    274
+   ],
+   "old": "ԲՁ",
+   "new": "ԳԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳԿ",
+    "K": "ԲՁ"
+   },
+   "index": "ԲՁ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH1be9cc3a38",
+   "incipit": "Որ համագոյդ ես հօր եւ որ֊դւոյ",
+   "pages": [
+    279
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHb8ae78f45e",
+   "incipit": "Որ տիրականս առ ՚ի քէն կար֊գեալ",
+   "pages": [
+    279,
+    280
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "L": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "L"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHfc493e83c9",
+   "incipit": "Իջեր յերկնից միածին անմեկնելիդ",
+   "pages": [
+    288
+   ],
+   "old": "ԴԿ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHbf86e083ef",
+   "incipit": "Ո՛ր ըզծածկեա՛լ խորհուրդ ապա-",
+   "pages": [
+    304
+   ],
+   "old": "ԲԿ",
+   "new": "ԱՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԱՁ",
+    "D": {
+     "ԱՁ": 5
+    },
+    "K": "ԲԿ"
+   },
+   "index": "ԲԿ",
+   "supporting": [
+    "D",
+    "J"
+   ],
+   "against": [],
+   "confidence": "medium",
+   "review_status": "needs_review",
+   "class": "list_vote_multi",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHaa63bf2550",
+   "incipit": "Հաստատութիւն իմ լեր տէր",
+   "pages": [
+    320
+   ],
+   "old": "ԲԿ",
+   "new": "ԱՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "L": "ԱՁ"
+   },
+   "index": "ԲԿ",
+   "supporting": [
+    "L"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH467925d75e",
+   "incipit": "Արեգակն արդարութեան",
+   "pages": [
+    323
+   ],
+   "old": "ԳՁ",
+   "new": "ԴԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "L": "ԴԿ",
+    "K": "ԳՁ"
+   },
+   "index": "ԳՁ",
+   "supporting": [
+    "L"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHb11277399a",
+   "incipit": "Լերինք ամենայն այսօր ցընծան",
+   "pages": [
+    325
+   ],
+   "old": "ԴԿ",
+   "new": "ԳԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳԿ",
+    "K": "ԴԿ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH5ede6518df",
+   "incipit": "Սո՛ւրբ զաստուա՛ծածի՛նն",
+   "pages": [
+    327
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHf9f5a8913c",
+   "incipit": "Որ համագոյդ ես հօր եւ սուրբ հոգւոյն",
+   "pages": [
+    341
+   ],
+   "old": "ԲԿ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ",
+    "K": "ԲԿ"
+   },
+   "index": "ԲԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH4b957aece7",
+   "incipit": "Ո՜ր յաթոռ փառաց նըստիս բանդ աստուած",
+   "pages": [
+    341,
+    342
+   ],
+   "old": "ԲԿ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ"
+   },
+   "index": "ԲԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH046d04ea32",
+   "incipit": "Արեգա՛կն արդարութեան",
+   "pages": [
+    351
+   ],
+   "old": "ԴՁ",
+   "new": "ԴԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "L": "ԴԿ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "L"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHf3442172f7",
+   "incipit": "Ա՛րեգա՛կն արդարութեա՛ն",
+   "pages": [
+    354
+   ],
+   "old": "ԴՁ",
+   "new": "ԴԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "L": "ԴԿ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "L"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH1210a3fd79",
+   "incipit": "Զանճառելի լուսոյ մայր",
+   "pages": [
+    354
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH78b6e84aed",
+   "incipit": "Որ համագոյդ ես հօր",
+   "pages": [
+    356
+   ],
+   "old": "ԲԿ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ"
+   },
+   "index": "ԲԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH83c0781c0b",
+   "incipit": "Որ ՚ի յերկնից իջեր բանդ աստըւած",
+   "pages": [
+    357
+   ],
+   "old": "ԲԿ",
+   "new": "ԴՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "L": "ԴՁ"
+   },
+   "index": "ԲԿ",
+   "supporting": [
+    "L"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH08c7224562",
+   "incipit": "Իջեր յերկնից որդի աստուծոյ",
+   "pages": [
+    360,
+    361
+   ],
+   "old": "ԲՁ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ",
+    "K": "ԲՁ"
+   },
+   "index": "ԲՁ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH6410232700",
+   "incipit": "Էակից հօր կամաւորութեամբ",
+   "pages": [
+    363,
+    364
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "L": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "L"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHd1451b505e",
+   "incipit": "Արեգա՛կն արդարութեան",
+   "pages": [
+    364
+   ],
+   "old": "ԴՁ",
+   "new": "ԴԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "L": "ԴԿ",
+    "K": "ԳՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "L"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHb39b936be4",
+   "incipit": "Զանճառելի լուսոյ մայր",
+   "pages": [
+    364
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH9deeda9743",
+   "incipit": "Իջեր յերկնից որդի աստուծոյ",
+   "pages": [
+    366
+   ],
+   "old": "ԱԿ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ",
+    "K": "ԱԿ"
+   },
+   "index": "ԱԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH00fd8decf6",
+   "incipit": "Ե՛կի՛ր ՚ի չարչարա՛նըս",
+   "pages": [
+    367
+   ],
+   "old": "ԱԿ",
+   "new": "ԲՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "L": "ԲՁ",
+    "K": "ԱԿ"
+   },
+   "index": "ԱԿ",
+   "supporting": [
+    "L"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH4aca77e434",
+   "incipit": "Ի վերայ վիմի հաւատոյ",
+   "pages": [
+    374
+   ],
+   "old": "ԱԿ",
+   "new": "ԲԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԲԿ",
+    "K": "ԱԿ"
+   },
+   "index": "ԱԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHba76c2cc21",
+   "incipit": "Այսօ՛ր հրեշտակաց դասքն ՚ի",
+   "pages": [
+    383
+   ],
+   "old": "ԴԿ",
+   "new": "ԳԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳԿ",
+    "K": "ԴԿ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHe6e3965a9e",
+   "incipit": "Ամենագովելի եւ քան զերկինըս",
+   "pages": [
+    383
+   ],
+   "old": "ԴԿ",
+   "new": "ԳԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳԿ",
+    "K": "ԴԿ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH0ba87cd0eb",
+   "incipit": "Օրհնեցէք ըզտէր ընդ երկնայինսըն",
+   "pages": [
+    387
+   ],
+   "old": "ԲԿ",
+   "new": "ԳԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳԿ"
+   },
+   "index": "ԲԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH5697f3c4ae",
+   "incipit": "Ճառագա՛յթ ե՛ւ կերպարա՛ն",
+   "pages": [
+    394
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH609adee299",
+   "incipit": "Որք արժանաւորեցայք կոչիլ յաշակերտութիւն",
+   "pages": [
+    400
+   ],
+   "old": "ԴՁ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHd31778f3ec",
+   "incipit": "Անճառելի՜ բանդ աստըւած",
+   "pages": [
+    412
+   ],
+   "old": "ԲԿ",
+   "new": "ԴԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԴԿ",
+    "K": "ԲԿ"
+   },
+   "index": "ԲԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHc06a298739",
+   "incipit": "Որ ՚ի հանդէս քո ճըգնութեան",
+   "pages": [
+    430,
+    431
+   ],
+   "old": "ԲՁ",
+   "new": "ԱՁ",
+   "status_before": "agreed",
+   "witnesses": {
+    "X": "ԱՁ",
+    "K": "ԲՁ"
+   },
+   "index": "ԲՁ",
+   "supporting": [
+    "X"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH48830201b2",
+   "incipit": "Որք ՚ի սկըզբանէ՛ պատուեա՛լ",
+   "pages": [
+    431
+   ],
+   "old": "ԴՁ",
+   "new": "ԱՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԱՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH279c7fa938",
+   "incipit": "Որ զանարատ բազուկըս քո ՚ի խաչին",
+   "pages": [
+    432
+   ],
+   "old": "ԴՁ",
+   "new": "ԱՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԱՁ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH6406e2b2be",
+   "incipit": "Մայր լուսոյն մարիամ",
+   "pages": [
+    456
+   ],
+   "old": "ԲԿ",
+   "new": "ԴՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԴՁ",
+    "K": "ԲԿ"
+   },
+   "index": "ԲԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SH6e4c3d3a1e",
+   "incipit": "Ի՛ջե՛ր յերկնից ո՛րդի աստուծոյ",
+   "pages": [
+    470
+   ],
+   "old": "ԱԿ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ",
+    "K": "ԱԿ"
+   },
+   "index": "ԱԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHa3dbe2dbbb",
+   "incipit": "Իջեր յերկնից որդի աստուծոյ",
+   "pages": [
+    472
+   ],
+   "old": "ԲՁ",
+   "new": "ԳՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳՁ",
+    "K": "ԲՁ"
+   },
+   "index": "ԲՁ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHea7e546488",
+   "incipit": "Ո՛վ պահապան որ ծագեցար յե֊դեմայ",
+   "pages": [
+    479
+   ],
+   "old": "ԴԿ",
+   "new": "ԳԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԳԿ",
+    "D": {
+     "ԳԿ": 36
+    },
+    "K": "ԴԿ"
+   },
+   "index": "ԴԿ",
+   "supporting": [
+    "D",
+    "J"
+   ],
+   "against": [],
+   "confidence": "medium",
+   "review_status": "needs_review",
+   "class": "list_vote_multi",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHf2a5af1bbd",
+   "incipit": "Մայր լուսոյն մարիամ",
+   "pages": [
+    488
+   ],
+   "old": "ԲԿ",
+   "new": "ԴՁ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "J": "ԴՁ",
+    "K": "ԲԿ"
+   },
+   "index": "ԲԿ",
+   "supporting": [
+    "J"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  },
+  {
+   "id": "SHd96337780a",
+   "incipit": "Ե՛ս ասացի՜ 'ի վերանալ",
+   "pages": [
+    505
+   ],
+   "old": "ԴՁ",
+   "new": "ԴԿ",
+   "status_before": "reference_single",
+   "witnesses": {
+    "L": "ԴԿ",
+    "K": "ԴՁ"
+   },
+   "index": "ԴՁ",
+   "supporting": [
+    "L"
+   ],
+   "against": [],
+   "confidence": "low",
+   "review_status": "needs_review",
+   "class": "list_vote_single",
+   "basis": "owner rule (2026-10-25): where the Unicode document is silent each reference list decides on its own; D = printed directories 2013-2026, X = Sharagan List Alphabetical.xlsx"
+  }
+ ],
+ "oracle_guard_dropped": [
+  {
+   "id": "SH3136a7889e",
+   "incipit": "Կանխեցին կանայքն իւղաբերք",
+   "pages": [
+    234
+   ],
+   "would_change": [
+    "ԱԿ",
+    "ԲԿ"
+   ],
+   "supporting": [
+    "J"
+   ],
+   "directory_tags_turned_wrong": [
+    [
+     "2013-05-03",
+     "hampartsi",
+     "Հմբ. ակ. Եր գես ցուք քեզ եւ Կանխե ցին։ 21 22 23 ՄԱՅԻՍ 31 0Ր ՑՈՒԼՆ"
+    ],
+    [
+     "2015-05-08",
+     "hampartsi",
+     "Հմբ. ակ. Երգեսցուք քեզ եւ Կանխեցին:"
+    ],
+    [
+     "2016-04-29",
+     "hampartsi",
+     "Հմբ. ակ. Երգեսցուք քեզ եւ Կան խեցին:  Վերջին քառորդ լուսնի:"
+    ],
+    [
+     "2017-05-19",
+     "hampartsi",
+     "Հմբ. ակ. Երգեսցուք քեզ եւ Կանխեցին:"
+    ],
+    [
+     "2019-05-24",
+     "hampartsi",
+     "Հմբ. ակ. Երգեսցուք քեզ եւ Կանխեցին:"
+    ],
+    [
+     "2020-05-15",
+     "hampartsi",
+     "Հմբ. ակ. Եր գես ցուք քեզ եւ Կան խե ցին:"
+    ]
+   ],
+   "n_tags": 8
+  }
+ ],
+ "oracle_guard": {
+  "baseline_wrong": 296,
+  "final_newly_wrong": 0,
+  "fixed": 0,
+  "note": "in-sample against the 8 printed directories (D votes come from the same directories, so fixed tags are not independent)"
+ }
+}

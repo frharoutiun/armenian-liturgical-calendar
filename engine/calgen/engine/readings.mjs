@@ -369,7 +369,16 @@ const READ_CORR = [[60, 'MIC', 3, 1, 3, 7, 'MIC', 4, 1, 4, 7], [71, 'JER', 4, 21
   // round 24, L1 readings5 (Tonatsoyts scan, high unless noted): end verses lost at a page break, numeral slips, the bracketed alternative book of rec 101
   [102, 'JHN', 13, 12, null, null, 'JHN', 13, 12, 13, 15], [277, 'MRK', 10, 1, null, null, 'MRK', 10, 1, 10, 12], [350, 'ISA', 36, 22, null, null, 'ISA', 36, 22, 37, 11], [378, 'JER', 16, 16, null, null, 'JER', 16, 16, 16, 21],
   [36, 'ISA', 19, 7, null, null, 'ISA', 18, 7, 19, 7], [232, '1CO', 13, 18, 13, 25, '1CO', 14, 18, 14, 25], [138, 'MAT', 14, 53, 14, 58, 'MAT', 13, 53, 13, 58], [226, 'JON', 4, 2, null, null, 'JON', 4, 2, 4, 2],
-  [101, 'MRK', 26, 17, 26, 30, 'MAT', 26, 17, 26, 30], [292, 'PRO', 27, 1, null, null, 'PRO', 27, 1, 27, 6]];
+  [101, 'MRK', 26, 17, 26, 30, 'MAT', 26, 17, 26, 30], [292, 'PRO', 27, 1, null, null, 'PRO', 27, 1, 27, 6],
+  // J2 readings audit (2026-11-29). (1) INCIPIT/END-WORDS PROOF: the page prints the verse's first / last words and the Arak29 1895 text places them at another verse than the printed numeral: rec 256 John 16:1-5 (end words «ընդ ձեզ էի» close 16:4),
+  // rec 158 Jude 1:16-19 (the printed words «Սոքա են տրտնջողք ... վասն օգտի» are verse 16 alone), rec 156 Mark 12:17-31 (incipit «Գան առ նա սադուկեցիքն» opens 12:18), rec 265 Mark 8:23-26 (incipit «Գան ՚ի բեթսայիդա» opens 8:22; Jashots lection Mark 8:22-26).
+  // (2) PRINTED-DIRECTORY UNANIMITY: the printed Ճշ. lists of >=2 directory days print the other boundary on every observed day and Andy (27/27 years) and Vemkar (all days) agree: rec 172 Proverbs 15:21-25 -> 15:21-26 and Isaiah 22:20-25 -> 22:20-24, rec 247 2 Corinthians 1:1-12 -> 1:1-11,
+  // rec 123 1 Peter 1:13-23 -> 1:13-25 (readings_accuracy_audit.json; rec 326 Luke 8:48-57 NOT changed: its printed end 57 is Armenian numbering = English 56, so only the start is in question). The printed citation stays in printed_citation; flag citation_normalised_L1_sweep. Kill switch __F10_READCORR_OFF.
+  [256, 'JHN', 16, 1, 16, 5, 'JHN', 16, 1, 16, 4], [158, 'JUD', 1, 16, 1, 19, 'JUD', 1, 16, 1, 16], [156, 'MRK', 12, 17, 12, 31, 'MRK', 12, 18, 12, 31], [265, 'MRK', 8, 23, 8, 26, 'MRK', 8, 22, 8, 26],
+  [172, 'PRO', 15, 21, 15, 25, 'PRO', 15, 21, 15, 26], [172, 'ISA', 22, 20, 22, 25, 'ISA', 22, 20, 22, 24], [247, '2CO', 1, 1, 1, 12, '2CO', 1, 1, 1, 11], [123, '1PE', 1, 13, 1, 23, '1PE', 1, 13, 1, 25],
+  // (3) JASHOTS START HEADING + SIBLING RECORDS + ORACLES (numerals-only Hador citation, no printed directory day observed; medium). NOT applied to rec 297 1 Corinthians 12:5-11 -> 12:4-11: the printed lists print 12:5-11 exactly on 5 of 7 directory days.
+  // rec 288 Romans 8:10-26 -> 8:18-26 (records 179/256 print 8:18-27 «Ինձ այսպէս թուի», the Jashots lection starts at 8:18, Andy 27/27, Vemkar 8/8; Ժ/ԺԸ numeral slip).
+  [288, 'ROM', 8, 10, 8, 26, 'ROM', 8, 18, 8, 26]];
 // round 24, L1 readings4 R4-226: the printed list of the Twelve Prophets (record 226) runs over the page break onto p.515 (Tonatsoyts image 67); the transcription stopped after Jonah. Printed ranges, added as new items (flag), Jashots p.181 excerpts stay secondary.
 const READ_ADD = { 226: [['NAM', 1, 7, 1, 9], ['HAB', 1, 1, 1, 3], ['ZEP', 1, 7, 1, 8], ['HAG', 2, 7, 2, 10], ['ZEC', 7, 9, 7, 13], ['MAL', 1, 4, 1, 6], ['ROM', 11, 2, 11, 5], ['LUK', 13, 31, 13, 35]],
   // L1 readings5: lists cut off at a page break; slot labels (6th item) come from the printed service words and need a display check
@@ -386,12 +395,25 @@ function applyReadCorr(o, p) {
   const bk = BOOKS.find((b) => b.id === c[6]);
   return { ...p, printed_citation: { book_id: p.book_id, book: p.book, ch1: p.ch1, v1: p.v1, ch2: p.ch2, v2: p.v2 }, book_id: c[6], book: bk.en, book_hy: bk.hy, ch1: c[7], v1: c[8], ch2: c[9], v2: c[10], status: p.status === 'start_only' && c[10] != null ? 'complete' : p.status, flags: [...(p.flags || []).filter((f) => !/^chapter_beyond_book|^end_before_start$/.test(f) && !(p.status === 'start_only' && c[10] != null && /^(single_verse_or_start_only|ellipsis_after_start)$/.test(f))), 'citation_normalised_L1_sweep'] };
 }
+// J2 readings audit: Hador 1 record 221 (Holy Patriarchs, Aug 2) prints one RUN «Գիրք Ծննդոց Դ. 1 - Ծ. 26» (Genesis 4:1-50:26: the book from the first Abel passage to the end of Joseph), which is not a lection. The lectionary tables (Andy 27/27 years, Vemkar 7 of 7 days,
+// FINAL tables 14 observations) read exactly nine pericopes inside the run, plus Genesis 4:1-8 (Jashots p.168 «Գլ. Դ. 1»). The run is replaced by those pericopes (printed run kept in printed_citation; flag expanded_from_printed_run). Kill switch __F10_READCORR_OFF.
+const READ_EXPAND = { 221: { match: ['GEN', 4, 1, 50, 26], into: [['GEN', 4, 1, 4, 8], ['GEN', 5, 3, 5, 11], ['GEN', 5, 23, 5, 24], ['GEN', 5, 32, 5, 32], ['GEN', 9, 28, 9, 29], ['GEN', 14, 14, 14, 20], ['GEN', 25, 7, 25, 11], ['GEN', 35, 27, 35, 29], ['GEN', 49, 32, 50, 13], ['GEN', 50, 24, 50, 26]] } };
+function expandRun(o, p) {
+  if (globalThis.__F10_READCORR_OFF) return null;
+  const e = READ_EXPAND[o]; if (!e || p.book_id !== e.match[0] || p.ch1 !== e.match[1] || p.v1 !== e.match[2] || p.ch2 !== e.match[3] || p.v2 !== e.match[4]) return null;
+  return e.into.map((c) => { const bk = BOOKS.find((b) => b.id === c[0]); return { book_id: c[0], book: bk.en, book_hy: bk.hy, kind: bk.cat, category: bk.cat, ch1: c[1], v1: c[2], ch2: c[3], v2: c[4] }; });
+}
 /** All parsed readings of the given Hador 1 record ordinals. Each item carries `ordinal` (record) and `index` (position in the record). */
 export function readingsForRecords(ctx, ordinals) {
   const out = [];
   for (const o of ordinals || []) {
     const rec = ctx.H1.get(o); if (!rec) continue;
-    (rec.readings || []).forEach((rd, i) => parseReadings(rd.reading_verbatim).forEach((p) => out.push(applyReadCorr(o, { ordinal: o, index: i, name_armenian: rec.name_armenian, ...p }))));
+    (rec.readings || []).forEach((rd, i) => parseReadings(rd.reading_verbatim).forEach((p) => {
+      const ex = expandRun(o, p);
+      if (ex) ex.forEach((q, k) => out.push({ ordinal: o, index: i, name_armenian: rec.name_armenian, ...p, ...q, printed_citation: { book_id: p.book_id, book: p.book, ch1: p.ch1, v1: p.v1, ch2: p.ch2, v2: p.v2 }, status: 'complete', segments: [],
+        flags: [...new Set([...(p.flags || []).filter((f) => !/^chapter_beyond_book|^end_before_start$/.test(f)), 'expanded_from_printed_run', 'needs_display_check'])] }));
+      else out.push(applyReadCorr(o, { ordinal: o, index: i, name_armenian: rec.name_armenian, ...p }));
+    }));
     // Scripture the digitisation left in `readings_unparsed` (e.g. «Մարգարէ Զաք. Գ. 7 - Դ. 9» on the feast of the prophet Zechariah): the same parser
     // reads it; anything that is not a scripture reference (psalm titles, «Մահ Զաքարիայ» rubrics, «տե՛ս ի Ճաշոցն» pointers) is left out, as before.
     if (!globalThis.__F10_READCORR_OFF) (READ_ADD[o] || []).forEach((c, k) => { const bk = BOOKS.find((b) => b.id === c[0]); if (!bk) return;

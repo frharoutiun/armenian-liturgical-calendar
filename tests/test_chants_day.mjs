@@ -21,7 +21,7 @@ for (let y = 2026; y <= 2030; y++) for (let d = new Date(Date.UTC(y, 0, 1)); d.g
     if (!p.after) bad(iso + ' Hinants verse alleluias flag off');
     if (!by('alleluia').length) bad(iso + ' Hinants no alleluia');
   }
-  for (const sl of ['psalm', 'mesedi', 'alleluia']) if (by(sl).length > 1) bad(iso + ' duplicate ' + sl + ' items');
+  for (const sl of ['psalm', 'mesedi', 'alleluia']) if (by(sl).length > 1 && !(eo >= -8 && eo <= -1 && new Set(by(sl).map((x) => x.rule)).size === by(sl).length)) bad(iso + ' duplicate ' + sl + ' items');   // round 4: Holy Week has several Psalms / Alleluias, each with its own rule, before different readings
   for (const it of c.items) {
     if (it.slot === 'alleluia' && (!it.prefix || it.prefix.english !== 'Alleluia, alleluia.')) bad(iso + ' alleluia without prefix');
     if (it.slot !== 'alleluia' && it.prefix) bad(iso + ' prefix on ' + it.slot);

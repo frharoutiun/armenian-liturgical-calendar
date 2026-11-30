@@ -1,0 +1,1549 @@
+{
+ "schema": "record-service-overrides/1",
+ "generated": "2026-11-29T23:31:00Z",
+ "note": "J2 readings audit. Service class of a (Hador 1 record, passage) decided by the PRINTED Jashoo lists of the directories where the 2001-2040 tables' plurality (record_service.json) contradicts them on every observed day. Kill switch globalThis.__J2_SVCOVER_OFF. record_service.json itself is untouched.",
+ "rule": [
+  "  demote  : engine class is jashoo, observed on >=3 directory days, printed on none  -> class other",
+  "  promote : engine class is other,  observed on >=3 directory days, printed on every one -> class jashoo",
+  "Holy Week / Easter day (easter offset -8..+1) readings are left alone (owner Holy Week layout governs those days)."
+ ],
+ "dropped_by_safety": [],
+ "keys": {
+  "1|Exodus 15:22-26": {
+   "class": "other",
+   "label": "Other service (unspecified)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     34
+    ],
+    [
+     "other",
+     "Other service (unspecified)",
+     5
+    ],
+    [
+     "other",
+     "Blessing of Water",
+     1
+    ]
+   ],
+   "citation": "Exodus 15:22-26",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 6,
+    "printed_on": 0,
+    "years": [
+     "2013",
+     "2015",
+     "2016",
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2013-01-06",
+     "2015-01-06",
+     "2016-01-06",
+     "2020-01-06",
+     "2022-01-06",
+     "2026-01-06"
+    ]
+   }
+  },
+  "1|Luke 1:39-80": {
+   "class": "other",
+   "label": "Other service (unspecified)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     34
+    ],
+    [
+     "other",
+     "Other service (unspecified)",
+     5
+    ],
+    [
+     "other",
+     "Matins (Morning)",
+     1
+    ]
+   ],
+   "citation": "Luke 1:39-80",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 6,
+    "printed_on": 0,
+    "years": [
+     "2013",
+     "2015",
+     "2016",
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2013-01-06",
+     "2015-01-06",
+     "2016-01-06",
+     "2020-01-06",
+     "2022-01-06",
+     "2026-01-06"
+    ]
+   }
+  },
+  "1|Matthew 1:1-17": {
+   "class": "other",
+   "label": "Other service (unspecified)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     34
+    ],
+    [
+     "other",
+     "Other service (unspecified)",
+     5
+    ],
+    [
+     "other",
+     "Matins (Morning)",
+     1
+    ]
+   ],
+   "citation": "Matthew 1:1-17",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 6,
+    "printed_on": 0,
+    "years": [
+     "2013",
+     "2015",
+     "2016",
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2013-01-06",
+     "2015-01-06",
+     "2016-01-06",
+     "2020-01-06",
+     "2022-01-06",
+     "2026-01-06"
+    ]
+   }
+  },
+  "8|Luke 2:8-20": {
+   "class": "other",
+   "label": "Matins (Morning)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     21
+    ],
+    [
+     "other",
+     "Matins (Morning)",
+     14
+    ],
+    [
+     "other",
+     "Other service (unspecified)",
+     5
+    ]
+   ],
+   "citation": "Luke 2:8-20",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 5,
+    "printed_on": 0,
+    "years": [
+     "2013",
+     "2015",
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2013-01-13",
+     "2015-01-13",
+     "2020-01-13",
+     "2022-01-13",
+     "2026-01-13"
+    ]
+   }
+  },
+  "9|Luke 4:14-30": {
+   "class": "other",
+   "label": "Other service (unspecified)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     30
+    ],
+    [
+     "other",
+     "Other service (unspecified)",
+     3
+    ]
+   ],
+   "citation": "Luke 4:14-30",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 0,
+    "years": [
+     "2015",
+     "2020",
+     "2026"
+    ],
+    "dates": [
+     "2015-01-18",
+     "2020-01-19",
+     "2026-01-18"
+    ]
+   }
+  },
+  "31|Galatians 3:24-29": {
+   "class": "other",
+   "label": "Other service (unspecified)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     33
+    ],
+    [
+     "other",
+     "Other service (unspecified)",
+     5
+    ],
+    [
+     "other",
+     "Vespers (Evening)",
+     1
+    ]
+   ],
+   "citation": "Galatians 3:24-29",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 8,
+    "printed_on": 0,
+    "years": [
+     "2013",
+     "2015",
+     "2016",
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2013-02-14",
+     "2015-02-14",
+     "2016-02-13",
+     "2016-02-14",
+     "2020-02-14",
+     "2022-02-13",
+     "2022-02-14",
+     "2026-02-14"
+    ]
+   }
+  },
+  "31|Malachi 3:1-4": {
+   "class": "other",
+   "label": "Other service (unspecified)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     33
+    ],
+    [
+     "other",
+     "Other service (unspecified)",
+     5
+    ],
+    [
+     "other",
+     "Vespers (Evening)",
+     1
+    ]
+   ],
+   "citation": "Malachi 3:1-4",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 8,
+    "printed_on": 0,
+    "years": [
+     "2013",
+     "2015",
+     "2016",
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2013-02-14",
+     "2015-02-14",
+     "2016-02-13",
+     "2016-02-14",
+     "2020-02-14",
+     "2022-02-13",
+     "2022-02-14",
+     "2026-02-14"
+    ]
+   }
+  },
+  "32|Luke 12:49-59": {
+   "class": "other",
+   "label": "Other service (unspecified)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     34
+    ],
+    [
+     "other",
+     "Other service (unspecified)",
+     4
+    ],
+    [
+     "other",
+     "Vigil",
+     1
+    ]
+   ],
+   "citation": "Luke 12:49-59",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 6,
+    "printed_on": 0,
+    "years": [
+     "2013",
+     "2015",
+     "2016",
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2013-02-14",
+     "2015-02-14",
+     "2016-02-14",
+     "2020-02-14",
+     "2022-02-14",
+     "2026-02-14"
+    ]
+   }
+  },
+  "64|Luke 6:12-49": {
+   "class": "other",
+   "label": "Other service (unspecified)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     33
+    ],
+    [
+     "other",
+     "Other service (unspecified)",
+     6
+    ],
+    [
+     "other",
+     "Matins (Morning)",
+     1
+    ]
+   ],
+   "citation": "Luke 6:12-49",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 6,
+    "printed_on": 0,
+    "years": [
+     "2013",
+     "2015",
+     "2016",
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2013-02-24",
+     "2015-03-01",
+     "2016-02-21",
+     "2020-03-08",
+     "2022-03-13",
+     "2026-03-01"
+    ]
+   }
+  },
+  "72|Luke 12:32-48": {
+   "class": "other",
+   "label": "Other service (unspecified)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     35
+    ],
+    [
+     "other",
+     "Other service (unspecified)",
+     4
+    ],
+    [
+     "other",
+     "Matins (Morning)",
+     1
+    ]
+   ],
+   "citation": "Luke 12:32-48",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 0,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-03-15",
+     "2022-03-20",
+     "2026-03-08"
+    ]
+   }
+  },
+  "123|Luke 6:1-11": {
+   "class": "jashoo",
+   "label": "Divine Liturgy (Synaxis)",
+   "was": [
+    [
+     "other",
+     "Matins (Morning)",
+     37
+    ],
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     3
+    ]
+   ],
+   "citation": "Luke 6:1-11",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 3,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-04-25",
+     "2022-04-30",
+     "2026-04-18"
+    ]
+   }
+  },
+  "123|Mark 2:23-3:5": {
+   "class": "jashoo",
+   "label": "Divine Liturgy (Synaxis)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     37
+    ],
+    [
+     "other",
+     "Evening dismissal",
+     2
+    ],
+    [
+     "other",
+     "Vespers (Evening)",
+     1
+    ]
+   ],
+   "citation": "Mark 2:23–3:5",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 3,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-04-25",
+     "2022-04-30",
+     "2026-04-18"
+    ]
+   }
+  },
+  "123|Matthew 7:1-17": {
+   "class": "jashoo",
+   "label": "Divine Liturgy (Synaxis)",
+   "was": [
+    [
+     "other",
+     "Vespers (Evening)",
+     37
+    ],
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     3
+    ]
+   ],
+   "citation": "Matthew 7:1-17",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 3,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-04-25",
+     "2022-04-30",
+     "2026-04-18"
+    ]
+   }
+  },
+  "124|Luke 6:12-45": {
+   "class": "jashoo",
+   "label": "Divine Liturgy (Synaxis)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     39
+    ],
+    [
+     "other",
+     "Matins (Morning)",
+     1
+    ]
+   ],
+   "citation": "Luke 6:12-45",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 3,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-04-26",
+     "2022-05-01",
+     "2026-04-19"
+    ]
+   }
+  },
+  "124|Mark 3:6-12": {
+   "class": "jashoo",
+   "label": "Divine Liturgy (Synaxis)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     39
+    ],
+    [
+     "other",
+     "Vespers (Evening)",
+     1
+    ]
+   ],
+   "citation": "Mark 3:6-12",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 3,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-04-26",
+     "2022-05-01",
+     "2026-04-19"
+    ]
+   }
+  },
+  "124|Matthew 8:18-9:8": {
+   "class": "jashoo",
+   "label": "Divine Liturgy (Synaxis)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     38
+    ],
+    [
+     "other",
+     "Vespers (Evening)",
+     1
+    ],
+    [
+     "other",
+     "Other service (unspecified)",
+     1
+    ]
+   ],
+   "citation": "Matthew 8:18–9:8",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 3,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-04-26",
+     "2022-05-01",
+     "2026-04-19"
+    ]
+   }
+  },
+  "130|Luke 9:1-17": {
+   "class": "jashoo",
+   "label": "Divine Liturgy (Synaxis)",
+   "was": [
+    [
+     "other",
+     "Matins (Morning)",
+     36
+    ],
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     4
+    ]
+   ],
+   "citation": "Luke 9:1-17",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 3,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-05-02",
+     "2022-05-07",
+     "2026-04-25"
+    ]
+   }
+  },
+  "130|Mark 4:21-23": {
+   "class": "jashoo",
+   "label": "Divine Liturgy (Synaxis)",
+   "was": [
+    [
+     "other",
+     "Evening dismissal",
+     36
+    ],
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     4
+    ]
+   ],
+   "citation": "Mark 4:21-23",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 3,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-05-02",
+     "2022-05-07",
+     "2026-04-25"
+    ]
+   }
+  },
+  "130|Matthew 11:1-24": {
+   "class": "jashoo",
+   "label": "Divine Liturgy (Synaxis)",
+   "was": [
+    [
+     "other",
+     "Vespers (Evening)",
+     36
+    ],
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     4
+    ]
+   ],
+   "citation": "Matthew 11:1-24",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 3,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-05-02",
+     "2022-05-07",
+     "2026-04-25"
+    ]
+   }
+  },
+  "131|Luke 9:18-36": {
+   "class": "jashoo",
+   "label": "Divine Liturgy (Synaxis)",
+   "was": [
+    [
+     "other",
+     "Matins (Morning)",
+     35
+    ],
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     5
+    ]
+   ],
+   "citation": "Luke 9:18-36",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 3,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-05-03",
+     "2022-05-08",
+     "2026-04-26"
+    ]
+   }
+  },
+  "131|Matthew 11:25-30": {
+   "class": "jashoo",
+   "label": "Divine Liturgy (Synaxis)",
+   "was": [
+    [
+     "other",
+     "Vespers (Evening)",
+     35
+    ],
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     5
+    ]
+   ],
+   "citation": "Matthew 11:25-30",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 3,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-05-03",
+     "2022-05-08",
+     "2026-04-26"
+    ]
+   }
+  },
+  "137|Luke 11:14-52": {
+   "class": "jashoo",
+   "label": "Divine Liturgy (Synaxis)",
+   "was": [
+    [
+     "other",
+     "Matins (Morning)",
+     36
+    ],
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     4
+    ]
+   ],
+   "citation": "Luke 11:14-23 + Luke 11:14-32 + Luke 11:27-32 + Luke 11:33–12:12",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 3,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-05-09",
+     "2022-05-14",
+     "2026-05-02"
+    ]
+   }
+  },
+  "137|Mark 6:14-23": {
+   "class": "jashoo",
+   "label": "Divine Liturgy (Synaxis)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     24
+    ],
+    [
+     "other",
+     "Evening dismissal",
+     16
+    ]
+   ],
+   "citation": "Mark 6:14-29",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 3,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-05-09",
+     "2022-05-14",
+     "2026-05-02"
+    ]
+   }
+  },
+  "137|Matthew 13:36-52": {
+   "class": "jashoo",
+   "label": "Divine Liturgy (Synaxis)",
+   "was": [
+    [
+     "other",
+     "Vespers (Evening)",
+     36
+    ],
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     4
+    ]
+   ],
+   "citation": "Matthew 13:36-52",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 3,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-05-09",
+     "2022-05-14",
+     "2026-05-02"
+    ]
+   }
+  },
+  "138|Galatians 6:14-18": {
+   "class": "other",
+   "label": "Other service (unspecified)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     34
+    ],
+    [
+     "other",
+     "Other service (unspecified)",
+     6
+    ]
+   ],
+   "citation": "Galatians 6:14-18",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 6,
+    "printed_on": 0,
+    "years": [
+     "2013",
+     "2015",
+     "2016",
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2013-04-28",
+     "2015-05-03",
+     "2016-04-24",
+     "2020-05-10",
+     "2022-05-15",
+     "2026-05-03"
+    ]
+   }
+  },
+  "138|Matthew 24:30-36": {
+   "class": "other",
+   "label": "Other service (unspecified)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     34
+    ],
+    [
+     "other",
+     "Other service (unspecified)",
+     6
+    ]
+   ],
+   "citation": "Matthew 24:30-36",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 6,
+    "printed_on": 0,
+    "years": [
+     "2013",
+     "2015",
+     "2016",
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2013-04-28",
+     "2015-05-03",
+     "2016-04-24",
+     "2020-05-10",
+     "2022-05-15",
+     "2026-05-03"
+    ]
+   }
+  },
+  "144|Luke 14:1-24": {
+   "class": "jashoo",
+   "label": "Divine Liturgy (Synaxis)",
+   "was": [
+    [
+     "other",
+     "Matins (Morning)",
+     36
+    ],
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     4
+    ]
+   ],
+   "citation": "Luke 14:1-24",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 3,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-05-16",
+     "2022-05-21",
+     "2026-05-09"
+    ]
+   }
+  },
+  "144|Mark 8:10-26": {
+   "class": "jashoo",
+   "label": "Divine Liturgy (Synaxis)",
+   "was": [
+    [
+     "other",
+     "Evening dismissal",
+     36
+    ],
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     4
+    ]
+   ],
+   "citation": "Mark 8:10-26",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 3,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-05-16",
+     "2022-05-21",
+     "2026-05-09"
+    ]
+   }
+  },
+  "144|Matthew 15:29-16:12": {
+   "class": "jashoo",
+   "label": "Divine Liturgy (Synaxis)",
+   "was": [
+    [
+     "other",
+     "Vespers (Evening)",
+     36
+    ],
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     4
+    ]
+   ],
+   "citation": "Matthew 15:29–16:12",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 3,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-05-16",
+     "2022-05-21",
+     "2026-05-09"
+    ]
+   }
+  },
+  "145|Luke 14:25-15:32": {
+   "class": "jashoo",
+   "label": "Divine Liturgy (Synaxis)",
+   "was": [
+    [
+     "other",
+     "Matins (Morning)",
+     37
+    ],
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     3
+    ]
+   ],
+   "citation": "Luke 14:25–15:32",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 3,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-05-17",
+     "2022-05-22",
+     "2026-05-10"
+    ]
+   }
+  },
+  "145|Mark 8:27-9:13": {
+   "class": "jashoo",
+   "label": "Divine Liturgy (Synaxis)",
+   "was": [
+    [
+     "other",
+     "Other service (unspecified)",
+     36
+    ],
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     3
+    ],
+    [
+     "other",
+     "Vespers (Evening)",
+     1
+    ]
+   ],
+   "citation": "Mark 8:27–9:13",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 3,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-05-17",
+     "2022-05-22",
+     "2026-05-10"
+    ]
+   }
+  },
+  "145|Matthew 16:13-17:13": {
+   "class": "jashoo",
+   "label": "Divine Liturgy (Synaxis)",
+   "was": [
+    [
+     "other",
+     "Matins (Morning)",
+     35
+    ],
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     4
+    ],
+    [
+     "other",
+     "Vespers (Evening)",
+     1
+    ]
+   ],
+   "citation": "Matthew 16:13–17:13",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 3,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-05-17",
+     "2022-05-22",
+     "2026-05-10"
+    ]
+   }
+  },
+  "145|Matthew 27:36-50": {
+   "class": "other",
+   "label": "Other service (unspecified)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     37
+    ],
+    [
+     "other",
+     "Other service (unspecified)",
+     3
+    ]
+   ],
+   "citation": "Matthew 27:36-50",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 0,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-05-17",
+     "2022-05-22",
+     "2026-05-10"
+    ]
+   }
+  },
+  "150|Isaiah 63:1-6": {
+   "class": "other",
+   "label": "Other service (unspecified)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     34
+    ],
+    [
+     "other",
+     "Other service (unspecified)",
+     6
+    ]
+   ],
+   "citation": "Isaiah 63:1-6",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 6,
+    "printed_on": 0,
+    "years": [
+     "2013",
+     "2015",
+     "2016",
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2013-05-09",
+     "2015-05-14",
+     "2016-05-05",
+     "2020-05-21",
+     "2022-05-26",
+     "2026-05-14"
+    ]
+   }
+  },
+  "153|Hebrews 9:24-28": {
+   "class": "other",
+   "label": "Other service (unspecified)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     35
+    ],
+    [
+     "other",
+     "Other service (unspecified)",
+     5
+    ]
+   ],
+   "citation": "Hebrews 9:24-28",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 6,
+    "printed_on": 0,
+    "years": [
+     "2013",
+     "2015",
+     "2016",
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2013-05-12",
+     "2015-05-17",
+     "2016-05-08",
+     "2020-05-24",
+     "2022-05-29",
+     "2026-05-17"
+    ]
+   }
+  },
+  "153|Isaiah 63:1-6": {
+   "class": "other",
+   "label": "Other service (unspecified)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     35
+    ],
+    [
+     "other",
+     "Other service (unspecified)",
+     5
+    ]
+   ],
+   "citation": "Isaiah 63:1-6",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 6,
+    "printed_on": 0,
+    "years": [
+     "2013",
+     "2015",
+     "2016",
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2013-05-12",
+     "2015-05-17",
+     "2016-05-08",
+     "2020-05-24",
+     "2022-05-29",
+     "2026-05-17"
+    ]
+   }
+  },
+  "161|John 14:15-24": {
+   "class": "other",
+   "label": "Other service (unspecified)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     80
+    ]
+   ],
+   "citation": "John 14:15-24",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 10,
+    "printed_on": 0,
+    "years": [
+     "2013",
+     "2016",
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2013-05-19",
+     "2013-05-19",
+     "2016-05-15",
+     "2016-05-15",
+     "2020-05-31",
+     "2020-05-31",
+     "2022-06-05",
+     "2022-06-05",
+     "2026-05-24",
+     "2026-05-24"
+    ]
+   }
+  },
+  "161|Luke 12:49-59": {
+   "class": "other",
+   "label": "Other service (unspecified)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     34
+    ],
+    [
+     "other",
+     "Other service (unspecified)",
+     6
+    ]
+   ],
+   "citation": "Luke 12:49-59",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 5,
+    "printed_on": 0,
+    "years": [
+     "2013",
+     "2016",
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2013-05-19",
+     "2016-05-15",
+     "2020-05-31",
+     "2022-06-05",
+     "2026-05-24"
+    ]
+   }
+  },
+  "167|1 John 4:1-6": {
+   "class": "other",
+   "label": "Other service (unspecified)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     34
+    ],
+    [
+     "other",
+     "Other service (unspecified)",
+     6
+    ]
+   ],
+   "citation": "I John 4:1-6",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 6,
+    "printed_on": 0,
+    "years": [
+     "2013",
+     "2015",
+     "2016",
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2013-05-25",
+     "2015-05-30",
+     "2016-05-21",
+     "2020-06-06",
+     "2022-06-11",
+     "2026-05-30"
+    ]
+   }
+  },
+  "167|Isaiah 11:1-4": {
+   "class": "other",
+   "label": "Other service (unspecified)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     34
+    ],
+    [
+     "other",
+     "Other service (unspecified)",
+     6
+    ]
+   ],
+   "citation": "Isaiah 11:1-4",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 6,
+    "printed_on": 0,
+    "years": [
+     "2013",
+     "2015",
+     "2016",
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2013-05-25",
+     "2015-05-30",
+     "2016-05-21",
+     "2020-06-06",
+     "2022-06-11",
+     "2026-05-30"
+    ]
+   }
+  },
+  "167|Wisdom of Solomon 7:31-8:21": {
+   "class": "other",
+   "label": "Other service (unspecified)",
+   "was": [],
+   "citation": "Wisdom 7:31-8:21",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 6,
+    "printed_on": 0,
+    "years": [
+     "2013",
+     "2015",
+     "2016",
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2013-05-25",
+     "2015-05-30",
+     "2016-05-21",
+     "2020-06-06",
+     "2022-06-11",
+     "2026-05-30"
+    ]
+   }
+  },
+  "277|Mark 10:1-12": {
+   "class": "jashoo",
+   "label": "Divine Liturgy (Synaxis)",
+   "was": [],
+   "citation": "Mark 10:1-12",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 6,
+    "printed_on": 6,
+    "years": [
+     "2013",
+     "2015",
+     "2016",
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2013-09-22",
+     "2015-09-20",
+     "2016-09-18",
+     "2020-09-20",
+     "2022-09-18",
+     "2026-09-20"
+    ]
+   }
+  },
+  "389|Luke 2:8-20": {
+   "class": "other",
+   "label": "Matins (Morning)",
+   "was": [
+    [
+     "jashoo",
+     "Divine Liturgy (Synaxis)",
+     22
+    ],
+    [
+     "other",
+     "Matins (Morning)",
+     14
+    ],
+    [
+     "other",
+     "Other service (unspecified)",
+     3
+    ]
+   ],
+   "citation": "Luke 2:8-20",
+   "evidence": {
+    "source": "printed Ճշ. lists of the yearly directories",
+    "directory_days": 3,
+    "printed_on": 0,
+    "years": [
+     "2020",
+     "2022",
+     "2026"
+    ],
+    "dates": [
+     "2020-01-05",
+     "2022-01-05",
+     "2026-01-05"
+    ]
+   }
+  }
+ }
+}

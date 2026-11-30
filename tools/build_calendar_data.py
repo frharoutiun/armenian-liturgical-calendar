@@ -857,4 +857,6 @@ if __name__ == '__main__':
     build_canon_parts()
     c = build_record_canons(s)
     n_ov = apply_mode_overrides()
-    print(json.dumps({'reading_keys': len(r), 'hymns': len(h), 'sections': len(s), 'records_with_canons': len(c), 'mode_overrides_applied': n_ov}))
+    import apply_mode_resolution as _amr   # J2: list/directory votes (data/calendar/mode_resolution.json), applied after the F15/owner overrides
+    n_j2 = _amr.apply()
+    print(json.dumps({'mode_resolution_applied': n_j2, 'reading_keys': len(r), 'hymns': len(h), 'sections': len(s), 'records_with_canons': len(c), 'mode_overrides_applied': n_ov}))

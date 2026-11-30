@@ -385,3 +385,11 @@ details.sources > summary { cursor: pointer; padding: 8px 2px; opacity: .8; }
 
 /* Meseti Response / Verse labels: subtle, never read aloud */
 .chant-role{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin:.35rem 0 .1rem;font-weight:400}
+
+/* fringe-case notes: small, muted, revealable */
+.fringe-note{display:inline-block;margin-left:.5rem;vertical-align:middle;font-size:.8rem}
+.fringe-note>summary{list-style:none;cursor:pointer;color:var(--muted,#888);opacity:.7;display:inline-block;min-width:1.4rem;min-height:1.4rem;text-align:center}
+.fringe-note>summary::-webkit-details-marker{display:none}
+.fringe-note[open]>summary{opacity:1}
+.fringe-body{display:block;margin-top:.3rem;padding:.4rem .6rem;border-left:2px solid var(--line,#ccc);color:var(--muted,#777);max-width:42rem}
+.fringe-body p{margin:.2rem 0}

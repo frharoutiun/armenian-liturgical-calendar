@@ -807,6 +807,431 @@
    "pdf_page": 19,
    "status": "page_confirmed",
    "defect": "Extractor split one Saturday entry into two records with two headings (92 and 93); the book has one heading (p.466)."
+  },
+  {
+   "id": "H1C-094-PALM-SERVICES",
+   "ordinal": 94,
+   "set": {
+    "readings": [
+     {
+      "reading_verbatim": "Առաւօտու. Երգ երգոց Բ. 8 - Զ. 11",
+      "citations": [
+       {
+        "book": "Song of Solomon",
+        "ch1": 2,
+        "v1": 8,
+        "ch2": 6,
+        "v2": 11,
+        "method": "armenian_numeral"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Առաւօտու. Եսայի ԿԲ. 11-12",
+      "citations": [
+       {
+        "book": "Isaiah",
+        "ch1": 62,
+        "v1": 11,
+        "ch2": 62,
+        "v2": 12,
+        "method": "armenian_numeral"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Առաւօտու. Եփեսացիս Ա. 3-10",
+      "citations": [
+       {
+        "book": "Ephesians",
+        "ch1": 1,
+        "v1": 3,
+        "ch2": 1,
+        "v2": 10,
+        "method": "armenian_numeral"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Առաւօտու. Աւետարան ըստ Մարկոսի Ժ. 46 - ԺԱ. 11",
+      "citations": [
+       {
+        "book": "Mark",
+        "ch1": 10,
+        "v1": 46,
+        "ch2": 11,
+        "v2": 11,
+        "method": "armenian_numeral"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Առաւօտու. Աւետարան ըստ Յովհաննու ԺԱ. 1-46",
+      "citations": [
+       {
+        "book": "John",
+        "ch1": 11,
+        "v1": 1,
+        "ch2": 11,
+        "v2": 46,
+        "method": "armenian_numeral"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Ճաշու. Երգ երգոց Ա. 1 - Բ. 3",
+      "citations": [
+       {
+        "book": "Song of Solomon",
+        "ch1": 1,
+        "v1": 1,
+        "ch2": 2,
+        "v2": 3,
+        "method": "armenian_numeral"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Ճաշու. Զաքարիայ Թ. 9-15",
+      "citations": [
+       {
+        "book": "Zechariah",
+        "ch1": 9,
+        "v1": 9,
+        "ch2": 9,
+        "v2": 15,
+        "method": "armenian_numeral"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Ճաշու. Փիլիպպեցիս Դ. 4-7",
+      "citations": [
+       {
+        "book": "Philippians",
+        "ch1": 4,
+        "v1": 4,
+        "ch2": 4,
+        "v2": 7,
+        "method": "armenian_numeral"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Ճաշու. Աւետարան ըստ Մատթէոսի Ի. 29 - ԻԱ. 17",
+      "citations": [
+       {
+        "book": "Matthew",
+        "ch1": 20,
+        "v1": 29,
+        "ch2": 21,
+        "v2": 17,
+        "method": "page_correction"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Յերեկոյին. Առակաց Ը. 22-31",
+      "citations": [
+       {
+        "book": "Proverbs",
+        "ch1": 8,
+        "v1": 22,
+        "ch2": 8,
+        "v2": 31,
+        "method": "armenian_numeral"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Յերեկոյին. Երեմիայ Բարուք Դ. 36 - Ե. 4",
+      "citations": [
+       {
+        "book": "Jeremiah",
+        "ch1": 4,
+        "v1": 36,
+        "ch2": 5,
+        "v2": 4,
+        "method": "armenian_numeral"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Յերեկոյին. Ա. Պետրոս Ա. 3-9",
+      "citations": [
+       {
+        "book": "I Peter",
+        "ch1": 1,
+        "v1": 3,
+        "ch2": 1,
+        "v2": 9,
+        "method": "armenian_numeral"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Յերեկոյին. Աւետարան ըստ Ղուկասու ԺԹ. 29-48",
+      "citations": [
+       {
+        "book": "Luke",
+        "ch1": 19,
+        "v1": 29,
+        "ch2": 19,
+        "v2": 48,
+        "method": "armenian_numeral"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Յերեկոյին. Աւետարան ըստ Մատթէոսի ԻԱ. 1-10",
+      "citations": [
+       {
+        "book": "Matthew",
+        "ch1": 21,
+        "v1": 1,
+        "ch2": 21,
+        "v2": 10,
+        "method": "armenian_numeral"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Յերեկոյին. Աւետարան ըստ Մարկոսի ԺԱ. 1-10",
+      "citations": [
+       {
+        "book": "Mark",
+        "ch1": 11,
+        "v1": 1,
+        "ch2": 11,
+        "v2": 10,
+        "method": "armenian_numeral"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Յերեկոյին. Աւետարան ըստ Ղուկասու ԺԸ. 31 - ԺԹ. 28",
+      "citations": [
+       {
+        "book": "Luke",
+        "ch1": 18,
+        "v1": 31,
+        "ch2": 19,
+        "v2": 28,
+        "method": "armenian_numeral"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Յերեկոյին. Աւետարան ըստ Յովհաննու ԺԲ. 12-23",
+      "citations": [
+       {
+        "book": "John",
+        "ch1": 12,
+        "v1": 12,
+        "ch2": 12,
+        "v2": 23,
+        "method": "armenian_numeral"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Յերեկոյին. Աւետարան ըստ Մատթէոսի ԻԴ. 27-35",
+      "citations": [
+       {
+        "book": "Matthew",
+        "ch1": 24,
+        "v1": 27,
+        "ch2": 24,
+        "v2": 35,
+        "method": "armenian_numeral"
+       }
+      ]
+     }
+    ]
+   },
+   "status": "page_confirmed",
+   "pdf_page": 166,
+   "evidence": "Awag Shabat' pdf pp.144-213 (Matins 144-161 incl. John 11:1-46 p.159; Jashoo 161-166: Song 1:1, Zechariah 9:9, Philippians 4:4, Matthew 20:29 ending «և անդ ագաւ» = 21:17; Evening from p.167); Jashots 178/179; Tonatsoyts record 94. Owner ruling: the book wins in Holy Week.",
+   "defect": "Feed labelled John 11:1-46 as Divine Liturgy and the four Jashoo readings as Vespers (service learned from 2001-2040 tables); Matthew ended 21:47; Mark 11:1-10 duplicated the citation of Mark 10:46-11:11."
+  },
+  {
+   "id": "H1C-093-NIGHT-GOSPEL",
+   "ordinal": 93,
+   "set": {
+    "readings": [
+     {
+      "reading_verbatim": "Գիշերային. Աւետարան ըստ Յովհաննու Ե. 19-30",
+      "citations": [
+       {
+        "book": "John",
+        "ch1": 5,
+        "v1": 19,
+        "ch2": 5,
+        "v2": 30,
+        "method": "page_correction"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Առակաց իմաստութեան Ժ. 9-20",
+      "citations": [
+       {
+        "book": "Proverbs",
+        "ch1": 10,
+        "v1": 9,
+        "ch2": 10,
+        "v2": 20,
+        "method": "armenian_numeral"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Ա. Թեսաղոնիկեցիս Դ. 12-17",
+      "citations": [
+       {
+        "book": "I Thessalonians",
+        "ch1": 4,
+        "v1": 12,
+        "ch2": 4,
+        "v2": 17,
+        "method": "armenian_numeral"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Աւետարան ըստ Յովհաննու ԺԱ. 1-54",
+      "citations": [
+       {
+        "book": "John",
+        "ch1": 11,
+        "v1": 1,
+        "ch2": 11,
+        "v2": 54,
+        "method": "armenian_numeral"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Առակաց ԺԴ. 27-35",
+      "citations": [
+       {
+        "book": "Proverbs",
+        "ch1": 14,
+        "v1": 27,
+        "ch2": 14,
+        "v2": 35,
+        "method": "armenian_numeral"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Ա. Թեսաղոնիկեցիս Դ. 12-17",
+      "citations": [
+       {
+        "book": "I Thessalonians",
+        "ch1": 4,
+        "v1": 12,
+        "ch2": 4,
+        "v2": 17,
+        "method": "armenian_numeral"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Աւետարան ըստ Յովհաննու ԺԱ. 55 - ԺԲ. 11",
+      "citations": [
+       {
+        "book": "John",
+        "ch1": 11,
+        "v1": 55,
+        "ch2": 12,
+        "v2": 11,
+        "method": "armenian_numeral"
+       }
+      ]
+     }
+    ]
+   },
+   "status": "page_confirmed",
+   "pdf_page": 39,
+   "evidence": "pdf pp.39-40, ends «...զկամս այնորիկ որ առաքեաց զիս» = 5:30; Jashots 376 and Tonatsoyts 131 print 5:19-30.",
+   "defect": "The book prints a Gospel at the night service of this day; the feed had none."
+  },
+  {
+   "id": "H1C-099-NIGHT-GOSPEL",
+   "ordinal": 99,
+   "set": {
+    "readings": [
+     {
+      "reading_verbatim": "Գիշերային. Աւետարան ըստ Ղուկասու ԺԲ. 32-40",
+      "citations": [
+       {
+        "book": "Luke",
+        "ch1": 12,
+        "v1": 32,
+        "ch2": 12,
+        "v2": 40,
+        "method": "page_correction"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Առաւօտեան Աւետարան՝ Յովհ. ԺԲ. 27-43 (Բայց այժմ անձն իմ խռովեալ է... քան զփառսն աստուծոյ)",
+      "citations": [
+       {
+        "book": "John",
+        "ch1": 12,
+        "v1": 27,
+        "ch2": 12,
+        "v2": 43,
+        "method": "armenian_numeral"
+       }
+      ]
+     }
+    ]
+   },
+   "status": "page_confirmed",
+   "pdf_page": 324,
+   "evidence": "pdf p.324 header «Ի ԳԻՇԵՐԻ» Գլ. 12 Հմր 32, ends «...գայ Որդի Մարդոյ» = 12:40; Jashots 56, 606.",
+   "defect": "The book prints a Gospel at the night service of this day; the feed had none."
+  },
+  {
+   "id": "H1C-106-NIGHT-GOSPEL",
+   "ordinal": 106,
+   "set": {
+    "readings": [
+     {
+      "reading_verbatim": "Գիշերային. Աւետարան ըստ Մատթէոսի ԺԳ. 36-52",
+      "citations": [
+       {
+        "book": "Matthew",
+        "ch1": 13,
+        "v1": 36,
+        "ch2": 13,
+        "v2": 52,
+        "method": "page_correction"
+       }
+      ]
+     },
+     {
+      "reading_verbatim": "Մատթէոս ԻԷ. 62 - 66",
+      "citations": [
+       {
+        "book": "Matthew",
+        "ch1": 27,
+        "v1": 62,
+        "ch2": 27,
+        "v2": 66,
+        "method": "armenian_numeral"
+       }
+      ]
+     }
+    ]
+   },
+   "status": "page_confirmed",
+   "pdf_page": 573,
+   "evidence": "pdf pp.573-574 header Գլ. 13 Հմր 36, ends «...նման է առն տանուտեառն» = 13:52; Jashots 407.",
+   "defect": "The book prints a Gospel at the night service of this day; the feed had none."
   }
  ]
 }

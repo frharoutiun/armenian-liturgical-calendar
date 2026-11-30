@@ -241,7 +241,7 @@ function renderOpening(o) {
   if (!o || !o.applies || !(o.armenian_prefix || o.english_prefix)) return "";
   const unconf = o.review_status === "unconfirmed";
   const label = `Alleluia line (rule ${esc(o.rule_id || "")})${unconf ? " &middot; unconfirmed" : ""}`;
-  const tip = esc([o.evidence, unconf ? "Unconfirmed: the rule is a rubric only for this kind of chant." : ""].filter(Boolean).join(" "));
+  const tip = esc([o.evidence, unconf ? "Unconfirmed: the rule is a rubric only for this kind of Psalm or Alleluia verse." : ""].filter(Boolean).join(" "));
   if (unconf) flags.push("Alleluia line (rule " + (o.rule_id || "") + ") is unconfirmed");
   return `<div class="hy-en chant-open" title="${tip}"><div class="hy-col"><div class="cal-note chant-open-label">${label}${o.evidence ? ` <details class="chant-open-ev"><summary>why</summary><span>${esc(o.evidence)}</span></details>` : ""}</div><div class="chant-prefix script-original" lang="hy">${esc(o.armenian_prefix || "")}</div></div><div class="en-col"><div class="chant-prefix chant-prefix-en">${esc(o.english_prefix || "")}</div></div></div>`;
 }
@@ -249,7 +249,7 @@ function renderChant(c) {
   const kindKey = String(c.kind || "").toLowerCase();
   const review = c.review_status === "needs_review" ? chip("review: position or verse not confirmed", "warn") : "";
   const segs = (c.segments || []).filter((x) => x.status && x.status !== "empty");
-  let h = `<div class="cal-chant"><div class="chant-head"><span class="chant-kind">${esc(CHANT_KIND[kindKey] || c.kind || "Chant")}</span>${c.psalm ? " " + chip("Psalm " + c.psalm + " (Armenian numbering)") : ""}${c.service ? ` <span class="cal-note">${esc(c.service_label || c.service)}</span>` : ""} ${review}</div>`;
+  let h = `<div class="cal-chant"><div class="chant-head"><span class="chant-kind">${esc(CHANT_KIND[kindKey] || "Psalm")}</span>${c.psalm ? " " + chip("Psalm " + c.psalm + " (Armenian numbering)") : ""}${c.service ? ` <span class="cal-note">${esc(c.service_label || c.service)}</span>` : ""} ${review}</div>`;
   h += renderOpening(c.opening);
   const segHtml = segs.length ? segs.slice(0, 4).map((x) => renderChantSeg(x, c)).join("") : "";
   if (segHtml) h += segHtml;
@@ -429,10 +429,10 @@ function renderRuleItem(it) {
   // owner 2026-11-29: after a Meseti Response + Verse the whole psalm is read. The public site stores no NRSVCE text, so it shows the reference only unless the data carries the verses (the feed does).
   const fpv = it.full_psalm ? (it.full_psalm.verses || []) : [];
   const fullPs = it.full_psalm ? `<details class="cal-other" data-full-psalm="${esc(String(it.full_psalm.psalm_arm))}"><summary>${esc(it.full_psalm.label || "Verses")}</summary>${fpv.length ? fpv.map((x) => `<div class="chant-en"><sup class="cal-note">${esc(String(x.n))}</sup> ${esc(x.english)}${x.footnote ? ` <small class="cal-note chant-footnote">${esc(x.footnote)}</small>` : ""}</div>`).join("") + `<div class="cal-note chant-cite">${esc(fpv[0].english_label || "")} · ${esc(it.full_psalm.ref_display)}</div>` : `${it.full_psalm.start_armenian ? `<div class="chant-hy chant-hy-secondary script-original" lang="hy">${esc(it.full_psalm.start_armenian)}</div>` : ""}<div class="cal-note">The psalm is read from this verse to its end: ${esc(it.full_psalm.ref_display)}. The text is not stored on this site; read it by reference.</div>`}</details>` : "";
-  const why = `<details class="cal-other"><summary>Why this chant</summary><ul><li>${esc(it.basis)}</li><li>Status: ${esc(RULE_STATUS[it.status] || it.status)}</li>${it.in_place_of_psalm ? "<li>Fast days have no first reading, so the Meseti stands where the psalm would be, before the Epistle.</li>" : ""}<li>Rule ${esc(it.rule)}; everything is read, not sung.</li></ul></details>`;
+  const why = `<details class="cal-other"><summary>Why this ${esc(RULE_SLOT[it.slot] || "Psalm")}</summary><ul><li>${esc(it.basis)}</li><li>Status: ${esc(RULE_STATUS[it.status] || it.status)}</li>${it.in_place_of_psalm ? "<li>Fast days have no first reading, so the Meseti stands where the psalm would be, before the Epistle.</li>" : ""}<li>Rule ${esc(it.rule)}; everything is read, not sung.</li></ul></details>`;
   return `<div class="cal-chant cal-chant-rule" data-slot="${esc(it.slot)}">${head}${pre}${verses}${fullPs}${after}${alt}${why}</div>`;
 }
-const chantLabel = (h) => { const k = [["psalm", "Psalm"], ["mesedi", "Mesedi"], ["alleluia", "Alleluia"]].filter(([x]) => h.includes('data-slot="' + x + '"')).map(([, t]) => t); return k.length ? k.join(" + ") + " first" : "chants first"; };
+const chantLabel = (h) => { const k = [["psalm", "Psalm"], ["mesedi", "Mesedi"], ["alleluia", "Alleluia"]].filter(([x]) => h.includes('data-slot="' + x + '"')).map(([, t]) => t); return k.length ? k.join(" + ") + " first" : "Psalm first"; };
 function renderDay(day) {
   if (day.error) return `<div class="empty-state">${esc(day.error)}</div>`;
   flags = [];
@@ -477,22 +477,22 @@ function renderDay(day) {
     if (rest.length && main.length) readingsHtml += `<details class="cal-other"><summary>Other services (${rest.length} reading${rest.length > 1 ? "s" : ""})</summary><div class="cal-readings">` + sequence(rest, 0) + `</div></details>`;
   } else readingsHtml += `<div class="empty-state">No readings are appointed, or none could be resolved, for this day.</div>`;
   const looseRules = ruleItems.filter((it) => !rulePlaced.has(it.slot));
-  if (looseRules.length) readingsHtml += `<details class="cal-other"><summary>Chants by book rule not tied to a reading (${looseRules.length})</summary><div class="cal-chantlist">` + looseRules.map(renderRuleItem).join("") + `</div></details>`;
+  if (looseRules.length) readingsHtml += `<details class="cal-other"><summary>Psalm, Mesedi and Alleluia by book rule, not tied to a reading (${looseRules.length})</summary><div class="cal-chantlist">` + looseRules.map(renderRuleItem).join("") + `</div></details>`;
   const footnotes = ruleItems.filter((it) => it.footnote);
   const loose = chants.filter((c) => !placed.has(c));
-  if (loose.length) readingsHtml += `<details class="cal-other"><summary>Chants not tied to a reading (${loose.length})</summary><div class="cal-chantlist">` + loose.map(renderChant).join("") + `</div></details>`;
+  if (loose.length) readingsHtml += `<details class="cal-other"><summary>Psalm, Mesedi and Alleluia not tied to a reading (${loose.length})</summary><div class="cal-chantlist">` + loose.map(renderChant).join("") + `</div></details>`;
 
   const canon = canonView(day);
   const dominical = /^sun/i.test(day.weekday || "");
   const nLocated = canon ? canon.parts.filter(partSettled).length : 0;
   const nSt = canon ? canon.parts.reduce((n, p) => n + nStanzas(p), 0) : 0;
-  let pRead = `<p class="panel-sub">Jashots &middot; ${readings.length} reading${readings.length === 1 ? "" : "s"}${chants.length ? ", " + chants.length + " chant" + (chants.length === 1 ? "" : "s") : ""}</p>`;
+  let pRead = `<p class="panel-sub">Jashots &middot; ${readings.length} reading${readings.length === 1 ? "" : "s"}${chants.length || ruleItems.length ? ", " + (chants.length + ruleItems.length) + " Psalm, Mesedi and Alleluia item" + (chants.length + ruleItems.length === 1 ? "" : "s") : ""}</p>`;
   if (hasJashoo && !dominical) pRead += `<p class="cal-note">These readings (Jashoo) are appointed for the day. On an ordinary weekday there is no Divine Liturgy; on a feast day it is celebrated. ${chip("The Divine Liturgy is unconfirmed for this day", "warn")}</p>`;
   if (readings.length) pRead += `<div class="cal-listall"><button type="button" class="plain-link cal-listall-btn">Listen to all readings &rarr;</button></div>`;
   pRead += readingsHtml;
   const ruleFoot = (day.chantsRules ? [] : []).concat((day.chants || []).filter((c) => ruleSlots.has(String(c.kind || "").toLowerCase()) && (c.group === "jashoo" || !c.group)));
   if (ruleFoot.length) pRead += `<p class="cal-note">The Tonatsoyts lists: ${ruleFoot.map((c) => esc(c.verbatim || c.incipit || "")).join("; ")}.</p>`;
-  pRead += `<details class="sources" id="src-readings"><summary>Sources and licences for these readings</summary><div class="src-body"><p>Armenian text: Armenian Bible, 1895 Constantinople edition (Armenian Bible Society 1997 reprint), plain verse text from Arak29 (arak29.org). The Jashots printed-page transcription is a second layer and may differ from the Bible text.</p><p>English: the ESV, loaded live from the ACHR website (achrct.org) under the church's Crossway licence, not stored on this site; Apocrypha from the NRSVCE; verses beside chants are the King James Version (public domain).</p><div id="src-esv"></div><p>Audio: each reading is introduced by a short AI-generated spoken introduction (ElevenLabs; it never speaks chapter and verse), followed by the human-read ESV audio from Crossway (esv.org). Apocrypha passages are AI-generated speech. This follows the church's own site (achrct.org).</p></div></details>`;
+  pRead += `<details class="sources" id="src-readings"><summary>Sources and licences for these readings</summary><div class="src-body"><p>Armenian text: Armenian Bible, 1895 Constantinople edition (Armenian Bible Society 1997 reprint), plain verse text from Arak29 (arak29.org). The Jashots printed-page transcription is a second layer and may differ from the Bible text.</p><p>English: the ESV, loaded live from the ACHR website (achrct.org) under the church's Crossway licence, not stored on this site; Apocrypha from the NRSVCE; verses beside the Psalm, Mesedi and Alleluia are the King James Version (public domain).</p><div id="src-esv"></div><p>Audio: each reading is introduced by a short AI-generated spoken introduction (ElevenLabs; it never speaks chapter and verse), followed by the human-read ESV audio from Crossway (esv.org). Apocrypha passages are AI-generated speech. This follows the church's own site (achrct.org).</p></div></details>`;
 
   let pShar = `<p class="panel-sub">${canon ? `${nLocated} of ${canon.parts.length} parts located &middot; ${nSt} stanza${nSt === 1 ? "" : "s"}` : `${hymns.length} hymn${hymns.length === 1 ? "" : "s"} named`}</p>`;
   if (canon) {
@@ -545,6 +545,52 @@ function renderDay(day) {
   return h;
 }
 
+// Round 4: the engine emits one reading per linked Jashots/Tonatsoyts record, so the same passage printed in several records of one service shows as several cards
+// (Pentecost 2027: Acts 2:1-21 three times). Keep the first card per (passage, service class, service label) and re-point the Psalm/Meseti/Alleluia indexes (day.chants[].precedes_reading).
+function dedupeDayReadings(day) {
+  const rs = day && day.readings; if (!Array.isArray(rs) || rs.length < 2) return;
+  const seen = new Map(), keep = [], map = [];
+  rs.forEach((r, i) => {
+    const k = [r.citationKey || r.citationEn || "", r.service && r.service.class || "", r.service && r.service.label || ""].join("|");
+    if (r.citationKey || r.citationEn) { if (seen.has(k)) { map[i] = seen.get(k); return; } seen.set(k, keep.length); }
+    map[i] = keep.length; keep.push(r);
+  });
+  if (keep.length === rs.length) return;
+  (day.chants || []).forEach((c) => {
+    for (const f of ["precedes_reading", "precedesReading"]) { const p = c[f]; if (typeof p === "number" && map[p] != null) c[f] = map[p]; else if (p && typeof p === "object" && typeof p.index === "number" && map[p.index] != null) c[f] = Object.assign({}, p, { index: map[p.index] }); }
+  });
+  day.readingsDeduped = rs.length - keep.length; day.readings = keep;
+}
+// Round 4/5: revealable 'Why this Psalm / Meseti / Alleluia' notes from the fringe-case register (site only; data/review/fringe_cases.json; never in the feed).
+let fringeData = null;
+async function loadFringe() { if (fringeData) return fringeData; try { const r = await fetch("data/review/fringe_cases.json"); fringeData = r.ok ? (await r.json()).entries || [] : []; } catch (e) { fringeData = []; } return fringeData; }
+function fringeMatch(e, day, slot, rule, el) {
+  const m = e.match || {}; if (!m.slots || !m.slots.includes(slot)) return false;
+  const date = day.date || "", md = date.slice(5), wd = String(day.weekday || "").slice(0, 3).toLowerCase();
+  const anyDay = m.dates || m.easter_offsets || m.month_days;
+  if (anyDay && !((m.dates || []).includes(date) || (m.easter_offsets || []).includes(day.easterOffset) || (m.month_days || []).includes(md))) return false;
+  if (m.weekdays && !m.weekdays.some((w) => w.slice(0, 3).toLowerCase() === wd)) return false;
+  const ids = (m.rule_ids || []).filter((x) => !["wording", "mode", "readings"].includes(x));
+  if (ids.length && !ids.includes(rule)) return false;
+  if ((m.rule_ids || []).includes("wording") && !el.querySelector(".chant-footnote")) return false;
+  if (!anyDay && !m.weekdays && !ids.length && !(m.rule_ids || []).includes("wording")) return false;
+  return true;
+}
+async function decorateFringe(out, day) {
+  const list = await loadFringe(); if (!list.length || !out) return;
+  const rules = (day.chantsRules && day.chantsRules.items) || [];
+  out.querySelectorAll(".cal-chant").forEach((el) => {
+    const slot = el.getAttribute("data-slot") || String((el.querySelector(".chant-kind") || {}).textContent || "").toLowerCase().replace(/\s*\(.*$/, "").trim();
+    if (!["psalm", "mesedi", "alleluia"].includes(slot) || el.querySelector(".fringe-note")) return;
+    const rule = (rules.find((r) => r.slot === slot) || {}).rule || "";
+    const hits = list.filter((e) => fringeMatch(e, day, slot, rule, el)); if (!hits.length) return;
+    const label = slot === "mesedi" ? "Mesedi" : slot === "alleluia" ? "Alleluia" : "Psalm";
+    const body = hits.map((e) => `<p><strong>${esc(e.title)}</strong> ${esc(e.why)} <a href="review/fringe-cases.html#${encodeURIComponent(e.id)}" target="_blank" rel="noopener">Sources and decision</a></p>`).join("");
+    const d = document.createElement("details"); d.className = "fringe-note";
+    d.innerHTML = `<summary title="Why this ${label}" aria-label="Why this ${label}">&#9432;</summary><div class="fringe-body">${body}</div>`;
+    const head = el.querySelector(".chant-head"); (head || el).appendChild(d);
+  });
+}
 let curDay = null;
 window.LCalendarUI = { renderDay, fillCanon };  // exposed for tests and the other pages
 function loadReading(i) {
@@ -572,9 +618,11 @@ async function showDay(input, push) {
     return;
   }
   const day = eng.resolveDay(input);
+  dedupeDayReadings(day);
   curDay = day;
   await ensureGeneric();
   out.innerHTML = renderDay(day);
+  decorateFringe(out, day);
   if (day.civil && day.date) {
     $("calDate").value = day.date; $("calDateText").value = day.date;
     if (push !== false) { const u = new URL(location.href); u.searchParams.set("tab", "calendar"); u.searchParams.set("date", day.date); history.replaceState(null, "", u.pathname + u.search + u.hash); }

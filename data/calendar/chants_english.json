@@ -5967,14 +5967,10 @@
    "incipit": "Տէր ասաց ցիս"
   },
   "CH-c44bdbdf48|2": {
-   "scope": "whole_bible",
-   "pairing": {
-    "coverage": 0.45,
-    "precision": 0.45
-   },
-   "ai_translation": "Why did the nations rage? Alleluia. Lord, why have my afflicters become many? Alleluia.",
-   "ai_note": "AI translation of the sung wording",
-   "segment_status": "ambiguous",
+   "esv_lookup": "Psalm 2:1",
+   "basis": "round 3 resolution R4-PS-2-1 (tonatsoyts_phok_incipit+arak29)",
+   "sung_differs": false,
+   "segment_status": "matched",
    "incipit": "Ընդէ՞ր խռովեցան"
   },
   "CH-c523da72e7|0": {
@@ -8248,6 +8244,12 @@
    "sung_differs": false,
    "segment_status": "matched",
    "incipit": "Քահանայք քո զգեցցին զարդարութիւն"
+  },
+  "CH-029fc30387|1": {
+   "noise": true,
+   "incipit": "Մարտիրոսաց",
+   "basis": "round 3: rubric word / heading / hymn line, not a chant (R4-MARTYRS-ALLELUIA)",
+   "segment_status": "matched"
   }
  },
  "generic": {
