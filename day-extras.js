@@ -5,7 +5,7 @@
 //   data/scripture/index.json + shards/<book>.json   (W3)     audio: <audio repo>/audio/index.json (W5)     data/ai-en.json (W2)
 import { buildLookup, findCitations, segmentsOf, bibleGatewayUrl, normBook } from "./scripture-match.mjs";
 import { fetchEsvRef } from "./chants-english.mjs";
-import { GAP_TEXTS_MS, GAP_PASSAGE_MS, GAP_READINGS_MS, STALL_MS, RATE_EL, SPEECH_RATE, SPEECH_TIMEOUT_MS, PASSAGE_TIMEOUT_MS, LABELS, pickVoice, readingPlan, clipUrl } from "./listen.mjs";
+import { GAP_TEXTS_MS, GAP_PASSAGE_MS, GAP_READINGS_MS, STALL_MS, RATE_EL, PASSAGE_TIMEOUT_MS, LABELS, readingPlan, clipUrl, chantAssignments, readingQueue } from "./listen.mjs";
 
 const ACHR_API = window.LC_ESV_API || "https://www.achrct.org/api/scripture";
 const APOCRYPHA = new Set(["azariah", "baruch", "judith", "wisdom", "sirach", "tobit", "1maccabees", "2maccabees", "3maccabees", "4maccabees", "1esdras", "2esdras", "prayerofmanasseh", "susanna", "beldragon", "belandthedragon"]);
@@ -25,6 +25,8 @@ const shardP = {}, arakP = {};
 const getIndex = () => indexP || (indexP = j("data/scripture/index.json").then((d) => ({ citations: d.citations, lookup: buildLookup(d.citations), ranges: parsedRanges(d.citations) })));
 const getAttr = () => attrP || (attrP = j("data/scripture/attribution.json").catch(() => null));
 const getAudio = () => audioP || (audioP = j(AUDIO_BASE + "audio/index.json").catch(() => null));
+const chantP = {};
+const getChantIds = (year) => chantP[year] || (chantP[year] = j("data/calendar/chant_audio/" + year + ".json").then((d) => d.days || {}).catch(() => ({})));   // id-only map (no text), see scripts/build_chant_audio_ids.py in the data repo
 const getAi = () => aiP || (aiP = j("data/ai-en.json").catch(() => ({ items: {} })));
 const getArakAttr = () => arakAttrP || (arakAttrP = j("data/scripture/arak29/attribution.json").catch(() => null));
 // Armenian Bible text (Arak29, 1895 Constantinople edition), keyed by the engine's citation key; one shard per book.
@@ -257,7 +259,7 @@ async function finalizeAudio(box) {
     box.innerHTML = `<p class="cal-note cal-audio-none">${LABELS.unavailable}</p>`;
   }
 }
-const LA = { token: 0, clip: null, voice: undefined, all: false };
+const LA = { token: 0, clip: null, all: false };   // no browser voice anywhere: a text without a recorded clip is skipped
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 function setListening(box, on) {
   const b = box.querySelector(".cal-listen-btn"), pl = box.querySelector(".scripture-reading-player");
@@ -271,7 +273,6 @@ function setAll(on) {
 }
 function stopAll() {
   LA.token++;
-  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* none */ }
   if (LA.clip) LA.clip.pause();
   document.querySelectorAll(".cal-listen").forEach((b) => setListening(b, false));
   setAll(false);
@@ -293,26 +294,6 @@ function playOn(el, src, rate, volume) {
     el.play().catch(fin);
   });
 }
-function voiceOnce() {
-  if (LA.voice !== undefined) return Promise.resolve(LA.voice);
-  return new Promise((resolve) => {
-    const ss = window.speechSynthesis;
-    if (!ss) { LA.voice = null; resolve(null); return; }
-    const done = () => { LA.voice = pickVoice(ss.getVoices()); resolve(LA.voice); };
-    if (ss.getVoices().length) { done(); return; }
-    ss.addEventListener("voiceschanged", done, { once: true }); setTimeout(done, 1000);
-  });
-}
-function speak(text) {   // fallback when a text has no recorded clip
-  return new Promise((resolve) => {
-    const ss = window.speechSynthesis;
-    if (!ss || typeof SpeechSynthesisUtterance === "undefined") { resolve(); return; }
-    voiceOnce().then((v) => {
-      let d = false; const fin = () => { if (!d) { d = true; resolve(); } };
-      try { ss.cancel(); const u = new SpeechSynthesisUtterance(text); if (v) u.voice = v; u.rate = SPEECH_RATE; u.onend = fin; u.onerror = fin; ss.speak(u); setTimeout(fin, SPEECH_TIMEOUT_MS); } catch (e) { fin(); }
-    });
-  });
-}
 async function listenReading(box, token) {
   const plan = box._plan;
   if (!plan || !plan.available) return;
@@ -320,21 +301,19 @@ async function listenReading(box, token) {
   const ai = (await getAudio()) || {};
   setListening(box, true);
   if (!LA.clip) LA.clip = new Audio();
-  for (let i = 0; i < plan.intro.length; i++) {
-    if (i > 0) { await sleep(GAP_TEXTS_MS); if (!alive()) return; }
-    const st = plan.intro[i], url = clipUrl(AUDIO_BASE, ai, st.clip);
-    if (url) await playOn(LA.clip, url, RATE_EL, 1); else await speak(st.text);
-    if (!alive()) return;
-  }
-  await sleep(GAP_PASSAGE_MS);
+  // owner rule: the Psalm / Meseti / Alleluia that precede this reading play first, then a pause, then 'A reading from ...' and the reading
+  let chantIds = [];
+  try {
+    const day = window.LCCurrentDay, det = box.closest("details.cal-reading"), ri = det ? +det.dataset.ri : -1;
+    if (day && day.date && ri >= 0) { const items = (await getChantIds(String(day.date).slice(0, 4)))[day.date] || []; const m = chantAssignments(day.readings || [], items).get(ri); chantIds = (m || []).flatMap((it) => it.ids); }
+  } catch (e) { chantIds = []; }
   if (!alive()) return;
   const player = box.querySelector(".scripture-reading-player");
-  for (const p of plan.passages) {
+  for (const o of readingQueue(ai, plan, chantIds)) {
     if (!alive()) return;
-    const url = p.url || clipUrl(AUDIO_BASE, ai, p.clip);
-    if (!url || !player) continue;
-    player.hidden = false;
-    await playOn(player, url, p.rate, 1);
+    if (o.op === "gap") await sleep(o.ms);
+    else if (o.op === "clip") { const url = clipUrl(AUDIO_BASE, ai, o.clip); if (url) await playOn(LA.clip, url, o.rate, 1); }
+    else if (o.op === "passage") { const url = o.url || clipUrl(AUDIO_BASE, ai, o.clip); if (!url || !player) continue; player.hidden = false; await playOn(player, url, o.rate, 1); }
   }
   if (alive()) setListening(box, false);
 }

@@ -440,6 +440,7 @@ function renderDay(day) {
   (day.commemorations || []).forEach((c) => { const k = [c.armenian || c.bookHeadingArmenian, c.english, c.role].join("|"); if (!seen.has(k)) { seen.add(k); comms.push(c); } });
   const readings = day.readings || [];
   const hymns = day.hymns || [];
+  window.LCCurrentDay = day;   // read by day-extras.js (Listen: the Psalm / Meseti / Alleluia before each reading)
   genericCtx = { mode: day.mode && day.mode.armenian, weekday: day.weekday, fasting: day.fasting, commemorations: comms.map((c) => c.armenian || c.bookHeadingArmenian).filter(Boolean) };
   if (day.provisional) flags.push("Some calendar rules for this day are provisional");
 

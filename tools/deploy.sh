@@ -31,6 +31,7 @@ node tests/test_chants_day.mjs >/dev/null || { echo "chants-by-rule tests FAILED
 node tests/test_chant_placement.mjs >/dev/null || { echo "chant placement tests FAILED"; exit 1; }
 node tests/test_chant_opening.mjs >/dev/null || { echo "chant opening tests FAILED"; exit 1; }
 node tests/test_round3_chants.mjs >/dev/null || { echo "round 3 chants tests FAILED"; exit 1; }
+node tests/test_listen_chants.mjs >/dev/null || { echo "listen chants tests FAILED"; exit 1; }
 node tests/test_fringe_cases.mjs >/dev/null || { echo "fringe register tests FAILED"; exit 1; }
 node tests/test_k1.mjs >/dev/null || { echo "K1 tests FAILED"; exit 1; }
 node tests/test_gospel_pages.mjs >/dev/null || { echo "gospel pages (ja / kg) tests FAILED"; exit 1; }
