@@ -27,6 +27,16 @@ const getAttr = () => attrP || (attrP = j("data/scripture/attribution.json").cat
 const getAudio = () => audioP || (audioP = j(AUDIO_BASE + "audio/index.json").catch(() => null));
 const chantP = {};
 const getChantIds = (year) => chantP[year] || (chantP[year] = j("data/calendar/chant_audio/" + year + ".json").then((d) => d.days || {}).catch(() => ({})));   // id-only map (no text), see scripts/build_chant_audio_ids.py in the data repo
+// Gospel captions are LOGGED FROM THE PRINTED BOOKS (Jashots Kirk; round 6), never taken from achrct.org's own table and never guessed: a Gospel with no caption in our table is read without one.
+let capP = null;
+const getCaptions = () => capP || (capP = j("data/calendar/gospel_captions.json").then((d) => { const m = {}; for (const [k, v] of Object.entries(d.table || {})) m[k.replace(/\s+/g, "").toLowerCase()] = v; return m; }).catch(() => ({})));
+const isGospelRef = (ref) => /^(matthew|mark|luke|john)\s/i.test(String(ref || ""));
+async function withOurCaption(d, ref) {
+  if (!d || !isGospelRef(ref)) return d;
+  const caps = await getCaptions();
+  const c = caps[String(ref).replace(/\s+/g, "").toLowerCase()];
+  return Object.assign({}, d, { introductionCaption: c ? c.en : null, captionSource: c ? c.src : null, captionHy: c ? c.hy : null });
+}
 const getAi = () => aiP || (aiP = j("data/ai-en.json").catch(() => ({ items: {} })));
 const getArakAttr = () => arakAttrP || (arakAttrP = j("data/scripture/arak29/attribution.json").catch(() => null));
 // Armenian Bible text (Arak29, 1895 Constantinople edition), keyed by the engine's citation key; one shard per book.
@@ -163,10 +173,10 @@ function correctedBlock(ref, audio) {
   return box;
 }
 function fillEsv(part, seg, ref, audio, pi) {
-  fetchEsv(ref).then((d) => {
+  fetchEsv(ref).then((d0) => withOurCaption(d0, ref)).then((d) => {
     const body = document.createElement("div");
     body.className = "cal-esv";
-    if (d.introduction) { const p = document.createElement("p"); p.className = "cal-note"; p.textContent = d.introduction + (d.introductionCaption ? " (" + d.introductionCaption + ")" : ""); body.appendChild(p); }
+    if (d.introduction) { const p = document.createElement("p"); p.className = "cal-note"; p.textContent = d.introduction + (d.introductionCaption ? " (" + d.introductionCaption + ")" : ""); if (d.captionSource) p.title = "Caption as printed in the " + d.captionSource + (d.captionHy ? ": " + d.captionHy : ""); body.appendChild(p); }
     const t = document.createElement("div"); t.className = "cal-verses"; t.innerHTML = cleanHtml(d.html); body.appendChild(t);
     if (d.copyright) noteCopy(d.copyright);
     part.querySelector(".cal-loading").replaceWith(body);
