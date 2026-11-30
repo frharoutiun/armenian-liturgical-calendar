@@ -1,6 +1,6 @@
 # Status (generated)
 
-Build 2026-11-30 02:34 UTC, commit 1c2414e
+Build 2026-11-30 13:51 UTC, commit af420bd
 
 - **Calendar engine (any date, 1583-9999)**: Complete: runs in your browser from the calgen rules of the Tonatsoyts. Rules not yet demonstrated are labelled provisional; every day states whether it is a fast, a feast or neither (Lenten Saturdays and Sundays are not fasts by the owner's ruling; the five-day fasts are confirmed by the printed directories).
 - **Hymnal (Krapar Sharagnots + scan supplement)**: 116 verified Krapar sections plus 765 supplement sections from the 1888 Sharagnots (8497 stanzas), each with a button to the printed scan page.

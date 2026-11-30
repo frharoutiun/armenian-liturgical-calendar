@@ -13,6 +13,7 @@ export function dayCategory(desc, ctx) {
   if (rec && rec.category) return { category: rec.category, basis: "the carrying commemoration's title", method: rec.method, confidence: rec.confidence, alternatives: rec.alternatives || [], why: rec.why, record_name: rec.record_name };
   if (/^sun/i.test(ctx.weekday || '')) return { category: 'resurrection', basis: 'Sunday', method: 'weekday', confidence: 0.6, alternatives: [], why: 'a Sunday takes the Resurrection verses', record_name: rec && rec.record_name };
   if (ctx.fasting && ctx.fasting.status === 'fast' && !/^sun/i.test(ctx.weekday || '')) return { category: 'fast_days', basis: 'fast day', method: 'fasting', confidence: 0.6, alternatives: [], why: 'the day is a fast day', record_name: rec && rec.record_name };
+  if (/^(mon|tue|thu|sat)/i.test(ctx.weekday || '')) return { category: 'martyrs', basis: 'an ordinary Mon/Tue/Thu/Sat saint day with the bare rubric', method: 'weekday_default+jashots', confidence: 0.85, alternatives: (rec && rec.alternatives) || [], why: 'the Alleluia before the Gospel on a saint\'s day Mon/Tue/Thu/Sat is the martyrs\' verse by mode (the Jashots prints «Մարտիրոսաց ՚ի ձայնէն» on every such day 2026-2030; a bishop among the saints decides the Psalm, not the Alleluia)', record_name: rec && rec.record_name };
   return { category: null, basis: 'not determined', method: 'none', confidence: 0, alternatives: (rec && rec.alternatives) || [], why: (rec && rec.why) || 'the rubric names no category and the commemoration does not settle it', record_name: rec && rec.record_name };
 }
 
